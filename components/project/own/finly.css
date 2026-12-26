@@ -1,0 +1,70 @@
+/* Finly: one month, drawn to scale. The page is what is left of it. */
+.fnl .fnl-all { padding: 0; }
+.fnl .fnl-all > * + * { margin-top: 0; }
+.fnl-month { --long: max(3400px, 210vw); --part: calc(var(--long) / 34200); --sum: min(27vw, 30svh, 440px); --level: 66svh; }
+.fnl-level { z-index: 2; display: flex; flex-direction: column; justify-content: space-between; min-height: var(--level); padding-top: calc(var(--bar) + clamp(10px, 1.6vw, 36px)); background: #f5c53b; }
+.fnl-why { padding: 0 var(--m); }
+.fnl-why > p:last-child { margin-top: 1em; }
+.own .fnl-sum { max-width: none; width: max-content; margin-left: var(--m); padding: 0.04em 0 0.1em; font: 900 var(--sum)/0.86 var(--font-display), "Arial Black", sans-serif; font-stretch: 84%; transform-origin: 0 100%; white-space: nowrap; }
+.fnl-bills { position: relative; z-index: 1; color: #fff; }
+.fnl-bills span { font-weight: 600; }
+.fnl-bills b { font-weight: 750; }
+.fnl-part { min-height: calc(var(--n) * var(--part)); display: flex; }
+.fnl-part > ul { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.fnl-part > ul > li { flex: var(--n) 0 auto; min-height: calc(var(--n) * var(--part)); display: flex; }
+.fnl-part > ul > li > ul { flex: 1; min-width: 0; display: flex; }
+.fnl-part li li { flex: var(--n) 1 0; min-width: 0; display: flex; flex-wrap: wrap; align-content: center; align-items: baseline; gap: 0 0.5em; padding: 6px 8px 6px 10px; font-size: 15px; line-height: 1.2; background: var(--green, #177a54); overflow: clip; }
+.fnl-part li li:first-child { padding-left: var(--m); }
+.fnl-costs li li li:nth-child(even) { --green: #126a48; }
+.fnl-costs .fnl-part > ul > li:nth-child(even) li { --green: #1a7f58; }
+.fnl-costs .fnl-part > ul > li:nth-child(even) li:nth-child(even) { --green: #156e4b; }
+.fnl-costs .fnl-part:nth-child(even) > ul > li:first-child li { --green: #0f6040; }
+.fnl-saved li li li { --green: #0b4a33; }
+.fnl-saved li li li:nth-child(even), .fnl-saved .fnl-part > ul > li:nth-child(2) li:first-child { --green: #0e553b; }
+.fnl-part .fnl-big:is(li) { flex-direction: column; flex-wrap: nowrap; justify-content: space-between; align-items: stretch; padding-block: 14px; font-size: clamp(1.0625rem, 0.95rem + 0.3vw, 1.5rem); }
+.fnl-part :is(.fnl-big, .fnl-huge) b { font: 900 clamp(2.4rem, 5vw, 6rem)/0.9 var(--font-display), "Arial Black", sans-serif; font-stretch: 84%; }
+.fnl-part .fnl-huge:is(li) { flex-direction: column; flex-wrap: nowrap; justify-content: space-between; align-items: stretch; padding-block: 18px 22px; }
+.fnl-part .fnl-huge > :is(span, b):is(span, b) { font: 900 min(24vw, 15rem)/0.86 var(--font-display), "Arial Black", sans-serif; font-stretch: 78%; }
+.fnl-part .fnl-huge > b { align-self: flex-end; padding-right: calc(var(--m) - 8px); }
+/* Where the last number stands when it has grown out again (finly-level.tsx). */
+.fnl-left { padding-top: clamp(40px, 6vw, 90px); }
+.fnl-now { padding: clamp(18px, 2vw, 40px) var(--m) clamp(72px, 9vw, 180px); }
+.fnl-now > * + * { margin-top: clamp(36px, 5vw, 96px); }
+.own .fnl-now .shot { overflow: clip; border-radius: clamp(12px, 1.4vw, 26px); }
+.own .fnl-now .melt > a img { width: 100%; }
+.fnl-says { padding: 0 var(--m); }
+.fnl-key > .title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.own .fnl-says .problem { max-width: 17em; font-size: clamp(1.625rem, 1rem + 2.35vw, 3.6rem); font-weight: 600; line-height: 1.18; letter-spacing: -0.012em; }
+.fnl-says .problem + p { margin-top: 1em; }
+.fnl-words { display: flex; flex-wrap: wrap; gap: 0 0.34em; padding: clamp(28px, 4vw, 80px) calc(var(--m) - 0.08em) 0; font: 900 clamp(2.5rem, 7.1vw, 9rem)/1 var(--font-display), "Arial Black", sans-serif; font-stretch: 78%; }
+.fnl-words button { min-height: 48px; padding: 0.04em 0.08em 0.1em; line-height: 1; -webkit-text-stroke: 0 #2d2100; transition: transform 160ms var(--ease-out), color 160ms ease; }
+.fnl-words button:active { transform: scale(0.97); }
+.fnl-words button[aria-pressed="false"] { color: #f5c53b; -webkit-text-stroke: max(1.5px, 0.03em) #2d2100; paint-order: stroke fill; }
+.fnl-state { padding: 1.2em var(--m) 0.9em; font-weight: 700; }
+.fnl-plan { --pad: clamp(22px, 3vw, 56px); position: relative; overflow: clip; }
+.own .fnl-plan > p { max-width: none; padding: var(--pad) var(--m); font-size: clamp(1.1875rem, 2.1vw, 2.6rem); font-weight: 650; line-height: 1.32; text-wrap: wrap; }
+.own .fnl-plan > .fnl-sealed { position: absolute; inset: 0; background: #0b4a33; color: #ffe08a; overflow-wrap: anywhere; word-break: break-all; transition: clip-path 620ms var(--ease-in-out); clip-path: inset(0); }
+.fnl-sealed > span { position: absolute; inset: var(--pad) var(--m); overflow: hidden; }
+.fnl-plan.open > .fnl-sealed { clip-path: inset(0 0 0 100%); }
+.fnl-end { padding: clamp(72px, 9vw, 180px) var(--m) 0; }
+.fnl-end .more { padding: 0; margin-top: 1em; }
+@media (min-width: 900px) {
+  .fnl-costs .fnl-part, .fnl-saved .fnl-part { height: calc(var(--n) * var(--part)); }
+  .fnl-part > ul { flex-direction: row; }
+  .fnl-part > ul > li { flex: var(--n) 1 0; min-width: 0; min-height: 0; }
+  .fnl-part > ul > li > ul { flex-direction: column; }
+  .fnl-part li li { padding-left: 18px; font-size: clamp(1.0625rem, 1.15vw, 1.6rem); }
+  .fnl-part > ul > li:not(:first-child) li:first-child { padding-left: 18px; }
+  .fnl-part > ul > li:first-child li:is(li, .fnl-big) { padding-left: var(--m); }
+  .fnl-now { display: grid; grid-template-columns: 4fr 8fr; column-gap: 4vw; align-items: start; }
+  .fnl-now > * + * { margin-top: 0; }
+  .fnl-says { display: grid; grid-template-columns: 7fr 5fr; column-gap: 4vw; align-items: end; }
+  .fnl-says .problem + p { margin: 0; }
+  .fnl-end { width: 48vw; min-height: calc(31vw + var(--sink) * 0.3); padding-bottom: calc(var(--sink) + 12px); }
+}
+@media (prefers-reduced-motion: reduce) { .fnl-sealed { transition: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .fnl-level { position: sticky; top: 0; will-change: transform; }
+  .fnl-left { height: calc(0.3632 * var(--level) + 0.087 * var(--bar) + var(--sum)); }
+  .fnl-month.live .fnl-left > .fnl-sum { visibility: hidden; }
+}

@@ -24,7 +24,7 @@ export const perfectSix: Project = {
   repos: ["Berkay2002/perfect-six"],
   media: [
     image("perfect-six/cards", { en: "A finished team with Gyarados, Charizard and Espeon among its six, a score of 90 out of 100 and the weaknesses they share", sv: "Ett färdigt lag med Gyarados, Charizard och Espeon bland de sex, 90 poäng av 100 och svagheterna de delar" }, { screen: "desktop" }),
-    image("perfect-six/owned", { en: "The Pokémon the team starts from, Magikarp, Charmander and Eevee, under the settings for style and how early they can be caught", sv: "Pokémonen som laget utgår från, Magikarp, Charmander och Eevee, under inställningarna för stil och hur tidigt de går att fånga" }, { screen: "desktop" }),
+    image("perfect-six/owned", { en: "Six slots for the Pokémon one has: Magikarp, Charmander and Eevee are filled in, three are still empty", sv: "Sex platser för de Pokémon man har: Magikarp, Charmander och Eevee är ifyllda, tre är fortfarande tomma" }, { screen: "desktop" }),
     image("perfect-six/cards-phone", { en: "Gyarados, Charizard and Espeon as large cards on a phone, each with its role and its types", sv: "Gyarados, Charizard och Espeon som stora kort på en mobil, vart och ett med sin roll och sina typer" }, { screen: "phone" }),
     image("perfect-six/owned-close", { en: "Three slots filled with Magikarp, Charmander and Eevee, and a fourth that is still empty", sv: "Tre platser fyllda med Magikarp, Charmander och Eevee, och en fjärde som ännu är tom" }),
   ],

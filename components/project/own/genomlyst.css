@@ -1,0 +1,106 @@
+/* Genomlyst: a report whose figures are caught, page by page, in one field. Everything lies on the same desk, from the first screen to the last. */
+.gnl-desk.band { --paper: #f4efe5; --under: #e9e1d1; --dark: #1c1a17; --weak: #ec8f6d; --okay: #fbc45a; --good: #9ccaa4; --gap: 10px;
+  --row: max(2.1rem, 4.1svh); --cols: minmax(0, 1fr) repeat(3, 17%); --line: 0.82rem; --home: calc(2px + 1.4rem + 3 * var(--line) + 1.3rem); padding: 0; }
+.gnl-desk.band > * { margin: 0; }
+.gnl .title { max-width: none; font-size: min(10.4vw, 3.4rem); line-height: 1.02; }
+
+.gnl-report { display: grid; grid-template-columns: minmax(0, 1fr); padding: 26px var(--gap) 0; color: var(--dark); }
+.gnl-pass { display: contents; }
+.gnl-sheet { grid-column: 1; position: relative; display: flex; flex-direction: column; padding: 1.4rem 16px 2.2rem; background: var(--paper); border-top: 2px solid #b9ac93; rotate: calc((mod(var(--p), 3) - 1) * 0.22deg); outline: none; scroll-margin-top: calc(var(--top) + (var(--stop) + var(--slots)) * var(--row)); --top: 0px; }
+.gnl-sheet:nth-child(1) { min-width: 0; } .gnl-pass:nth-child(even) .gnl-sheet { background: var(--under); }
+.gnl-sheet > * + * { margin-top: 1.2rem; }
+.gnl-sheet.first { padding-top: 2.6rem; } .gnl-sheet.first { padding-bottom: 0; } .gnl-sheet.thin { padding-bottom: 1rem; } .gnl-sheet.field { min-height: calc(11 * var(--row) + 2.4rem); }
+.gnl-sheet.said { padding-block: 3.4rem 2.6rem; }
+.gnl-sheet .large { font-size: 1.75rem; line-height: 1.16; }
+.gnl-made { max-width: 34em; font-weight: 600; }
+.gnl-house { display: block; width: 100%; fill: none; stroke: var(--dark); stroke-width: 7; stroke-linejoin: round; stroke-linecap: round; } .gnl-house .wall { fill: var(--okay); } .gnl-house .roof { fill: #b4532a; } .gnl-house .pane { fill: var(--paper); stroke-width: 5; } .gnl-house .tree { fill: var(--dark); }
+.gnl-tab { position: absolute; z-index: 1; top: 0.55rem; right: 0; margin: 0; min-width: 4.4rem; padding: 0.24em 0.7em 0.3em; font-size: 0.9375rem; font-weight: 700; line-height: 1.3; color: #5f574b; text-align: right; }
+.gnl-tab[data-level] { color: var(--dark); background: var(--weak); } .gnl-tab[data-level="1"] { background: var(--okay); } .gnl-tab[data-level="2"] { background: var(--good); }
+.gnl-print { display: block; width: 100%; height: calc(var(--rows) * var(--line)); fill: none; stroke: #1c1a17; stroke-opacity: 0.17; stroke-width: 5; }
+.gnl-sheet > .gnl-print:nth-child(2) { width: 74%; margin: 0; }
+.gnl-sheet .gnl-slots { display: grid; grid-auto-rows: var(--row); height: calc(var(--slots) * var(--row)); margin: 1.3rem -16px 0; }
+/* What is left on the page when the figure has gone up into the field: its place. */
+.gnl-slots b { display: grid; font-variant-numeric: tabular-nums; }
+.gnl-slots b { box-shadow: inset 0 0 0 1.5px rgb(28 26 23 / 0.22); place-items: center; grid-template-columns: none; width: 17%; margin-left: 49%; } .gnl-slots b[data-level="1"] { margin-left: 66%; } .gnl-slots b[data-level="2"] { margin-left: 83%; } .gnl-slots .gnl-years { grid-row: 2; width: 51%; }
+.gnl-sums.gnl-sums { margin-top: 0.7rem; font-weight: 650; line-height: 1.3; } .gnl-sums p + p { margin-top: 0.2em; }
+
+/* A row. On its page it is a stroke of marker pen; in the field it gets its three zones. */
+.gnl-rail { grid-column: 1; align-self: end; margin-bottom: calc(var(--left) * var(--row)); pointer-events: none; z-index: 2; }
+.gnl-row { position: relative; display: grid; grid-template-columns: var(--cols); align-items: center; height: var(--row); padding: 0; background: var(--okay); color: var(--dark); text-decoration: none; font-size: 1rem; line-height: 1; pointer-events: auto; white-space: nowrap; }
+.gnl-row > * { grid-row: 1; } .gnl-row > i { height: 100%; background: #f8d3c4; border-top: 1.5px solid var(--paper); } .gnl-row > i:nth-of-type(2) { grid-column: 3; background: #fdebc4; } .gnl-row > i:nth-of-type(3) { grid-column: 4; background: #d7e8d8; } .gnl-row > i:nth-of-type(1) { grid-column: 2; }
+.gnl-row::before { content: ""; grid-area: 1 / 1; height: 100%; background: var(--paper); border-top: 1.5px solid #d9cfbb; }
+.gnl-name { position: relative; grid-column: 1; overflow: clip; padding-left: 12px; font-weight: 700; } .gnl-name small { font-size: 0.9375rem; font-weight: 500; color: #514a3f; }
+.gnl-value { position: relative; grid-column: 2; display: grid; place-items: center; height: calc(100% - 1.5px); margin-top: 1.5px; background: var(--weak); font-weight: 750; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.gnl-value[data-level="1"] { grid-column: 3; background: var(--okay); } .gnl-value[data-level="2"] { grid-column: 4; background: var(--good); }
+.gnl-scale { z-index: 1; background: var(--dark); color: #fff; } .gnl-scale::before { background: none; border: 0; } .gnl-scale b { text-align: center; } .gnl-scale .gnl-none { display: none; }
+/* The scale is a ruler. */
+.gnl-scale::after { content: ""; position: absolute; inset: auto 0 0 49%; height: 7px; background: repeating-linear-gradient(90deg, #fff 0 1.5px, transparent 1.5px calc(100% / 30)); opacity: 0.75; }
+.gnl-loss .gnl-value { grid-column: 2 / -1; } .gnl-tally { display: none; }
+
+/* The report goes on as one long sheet, with the grade. */
+.gnl-long { position: relative; z-index: 3; margin: 0 var(--gap) !important; padding: 0 0 18vw; background: var(--paper); color: var(--dark); }
+.gnl-long > * { padding-inline: 16px; }
+.gnl-verdict { position: relative; padding-top: 9vw; } .gnl-verdict > * + * { margin-top: 0.7em; } .gnl-verdict .large { max-width: 15em; } .gnl-verdict a { display: inline-block; padding: 0.7em 0; color: inherit; font-weight: 700; text-underline-offset: 0.2em; }
+.gnl-stamp { display: grid; place-items: center; width: var(--w, 29vw); aspect-ratio: 1; border: calc(var(--w, 29vw) * 0.045) solid; border-radius: 50%; outline: calc(var(--w, 29vw) * 0.015) solid; outline-offset: calc(var(--w, 29vw) * -0.085); rotate: var(--turn, -9deg); color: #b4532a; font: 900 calc(var(--w, 29vw) * 0.6)/1 var(--font-display), "Arial Black", sans-serif; mask: url(/images/own/stamp-ink.webp) 50% / 100% 100%; }
+.gnl-falls { --w: 62vw; margin: 6vw 0 2vw auto; }
+.gnl-days { padding-top: 22vw; } .gnl-moods { display: flex; margin: 7vw 0 0 -1vw; } .gnl-moods b { --w: 26vw; flex: none; margin-right: -4.6vw; color: #77705f; } .gnl-moods b:nth-child(even) { translate: 0 5vw; }
+.gnl-same { padding-top: 24vw; }
+.gnl-again { margin-top: 5vw; } .gnl-pad { position: relative; height: 86vw; border-block: 2px solid #d9cfbb; background: var(--under); margin-inline: -16px; overflow: clip; }
+.gnl-pad .gnl-stamp[data-first] { animation: none; }
+.gnl-pad .gnl-stamp { --w: 30vw; position: absolute; left: calc(var(--x) * (100% - 30vw)); top: calc(var(--y) * (100% - 30vw)); animation: gnl-hit 200ms var(--ease-out); }
+.gnl-again button { width: 100%; min-height: 54px; margin-top: 14px; padding: 0.7em 1em 0.8em; border-radius: var(--soft); background: var(--dark); color: #fff; font-size: 1.125rem; font-weight: 750; transition: transform 140ms var(--ease-out); } .gnl-again button:active { transform: scale(0.97); }
+.gnl-again p { min-height: 1.3em; margin-top: 0.8em; font-size: 1.25rem; font-weight: 700; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.gnl-now { padding-top: 24vw; } .gnl-now > * + * { margin-top: 8vw; } .gnl-now .melt { margin-inline: -16px; }
+@keyframes gnl-hit { from { opacity: 0; transform: scale(1.35); } }
+
+.gnl-end { padding: 14vw var(--m) 0; } .gnl-end > * + * { margin-top: 9vw; }
+.gnl .cost { --z: 111.5%; --x: -5.75%; --y: -8.9%; --ar: 1.79; } /* the paper with the sum, without the page around it */
+.gnl-end .facts .title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .gnl-end .facts > div { margin: 0; } .gnl-end .facts p:first-child { font-size: 1.5rem; font-weight: 650; line-height: 1.22; }
+.gnl-end .more { padding: 0; }
+
+@media (hover: hover) and (pointer: fine) { a.gnl-row:hover .gnl-name { text-decoration: underline; text-underline-offset: 0.2em; } }
+a.gnl-row:focus-visible { z-index: 3; outline: 3px solid var(--dark); outline-offset: -3px; }
+
+@media (min-width: 900px) {
+  .gnl-desk.band { --gap: 7vw; --row: max(2.1rem, 4.4svh); --cols: minmax(0, 1fr) repeat(3, 17%); --line: 1.25rem; --home: calc(2px + 2.6rem + 3 * var(--line) + 1.8rem); --in: 3vw; }
+  .gnl .title { font-size: clamp(3rem, 5.6vw, 9rem); }
+  .gnl-report { padding-top: 0; }
+  .gnl-sheet { padding: 2.6rem var(--in) 3.4rem; } .gnl-sheet > * + * { margin-top: 1.8rem; } .gnl-sheet .gnl-slots { margin: 1.8rem calc(-1 * var(--in)) 0; }
+  .gnl-sheet.first { padding-top: 6vw; } .gnl-sheet.said { padding-block: 6vw 4vw; } .gnl-sheet .large { font-size: clamp(1.8rem, 2.9vw, 4rem); max-width: 22em; } .gnl-made { font-size: 1.125rem; }
+  .gnl-tab { top: 2rem; right: calc(-1 * var(--gap) + 1.6vw); min-width: 0; width: calc(var(--gap) - 1.6vw); font-size: clamp(1rem, 1.15vw, 1.6rem); text-align: left; color: #fff; }
+  .gnl-sheet.first { display: grid; grid-template-columns: 1fr 27vw; column-gap: 4vw; grid-template-rows: auto 1fr; } .gnl-sheet.first > * { grid-column: 1; } .gnl-sheet .gnl-house { grid-area: 1 / 2 / 3; align-self: end; margin: 0; } .gnl-sheet.first { padding-bottom: 0; }
+  .gnl-row { font-size: clamp(1.0625rem, 1.25vw, 1.9rem); } .gnl-name { padding-left: var(--in); } .gnl-name small { font-size: 0.9em; margin-left: 0.5em; }
+  .gnl-scale::after { left: 49%; } .gnl-sums { font-size: clamp(1.0625rem, 1.25vw, 1.9rem); }
+  .gnl-long { padding-bottom: 6vw; } .gnl-long > * { padding-inline: var(--in); }
+  .gnl-verdict { display: grid; grid-template-columns: 1fr 24vw; column-gap: 4vw; padding-top: 5vw; } .gnl-verdict > * { grid-column: 1; } .gnl-verdict .large { max-width: 21em; } .gnl-falls { --w: 23vw; grid-area: 1 / 2 / 5; margin: 0; }
+  .gnl-days { display: grid; grid-template-columns: 1fr 44vw; align-items: center; gap: 3vw; padding-top: 11vw; } .gnl-moods { margin: 0; } .gnl-moods b { --w: 13vw; margin-right: -2.2vw; } .gnl-moods b:nth-child(even) { translate: 0 2vw; }
+  .gnl-same { display: grid; grid-template-columns: 1fr 44vw; gap: 3vw; padding-top: 9vw; padding-right: 0; } .gnl-again { margin: 0; } .gnl-pad { height: 27vw; margin: 0; border: 0; } .gnl-pad .gnl-stamp { --w: 10.5vw; left: calc(var(--x) * (100% - 10.5vw)); top: calc(var(--y) * (100% - 10.5vw)); } .gnl-again button { width: auto; padding-inline: 1.5em; }
+  .gnl-now { padding-top: 10vw; } .gnl-now > * + * { margin-top: 3vw; } .gnl-now .melt { margin-inline: calc(-1 * var(--in)); }
+  .gnl-end { padding: 7vw 7vw 0; } .gnl-end > * + * { margin-top: 4vw; } .gnl-end .facts p:first-child { font-size: clamp(1.5rem, 2.2vw, 3rem); max-width: 26em; }
+}
+
+/* Each row waits on its own page and is held by the field when the page goes by. Text that is large for the screen, a low screen and
+   reduced motion get the whole field at once, after the last page. */
+@media (min-height: 36em) and (prefers-reduced-motion: no-preference) {
+  .gnl-sheet.gnl-sheet.field { min-height: 0; }
+  .gnl-rail { align-self: stretch; margin-top: calc(var(--home) + var(--nth) * var(--row)); view-timeline: --gnl-page block; view-timeline-inset: calc(var(--i) * var(--row)) auto; }
+  .gnl-row { position: sticky; top: calc(var(--i) * var(--row)); }
+  @supports (animation-timeline: view()) {
+    .gnl-row > i, a.gnl-row::before, .gnl-tally { animation: gnl-caught linear both; animation-timeline: --gnl-page; animation-range: exit-crossing calc(0% - 5 * var(--row)) exit-crossing 0%; }
+    .gnl-tally { animation-range: exit-crossing calc(0% - 6px) exit-crossing 0%; position: absolute; left: 0; bottom: calc(100% + (var(--i) - 1) * var(--row)); width: 49%; height: var(--row); display: grid; align-items: center; padding-left: 12px; background: var(--dark); color: #fff; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .gnl-scale .gnl-all { display: none; } .gnl-scale .gnl-none { display: inline; }
+    .gnl-falls { animation: gnl-fall linear both; animation-timeline: view(); animation-range: entry 45% entry 85%; }
+  }
+  @media (min-width: 900px) { .gnl-tally { width: 49%; padding-left: var(--in); } }
+}
+@keyframes gnl-caught { from { opacity: 0; } }
+@keyframes gnl-fall { from { opacity: 0; transform: scale(1.7); } 60% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .gnl-pad .gnl-stamp:not([data-first]) { animation-name: gnl-caught; } }
+@media (max-width: 359px) { .gnl-desk.band { --gap: 4px; } .gnl-row, .gnl-row small { font-size: 0.9375rem; letter-spacing: -0.03em; } .gnl-name { padding-left: 6px; } }
+/* Text at twice the size on a phone: the name gets a line of its own over the three zones. */
+@media (max-width: 19em) {
+  .gnl-desk.band { --row: 4.6rem; --cols: 0 repeat(3, 1fr); }
+  .gnl-row { grid-template-rows: 1fr 1fr; } .gnl-row > * { grid-row: 2; } .gnl-row::before { display: none; } .gnl-row, .gnl-name { background: var(--paper); } .gnl-name { grid-area: 1 / 1 / 2 / -1; align-self: stretch; display: flex; gap: 0.4em; align-items: center; } .gnl-scale, .gnl-scale .gnl-name { background: var(--dark); }
+  .gnl-row > * { min-width: 0; } .gnl-row, .gnl-value { letter-spacing: -0.03em; font-size: 0.9rem; } .gnl-loss .gnl-value { font-size: 0.8rem; } .gnl-scale::after { left: 0; }
+  .gnl-slots.gnl-slots b { width: 40%; margin-left: 0; } .gnl-slots.gnl-slots b[data-level="1"] { margin-left: 30%; } .gnl-slots.gnl-slots b[data-level="2"] { margin-left: 60%; }
+}

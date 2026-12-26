@@ -16,116 +16,18 @@
 /* On a phone a wide screen is shown larger than the page and runs off its edge. A press shows all of it. */
 @media (max-width: 759px) { .own .melt:not(.tall) > a img { width: 168%; max-width: none; } .own .melt.tall img { width: 100%; aspect-ratio: 39 / 60; object-fit: cover; object-position: 0 0; } }
 
-/* KLIV IF: seven bars, cut at the angle of the club's mark */
-.kliv { --gap: 1.15vw; --bar7: calc((100vw - 2 * var(--m) - 6 * var(--gap)) / 7); }
-.kliv .week { padding-top: 0; }
-.kliv .bars { position: absolute; inset: 0 var(--m); display: grid; grid-template-columns: repeat(7, 1fr); gap: var(--gap); align-items: start; }
-.kliv .bars i { aspect-ratio: 1.08; background: #000; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 40%); }
-.kliv .bars i:first-child { aspect-ratio: auto; height: 100%; background: #d8231c; clip-path: none; }
-.kliv .beside { padding: calc(var(--bar7) + clamp(48px, 6vw, 110px)) var(--m) clamp(60px, 12vw, 220px) calc(var(--m) + var(--bar7) + clamp(16px, 2.4vw, 48px)); }
-.kliv .told { margin-top: clamp(56px, 7vw, 130px); }
-.kliv .slant { z-index: 1; margin-top: -9vw; padding-top: 15vw; clip-path: polygon(0 0, 100% 9vw, 100% 100%, 0 100%); }
-.kliv .steps { padding: 11vw 0 clamp(20px, 3vw, 60px); }
-/* Each picture is cut on the slant below its last whole line, never through one. */
-.kliv .hang { display: flex; align-items: flex-start; gap: var(--gap); padding: 0 var(--m) calc(9vw + clamp(28px, 3vw, 60px)); }
-.kliv .hang > * { margin: 0; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - 4vw)); }
-.kliv .hang .shot.tall img { aspect-ratio: 390 / 590; object-fit: cover; object-position: 0 0; }
-.kliv .hang .shot.tall { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - 1.2vw)); }
-.kliv .hang .shot { flex: 5 1 0; }
-.kliv .hang .shot.tall { flex: 2 1 0; }
-.kliv .hang i { flex: 0.62 1 0; height: 24vw; background: #d8231c; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - 3.4vw)); }
-@media (max-width: 759px) { .kliv .hang { padding: 0 0 calc(9vw + 28px); } .kliv .hang i { display: none; }  .kliv .hang > * { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - 9vw)); } }
-
-/* Genomlyst: a ruler, and a stamp */
-.geno .ruled { padding-top: calc(clamp(72px, 9vw, 180px) + 48px); }
-.geno .ruled::before { content: ""; position: absolute; inset: 0 0 auto; height: 54px; --t: linear-gradient(#1c1a17 0 0); background: var(--t) 0 0 / 2px 54px repeat-x, var(--t) 0 0 / 2px 32px repeat-x, var(--t) 0 0 / 2px 18px repeat-x; background-repeat: no-repeat; background: repeating-linear-gradient(90deg, #1c1a17 0 2px, transparent 2px 120px) 0 0 / 100% 54px no-repeat, repeating-linear-gradient(90deg, #1c1a17 0 2px, transparent 2px 60px) 0 0 / 100% 34px no-repeat, repeating-linear-gradient(90deg, #1c1a17 0 2px, transparent 2px 12px) 0 0 / 100% 18px no-repeat; }
-.geno .graded { display: grid; gap: clamp(40px, 6vw, 110px); padding-inline: var(--m); }
-.geno .graded > * { display: block; margin: 0; padding: 0; }
-.geno .graded .told > * + * { margin-top: 1em; }
-.stamps { position: relative; aspect-ratio: 1.15; }
-.stamps b { position: absolute; display: grid; place-items: center; width: 38%; aspect-ratio: 1; border-radius: 50%; border: max(3px, 0.32vw) solid; outline: max(1px, 0.12vw) solid; outline-offset: max(-14px, -1vw); rotate: var(--turn); font: 900 clamp(4rem, 9.4vw, 12rem)/1 var(--font-display), "Arial Black", sans-serif; color: #b98a2f; }
-.stamps b:nth-child(1) { left: 0; top: 2%; }
-.stamps b:nth-child(2) { left: 31%; top: -7%; }
-.stamps b:nth-child(3) { left: 3%; top: 45%; }
-.stamps b:nth-child(4) { right: 0; bottom: 0; width: 62%; font-size: clamp(7rem, 16vw, 21rem); color: #b4532a; background: #fbc45a; }
-@media (min-width: 760px) {
-  .geno .graded { grid-template-columns: 5fr 7fr; align-items: center; }
-}
 
 /* LiTHePlan: blocks in a timetable */
-.lithe .grid { padding-bottom: clamp(48px, 5vw, 96px); }
-.lithe .dark { padding-bottom: 0; }
 .tail.blocks { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.55vw; margin-inline: -2.4vw; width: auto; --up: 10vw; --up-phone: 30vw; }
 .blocks i { padding: 0.22em 0.3em 0; background: #1e1e1e; color: #fff; font: 900 clamp(1.6rem, 4.3vw, 6rem)/0.9 var(--font-display), "Arial Black", sans-serif; font-stretch: 84%; }
 .blocks .free { background: none; box-shadow: inset 0 0 0 max(2px, 0.2vw) #fff; }
 @media (max-width: 759px) { .tail.blocks { grid-template-columns: repeat(3, 1fr); margin-inline: 0; } .blocks i { font-size: 7.6vw; } .blocks i:nth-child(-n + 2) { display: none; } }
 
-/* Vokko: 5,000 members, 27 drawn */
-.vok .talk { padding-bottom: 0; }
-.vok .six { margin: 0 auto clamp(24px, 5vw, 96px); max-width: min(88vw, 150svh); }
-@media (max-width: 759px) { .vok .six { max-width: none; } .vok .six img { aspect-ratio: 430 / 652; object-fit: cover; object-position: 0 0; } } /* the game; the people in the call are in the next picture */
-.vok .many { padding-bottom: clamp(28px, 3vw, 60px); }
-.vok .crowd svg { width: 100%; fill: #37349f; }
-.vok .crowd .seen { fill: #ffd98a; }
-.vok .crowd .told { padding: 0 var(--m) clamp(40px, 5vw, 96px); }
-.vok .call { display: grid; justify-items: center; }
-.vok .games { width: 82vw; }
-.vok .games > a { overflow: clip; border-radius: 2.4vw; }
-.vok .faces { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2vw; padding: 0 var(--m); --up: 17vw; --up-phone: 30vw; }
-.vok .faces i { display: grid; place-items: start center; padding-top: 3vw; border-radius: 2vw 2vw 0 0; }
-.vok .faces svg { width: min(58%, 17vw); fill: #fff; }
-.vok .faces circle { fill: #111; }
-.vok .faces .red { background: #d04a5e; }
-.vok .faces .sun { background: #f5a45a; }
-.vok .faces .blue { background: #5b6cf5; }
-@media (min-width: 900px) { .vok .crowd .told { display: grid; grid-template-columns: 5fr 7fr; column-gap: 4vw; } .vok .crowd .title { grid-row: 1 / 3; } .vok .crowd p { margin-top: 0; } .vok .crowd p + p { margin-top: 1em; } }
-/* Two large pieces side by side, equally high and never higher than the screen. */
-@media (min-width: 760px) {
-  .vok .calls { padding-block: 5vw; }
-  .vok .call { grid-template-columns: 1fr 1fr; gap: 5vw; max-width: calc(115svh + 2 * var(--m)); margin-inline: auto; padding: 0 var(--m); }
-  .vok .call .shot { width: 100%; }
-  .vok .call img { aspect-ratio: 430 / 652; object-fit: cover; object-position: 0 0; }
-    .vok .games > a { border-radius: 1vw; }
-}
-
-/* Inkwell: ink and tiles */
-.inkw .runs { padding-top: 0; }
-.inkw .drops { display: block; width: 200%; max-width: none; height: 60vw; fill: #2f5bea; }
-.inkw .drops + * { margin-top: clamp(20px, 3vw, 60px); }
-.inkw .runs .melt img { aspect-ratio: 144 / 66; object-fit: cover; object-position: 0 0; }
-.inkw .runs:first-child { padding-bottom: 0; }
-.inkw .page { position: relative; }
-.inkw .tiles { padding-bottom: 0; }
-/* The ink of the band before runs on, past the text and in under the next colour. */
-.inkw .long { position: absolute; top: -1px; bottom: 0; right: 0; width: 44vw; display: flex; }
-.inkw .long i { flex: 1; height: var(--h); border-radius: 0 0 9vw 9vw; background: #0e0f13; transform-origin: 50% 0; }
-.inkw .pours { min-height: 62vw; }
-@media (max-width: 759px) { .inkw .long { width: 17vw; } .inkw .long i:nth-child(-n + 5) { display: none; } .inkw .pours .fin { padding-right: 23vw; } .inkw .pours .when .now { font-size: 1.3125rem; line-height: 1.28; } }
-@media (min-width: 760px) and (max-width: 899px) { .inkw .long { width: 27vw; } .inkw .long i:nth-child(-n + 3) { display: none; } .inkw .pours .fin { padding-right: 32vw; } }
-.inkw .soft { position: absolute; inset: 0; display: none; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(5, 1fr); pointer-events: none; overflow: clip; }
-.inkw .soft i { background: url(/images/own/inkwell-tiles.webp) calc(var(--x) / 7 * 100%) calc(var(--y) / 4 * 100%) / 800% 500%; }
-@media (min-width: 760px) { .inkw .drops { width: 100%; height: 30vw; } }
-/* A phone goes close to the two diagrams, down to the line above their caption. The soft tiles lie over the same part. */
-@media (max-width: 759px) {
-  .inkw .page { overflow: clip; aspect-ratio: 1.735; }
-  .inkw .page > * { position: absolute; inset: auto; top: -22.6vw; left: -53.1vw; width: 175vw; height: 109.4vw; }
-  .own.inkw .page .melt > a img { width: 100%; }
-}
 
 /* Drawn pages (own/drawn.tsx) */
 .band > svg { display: block; width: 100%; }
 .photo > a img { width: 100%; }
 
-/* Upstage: ribbons */
-.upst .climb .bands { overflow: visible; height: clamp(260px, 38vw, 760px); margin-top: clamp(36px, 4vw, 80px); }
-.upst .climb .bands + * { margin-top: 0; }
-.upst .climb { padding-bottom: 0; }
-.upst .holes { padding-bottom: 0; }
-.upst .days { height: clamp(76px, 15vw, 290px); }
-@media (max-width: 759px) { .upst .days { height: 26vw; } }
-/* "Pause" stands under the friends' film on a phone: "Today" is in its lower corner. */
-.upst .last .if-narrow .film { margin-bottom: 44px; }
-.upst .last .if-narrow .film button { bottom: -44px; }
 
 .short { padding-top: clamp(20px, 3vw, 60px); }
 
@@ -274,9 +176,7 @@
 .igni .crank { margin: 0; }
 @media (max-width: 759px) { .igni .crank { margin-top: 32px; } }
 @media (min-width: 760px) { .igni .open { display: grid; grid-template-columns: minmax(0, 1fr) 58%; align-items: center; } .igni .open > :only-child { grid-column: 1 / -1; } }
-/* The phone films end between two parts of the lab, and "Pause" stands under them. */
-.igni .if-narrow .film { margin-bottom: 44px; }
-.igni .if-narrow .film button { bottom: -44px; }
+/* The phone films end between two parts of the lab. */
 .igni .if-narrow .film :is(img, video) { aspect-ratio: 1 / var(--long, 1.83); object-fit: cover; object-position: 50% 0; }
 .igni .band:nth-child(3) .if-narrow { --long: 2.09; }
 .igni .beat .pulses { height: clamp(110px, 17vw, 340px); }
@@ -323,23 +223,6 @@
     .sketch .slides { animation-name: slides; animation-range: cover 30% cover 48%; animation-timing-function: var(--ease-out); }
     .sketch .fills { animation-name: fills; }
     .sketch .pulled { animation-name: pulled; }
-    .kliv .week { view-timeline: --week block; }
-    .kliv .bars i { animation: hang linear both; animation-timeline: --week; animation-range: entry calc(var(--i) * 5%) entry calc(38% + var(--i) * 7%); }
-    @media (min-width: 760px) { .kliv .hang { view-timeline: --hang block; } .kliv .hang > * { animation: hang linear both; animation-timeline: --hang; animation-range: entry 0% entry 45%; } } /* on a phone "Kontakta oss" is there from the start */
-    .stamps { view-timeline: --stamps block; }
-    .stamps b { animation: stamp linear both; animation-timeline: --stamps; animation-range: entry 30% entry 60%; }
-    .stamps b:nth-child(2) { animation-range: entry 45% entry 75%; }
-    .stamps b:nth-child(3) { animation-range: entry 60% entry 90%; }
-    .stamps b:nth-child(4) { animation-range: entry 95% contain 25%; }
-    .vok .crowd svg { view-timeline: --crowd block; }
-    .vok .seen { --rows: 55px; animation: pass linear both; animation-timeline: --crowd; animation-range: cover 15% cover 85%; }
-    .vok .faces { view-timeline: --faces block; }
-    .vok .faces i { animation: peek linear both; animation-timeline: --faces; animation-range: entry 0% entry 90%; }
-    .vok .faces .sun { animation-range: entry 20% entry 110%; }
-    .inkw .drops { transform-origin: 50% 0; animation: run linear both; animation-timeline: view(); animation-range: entry 0% cover 62%; }
-    .inkw .page { view-timeline: --page block; }
-    .inkw .soft { display: grid; }
-    .inkw .soft i { animation: sharpen linear both; animation-timeline: --page; animation-range: cover calc(6% + var(--n) * 0.45%) cover calc(10% + var(--n) * 0.45%); }
     .fast .talks .voice { animation: speak linear both; animation-timeline: view(); animation-range: entry 20% cover 55%; } /* out of the mouth, both ways */
     .fast .hears .voice.tail { transform-origin: 50% 100% !important; }
     .fast .hears .voice { transform-origin: 50% 0; animation: run linear both; animation-timeline: view(); animation-range: entry 0% cover 50%; }
@@ -354,9 +237,6 @@
     .thes .dot { animation: along linear both; animation-timeline: --way; animation-range: cover 12% cover 88%; }
     .sols .orbits svg { view-timeline: --orbits block; }
     .sols .goes { animation: goes linear both; animation-timeline: --orbits; }
-    .upst .bands { view-timeline: --bands block; }
-    .upst .bands g { animation: drift linear both; animation-timeline: --bands; }
-    .upst .bands g:nth-child(2) { animation-name: drift-back; }
     .mete .overall { view-timeline: --hung block; }
     .mete .hangs { animation: swing linear both; animation-timeline: --hung; }
   }
@@ -385,16 +265,11 @@
 @keyframes turn { from { transform: rotate(-70deg); } to { transform: rotate(70deg); } }
 @keyframes pull { from { transform: translateX(-24vw); } }
 @keyframes goes { from { offset-distance: calc(var(--at) - 14%); } to { offset-distance: calc(var(--at) + 14%); } }
-@keyframes drift { from { transform: translateX(-190px); } to { transform: translateX(150px); } }
-@keyframes drift-back { from { transform: translateX(150px); } to { transform: translateX(-190px); } }
 @keyframes swing { 0% { transform: rotate(-3deg); } 50% { transform: rotate(2.4deg); } 100% { transform: rotate(-1.6deg); } }
-@keyframes hang { from { transform: translateY(-101%); } }
 @keyframes speak { from { clip-path: inset(0 50%); } }
 @keyframes run { from { transform: scaleY(0.12); } }
 @keyframes stamp { from { opacity: 0; transform: scale(1.35); } }
-@keyframes pass { to { transform: translateY(var(--rows, 230px)); } }
 @keyframes peek { from { transform: translateY(70%); } }
-@keyframes sharpen { to { opacity: 0; } }
 
 /* Genomlyst's reader stands in front of the word */
 .figure .view img { width: 100%; }
@@ -405,8 +280,6 @@
 }
 
 @media (min-width: 760px) { .spot .shows { padding-top: 5vw; } } /* the question he answers, over the whole width */
-.geno .month { padding: 0 var(--m); }
-@media (max-width: 759px) { .lithe .dark { padding-bottom: 48px; } }
 .stak .picked { display: grid; gap: 28px; padding: clamp(28px, 4vw, 80px) var(--m); }
 .stak .picked > * { margin: 0; }
 @media (min-width: 760px) {

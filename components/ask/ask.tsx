@@ -74,7 +74,7 @@ export function Ask({ given, lang, reach, t }: { given: string; lang: Locale; re
   const [q, setQ] = useState(given);
   const [docs, setDocs] = useState<Doc[] | null>(null);
   const [direct] = useState(!!given);
-  const [up, setUp] = useState(false);
+  const [up, setUp] = useState<boolean>(); // whether answers are on; not known at first
   const [sent, setSent] = useState(!!given); // asked and not being written any more: on a phone the question gets the whole line
   const [answer, setAnswer] = useState<Answer | null>(null);
   const form = useRef<HTMLFormElement>(null);
@@ -92,18 +92,20 @@ export function Ask({ given, lang, reach, t }: { given: string; lang: Locale; re
   const shown = answer?.q === said ? answer : null;
 
   const load = () => loadIndex().then(setDocs, () => {});
+  const checked = useRef(false);
+  // The index first: it says which questions the site answers by itself.
+  const check = () => {
+    if (checked.current) return;
+    checked.current = true;
+    Promise.all([fetch("/api/ask").then((r) => r.json()) as Promise<{ up?: boolean }>, load()]).then(([d]) => setUp(!!d.up), () => setUp(false));
+  };
 
   useEffect(() => {
     if (given) load();
     else if (matchMedia("(hover: hover) and (pointer: fine)").matches) input.current?.focus({ preventScroll: true });
     const idle = window.requestIdleCallback ?? ((f: () => void) => setTimeout(f, 1200));
-    idle(() => {
-      load();
-      fetch("/api/ask")
-        .then((r) => r.json())
-        .then((d: { up?: boolean }) => setUp(!!d.up))
-        .catch(() => {});
-    });
+    idle(check);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `check` runs once by itself
   }, [given]);
 
   // The address follows the question, so a search can be shared and survives a reload. The first question is a step of its own: Back returns
@@ -146,15 +148,26 @@ export function Ask({ given, lang, reach, t }: { given: string; lang: Locale; re
     return () => removeEventListener("popstate", step);
   }, []);
 
-  async function ask(question: string) {
-    const text = question.trim();
-    if (!text || !up || answer?.state === "wait" || (docs && find(docs, text).hits[0]?.answer)) return; // the site answers it by itself; else one at a time: each spends the visitor's hourly allowance
-    setAnswer({ q: text, state: "wait" });
+  const alone = (text: string) => !!docs && !!find(docs, text).hits[0]?.answer; // the site answers it by itself
+  async function send(text: string) {
     const r = await fetch("/api/ask", { method: "POST", body: JSON.stringify({ question: text, locale: lang }) }).catch(() => null);
     if (r?.status === 503) setUp(false);
     const d = r?.ok ? ((await r.json().catch(() => null)) as { answer?: string } | null) : null;
     setAnswer((cur) => (cur?.q !== text ? cur : r?.status === 429 ? { q: text, state: "rate" } : d?.answer ? { q: text, state: "done", text: d.answer } : { q: text, state: "failed" }));
   }
+  function ask(question: string) {
+    const text = question.trim();
+    if (!text || up === false || alone(text) || (up && answer?.state === "wait")) return; // one at a time: each spends the visitor's hourly allowance
+    setAnswer({ q: text, state: "wait" });
+    if (up) send(text);
+    else check(); // it is kept, and sent when the page knows that answers are on
+  }
+  useEffect(() => {
+    if (up === undefined || answer?.state !== "wait") return;
+    if (up && answer.q === said && !alone(said)) send(said);
+    else setAnswer(null);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once, when it is known
+  }, [up]);
 
   // To the results: puts the phone's keyboard away and the field at the top.
   function go(question: string) {

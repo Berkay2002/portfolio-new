@@ -27,15 +27,6 @@ export const Bars = () => <div aria-hidden="true" className="tail stand7">{range
 // Genomlyst: the grades, stamped in a row.
 export const Grades = () => <div aria-hidden="true" className="tail grades">{["A", "B", "C", "D", "E"].map((g, i) => <b key={g} style={css({ "--turn": `${[-12, 8, -5, 14, -9][i]}deg`, "--n": i })}>{g}</b>)}</div>;
 
-// Upstage: the ribbon goes on out of the page.
-export const Ribbon = () => (
-  <svg {...flat} className="tail trail" viewBox="0 0 1000 400">
-    <path d="M-160 250C260 250 420 60 1160 60V170C420 170 260 360 -160 360Z" fill="#b48ad6" />
-    <path d="M-160 20C300 20 480 300 1160 300V420C480 420 300 140 -160 140Z" fill="#f59ab5" />
-    <path d="M-160 400C200 400 640 190 1160 190V250C640 250 200 470 -160 470Z" fill="#eea137" />
-  </svg>
-);
-
 // Finly: the month as half a ring, 25,532, 5,700 and 2,968 of 34,200.
 export const Ring = () => (
   <svg aria-hidden="true" className="tail gauge" viewBox="0 0 1000 520">

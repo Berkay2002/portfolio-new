@@ -29,10 +29,10 @@ export const inkwell: Project = {
     },
   },
   result: {
-    date: "2026-10-19",
+    date: "2026-12-26",
     text: {
-      en: "Ask about the document, or ask for a change, and each edit comes as a card that you apply or reject. It runs on the ChatGPT or Claude subscription you already have, through Codex or Claude Code, with no API key. Leave the assistant off, and nothing leaves your computer. For now you build the app from its source code.",
-      sv: "Fråga om dokumentet, eller be om en ändring, så kommer varje ändring som ett kort som du godkänner eller avvisar. Det går på den prenumeration på ChatGPT eller Claude som du redan har, genom Codex eller Claude Code, utan API-nyckel. Låt assistenten vara av, så lämnar inget din dator. Än så länge bygger du appen från källkoden.",
+      en: "Ask about the document, or ask for a change, and each edit comes as a card that you apply or reject. It runs on the ChatGPT or Claude subscription you already have, through Codex or Claude Code, with no API key. Claude Code and Codex can also work from outside, in the PDF you have open in Inkwell. You turn that on yourself, allow each document, and every change waits for your Apply. Leave both off, and nothing leaves your computer. For now you build the app from its source code.",
+      sv: "Fråga om dokumentet, eller be om en ändring, så kommer varje ändring som ett kort som du godkänner eller avvisar. Det går på den prenumeration på ChatGPT eller Claude som du redan har, genom Codex eller Claude Code, utan API-nyckel. Claude Code och Codex kan också arbeta utifrån, i den PDF du har öppen i Inkwell. Det slår du på själv, du tillåter varje dokument, och varje ändring väntar på ditt godkännande. Låt båda vara av, så lämnar inget din dator. Än så länge bygger du appen från källkoden.",
     },
   },
   role: {

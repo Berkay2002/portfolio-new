@@ -3,7 +3,7 @@ import { voice } from "@/components/list/scenes/shapes";
 import { fasttalk } from "@/lib/data/projects/fasttalk";
 import type { texts } from "../story";
 import { Primitives } from "../sketch";
-import { Badges, Cloud, Fin, Hill, Kerb, Label, Loop, Pistons, Planets, Points, Ribbon, Ring, Rock } from "./ends";
+import { Badges, Cloud, Fin, Hill, Kerb, Label, Loop, Pistons, Planets, Points, Ring, Rock } from "./ends";
 import { Band, css, type Find, Near, Pic } from "./parts";
 import { TwoWays } from "./ways";
 
@@ -12,36 +12,6 @@ type Props = { t: ReturnType<typeof texts>; lang: "en" | "sv"; find: Find };
 const Told = ({ t }: Pick<Props, "t">) => (t.title ? <div className="told">{t.title}{t.problem}{t.choice}</div> : null);
 const Why = ({ t }: Pick<Props, "t">) => (t.why ? <div className="in">{t.why}</div> : null);
 const svg = { "aria-hidden": true, preserveAspectRatio: "none" } as const;
-
-// Upstage: one artist's ribbon climbs from nine to one. Where days are missing it stops, and says nothing.
-const ribbon = (from: number, to: number, h: number) => `M-600 ${from}H0C420 ${from} 520 ${to} 1000 ${to}H1600V${to + h}H1000C520 ${to + h} 420 ${from + h} 0 ${from + h}H-600Z`;
-// Ten days of one artist: seven were saved, three were not.
-const Days = () => (
-  <svg aria-hidden="true" className="days" preserveAspectRatio="xMidYMid slice" viewBox="0 0 1000 150">
-    <path d="M-900 10H205a65 65 0 0 1 0 130H-900ZM1900 10H795a65 65 0 0 0 0 130H1900Z" fill="#eea137" />
-    {[0, 1, 2].map((i) => <rect fill="none" height="122" key={i} rx="24" stroke="#3a0a18" strokeDasharray="15 12" strokeWidth="6" width="94" x={340 + i * 113} y="14" />)}
-  </svg>
-);
-export function Upstage({ t, lang, find }: Props) {
-  return (
-    <div className="own upst">
-      <Band className="climb" field="#3a0a18" ink="#ffc9d3">
-        <Why t={t} />
-        <svg {...svg} className="bands" viewBox="0 0 1000 400"><g><path d={ribbon(40, 250, 60)} fill="#b48ad6" /></g><g><path d={ribbon(120, 320, 60)} fill="#eea137" /></g><g><path d={ribbon(300, 0, 96)} fill="#f59ab5" /></g></svg>
-        <Pic className="melt if-wide" lang={lang} m={find("artist")} />
-        <Pic className="melt if-narrow" lang={lang} m={find("artist-phone")} />
-      </Band>
-      <Band className="holes" field="#ffcad3" ink="#3a0a18">
-        <Told t={t} />
-        <Days />
-      </Band>
-      <Band className="last" field="#3a0a18" ink="#ffc9d3">
-        <Near find={find} kind="film" lang={lang} name="friend" />
-        <Fin kind="big" t={t}><Ribbon /></Fin>
-      </Band>
-    </div>
-  );
-}
 
 // Finly: the example month in its own picture, 34,200 in: 25,532 to costs, 5,700 to savings, and the rest is safe to spend.
 export function Finly({ t, lang, find }: Props) {

@@ -9,6 +9,9 @@
   .mfl .mfl-dusk, .mfl.timed .mfl-dusk { top: 0; background: linear-gradient(in oklab, transparent 16%, rgb(53 36 95 / 0.66) 36%, #35245f 92%); }
 }
 .mfl-air { position: absolute; inset: 0; }
+.mfl-veil { position: absolute; inset: 0 0 auto; height: 168px; background: #1b0d45; opacity: 0; mask: linear-gradient(#000 28%, rgb(0 0 0 / 0.84) 38%, rgb(0 0 0 / 0.56) 52%, rgb(0 0 0 / 0.29) 66%, rgb(0 0 0 / 0.11) 80%, rgb(0 0 0 / 0.02) 93%, transparent); }
+.mfl-veil.low { top: calc(100svh - 260px); height: calc(260px + 100lvh - 100svh); mask: linear-gradient(transparent, rgb(0 0 0 / 0.02) 14px, rgb(0 0 0 / 0.11) 44px, rgb(0 0 0 / 0.29) 76px, rgb(0 0 0 / 0.56) 110px, rgb(0 0 0 / 0.84) 150px, #000 186px); }
+.mfl-veil.pale { background: #f3f0fe; }
 .mfl-sharp { opacity: 0; }
 .mfl-sharp.on { opacity: 1; transition: opacity 260ms ease; }
 .mfl-line, .mfl-scene p, .mfl-in h2 { margin: 0; font: 900 min(clamp(2.125rem, 1.2rem + 3.3vw, 6rem), 11vw) / 1.04 var(--font-display), "Arial Black", sans-serif; font-variation-settings: "wdth" 78; letter-spacing: -0.005em; text-wrap: balance; text-shadow: 0 0 0.9em rgb(12 5 32 / 0.55); }

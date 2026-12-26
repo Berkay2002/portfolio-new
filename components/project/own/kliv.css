@@ -1,0 +1,128 @@
+/* KLIV IF: the club's week hangs over the whole page, cut at the 30 degrees of its mark (0.577 is their tangent), and what hangs under it says what the week says. */
+.klv { --gap: clamp(5px, 1vw, 14px); --red: #d8231c; }
+.own.klv .klv-club { isolation: isolate; overflow: visible; padding: 0; }
+.klv-all { position: relative; }
+.klv-all > *, .klv-all p { margin: 0; }
+.klv-week { --one: calc((100vw - 2 * var(--m) - 6 * var(--gap)) / 7); --cut: calc(var(--one) * 0.577); --name: 98px; position: sticky; z-index: 3; top: 0; padding: 0 var(--m) 6px; background: #a7af9b; }
+/* Its lower edge is cut too, so what scrolls by goes in under a slope. */
+.klv-week::after { content: ""; position: absolute; z-index: -1; inset: calc(100% - 1px) 0 auto; height: 6vw; background: inherit; clip-path: polygon(0 0, 100% 0, 100% 100%); pointer-events: none; }
+.klv-days { position: relative; isolation: isolate; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--gap); min-width: 0; margin: 0; padding: 0 0 20px; border: 0; touch-action: pan-y; cursor: pointer; user-select: none; -webkit-user-select: none; }
+.klv-days label { position: relative; height: calc(var(--name) + var(--cut)); cursor: inherit; }
+.klv-days label::before, .klv-red { content: ""; position: absolute; inset: 0; background: #000; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - var(--cut))); }
+.klv-red { z-index: 1; inset: 0 auto auto 0; width: var(--one); height: calc(var(--name) + var(--cut) + 20px); background: var(--red); transform: translateX(calc(var(--d) * (100% + var(--gap)))); }
+.moved .klv-red { transition: transform 260ms var(--ease-out); }
+.klv-days b { position: absolute; z-index: 2; inset: 0 0 auto; height: var(--name); display: grid; place-items: end center; padding-bottom: 5px; color: #fff; font-size: clamp(15px, 0.6vw + 12px, 22px); font-weight: 700; }
+.klv-days input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.klv-days label:has(:focus-visible) b { outline: 3px solid #fff; outline-offset: -7px; }
+.klv .klv-entry { display: flex; gap: 0.7em; font: 900 min(clamp(1.7rem, 1.2rem + 2.1vw, 3.6rem), 9.5vw)/1.05 var(--font-display), "Arial Black", sans-serif; font-stretch: 78%; }
+.klv-entry button { min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-stretch: inherit; cursor: pointer; touch-action: manipulation; }
+.klv-entry button:focus-visible, .klv-ask button:focus-visible { outline: 3px solid #000; outline-offset: 3px; }
+.klv-entry button:active > span:first-child { transform: translateY(0.06em); }
+.klv-entry span:not(.vh) { display: inline-block; text-decoration: underline; text-decoration-thickness: 0.09em; text-underline-offset: 0.14em; }
+
+.klv-why { padding: clamp(56px, 8vw, 150px) var(--m) clamp(64px, 8vw, 150px); }
+.own .klv-why .large { max-width: 14.2em; font: 900 clamp(2.3rem, 6.2vw, 7.6rem)/0.98 var(--font-display), "Arial Black", sans-serif; font-stretch: 78%; letter-spacing: -0.008em; text-wrap: pretty; }
+.own .klv-how { margin-top: 1.4em; font-size: clamp(1.15rem, 1rem + 0.7vw, 1.8rem); font-weight: 650; }
+
+/* The second list: the same week, washed out, and its bar still stands on Monday. */
+.klv-second { padding: 0 var(--m) clamp(64px, 8vw, 150px); }
+.klv-old { display: grid; grid-template-columns: repeat(7, 1fr); gap: var(--gap); align-items: start; height: clamp(150px, 25vw, 430px); overflow: clip; }
+.klv-old i { container-type: inline-size; }
+.klv-old i::before { content: ""; display: block; height: calc(100cqw * 0.577 + clamp(26px, 4vw, 70px)); background: #8a927e; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - 100cqw * 0.577)); }
+.klv-old i:first-child { height: 100%; } .klv-old i:first-child::before { height: 100%; background: #5d6353; }
+.own .klv-second > div + div { margin-top: 26px; }
+.own .klv-second p { max-width: 24em; font-size: clamp(1.4rem, 1rem + 1.9vw, 3rem); font-weight: 600; line-height: 1.2; letter-spacing: -0.012em; }
+.own .klv-second .klv-still { margin-top: 0.5em; color: #3a3f32; }
+.klv-still span { display: inline-block; }
+
+/* The calendar is the only list, and all that hangs under it follows. */
+.klv-only { padding: 0 var(--m) clamp(36px, 4vw, 70px); }
+.klv-only .title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.own .klv-only p { max-width: 20em; font-size: clamp(1.625rem, 1rem + 2.35vw, 3.6rem); font-weight: 600; line-height: 1.16; letter-spacing: -0.012em; }
+.klv-places { --slope: 13vw; display: grid; gap: calc(var(--gap) - var(--slope)); padding-bottom: clamp(40px, 6vw, 110px); }
+.klv-places section { position: relative; padding: calc(var(--slope) + 30px) var(--m) calc(var(--slope) + 34px); background: #fff; clip-path: polygon(0 0, 100% var(--slope), 100% 100%, 0 calc(100% - var(--slope))); }
+.klv-places section:nth-child(2) { background: #000; color: #fff; }
+.klv-places section:nth-child(4) { background: var(--red); color: #fff; }
+.klv :is(.klv-places, .klv-letter) h3 { margin-bottom: 0.9em; font-size: 1em; font-weight: 600; }
+.own .klv-big { font: 900 min(clamp(2rem, 1.2rem + 2.6vw, 4.2rem), 10.4vw)/1 var(--font-display), "Arial Black", sans-serif; font-stretch: 78%; text-wrap: balance; }
+.klv-places p + p { margin-top: 0.5em; }
+.klv-places .klv-big + p { margin-top: 0.9em; }
+.klv-places :is(em, b, .klv-date) { display: inline-block; font-style: normal; }
+.klv-places section:first-child em { display: block; color: var(--red); }
+.klv-places p { overflow-wrap: anywhere; }
+.klv-places p:not(.klv-big, .klv-date) { font-size: clamp(1.15rem, 1rem + 0.5vw, 1.6rem); }
+.own .klv-date { display: flex; align-items: baseline; gap: 0.16em; font: 900 min(clamp(2.4rem, 11vw, 4rem), 12vw)/0.8 var(--font-display), "Arial Black", sans-serif; font-stretch: 78%; }
+.klv-date strong { font-size: 3.4em; font-weight: inherit; }
+
+/* The mail hangs there until somebody has said yes. Then it falls out of the page, and what it hung in front of can be read. */
+.klv-mail { display: grid; overflow: clip; }
+.klv-letter, .klv-gone { grid-area: 1 / 1; }
+.klv-letter { --slope: 13vw; z-index: 1; padding: 34px var(--m) calc(var(--slope) + 30px); background: #000; color: #fff; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - var(--slope))); transition: transform 700ms var(--ease-in-out), visibility 700ms; }
+.gone .klv-letter { transform: translateY(190%); visibility: hidden; }
+.klv-letter p + p { margin-top: 0.8em; }
+.own .klv-gone { align-self: center; padding: 0 var(--m); font-size: clamp(3.4rem, 9vw, 9rem); opacity: 0; transition: opacity 200ms ease; }
+.gone .klv-gone { opacity: 1; }
+.klv-ask { padding: 26px var(--m) calc(9vw + 72px); }
+.own .klv-ask p:first-child { max-width: 20em; font-size: clamp(1.4rem, 1rem + 1.9vw, 3rem); font-weight: 600; line-height: 1.2; letter-spacing: -0.012em; }
+.klv-ask button { min-height: 60px; margin-top: 22px; padding: 0 2.6em 0 1.1em; border: 0; background: #000; color: #fff; font: inherit; font-size: 1.25em; font-weight: 700; clip-path: polygon(0 0, 100% 0, calc(100% - 60px * 0.577) 100%, 0 100%); cursor: pointer; touch-action: manipulation; }
+.klv-ask button:focus-visible { outline-offset: -8px; outline-color: #fff; }
+.klv-ask button:active { transform: scale(0.97); }
+.own .klv-ask .klv-example { max-width: 26em; margin-top: 1.6em; font-size: max(15px, 0.95em); }
+
+.own.klv .klv-steps { z-index: 1; margin-top: -9vw; padding: 11vw 0 clamp(90px, 14vw, 250px); clip-path: polygon(0 0, 100% 9vw, 100% 100%, 0 100%); }
+.klv .klv-steps .when { position: relative; z-index: 1; margin-top: 28px; padding: 0 var(--m); }
+/* Each picture is cut on the slant below its last whole line, never through one. */
+.own.klv .klv-hang { z-index: 1; display: flex; align-items: flex-start; gap: var(--gap); margin-top: -9vw; padding: 9vw var(--m) calc(9vw + clamp(28px, 3vw, 60px)); clip-path: polygon(0 9vw, 100% 0, 100% 100%, 0 100%); }
+.klv .klv-hang > * { margin: 0; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - 4vw)); }
+.klv .klv-hang .shot { flex: 5 1 0; }
+.klv .klv-hang .shot.tall { flex: 2 1 0; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - 1.2vw)); }
+.klv .klv-hang .shot.tall img { aspect-ratio: 390 / 590; object-fit: cover; object-position: 0 0; }
+.klv .klv-hang i { flex: 0.62 1 0; height: 24vw; background: var(--red); clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - 3.4vw)); }
+.own.klv .klv-end { z-index: 1; margin-top: -9vw; padding-top: 16vw; clip-path: polygon(0 0, 100% 9vw, 100% 100%, 0 100%); }
+.klv-mine { padding: 0 var(--m); }
+.klv-mine .title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.klv-mine .facts { display: block; }
+.own .klv-mine .facts p:first-child:not(:only-child) { max-width: 14em; font: 900 clamp(2.2rem, 5.4vw, 6.6rem)/1 var(--font-display), "Arial Black", sans-serif; font-stretch: 78%; text-wrap: balance; }
+.klv-mine .more { margin-top: 1.4em; padding: 0; }
+
+@media (max-width: 759px) { .own.klv .klv-steps { padding-bottom: 20px; } .own.klv .klv-hang { margin-top: 0; padding: 0 0 calc(9vw + 28px); clip-path: none; } .klv .klv-hang i { display: none; } .klv .klv-hang > * { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - 9vw)); } }
+@media (min-width: 900px) {
+  /* The week and its entry stand in one row, and the four places hang side by side under them, so a change is seen in all of them at once. */
+  .klv-week { --one: calc((56vw - 6 * var(--gap)) / 7); --name: 98px; display: grid; grid-template-columns: 56vw 1fr; column-gap: 3vw; align-items: end; padding-bottom: 10px; }
+  .klv-days { padding-bottom: 34px; } .klv-red { height: calc(var(--name) + var(--cut) + 34px); }
+  .klv-entry { padding-bottom: 14px; }
+  .klv-second { display: grid; grid-template-columns: 56vw 1fr; column-gap: 3vw; align-items: end; }
+  .own .klv-second > div + div { margin-top: 0; } .own .klv-second p { font-size: clamp(1.4rem, 2vw, 2.6rem); }
+  .klv-places { --slope: calc((100vw - 2 * var(--m) - 3 * var(--gap)) / 4 * 0.577); grid-template-columns: repeat(4, 1fr); gap: var(--gap); margin-inline: var(--m); overflow: clip; }
+  .klv-places section, .klv-places section:first-child { padding: 26px 1.5vw var(--slope); clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - var(--slope))); }
+  .klv-places section { min-height: 36vw; } .klv-places section:nth-child(2) { min-height: 42vw; } .klv-places section:nth-child(3) { min-height: 33vw; } .klv-places section:nth-child(4) { min-height: 39vw; }
+  .klv-places section { align-self: start; }
+  .klv-places h3 { min-height: 2.5em; }
+  .own .klv-places .klv-big { font-size: clamp(1.7rem, 2.7vw, 4rem); }
+  .own .klv-date { font-size: 3vw; }
+  .klv-mail { grid-template-columns: 5fr 7fr; column-gap: 3vw; padding: 0 var(--m) calc(9vw + 40px); }
+  .klv-letter { --slope: calc((100vw - 2 * var(--m) - 3vw) * 5 / 12 * 0.577); padding: 30px 2vw var(--slope); }
+  .own .klv-gone { padding: 0; }
+  .klv-ask { padding: 0; }
+  .klv .klv-steps .when { margin: -13vw 0 0 59vw; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .klv-days label:hover::before { background: #2b2d28; }
+  .klv-entry button:hover span { text-decoration-thickness: 0.16em; }
+}
+@media (prefers-reduced-motion: reduce) { .moved .klv-red, .klv-letter { transition: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  /* What the calendar changes comes down from above, as the bars do, the nearest place first. */
+  .moved :is(.klv-entry span:not(.vh), .klv-still span, .klv-places em, .klv-places b, .klv-date) { animation: klv-drops 300ms var(--ease-out) calc(var(--n, 0) * 45ms) both; }
+  @supports (animation-timeline: view()) {
+    .klv-second { view-timeline: --klv-second block; }
+    .klv-old i { animation: klv-hangs linear both; animation-timeline: --klv-second; animation-range: entry 0% entry 60%; }
+    .klv-old i:nth-child(1) { animation-range: entry 10% cover 40%; }
+    .klv-places section { view-timeline: --klv-place block; animation: klv-long linear both; animation-timeline: --klv-place; animation-range: entry 0% entry 80%; }
+    @media (min-width: 900px) { .klv-places section { animation-name: klv-hangs; animation-range: entry 0% entry 55%; } .klv-places section:nth-child(even) { animation-range: entry 0% entry 80%; } }
+    @media (min-width: 760px) { .klv .klv-hang { view-timeline: --klv-hang block; } .klv .klv-hang > * { animation: klv-hangs linear both; animation-timeline: --klv-hang; animation-range: entry 0% entry 45%; } }
+  }
+}
+@keyframes klv-drops { from { clip-path: inset(0 0 100%); transform: translateY(-45%); } to { clip-path: inset(-20% -20% -20%); } }
+@keyframes klv-hangs { from { transform: translateY(-101%); } }
+@keyframes klv-long { from { clip-path: polygon(0 0, 100% var(--slope), 100% 50%, 0 calc(50% - var(--slope))); } }

@@ -1,5 +1,5 @@
 import type { Project } from "@/types";
-import { image } from "../media";
+import { film, image } from "../media";
 
 const demo = { en: "The people and messages are demo data.", sv: "Personerna och meddelandena är demodata." };
 
@@ -48,8 +48,8 @@ export const vokko: Project = {
   links: [{ kind: "source", label: { en: "Source code", sv: "Källkod" }, href: "https://github.com/Berkay2002/vokko" }],
   repos: ["Berkay2002/vokko"],
   media: [
-    image("vokko/call", { en: "Six friends in a call play Sketch: Maya draws an octopus in a party hat, and the others guess spider and angry carrot", sv: "Sex vänner spelar Sketch i ett samtal: Maya ritar en bläckfisk i partyhatt, och de andra gissar spindel och arg morot" }, { screen: "desktop", caption: demo }),
-    image("vokko/call-phone", { en: "A game of Sketch in a call on a phone: Maya’s octopus, the scores and the guesses", sv: "Ett parti Sketch i ett samtal på en mobil: Mayas bläckfisk, poängen och gissningarna" }, { screen: "phone", caption: demo }),
+    film("vokko/game", { en: "Six friends in a call play Sketch: Maya draws an octopus in a party hat, the others guess spider and angry carrot, and Elin gets it right", sv: "Sex vänner spelar Sketch i ett samtal: Maya ritar en bläckfisk i partyhatt, de andra gissar spindel och arg morot, och Elin gissar rätt" }, { screen: "desktop", caption: demo }),
+    film("vokko/game-phone", { en: "A game of Sketch in a call on a phone: Maya’s octopus, the scores and the guesses", sv: "Ett parti Sketch i ett samtal på en mobil: Mayas bläckfisk, poängen och gissningarna" }, { screen: "phone", caption: demo }),
     image("vokko/chat", { en: "A group plans its evening in a channel: a picture of the soup, answers and reactions", sv: "En grupp planerar kvällen i en kanal: en bild på soppan, svar och reaktioner" }, { screen: "desktop" }),
     image("vokko/chat-close", { en: "A group plans its evening in a channel: a picture of the soup, answers and reactions", sv: "En grupp planerar kvällen i en kanal: en bild på soppan, svar och reaktioner" }),
     image("vokko/chess", { en: "A game of chess in a call. White has picked up a rook, and the squares it can go to are marked", sv: "Ett parti schack i ett samtal. Vit har lyft ett torn, och rutorna det kan gå till är markerade" }, { screen: "desktop" }),
@@ -113,7 +113,7 @@ export const vokko: Project = {
     },
   ],
   githubLink: "https://github.com/Berkay2002/vokko",
-  image: "/images/projects/vokko/call.avif",
+  image: "/images/projects/vokko/game-poster.avif",
   imageAlt:
     "A call in Vokko where six friends play Sketch, a game where one draws and the others guess",
   imageAltSv: "Ett samtal i Vokko där sex vänner spelar Sketch, ett spel där en ritar och de andra gissar",
@@ -179,7 +179,7 @@ export const vokko: Project = {
         "Schack i ett röstsamtal: ett av de inbyggda spelen, med de som är med i samtalet under brädet",
     },
     {
-      image: "/images/projects/vokko/call.avif",
+      image: "/images/projects/vokko/game-poster.avif",
       alt: "Sketch, a draw-and-guess game, running in a call with a drawing of an octopus",
       caption:
         "Sketch running on the call grid: draw the word, everyone else guesses",

@@ -1,0 +1,76 @@
+/* Vokko: black like the app. The colour comes in tiles, as in a call, and no field of it meets the black in a straight line. */
+.own.vkk .band { padding: 0; }
+.own.vkk .band > * { margin: 0; }
+.own.vkk { --arc: clamp(56px, 9vw, 210px); }
+.vkk-from { height: calc(var(--arc) + 2vw); background: #5b5bd6; border-radius: 0 0 50% 50% / 0 0 var(--arc) var(--arc); }
+.own.vkk .vkk-tiles { --gap: clamp(8px, 0.9vw, 18px); display: grid; max-width: none; gap: var(--gap); padding: clamp(28px, 4vw, 80px) var(--gap) var(--gap); }
+.vkk-tiles span { display: flex; align-items: flex-end; min-height: max(44vw, 33svh); padding: 0.6em 0.55em 0.5em; border-radius: clamp(26px, 2.6vw, 54px); color: #1d0a10; font: 900 min(clamp(2.3rem, 5.3vw, 6.6rem), 10.6vw)/0.98 var(--font-display), "Arial Black", sans-serif; font-stretch: 78%; text-wrap: balance; }
+.vkk-tiles span:nth-child(1) { background: #ff7a68; } .vkk-tiles span:nth-child(2) { background: #ffc53d; } .vkk-tiles span:nth-child(3) { background: #9db0ff; } .vkk-tiles span:nth-child(4) { background: #6fdca4; }
+.vkk .vkk-call .shot { padding: clamp(28px, 5vw, 100px) 0 clamp(40px, 6vw, 120px); }
+
+.own.vkk .vkk-many { background: #000; }
+.own.vkk .vkk-end { background: #000; }
+.vkk-many > .vkk-in { padding: calc(var(--arc) + 24px) var(--m) calc(var(--arc) + 30px); background: #4a47c9; border-radius: 50% / var(--arc); }
+.vkk-end > .vkk-in { padding-top: calc(var(--arc) + 24px); background: #ffc8d2; border-radius: 50% 50% 0 0 / var(--arc) var(--arc) 0 0; }
+.vkk-many .title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.own .vkk-many .problem, .own .vkk-choice p:first-child { max-width: 21em; font-size: clamp(1.5rem, 1rem + 2vw, 3.2rem); font-weight: 600; line-height: 1.18; letter-spacing: -0.012em; text-wrap: pretty; }
+.own .vkk-many .problem { max-width: 24em; }
+.vkk-change { margin-top: clamp(28px, 3.4vw, 64px); }
+.vkk-channels { min-width: 0; margin: 0; padding: 0; border: 0; display: flex; flex-wrap: wrap; gap: 0 0.55em; font: 900 clamp(1.8rem, 1.1rem + 2.5vw, 4.6rem)/1.05 var(--font-display), "Arial Black", sans-serif; font-stretch: 78%; }
+.vkk-channels legend { padding: 0 0 6px; font: 650 max(16px, 1.1rem)/1.3 var(--font-text, inherit); font-stretch: 100%; }
+.vkk-channels label { position: relative; min-height: 44px; display: flex; align-items: center; cursor: pointer; touch-action: manipulation; color: #b9b7ff; transition: color 120ms ease; }
+.vkk-channels label:has(:checked) { color: var(--c); }
+.vkk-channels i { font-style: normal; opacity: 0.6; margin-right: 0.06em; }
+.vkk-channels input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.vkk-channels label:has(:focus-visible) { outline: 3px solid #fff; outline-offset: 3px; border-radius: var(--soft); }
+.vkk-race { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(14px, 3vw, 60px); margin-top: clamp(20px, 2.4vw, 44px); }
+.vkk .vkk-side p { margin: 0; font-weight: 650; }
+.vkk-field { --row: clamp(19px, 1.6vw, 30px); position: relative; height: calc(27 * var(--row)); margin-top: 10px; color: var(--c); }
+.vkk-field svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: currentColor; }
+.vkk-drawn { background: #4a47c9; color: var(--to); }
+.vkk-rows ol { margin: 0; padding: 0; list-style: none; }
+.vkk-rows li { height: calc(var(--row) - 2px); margin: 0 44px 2px 0; padding-left: 0.45em; border-radius: 5px; background: var(--c); color: #1d0a10; overflow: hidden; white-space: nowrap; font-size: max(15px, calc(var(--row) * 0.72)); line-height: calc(var(--row) - 2px); font-weight: 650; font-variant-numeric: tabular-nums; }
+/* The app's scroll bar, wide enough for a thumb. The rest of the list leaves the finger to the page. */
+.vkk-track { position: absolute; inset: 0 0 0 auto; width: 44px; margin-right: -8px; touch-action: none; cursor: grab; }
+.vkk-track::before { content: ""; position: absolute; inset: 0 19px; border-radius: 9px; background: #3633a3; }
+.vkk-track:active { cursor: grabbing; }
+.vkk-track i { position: absolute; inset: 0 12px; pointer-events: none; transform: translateY(calc(var(--at) * (100% - 64px))); }
+.vkk-track i::before { content: ""; display: block; height: 64px; border-radius: 12px; background: #fff; }
+.vkk-track input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.vkk-track:has(:focus-visible) i::before { outline: 3px solid #ffdf91; outline-offset: 3px; }
+.own .vkk-time { margin-top: 10px; white-space: nowrap; font: 900 min(clamp(1.6rem, 6vw, 7rem), 6.8vw)/1 var(--font-display), "Arial Black", sans-serif; font-stretch: 78%; }
+.vkk-time b { font-size: 1.9em; font-weight: inherit; font-variant-numeric: tabular-nums; }
+.vkk-choice { margin-top: clamp(32px, 4vw, 80px); }
+.own .vkk-pace { margin-top: 0.9em; }
+
+.vkk .vkk-play { overflow: clip; }
+.vkk .vkk-chess { padding-top: clamp(28px, 5vw, 100px); }
+.vkk .vkk-chess :is(a, img) { display: block; }
+.vkk .vkk-chess img { width: 100%; }
+.vkk-pair { display: flex; justify-content: center; align-items: flex-start; gap: 4vw; padding: clamp(32px, 5vw, 100px) var(--m) clamp(48px, 7vw, 140px); }
+.vkk-pair .shot { width: 74vw; margin: 0; }
+.vkk-pair .shot img { width: 100%; border-radius: 26px; }
+/* The game. The people in the call are in the next picture. */
+@media (max-width: 759px) { .vkk .vkk-chess img { aspect-ratio: 430 / 652; object-fit: cover; object-position: 0 0; } }
+@media (min-width: 760px) { .vkk .vkk-chess { width: 88vw; margin-inline: auto; } .vkk-pair .shot { width: 30vw; } .vkk-pair .shot + .shot { margin-top: 9vw; } }
+@media (min-width: 900px) {
+  .own.vkk .vkk-tiles { grid-template-columns: 1fr 1fr; }
+  .vkk-tiles span { min-height: 25vw; }
+  .vkk-choice { display: grid; grid-template-columns: 8fr 4fr; align-items: end; gap: 4vw; }
+}
+.vkk .vkk-board { --up: 27vw; --up-phone: 56vw; width: calc(100% - 2 * clamp(8px, 0.9vw, 18px)); margin-inline: auto; border-radius: clamp(26px, 2.6vw, 54px) clamp(26px, 2.6vw, 54px) 0 0; }
+@media (hover: hover) and (pointer: fine) { .vkk-channels label:hover { color: #fff; } }
+@media (prefers-reduced-motion: reduce) { .vkk-drawn { display: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  /* Drawn from the top, row by row, for as long as it took. */
+  .vkk-drawn { animation: vkk-draws 1.8s steps(125) both; }
+  @supports (animation-timeline: view()) {
+    .vkk-tiles span { animation: vkk-joins linear both; animation-timeline: view(); animation-range: entry 0% entry 75%; transform-origin: 0 100%; }
+    .vkk-tiles span:nth-child(even) { transform-origin: 100% 100%; }
+    .vkk-board { view-timeline: --vkk-board block; }
+    .vkk-disc { animation: vkk-falls linear both; animation-timeline: --vkk-board; animation-range: entry calc(var(--n) * 6%) entry calc(40% + var(--n) * 6%); }
+  }
+}
+@keyframes vkk-draws { from { clip-path: inset(0 0 100%); } to { clip-path: inset(0); } }
+@keyframes vkk-joins { from { transform: scale(0.72); } }
+@keyframes vkk-falls { from { transform: translateY(-1100px); } }

@@ -56,7 +56,7 @@ export function Levels({ t }: { t: LevelWords }) {
             <div className={n === last ? "alz-level on" : "alz-level"} key={n} style={{ top: `${y(l)}%` }}>
               <i style={{ transform: `scaleX(${end < 0 ? 1 : (end + 0.5) / prices.length})` }} />
               {again !== undefined ? <span aria-hidden="true" className="alz-mail lost" style={{ left: `${x(first + 0.5)}%` }}><Letter /></span> : null}
-              {w ? <span aria-hidden="true" className={end > prices.length * 0.76 ? "alz-mail late" : "alz-mail"} style={{ left: `${x(end + 0.5)}%` }}><Letter /><b>{w.day} {w.hour}</b></span> : null}
+              {w ? <span aria-hidden="true" className={end > prices.length * 0.76 ? "alz-mail late" : "alz-mail"} style={{ left: `${x(end + 0.5)}%`, "--x": x(end + 0.5) } as React.CSSProperties}><Letter /><b>{w.day} {w.hour}</b></span> : null}
               <label
                 onPointerDown={(e) => {
                   if (e.button) return;

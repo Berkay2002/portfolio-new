@@ -45,7 +45,6 @@
 .grades b { flex: 0 0 25vw; display: grid; place-items: center; aspect-ratio: 1; margin-left: -3vw; border-radius: 50%; border: max(4px, 0.45vw) solid; outline: max(2px, 0.16vw) solid; outline-offset: max(-20px, -1.5vw); rotate: var(--turn); translate: 0 calc(1vw + var(--n) * var(--n) * 0.35vw); font: 900 13vw/1 var(--font-display), "Arial Black", sans-serif; color: #ffd98a; }
 .grades b:nth-child(4) { background: #fbc45a; color: #b4532a; outline-color: #b4532a; border-color: #fbc45a; }
 @media (max-width: 759px) { .grades b { flex-basis: 48vw; font-size: 25vw; } .grades b:nth-child(-n + 2) { display: none; } }
-.trail { --up: 20vw; --up-phone: 44vw; }
 .band > .gauge { position: absolute; right: -7vw; bottom: calc(var(--sink) * 0.28); width: 54vw; height: auto; }
 .finl .last { min-height: 60vw; }
 /* The shape stands beside these words and not under them, so the words keep themselves clear of the wave. */
@@ -96,7 +95,7 @@
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     .tail { view-timeline: --tail block; }
-    .tail :is(.part, .spun, .shell, .bead, .badge, .rolls, .sun, .head, .tool, .lamp, .nearer, i, b, .trail path) { animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --tail; animation-range: entry 0% entry 95%; }
+    .tail :is(.part, .spun, .shell, .bead, .badge, .rolls, .sun, .head, .tool, .lamp, .nearer, i, b) { animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --tail; animation-range: entry 0% entry 95%; }
     .stand7 i { animation-name: from-below; }
     .grades b { animation-name: stamp; animation-range: entry calc(20% + var(--n) * 7%) entry calc(38% + var(--n) * 8%) !important; }
     .gauge .part { animation-name: grows; animation-range: entry 10% cover 55% !important; }
@@ -116,10 +115,8 @@
     .sun { animation-name: sets; animation-range: entry 20% cover 60% !important; }
     .jars .rolls { animation-name: stands !important; }
     .rolls { animation-name: rolls-in; animation-range: entry 0% cover 45% !important; }
-    .trail path { animation-name: drift; animation-range: cover !important; }
     .rock path { animation: from-below linear both; animation-timeline: --tail; animation-range: entry 0% entry 70%; }
     .points-up { transform-origin: 50% 100%; animation: run linear both; animation-timeline: view(); animation-range: entry 0% cover 40%; }
-    .inkw .long i { animation: run linear both; animation-timeline: view(); animation-range: entry 0% cover calc(40% + var(--n) * 3%); }
   }
 }
 @keyframes from-below { from { transform: translateY(26%); } }

@@ -1,0 +1,72 @@
+/* Perfect Six: six places, and a block for each. */
+.own.pfs .band { padding: 0; }
+.own.pfs .band > * { margin: 0; }
+.own .pfs-say { max-width: 15em; padding: 0 var(--m); font-size: clamp(1.9rem, 1rem + 3.4vw, 5.4rem); font-weight: 650; line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance; }
+.own.pfs .pfs-paper .pfs-say { padding-top: clamp(64px, 8vw, 170px); padding-bottom: clamp(36px, 5vw, 100px); }
+
+.pfs-six { display: grid; grid-template-columns: repeat(2, 1fr); margin: 0; padding: 0; list-style: none; }
+.pfs-six li { position: relative; overflow: clip; aspect-ratio: 1 / 0.84; background: #c8dccb; }
+.pfs-drawn { position: absolute; inset: 6%; width: 88%; height: 88%; fill: none; stroke: #18271b; stroke-width: 0.045; }
+.pfs-block { position: relative; overflow: clip; width: 100%; height: 100%; background: var(--a); }
+.pfs-six .pfs-block { position: absolute; inset: 0; }
+.pfs-block > svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--b); shape-rendering: crispEdges; }
+.pfs-six :is(.pfs-drawn, svg), .pfs-grown svg, .pfs-again svg { object-fit: cover; }
+.pfs-block > p { position: absolute; left: 0; bottom: 0; max-width: 100%; margin: 0; padding: 0.55em 0.7em 0.5em var(--in, 14px); background: #151812; color: #fff; font-size: max(15px, 0.95vw); line-height: 1.25; }
+.pfs-block b { display: block; overflow-wrap: anywhere; font: 900 min(clamp(1.25rem, 0.8rem + 1.7vw, 3.2rem), 7.4vw)/1.02 var(--font-display), "Arial Black", sans-serif; font-stretch: 84%; }
+.pfs-start { transition: transform 460ms cubic-bezier(0.32, 0.72, 0, 1) calc(var(--n) * 70ms); }
+.pfs-six[data-wait] .pfs-start { transform: translateY(-101%); }
+
+.pfs-choose { display: grid; gap: clamp(20px, 3vw, 60px) 5vw; padding: clamp(24px, 3vw, 60px) var(--m) 0; }
+.pfs-team .title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.own .pfs-ask .problem { max-width: 20em; margin: 0 0 1em; font-size: clamp(1.4rem, 1rem + 1.2vw, 2.6rem); font-weight: 650; line-height: 1.15; }
+.pfs-ask fieldset { min-width: 0; margin: 0; padding: 0; border: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.pfs-ask legend { padding: 0 0 10px; }
+.pfs-ask label { position: relative; min-height: 46px; display: flex; align-items: center; padding: 0 0.85em; background: #2c332a; color: #fff; font-weight: 650; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; transition: background-color 120ms ease; }
+.pfs-ask label:has(:checked) { background: #c8dccb; color: #18271b; }
+.pfs-ask label:has(:focus-visible), .pfs-do button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.pfs-ask input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.pfs-do button { min-height: 56px; padding: 0 1.4em; border: 0; border-radius: 0; background: #f6cc3c; color: #18271b; font: 650 1.1875rem/1 inherit; font-family: inherit; cursor: pointer; touch-action: manipulation; transition: transform 140ms cubic-bezier(0.23, 1, 0.32, 1); }
+.pfs-do button:active { transform: scale(0.97); }
+.own .pfs-do p { min-height: 2.6em; margin: 14px 0 0; max-width: 22em; font-size: clamp(1.1875rem, 1rem + 0.6vw, 1.75rem); font-weight: 650; line-height: 1.3; }
+.own.pfs .pfs-why { padding: clamp(20px, 3vw, 60px) var(--m) 0; }
+.own .pfs-why p { max-width: 34em; margin: 0; padding-bottom: 1em; }
+
+.own.pfs .pfs-have .pfs-say { padding-top: clamp(64px, 8vw, 170px); }
+.own.pfs .pfs-have .shot { padding: clamp(28px, 4vw, 80px) 0; }
+.pfs-grown { margin: 0; padding: 0; list-style: none; }
+.pfs-grown li > div { display: grid; grid-template-columns: 38vw 62vw; align-items: end; }
+.pfs-grown .pfs-block { height: 26vw; }
+.pfs-grown .pfs-block:not(.pfs-big) b { font-size: clamp(15px, 4.6vw, 1.25rem); } .pfs-grown .pfs-block:not(.pfs-big) > p { padding-right: 6px; padding-left: 10px; }
+.pfs-grown .pfs-big { height: 52vw; transform-origin: 0 100%; }
+.own.pfs .pfs-end .fin { padding-top: clamp(56px, 7vw, 150px); }
+.own .pfs-again { display: grid; align-content: start; margin-top: clamp(40px, 4.6vw, 96px); grid-template-columns: repeat(3, 1fr); --up-phone: 40vw; --up: 16vw; }
+.pfs-again .pfs-block { height: 28vw; }
+.pfs-again .pfs-block > p { display: none; }
+
+@media (min-width: 760px) {
+  .pfs-six { grid-template-columns: repeat(3, 1fr); }
+  .pfs-six li { aspect-ratio: 1 / 0.58; }
+  .own.pfs .pfs-have .shot.if-wide img { aspect-ratio: 2880 / 738; object-fit: cover; object-position: 0 100%; } /* from the line under the settings, whose labels the app itself cuts short */
+  .pfs-choose { grid-template-columns: 8fr 4fr; align-items: end; }
+  .pfs-block > p { --in: 1.1vw; }
+  .pfs-why { display: grid; grid-template-columns: 7fr 5fr; column-gap: 5vw; }
+  .pfs-grown { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .pfs-grown li > div { grid-template-columns: 13vw 1fr; }
+  .pfs-grown .pfs-block:not(.pfs-big) b { font-size: 1.75vw; } .pfs-grown .pfs-block:not(.pfs-big) > p { padding-left: 1.1vw; }
+  .pfs-grown .pfs-block { height: 12vw; }
+  .pfs-grown .pfs-big { height: 24vw; }
+  .own .pfs-again { grid-template-columns: repeat(6, 1fr); }
+  .pfs-again .pfs-block { height: 12vw; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pfs-new { animation: pfs-in 420ms cubic-bezier(0.32, 0.72, 0, 1) calc(var(--n) * 55ms + 60ms) both; }
+  .pfs-old .pfs-block { animation: pfs-out 300ms cubic-bezier(0.55, 0.06, 0.68, 0.4) calc(var(--n) * 55ms) both; }
+  @supports (animation-timeline: view()) {
+    .pfs-grown li { view-timeline: --pfs-grown block; }
+    .pfs-big { animation: pfs-grow linear both; animation-timeline: --pfs-grown; animation-range: entry 40% cover 48%; }
+  }
+}
+@media (prefers-reduced-motion: reduce) { .pfs-old { display: none; } }
+@keyframes pfs-in { from { transform: translateY(-101%); } }
+@keyframes pfs-out { to { transform: translateY(101%); } }
+@keyframes pfs-grow { from { transform: scale(0.5); } }

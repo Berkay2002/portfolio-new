@@ -1,0 +1,104 @@
+/* FastTalk: one voice from top to bottom. --ms is the length of a thousandth of a second. */
+.ftlk { --ms: max(4px, 0.62svh); --pale: #bfe9cb; --way: 22vw; background: #0a7f7e; }
+.ftlk-first.band { padding: clamp(24px, 4vw, 80px) 0 0; }
+.ftlk-first.band > *, .ftlk-one.band > * { margin-top: 0; }
+
+/* His sentence, one bar for each breath. */
+.own .ftlk-said { display: grid; justify-items: center; gap: 2.2vw; max-width: none; }
+.ftlk-said span { display: grid; justify-items: center; gap: 2.2vw; width: 100%; }
+.ftlk-said b { display: grid; place-items: center; width: calc(var(--w) * 1%); min-height: 15.5vw; border-radius: 99vw; background: var(--pale); color: #063b3b; font: 900 8.6vw/1 var(--font-display), "Arial Black", sans-serif; font-stretch: 78%; white-space: nowrap; }
+.ftlk-said span:not(:last-child)::after { content: ""; width: calc(var(--b) * 1%); height: 3vw; border-radius: 9vw; background: var(--pale); }
+.ftlk-quiet { display: grid; justify-items: center; gap: 1.1em; padding: 34svh var(--m) max(24svh, 8em + 10vw); text-align: center; }
+.ftlk-quiet p { max-width: 24em; font-size: 1.12em; font-weight: 550; }
+.own :is(.ftlk-quiet, .ftlk-real) .title { font-size: min(15vw, 9rem); }
+
+/* The wait: a line for every thousandth. What is still to come lies under a veil in the colour of the page, that hangs from the middle of the screen. */
+.ftlk-wait { position: relative; height: calc(var(--ms) * var(--sound)); --col: 40%; }
+.ftlk-wait::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--col); background: repeating-linear-gradient(var(--pale) 0 1.6px, transparent 1.6px var(--ms)); }
+.ftlk-veil, .ftlk-now { position: absolute; inset: 0 auto 0 0; width: calc(var(--col) + 1px); }
+.ftlk-veil { overflow: clip; } .ftlk-now { font-size: 10.6vw; bottom: calc(-1.12em - 6px); }
+.ftlk-veil b { position: sticky; top: 50%; display: block; height: calc(var(--ms) * 290); margin-bottom: calc(var(--ms) * -290); background: var(--field); }
+.ftlk-said br { display: none; }
+.ftlk-now b { position: absolute; bottom: 0; left: 0; width: 100%; padding: 0.12em 0 0 var(--m); border-top: 6px solid #fff; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ftlk-now span { display: inline-block; min-width: 1.8em; }
+.ftlk-wait:not([data-counts]) .ftlk-veil { display: none; }
+.ftlk-wait[data-counts] .ftlk-now b { position: sticky; top: 50%; }
+.ftlk-wait li { position: absolute; left: calc(var(--col) + 6vw); right: var(--m); }
+.ftlk-wait li:nth-child(1) { bottom: calc(100% - var(--ms) * var(--heard)); }
+.ftlk-wait li:nth-child(2) { top: calc(var(--ms) * var(--heard)); height: calc(var(--ms) * (var(--token) - var(--heard))); }
+.ftlk-wait li:nth-child(3) { top: calc(var(--ms) * var(--token)); height: calc(var(--ms) * (var(--sound) - var(--token))); }
+.ftlk-wait li:not(:first-child) > div { position: sticky; top: 50%; padding-top: 14px; }
+.own .ftlk-wait h3 { font-size: 10.6vw; } .own .ftlk-now .title { font-size: 1em; line-height: 1; }
+.ftlk-wait li p { margin-top: 0.5em; line-height: 1.4; } .ftlk-wait li:first-child { padding-bottom: 0.9em; }
+.ftlk-real { padding: 38vw var(--m) 0; }
+.ftlk-real p { max-width: 24em; margin-top: 1em; font-size: 1.12em; font-weight: 550; }
+
+/* The way of the sound in the first version: over to Linux and back, for every step. */
+.ftlk-way { padding-top: 34vw; }
+.ftlk-told { padding: 0 var(--m); } .ftlk-told p { margin-top: 1em; max-width: 30em; font-weight: 550; }
+.ftlk-over { position: relative; height: 190vw; margin-top: 10vw; }
+.ftlk-over :is(i, em) { position: absolute; font-style: normal; font-weight: 750; font-size: 1.12em; }
+.ftlk-over i { left: 42%; right: -34%; top: 0; bottom: 20vw; padding: 14vw 0 0 28vw; border-radius: 99vw; background: #054b4b; }
+.ftlk-over em { left: calc(var(--way) + 6vw); bottom: 11vw; }
+.ftlk-over svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ftlk-over path { fill: none; stroke: var(--pale); stroke-width: 14px; vector-effect: non-scaling-stroke; }
+.own .ftlk-over .title { position: absolute; left: 70%; margin-top: -0.5em; font-size: 6.6vw; }
+.ftlk-over span:nth-of-type(1) { top: 19.3%; } .ftlk-over span:nth-of-type(2) { top: 44%; } .ftlk-over span:nth-of-type(3) { top: 68.7%; }
+
+/* In the new version it goes straight down through one large bar, that the rest of the page stands in. */
+.ftlk-one.band { margin-top: -1px; padding-top: 0; border-radius: 50vw 50vw 0 0 / 34vw 34vw 0 0; }
+.ftlk-app { position: relative; padding: 24vw var(--m) 0; }
+.ftlk-app > div { display: grid; gap: 0.35em; padding-left: calc(var(--way) - var(--m) + 7vw); font-size: 11vw; }
+.ftlk-app > div::before { content: ""; position: absolute; left: calc(var(--way) - 7px); top: 0; height: calc(24vw + 3.9em); width: 14px; border-radius: 0 0 9px 9px; background: #0a7f7e; }
+.own .ftlk-app .title { font-size: 1em; }
+.ftlk-app p { max-width: 30em; margin-top: 12vw; font-weight: 550; font-size: 1.08em; }
+.ftlk-one > section { padding: 22vw var(--m) 0; }
+.ftlk-turns { display: grid; justify-items: center; gap: 1.5vw; margin-top: 16vw; padding: 0 var(--m); }
+.ftlk-turns i { height: 3.4vw; border-radius: 9vw; background: #0a7f7e; }
+.ftlk-one figcaption { display: grid; gap: 0.8em; max-width: 34em; padding: 1.6em var(--m) 0; }
+.ftlk-one > .fin { margin-top: 20vw; }
+
+@media (min-width: 760px) {
+  .ftlk { --way: 48.8vw; }
+  /* A voice from side to side, in three breaths. */
+  .own .ftlk-said { display: block; padding: 4vw 0 0; text-align: center; font-size: 1vw; } .ftlk-said br { display: inline; }
+  .ftlk-said span { display: inline-flex; align-items: center; gap: 0.9vw; width: auto; margin: 0.8vw 0.3vw; vertical-align: middle; }
+  .ftlk-said b { width: auto; min-height: calc(var(--w) * 0.155vw); padding: 0 2.5vw; font-size: 5.3vw; border-radius: 3.4vw; }
+  .ftlk-said span:not(:last-child)::after { width: 1.7vw; height: calc(var(--b) * 0.3vw); }
+  .own :is(.ftlk-quiet, .ftlk-real) .title { font-size: 7.4vw; }
+  .ftlk-wait { --col: 38%; } .own .ftlk-wait h3 { font-size: 7vw; } .ftlk-now { font-size: 9.4vw; }
+  .ftlk-wait li p { max-width: 24em; font-size: 1.12em; }
+  .ftlk-real { padding-top: 3vw; margin-left: calc(38% + 6vw - var(--m)); }
+  .ftlk-way { position: relative; padding-top: 12vw; }
+  .ftlk-told { position: absolute; width: 38vw; } .ftlk-told p { font-size: 1.08em; }
+  .ftlk-over { height: 74vw; margin: 0 0 0 38vw; }
+  .ftlk-over i { left: 48%; right: -30%; bottom: 7vw; padding: 5.4vw 0 0 13.6vw; font-size: 1.3em; }
+  .ftlk-over em { left: calc(17.4% + 3vw); bottom: 3vw; font-size: 1.3em; }
+  .ftlk-over svg { left: 0; width: 80%; } .ftlk-over path { stroke-width: 1.5vw; }
+  .own .ftlk-over .title { left: 70%; font-size: 4.4vw; }
+  .ftlk-one.band { border-radius: 50vw 50vw 0 0 / 13vw 13vw 0 0; }
+  .ftlk-app { display: grid; grid-template-columns: 38fr 58fr; gap: 0 4vw; align-items: end; padding-top: 6vw; min-height: 34vw; }
+  .ftlk-app > div { grid-area: 1 / 2; padding-left: calc(var(--way) - 38vw - 1vw); font-size: 5.6vw; }
+  .ftlk-app > div::before { left: calc(var(--way) - 0.75vw); width: 1.5vw; height: calc(100% - 0.1em); border-radius: 0 0 1vw 1vw; }
+  .ftlk-app p { margin: 0; }
+  .ftlk-one > section { padding: 11vw var(--m) 0; }
+  .ftlk-one figure { display: grid; grid-template-columns: 3fr 8fr; gap: 4vw; align-items: end; margin-top: 7vw; padding: 0 var(--m); }
+  .ftlk-turns { order: 1; gap: 0.7vw; margin: 0; padding: 0; } .ftlk-turns i { height: 1.35vw; } .ftlk-one figcaption { padding: 0; }
+  .ftlk-one > .fin { margin-top: 9vw; }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .ftlk-said b { animation: ftlk-say linear both; animation-timeline: view(); animation-range: entry 0% entry 170%; }
+    .ftlk-over svg { animation: ftlk-goes linear both; animation-timeline: view(35% 35%); }
+  }
+}
+@keyframes ftlk-say { from { clip-path: inset(0 40% round 99vw); } to { clip-path: inset(0 0% round 99vw); } }
+@keyframes ftlk-goes { from { clip-path: inset(0 0 100%); } to { clip-path: inset(0); } }
+
+/* The first screen's film (lead.tsx). On a phone the film ends between two lines, never through one. */
+@media (max-width: 599px) and (orientation: portrait) {
+  [data-project="fasttalk"].fit { grid-template-rows: auto minmax(calc(52vw + 46px), 1fr) auto; min-height: min(100svh, 174vw); }
+  [data-project="fasttalk"].fit .view.tall { background: #0c120f; }
+  [data-project="fasttalk"].fit .film { padding: 0; }
+  [data-project="fasttalk"].lead.screen.fit .film :is(picture, img, video) { height: 52vw; object-position: 50% 0; }
+}
