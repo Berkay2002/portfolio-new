@@ -8,7 +8,7 @@ import { words } from "./copy";
 import { Cut } from "./own/lazy";
 import { Meridian } from "./own/meridian";
 import { Shot } from "./picture";
-import { opens } from "./sketch";
+import { notes, opens } from "./sketch";
 
 // Ignition Lab: his own Blender model, without its studio, opening in front of the word. Made by design/tools/engine_open.py.
 const still = "/images/projects/ignition-lab/engine-open";
@@ -28,7 +28,7 @@ const genomlystSizes = { reader: [640, 740, 860, 1147].map((w) => `/images/own/r
 
 // Phones: the whole first screen, down to under the button, is never taller than what is seen when the visit begins. The picture takes
 // what the word and the text leave (.fit in project.css). This is the height it stops at, in hundredths of the width.
-const most: Record<string, number> = { atom: 194, fasttalk: 189, "fractured-crown": 225, genomlyst: 185, "ignition-lab": 201, inkwell: 194, kliv: 212, medieteknik: 194, "perfect-six": 214, "primitive-ui": 190, "solar-system": 196, spotifast: 199, statsforspotify: 210, vokko: 176, "voxel-project": 193 };
+const most: Record<string, number> = { atom: 194, "fractured-crown": 225, genomlyst: 185, "ignition-lab": 201, inkwell: 194, kliv: 212, medieteknik: 194, "perfect-six": 214, "primitive-ui": 190, "solar-system": 196, spotifast: 199, statsforspotify: 210, vokko: 176, "voxel-project": 193 };
 
 // A short name would fill a wide screen by itself. These are lower there, so the drawing after them (story.tsx) is on the first screen too.
 const lower = new Set(["free-tv-addon", "researcher"]);
@@ -47,7 +47,7 @@ export function Lead({ project, lang, stage, children }: { project: Project; lan
     return { "--lap": `${(t! * (0.185 + over) * 0.908).toFixed(2)}vw`, "--lap-wide": `${(w! * (0.185 + over) * 0.946).toFixed(2)}vw` } as React.CSSProperties;
   };
   const word = (tall: number, wide: number) => <div className={/[ÅÄÖåäö]/.test(lines[0]!) ? "stand ringed" : "stand"}><Word lines={lines} tall={ratio(tall, wide)[0]} wide={ratio(tall, wide)[1]} /></div>;
-  const made = stage.wide?.caption?.[lang]; // what the reader should know about the picture: made up content, a design that isn't live
+  const made = stage.wide?.caption?.[lang] ?? notes[project.id]?.[lang]; // what the reader should know about the picture: made up content, a design that isn't live
   const say = <div className="spoken"><div>{children}{made ? <p className="made">{made}</p> : null}</div></div>;
   const said = { play: words.play[lang], pause: words.pause[lang], label: stage.wide?.alt[lang] ?? nameOf(project, lang) };
 
@@ -99,7 +99,7 @@ export function Lead({ project, lang, stage, children }: { project: Project; lan
     // As large as the screen allows, out to the edge of the page. Phones get the phone's own screen when there is one.
     case "screen":
       return (
-        <section {...here} className={`${root} screen ${stage.tall ? "has-tall" : ""} ${stage.tall?.screen === "phone" || project.id === "fasttalk" ? "" : "has-near"} ${stage.wide ? "" : "no-wide"}`} style={room(lap(stage.tall ? 2 : 1.7, 5.8))}>
+        <section {...here} className={`${root} screen ${stage.tall ? "has-tall" : ""} ${stage.tall?.screen === "phone" ? "" : "has-near"} ${stage.wide ? "" : "no-wide"}`} style={room(lap(stage.tall ? 2 : 1.7, 5.8))}>
           {word(stage.tall ? 2 : 1.7, 5.8)}
           {stage.wide ? <div className="view wide"><Shot eager hidden={stage.tall ? "(max-width: 599px)" : undefined} lang={lang} m={stage.wide} sizes="(min-width: 900px) 72vw, 100vw" /></div> : null}
           {stage.tall ? <div className="view tall"><Shot eager hidden={stage.wide ? "(min-width: 600px)" : undefined} lang={lang} m={stage.tall} sizes="(min-width: 900px) 24vw, 100vw" /></div> : null}

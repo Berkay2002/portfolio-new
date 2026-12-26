@@ -104,16 +104,6 @@
 .psix .again { background: #151812; height: calc(var(--sink) + 20vw); overflow: clip; }
 @media (max-width: 759px) { .psix .six { grid-template-columns: repeat(3, 1fr); } .psix .again { height: calc(var(--sink) + 68vw); } }
 
-/* FastTalk: a voice */
-.fast .voice { height: clamp(240px, 38vw, 740px); fill: #a7e3bd; }
-.fast .hears { padding-top: 0; }
-.fast .hears .voice { height: clamp(130px, 20vw, 390px); margin-top: -1px; fill: #0f1511; }
-.fast .hears .voice.tail { height: calc(var(--sink) + 15vw); margin-top: clamp(40px, 4.6vw, 96px); }
-.fast .talks { position: relative; }
-.fast .talks .voice { display: block; width: 100%; height: clamp(300px, 46vw, 900px); }
-.fast .mouth { position: absolute; inset: 0; width: min(46vw, 860px); margin: auto; }
-@media (max-width: 759px) { .fast .mouth { width: 64vw; } }
-
 /* Formula: kerbs */
 .form .road { padding-top: calc(clamp(72px, 9vw, 180px) + clamp(26px, 4.6vw, 90px)); }
 .form .road::before { content: ""; position: absolute; inset: 0 0 auto; height: clamp(26px, 4.6vw, 90px); background: repeating-linear-gradient(118deg, #e10600 0 clamp(48px, 8vw, 160px), #fff 0 clamp(96px, 16vw, 320px)); }
@@ -223,9 +213,6 @@
     .sketch .slides { animation-name: slides; animation-range: cover 30% cover 48%; animation-timing-function: var(--ease-out); }
     .sketch .fills { animation-name: fills; }
     .sketch .pulled { animation-name: pulled; }
-    .fast .talks .voice { animation: speak linear both; animation-timeline: view(); animation-range: entry 20% cover 55%; } /* out of the mouth, both ways */
-    .fast .hears .voice.tail { transform-origin: 50% 100% !important; }
-    .fast .hears .voice { transform-origin: 50% 0; animation: run linear both; animation-timeline: view(); animation-range: entry 0% cover 50%; }
     .stak .slabs { view-timeline: --slabs block; }
     .stak .slabs > * { animation: slab linear both; animation-timeline: --slabs; animation-range: entry 0% entry 70%; }
     .stak .slabs > :nth-child(even) { animation-range: entry 12% entry 88%; }
@@ -265,7 +252,6 @@
 @keyframes pull { from { transform: translateX(-24vw); } }
 @keyframes goes { from { offset-distance: calc(var(--at) - 14%); } to { offset-distance: calc(var(--at) + 14%); } }
 @keyframes swing { 0% { transform: rotate(-3deg); } 50% { transform: rotate(2.4deg); } 100% { transform: rotate(-1.6deg); } }
-@keyframes speak { from { clip-path: inset(0 50%); } }
 @keyframes run { from { transform: scaleY(0.12); } }
 @keyframes stamp { from { opacity: 0; transform: scale(1.35); } }
 @keyframes peek { from { transform: translateY(70%); } }

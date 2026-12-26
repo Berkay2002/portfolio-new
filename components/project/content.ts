@@ -25,12 +25,11 @@ export function pictures(p: Project) {
 // computers `wide`, so each gets the other one further down.
 export function stage(p: Project) {
   const found = pictures(p);
-  const close = p.id === "fasttalk" ? found.close : undefined; // the same film for small screens
   const near = p.id === "stackkit" ? found.close : undefined; // whole parts of the page, where the wide picture cuts one
   // Where there is no phone screen, a phone sees the close version of the wide picture first.
-  const same = !near && !close && !found.tall && found.close && found.wide && stem(found.close.src) === `${stem(found.wide.src)}-close` ? found.close : undefined;
+  const same = !near && !found.tall && found.close && found.wide && stem(found.close.src) === `${stem(found.wide.src)}-close` ? found.close : undefined;
   if (same && !isDrawn(p.id)) return { lead: "screen" as const, wide: found.wide, tall: same, rest: found.rest, swap: false };
-  const { wide, tall, rest } = near ? { ...found, wide: near } : close ? { ...found, tall: close } : found;
+  const { wide, tall, rest } = near ? { ...found, wide: near } : found;
   const all = [wide, tall, ...rest].filter((m) => m !== undefined);
   if (p.id === "the-meridian" && wide) return { lead: "film" as const, wide, rest };
   // The engine on the first screen is made from the same model as the two renders.

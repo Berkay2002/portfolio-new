@@ -1,5 +1,3 @@
-import { runs } from "@/components/playground/data";
-
 // Drawn once on the server. Everything is measured in the box 840 x 900 of a scene.
 const at = (...p: number[][]) => p.map(([x, y]) => `${x!.toFixed(0)} ${y!.toFixed(0)}`).join("L");
 
@@ -31,9 +29,6 @@ export function brush(x: number, y: number, long: number, high: number, seed: nu
   const hairs = Array.from({ length: 7 }, (_, i) => `M${(x + long * (0.93 + rnd() * 0.05)).toFixed(0)} ${(y - high * 0.42 + i * high * 0.13).toFixed(1)}l${(long * (0.05 + rnd() * 0.1)).toFixed(0)} ${(rnd() * 5 - 1).toFixed(1)}v${(3 + rnd() * 5).toFixed(1)}l-${(long * 0.1).toFixed(0)} 1Z`);
   return `M${top.join("L")}L${low.join("L")}Z${hairs.join("")}`;
 }
-
-// The sixty measured waits of the FastTalk benchmark, one bar each, model by model in turn, so they read as a voice.
-export const voice = Array.from({ length: 20 }, (_, i) => runs.map((r) => r[i]!)).flat();
 
 // Two weeks of a chart: from what place to what place. The first one climbs from nine to one.
 export const ribbons = ([[9, 1], [1, 3], [2, 5], [4, 2], [3, 7]] as const).map(([a, b]) => {

@@ -1,4 +1,5 @@
 import type { Locale, Project } from "@/types";
+import { Talk } from "./fasttalk";
 import { belt, brush, ribbons, steps } from "./shapes";
 import { Paper } from "./inkwell";
 import "./scenes.css";
@@ -92,19 +93,8 @@ const Plan = () => {
     </Draw>
   );
 };
-// It talks with you: a mouth.
-const Mouth = () => (
-  <Draw from="xMidYMid" view="10 210 820 530" whole>
-    <path className="lips" d="M30 450C140 330 230 236 320 232 370 230 396 262 420 262S470 230 520 232C610 236 700 330 810 450 700 640 560 716 420 716S140 640 30 450Z" />
-    <g className="inside">
-      <path className="dark" d="M96 450C220 356 320 332 420 332S620 356 744 450C640 580 540 620 420 620S200 580 96 450Z" />
-      <path className="teeth" d="M170 402C260 352 340 332 420 332S580 352 670 402C590 440 510 446 420 446S250 440 170 402Z" />
-      <path className="tongue" d="M250 562C300 508 360 496 420 510 480 496 540 508 590 562 540 606 480 620 420 620S300 606 250 562Z" />
-    </g>
-  </Draw>
-);
 
 const scenes: Record<string, ((p: { lang: Locale }) => React.ReactNode) | undefined> = {
-  kliv: Kliv, "ea-bygg-detalj": Steps, albyradet: Alby, genomlyst: Reader, statsforspotify: Upstage, litheplan: Plan, vokko: App, inkwell: Paper, "ignition-lab": Engine, thesis: Tests, fasttalk: Mouth,
+  kliv: Kliv, "ea-bygg-detalj": Steps, albyradet: Alby, genomlyst: Reader, statsforspotify: Upstage, litheplan: Plan, vokko: App, inkwell: Paper, "ignition-lab": Engine, thesis: Tests, fasttalk: Talk,
 };
 export const sceneOf = (p: Project) => scenes[p.id];
