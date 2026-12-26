@@ -34,7 +34,7 @@
 /* In a low box the cards show their names, large enough to read. */
 @container (max-height: 335px) {
   .tst-card em { display: none; }
-  .tst .tst-card { width: min(84cqw, 300px); height: 74px; padding: 9px 14px; gap: 4px; bottom: calc(3cqh + (2 - var(--i)) * min(39px, 17cqh)); }
+  .tst .tst-card { width: min(84cqw, 300px); height: 74px; padding: 9px 14px; gap: 4px; bottom: calc(3cqh + (2 - var(--i)) * min(39px, 19cqh)); }
   .tst .tst-card b { font-size: 17px; }
 }
 /* A phone on its side */

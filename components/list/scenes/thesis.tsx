@@ -4,21 +4,21 @@ import { Searching } from "./thesis-search";
 import "./thesis.css";
 
 // The thesis as what it is: a change is told in ordinary words, a search goes out among 11,366 tests in three ways, and the few that matter come out as a
-// short list one can read. The third change touches nothing, and then the right answer is that no test matches. The changes and the names of the tests are made up, and it says so.
+// short list one can read. The third change touches nothing, and then the right answer is that no test matches. The changes and the names of the tests are made up from general words of mobile networks, none from the thesis' data, and it says so.
 const copy = {
   en: { ask: "Which tests matter?", made: "Made-up example", none: "No test matches.", also: "That is an answer too.", next: "Try another change",
     label: "A card index with a card for every one of 11,366 tests. A change is told in ordinary words, a search runs through the cards, and the few that matter come out as a short list. For one of the changes no test matches. The example is made up.",
     sets: [
-      { what: "The login has changed.", tests: [["Wrong password three times", "Found by words"], ["Forgotten PIN code", "Found by meaning"], ["Pay with a saved card", "Found by links"]] },
-      { what: "The cart has changed.", tests: [["Remove the last item", "Found by meaning"], ["Two of the same in the cart", "Found by words"], ["Receipt by email", "Found by links"]] },
-      { what: "The logo is now blue.", tests: [] },
+      { what: "Handover has changed.", tests: [["Handover during a call", "Found by words"], ["Phone moves to a new cell", "Found by meaning"], ["Call from a fast train", "Found by links"]] },
+      { what: "Paging has changed.", tests: [["Wake a sleeping phone", "Found by meaning"], ["Paging in a crowded cell", "Found by words"], ["Battery saving mode", "Found by links"]] },
+      { what: "The mast is now green.", tests: [] },
     ] },
   sv: { ask: "Vilka tester spelar roll?", made: "Påhittat exempel", none: "Inget test passar.", also: "Det är också ett svar.", next: "Prova en annan ändring",
     label: "Ett kortregister med ett kort för vart och ett av 11\u00a0366 tester. En ändring berättas med vanliga ord, en sökning går genom korten, och de få som spelar roll kommer ut som en kort lista. För en av ändringarna passar inget test. Exemplet är påhittat.",
     sets: [
-      { what: "Inloggningen är ny.", tests: [["Fel lösenord tre gånger", "Hittat efter ord"], ["Glömd pinkod", "Hittat efter betydelse"], ["Betala med sparat kort", "Hittat efter länkar"]] },
-      { what: "Varukorgen är ny.", tests: [["Ta bort den sista varan", "Hittat efter betydelse"], ["Två likadana i varukorgen", "Hittat efter ord"], ["Kvitto med e-post", "Hittat efter länkar"]] },
-      { what: "Logotypen är nu blå.", tests: [] },
+      { what: "Handovern är ändrad.", tests: [["Handover mitt i ett samtal", "Hittat efter ord"], ["Telefonen byter cell", "Hittat efter betydelse"], ["Samtal på ett snabbtåg", "Hittat efter länkar"]] },
+      { what: "Pagingen är ändrad.", tests: [["Väck en vilande telefon", "Hittat efter betydelse"], ["Paging i en full cell", "Hittat efter ord"], ["Strömsparläge", "Hittat efter länkar"]] },
+      { what: "Masten är nu grön.", tests: [] },
     ] },
 };
 
