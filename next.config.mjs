@@ -15,8 +15,9 @@ const nextConfig = {
     ];
   },
   // Pages live in app/[lang]. English has the plain addresses it always had, Swedish the same ones under /sv.
+  // On Vercel a tap on a link asks for the page as <address>.rsc, so .rsc must follow the rule although it looks like a file.
   async rewrites() {
-    return { beforeFiles: [], afterFiles: [{ source: "/", destination: "/en" }, { source: "/:path((?!sv(?:/|$)|en(?:/|$)|api/|_next/|.*\\.\\w+$).+)", destination: "/en/:path" }], fallback: [] };
+    return { beforeFiles: [], afterFiles: [{ source: "/", destination: "/en" }, { source: "/:path((?!sv(?:[/.]|$)|en(?:[/.]|$)|api/|_next/|index\\.|.*\\.(?!rsc$)\\w+$).+)", destination: "/en/:path" }], fallback: [] };
   },
 };
 
