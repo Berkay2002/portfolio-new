@@ -24,7 +24,7 @@ function cover(p: Project): Media | undefined {
 const upright: Record<string, string | undefined> = { "voxel-project": "/images/list/hills-tall.webp" };
 
 // The projects as huge names beside one picture. The name you have come to pours its colour over the whole page from the
-// picture. `after` is the colour of the part above, which hangs down over the first one. Without a script it is a list of links, with the first one's colour and picture.
+// picture. `after` is the colour of the part above, which hangs down over the first one; there (the start page) a phone gives each project room of its own. Without a script it is a list of links, with the first one's colour and picture.
 export function Names({ lang, projects, before, after, more }: { lang: Locale; projects: Project[]; before: string; after?: string; more?: string }) {
   const looks = projects.map((p, i) => {
     const field = fieldOf(p);
@@ -32,7 +32,7 @@ export function Names({ lang, projects, before, after, more }: { lang: Locale; p
   });
   const first = looks[0]!;
   return (
-    <Pouring className="names" data-field={first.field} data-ink={first.ink} style={{ ...paint(first), "--rest": faded(first.ink, first.field) } as React.CSSProperties}>
+    <Pouring className={after ? "names roomy" : "names"} data-field={first.field} data-ink={first.ink} style={{ ...paint(first), "--rest": faded(first.ink, first.field) } as React.CSSProperties}>
       {after ? <svg aria-hidden="true" className="hang" preserveAspectRatio="none" viewBox="0 0 1000 100"><path d={shore("names")} fill={after} transform="matrix(1 0 0 -1 0 100)" /></svg> : null}
       <div aria-hidden="true" className="grounds">
         {projects.map((p, i) => <div data-ground="" key={p.id} style={{ background: looks[i]!.field }} />)}

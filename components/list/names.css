@@ -84,3 +84,9 @@
 @media (orientation: portrait) and (max-width: 599px) { .groups li p { min-height: 0; margin-bottom: 0.5em; } }
 /* A phone on its side */
 @media (orientation: landscape) and (max-height: 520px) { .groups li p { max-width: 17em; font-size: 1rem; } }
+/* The start page on a phone: one flick of the thumb is about one project, not four. */
+@media (orientation: portrait) {
+  .roomy .groups li:not(:last-child) { margin-bottom: 46svh; }
+  .roomy .groups section + section { margin-top: 46svh; }
+}
+@media (orientation: portrait) and (scripting: enabled) { @supports (animation-timeline: view()) { .roomy:not([data-live]) .groups :is(li, h2, .link) { animation-timeline: view(block 30svh 0px); } } }
