@@ -46,7 +46,7 @@ export function Names({ lang, projects, before, after, more }: { lang: Locale; p
           return (
             <figure data-cover="" key={p.id} style={{ ...paint(looks[i]!), "--rest": faded(looks[i]!.ink, looks[i]!.field) } as React.CSSProperties}>
               <div className="sheet">
-                {Scene ? <div className={`scene ${p.id}`}><Scene /></div> : null}
+                {Scene ? <div className={`scene ${p.id}`}><Scene lang={lang} /></div> : null}
                 {src ? (
                   <picture className={top ? "low" : undefined}>
                     {upright[p.id] ? <source media="(max-width: 759px)" srcSet={upright[p.id]} /> : null}

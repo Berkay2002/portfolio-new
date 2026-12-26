@@ -1,0 +1,47 @@
+/* Vokko: an app larger than its frame. */
+.scene.vokko > .vk { left: 2cqw; top: max(92px, 11cqh); width: 95cqw; height: auto; }
+@media (orientation: portrait) { .scene.vokko { transform-origin: 0 100%; } .scene.vokko > .vk { left: 4cqw; top: 58px; width: 94cqw; height: auto; } }
+.vk .w0 { fill: #0f0d22; } .vk .w1 { fill: #1a1737; } .vk .w2 { fill: #25214c; } .vk .w3 { fill: #3a3570; }
+.vk text { fill: #8f8bd0; font-size: 43px; font-stretch: 74%; letter-spacing: 0.01em; } .vk .hash { fill: #6d68b8; }
+.vk .light { fill: #fff; } .vk .soft { fill: #a5a1e0; } .vk .speaker { fill: #8f8bd0; } .vk .here :is(text, .speaker) { fill: #fff; }
+.vk .line { fill: none; stroke: #8f8bd0; stroke-width: 5; stroke-linecap: round; } .vk .here .line { stroke: #fff; } .vk .light .line { stroke: #fff; stroke-width: 4; }
+.vk .red { fill: #ff6b6b; } .vk .amber { fill: #ffb454; } .vk .mist { fill: #b9c4ff; } .vk .mint { fill: #6fdca4; } .vk .pink { fill: #ff9ecb; }
+.vk .eyes { fill: #1c1449; } .vk .look { transition: transform 160ms var(--ease-out); }
+.vk .on { fill: #35c26e; stroke: #1a1737; stroke-width: 6; }
+.vk .talks { fill: none; stroke: #6dffb0; stroke-width: 7; opacity: 0; } .vk .talks.red { opacity: 1; }
+.vk .hill { fill: none; stroke: #3b7de8; stroke-width: 13; stroke-linecap: round; stroke-linejoin: round; }
+
+/* What the pointer does (vokko-live.tsx): the channel it is on opens, and the one in the call it is on talks. */
+.vk .picked { transition: transform 200ms var(--ease-out); } .vk .shown { opacity: 0; }
+.vk[data-channel="games"] .picked { transform: translateY(58px); } .vk[data-channel="photos"] .picked { transform: translateY(116px); }
+.vk:is(:not([data-channel]), [data-channel="general"]) .general, .vk[data-channel="games"] .games, .vk[data-channel="photos"] .photos { opacity: 1; fill: #fff; }
+.vk[data-talks] .talks { animation: none !important; opacity: 0; }
+.vk[data-talks="red"] .talks.red, .vk[data-talks="amber"] .talks.amber, .vk[data-talks="mist"] .talks.mist { opacity: 1; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* It is built from the left, one part on the other, and then the call opens: two seconds in all. */
+  .vk :is(.wall, .pop, .come, .said, .join, .jump, .floor, .eyes) { transform-box: fill-box; }
+  [data-on] .vk .wall { transform-origin: 0 50%; animation: vk-wall 340ms var(--ease-out) calc(var(--n) * 160ms - 60ms) backwards; }
+  [data-on] .vk .pop { transform-origin: 50% 50%; animation: vk-pop 300ms cubic-bezier(0.3, 1.5, 0.5, 1) calc(var(--n) * 40ms) backwards; }
+  [data-on] .vk .come { animation: vk-come 280ms var(--ease-out) calc(190ms + var(--n) * 40ms) backwards; }
+  [data-on] .vk .said { animation: vk-said 320ms var(--ease-out) calc(430ms + var(--n) * 110ms) backwards; }
+  [data-on] .vk .chat { animation: vk-down 420ms var(--ease-in-out) 1000ms backwards; }
+  [data-on] .vk .floor { transform-origin: 50% 0; animation: vk-floor 420ms var(--ease-in-out) 1000ms backwards; }
+  [data-on] .vk .join { transform-origin: 50% 50%; animation: vk-pop 280ms var(--ease-out) calc(1200ms + var(--n) * 120ms) backwards; }
+  [data-on] .vk .jump { animation: vk-jump 480ms cubic-bezier(0.3, 1.45, 0.5, 1) calc(1260ms + var(--n) * 120ms) backwards; }
+  [data-on] .vk .talks { animation: vk-talks 7.5s step-end 2000ms infinite; } [data-on] .vk .talks.amber { animation-delay: 4500ms; } [data-on] .vk .talks.mist { animation-delay: 7000ms; }
+  [data-on] .vk .hill { stroke-dasharray: 1 1.1; animation: vk-draw 12s ease-in-out 1560ms infinite backwards; }
+  [data-on] .vk .eyes { transform-origin: 50% 50%; animation: vk-blink 4.3s linear calc(2400ms + var(--n) * 1.27s) infinite; }
+  .vk[data-talks="red"] .hop.red, .vk[data-talks="amber"] .hop.amber, .vk[data-talks="mist"] .hop.mist { animation: vk-hop 420ms var(--ease-in-out) infinite alternate; }
+}
+@keyframes vk-wall { from { transform: scaleX(0); } }
+@keyframes vk-pop { from { transform: scale(0.5); opacity: 0; } }
+@keyframes vk-come { from { transform: translateX(-26px); opacity: 0; } }
+@keyframes vk-said { from { transform: translateY(44px); opacity: 0; } }
+@keyframes vk-down { from { transform: translateY(-408px); } }
+@keyframes vk-floor { from { transform: scaleY(0); } }
+@keyframes vk-jump { from { transform: translateY(150px); } }
+@keyframes vk-hop { to { transform: translateY(-9px); } }
+@keyframes vk-talks { 0% { opacity: 1; } 33.3%, 100% { opacity: 0; } }
+@keyframes vk-draw { 0% { stroke-dashoffset: 1.05; } 4%, 94% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes vk-blink { 0%, 3.6%, 100% { transform: none; } 1.8% { transform: scaleY(0.08); } }

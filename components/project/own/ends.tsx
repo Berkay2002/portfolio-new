@@ -66,7 +66,7 @@ export const Pistons = () => <div aria-hidden="true" className="tail pistons">{[
 // The thesis: the loop, one last time.
 export const Loop = () => {
   const d = "M300 660C620 610 960 410 960 190A160 160 0 0 0 640 190C640 410 980 610 1300 660";
-  return <svg {...whole} className="tail curl" viewBox="0 -26 1600 586"><path d={d} fill="none" stroke="#0d2634" strokeWidth="84" /><circle className="bead" fill="#fff" r="26" style={{ offsetPath: `path("${d}")` }} /></svg>;
+  return <svg {...whole} className="tail curl" viewBox="0 -26 1600 586"><path d={d} fill="none" stroke="#2b0a1c" strokeWidth="84" /><circle className="bead" fill="#fff" r="26" style={{ offsetPath: `path("${d}")` }} /></svg>;
 };
 
 // Medieteknik: badges from an overall, sewn on.

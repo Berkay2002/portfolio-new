@@ -1,0 +1,41 @@
+/* The thesis: a card index to the horizon, a question over it, and the few cards that are the answer. --sky is how much of the picture lies above the horizon, --near how large the cards are. */
+.tst { position: absolute; inset: 0; --sky: 0.3; --near: 1; --side: 0; touch-action: pan-y pinch-zoom; }
+.tst canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 260ms ease; }
+.tst canvas[data-on] { opacity: 1; }
+.tst-all { position: absolute; inset: 0 0 0 calc(var(--side) * 100%); container-type: size; }
+.tst-set { position: absolute; inset: 0; }
+.tst-set:first-child:has(~ [data-on]), .tst-set:not(:first-child, [data-on]) { visibility: hidden; } /* never "visible": that would show through while the scene itself is hidden */
+.tst p { margin: 0; max-width: none; opacity: 1; min-height: 0; line-height: 1; }
+.tst .tst-ask { position: absolute; left: 9cqw; right: 3cqw; top: 9.4cqh; font: 900 min(7.7cqw, 8.6cqh)/1.02 var(--font-display), "Arial Black", sans-serif; font-stretch: 74%; white-space: nowrap; color: #ffe0b5; }
+.tst-ask b { display: block; font-weight: 900; color: #ffbd66; }
+.tst .tst-card { --i: 0; position: absolute; left: 12cqw; bottom: calc(5cqh + (2 - var(--i)) * 15.4cqh); width: min(80cqw, 104cqh); height: 21cqh; padding: 2.1cqh 4cqw; border-radius: 1.7cqh; background: #fff0d6; color: #35091d; rotate: -2.2deg; box-shadow: 0 -2px 0 #e9c79a, 0 1.4cqh 3cqh rgb(40 4 22 / 0.42); display: grid; gap: 0.9cqh; align-content: start; }
+.tst .tst-card:nth-child(3) { --i: 1; left: 9cqw; background: #ffd79a; rotate: 1.2deg; box-shadow: 0 -2px 0 #d99b52, 0 1.4cqh 3cqh rgb(40 4 22 / 0.42); }
+.tst .tst-card:nth-child(4) { --i: 2; left: 13cqw; background: #ffb27d; rotate: -0.8deg; box-shadow: 0 -2px 0 #d07843, 0 1.4cqh 3cqh rgb(40 4 22 / 0.42); }
+.tst-card b { font-size: min(5.4cqw, 4.9cqh); font-weight: 750; line-height: 1.1; letter-spacing: -0.012em; white-space: nowrap; }
+.tst-card :is(i, em) { font-style: normal; }
+.tst-card i { font-weight: 500; }
+.tst-card span { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.2em 1em; white-space: nowrap; font-size: max(15px, min(2.9cqw, 2.5cqh)); font-weight: 650; }
+.tst .tst-none { --i: 1.4; background: #4a1430; color: #ffe0b5; border: 0.6cqh dashed #ffbd66; box-shadow: none; }
+/* The top of the project's own page: the cards go right across it, and the words and the list stand in its right part. */
+.on-page { --side: 0.36; --sky: 0.27; }
+.on-page .tst-ask.tst-ask { top: 1.5cqh; font-size: min(7.7cqw, 10.4cqh); }
+.tst-next { position: absolute; right: var(--m); bottom: 3.2%; min-height: 48px; padding: 0.6em 1.1em; border-radius: 0.3em; background: #ffe0b5; color: #35091d; font-weight: 750; font-size: 1.0625rem; transition: transform 160ms var(--ease-out); }
+.tst-next:active { transform: scale(0.97); }
+
+@media (orientation: landscape) { .tst canvas { mask-image: linear-gradient(90deg, transparent, #000 26%); } .on-page canvas { mask-image: linear-gradient(90deg, transparent 6%, #000 40%); } }
+@media (orientation: portrait) {
+  .on-page { --side: 0; }
+  .on-page .tst-all { bottom: 68px; }
+  .tst-next { right: auto; left: var(--m); bottom: 12px; }
+  .scene > .tst { --sky: 0.4; }
+  .tst .tst-ask { left: var(--m); right: var(--m); top: max(52px, 14cqh); font-size: min(7.8cqw, 11cqh); }
+}
+.on-page .tst-card.tst-card { width: min(80cqw, 92cqh); }
+/* In a low box the cards show their names, large enough to read. */
+@container (max-height: 335px) {
+  .tst-card em { display: none; }
+  .tst .tst-card { width: min(84cqw, 300px); height: 74px; padding: 9px 14px; gap: 4px; bottom: calc(3cqh + (2 - var(--i)) * min(39px, 17cqh)); }
+  .tst .tst-card b { font-size: 17px; }
+}
+/* A phone on its side */
+@media (orientation: landscape) and (max-height: 520px) { .on-page { --side: 0; } .on-page .tst-ask.tst-ask { left: 0; font-size: min(7.7cqw, 13cqh); } .tst-next { display: none; } }

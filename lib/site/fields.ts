@@ -15,7 +15,7 @@ const fields: Record<string, string> = {
   fasttalk: "#0a7f7e", // its teal, a little deeper so that light words can be read on it
 };
 // Kliv IF is red, white and black, and nothing else.
-export const ownWord: Record<string, string | undefined> = { kliv: "#ffffff", oversee: "#edc05b" /* the car on its page */, "fractured-crown": "#7d0c0c", "voxel-project": "#07004f", spotifast: "#35c27c" }; // the last three: deeper or lighter than the colour before them, or the word can hardly be read
+export const ownWord: Record<string, string | undefined> = { kliv: "#ffffff", oversee: "#edc05b" /* the car on its page */, "fractured-crown": "#7d0c0c", "voxel-project": "#07004f", thesis: "#f58a1f" /* Ignition Lab's, two before it */, spotifast: "#35c27c" }; // the last three: deeper or lighter than the colour before them, or the word can hardly be read
 // Where a long name breaks when it stands as a huge word.
 const breaks: Record<string, string> = {
   "municipality-chatbot": "Municipality|Chatbot",

@@ -8,7 +8,7 @@ export const thesis: Project = {
   group: "research",
   entry: "page",
   summary: { en: "Which existing tests matter when the software changes? An AI agent searches among 11,366 of them.", sv: "Vilka befintliga tester spelar roll när programvaran ändras? En AI-agent söker bland 11\u00a0366 av dem." },
-  color: "#2f4858",
+  color: "#4a1430",
   colorInk: "#ffffff",
   why: { en: "When a product has thousands of tests, nobody remembers them all. Someone who changes the software should be able to find the tests that matter by describing the change in ordinary words.", sv: "När en produkt har tusentals tester minns ingen alla. Den som ändrar programvaran ska kunna hitta testerna som spelar roll genom att beskriva ändringen med vanliga ord." },
   decision: {

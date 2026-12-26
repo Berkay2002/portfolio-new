@@ -64,13 +64,8 @@ def round_of_sketch(pg, guesses=GUESSES, chat=False):
     for g in guesses: guess(pg, *g)
     pg.wait_for_timeout(700)
 
-CALL = (375, 81, 1540, 819) # of a window of 1915 x 900: the call and its chat, without the app's lists, so that the game, the tiles and the talk fill the picture
-
-def call(): # the first picture: a game in a call, wrong guesses, everybody talking beside it
-    with page(URL, 1915, 900, 1915 * 3024 / 1540, scheme='dark') as pg: round_of_sketch(pg, chat=True); still(pg, 'vokko/call', CALL)
-
-def call_phone():
-    with page(URL, 430, 612, 1290, scheme='dark', mobile=True) as pg: round_of_sketch(pg, GUESSES[1:]); still(pg, 'vokko/call-phone') # as high as the first screen has room for
+def call(): # the first picture: the whole app, with a game in a call, wrong guesses, everybody talking beside it
+    with page(URL, 1694, 900, 3024, scheme='dark') as pg: round_of_sketch(pg, chat=True); still(pg, 'vokko/call')
 
 def chat(): # planning the evening: a picture, replies, reactions, who is there
     with page(URL, 1280, 772, 3024, scheme='dark', init=SUMMER) as pg:
@@ -80,13 +75,7 @@ def chat_phone():
     with page(URL, 430, 720, 1290, scheme='dark', mobile=True, init=SUMMER) as pg:
         go(pg, 'cabin-weekend'); pg.wait_for_timeout(1500); pg.evaluate('document.activeElement.blur()'); still(pg, 'vokko/phone')
 
-def chat_close(): # the same evening, on a phone
-    with page(URL, 430, 716, 1290, scheme='dark', mobile=True, init=SUMMER) as pg:
-        go(pg, 'game-night'); pg.wait_for_timeout(1500); pg.evaluate('document.activeElement.blur()'); still(pg, 'vokko/chat-close')
-
 OPERA = 'e2e4 e7e5 g1f3 d7d6 d2d4 c8g4 d4e5 g4f3 d1f3 d6e5 f1c4 g8f6 f3b3 d8e7 b1c3 c7c6 c1g5 b7b5 c3b5 c6b5 c4b5 b8d7 e1c1 a8d8'.split() # Morphy's game at the opera, before the sacrifice
-
-FOUR = [3, 3, 2, 4, 6, 2, 1, 0, 1, 0, 4, 3, 1, 1, 2, 3, 3, 4, 3, 1, 1, 4, 2, 2, 0, 4, 4] # red wins with the last one
 
 def board_game(pg, game, name, seat):
     """Elin sits first and her copy hosts the match; Theo's moves come over the game's own messages, hers from clicks. Returns the game's frame and theo(i, move, args)."""
@@ -113,23 +102,14 @@ def chess():
 def chess_phone():
     with page(URL, 430, 900, 1290, scheme='dark', mobile=True) as pg: opera(pg); still(pg, 'vokko/chess-phone')
 
-def four(): # won, on a phone
-    with page(URL, 430, 900, 1290, scheme='dark', mobile=True) as pg:
-        join(pg, ['theo']); f, theo = board_game(pg, 'four-in-a-row', 'Four in a Row', 'Red')
-        for i, c in enumerate(FOUR):
-            if i % 2: theo(i, 'drop', [c])
-            else: f.get_by_role('button', name=f'Drop in column {c + 1}').click()
-            pg.wait_for_timeout(120)
-        f.locator('body').evaluate('()=>scrollTo(0,0)'); pg.wait_for_timeout(400); still(pg, 'vokko/four')
-
 LINES = [(.30, 'omar', 'umbrella'), (.52, 'jonas', 'spider?'), (.72, 'theo', 'angry carrot'), (.93, 'jonas', 'spider with a hat')]
 
-def film(name, width, height, px, mobile, lines, clip=None):
+def game():
     """Maya draws, they guess wrong, Elin types the word, everybody laughs. Recorded in that order. The finished film begins with the drawing done
     (its poster is the first thing seen): last part first, then a short melt into the empty board."""
-    with page(URL, width, height, px, scheme='dark', mobile=mobile) as pg:
-        join(pg, ['maya']); clip and (pg.get_by_role('button', name='Show Chat').first.click(), pg.wait_for_timeout(500)); sketch(pg, 62); pg.wait_for_timeout(1500); fine(pg); hairline(pg)
-        f = Film(pg, f'vokko/{name}', clip=clip); talk = lambda *n: pg.evaluate('n=>{window.__demo.speaking=n}', list(n))
+    with page(URL, 1694, 900, 2560, scheme='dark') as pg:
+        join(pg, ['maya']); pg.get_by_role('button', name='Show Chat').first.click(); pg.wait_for_timeout(500); sketch(pg, 62); pg.wait_for_timeout(1500); fine(pg); hairline(pg)
+        f = Film(pg, 'vokko/game'); talk = lambda *n: pg.evaluate('n=>{window.__demo.speaking=n}', list(n))
         # one pen, evenly fast, a short lift between the strokes
         todo, step = [], 0
         for i, (c, w, p) in enumerate(octopus.strokes(), 1):
@@ -144,17 +124,17 @@ def film(name, width, height, px, mobile, lines, clip=None):
             while at < len(todo) and todo[at][0] <= t * step + 1e-6:
                 _, i, c, w, a, q = todo[at]; groups.setdefault((i, c, w), list(a)).extend(q); at += 1
             for (i, c, w), p in groups.items(): seq += 1; draw(pg, [dict(id=i, c=c, w=w, p=p)], seq)
-            while said < len(lines) and t >= lines[said][0]:
-                guess(pg, *lines[said][1:]); said += 1
+            while said < len(LINES) and t >= LINES[said][0]:
+                guess(pg, *LINES[said][1:]); said += 1
                 if said == 2: talk('jonas')
-                if said == len(lines) - 1: talk('theo')
+                if said == len(LINES) - 1: talk('theo')
         f.each(6.2, pen); talk('maya', 'omar'); f.rest(.35); start = f.n # everything is as in the first picture
         f.rest(.9); box = pg.frame_locator('iframe').locator('#guess'); box.focus()
         for ch in 'octopus': pg.keyboard.type(ch); f.rest(.13)
         f.rest(.35); pg.keyboard.press('Enter'); f.rest(.1); right(pg, 'elin'); f.rest(.15); talk('theo', 'jonas', 'priya'); f.rest(2.6)
         total = f.n; f.done()
     from PIL import Image
-    d, melt, out = f.dir, 24, RAW / f'vokko/{name}-film'; shutil.rmtree(out, ignore_errors=True); out.mkdir()
+    d, melt, out = f.dir, 24, RAW / 'vokko/game-film'; shutil.rmtree(out, ignore_errors=True); out.mkdir()
     order = [*range(start, total), *range(melt, start)]; tail = total - start - melt
     for n, i in enumerate(order):
         to = out / f'{n:05d}.png'
@@ -162,9 +142,40 @@ def film(name, width, height, px, mobile, lines, clip=None):
         else: os.link(d / f'{i:05d}.png', to)
     print(out, len(order), 'pictures')
 
-def game(): film('game', 1915, 900, 1915 * 2560 / 1540, False, LINES, CALL)
-def game_phone(): film('game-phone', 430, 612, 1290, True, LINES[1:])
+# The parts of the app, one by one, for the page's tiles. A bot, a thread and a poll are made through the app's own routes.
+def servers(): # the servers, and the channels of one of them
+    with page(URL, 1280, 640, 1280 * 1720 / 374, scheme='dark', init=SUMMER) as pg:
+        go(pg, 'game-night'); pg.wait_for_timeout(1200); still(pg, 'vokko/servers', (0, 32, 374, 500))
 
-SHOTS = dict(call=call, call_phone=call_phone, chat=chat, chat_phone=chat_phone, chat_close=chat_close, chess=chess, chess_phone=chess_phone, four=four, game=game, game_phone=game_phone)
+def thread(): # a thread of its own under a message, with a poll in it, on a phone
+    with page(URL, 430, 600, 1720, scheme='dark', mobile=True, init=SUMMER) as pg:
+        go(pg, 'game-night'); pg.locator('.chat-msg').first.wait_for()
+        pg.evaluate("""()=>{const m=window.__vokkoMock,ch=m.channelIdByName('game-night'),as=(n,v,p,b)=>m.requestAs(n,v,p,b),soup=as('maya','GET',`/channels/${ch}/messages?limit=50`).find(x=>x.content.startsWith("I'm cooking"));
+          const t=as('theo','POST',`/channels/${ch}/messages/${soup.id}/threads`,{name:'What goes with the soup?'}).id,say=(n,content)=>as(n,'POST',`/channels/${t}/messages`,{content});
+          say('omar','I bake. The only question is what.');
+          const q=as('omar','POST',`/channels/${t}/messages`,{poll:{question:{text:'Which bread?'},answers:['Sourdough','Focaccia','Rye with seeds'].map(text=>({poll_media:{text}})),duration:24,allow_multiselect:false}});
+          for(const [n,a] of [['maya',2],['jonas',2],['priya',1],['elin',2]])as(n,'PUT',`/channels/${t}/polls/${q.id}/answers/${a}/@me`);
+          say('priya','Focaccia travels badly on a bike'); say('jonas','Then I will fetch it with the car')}""")
+        pg.get_by_text('What goes with').first.click(); pg.wait_for_timeout(1800); pg.evaluate('document.activeElement.blur()'); still(pg, 'vokko/thread')
+
+def roles(): # the member list: every role has its heading and its colour
+    with page(URL, 1280, 772, 1280 * 1290 / 236, scheme='dark', init=SUMMER) as pg: go(pg, 'game-night'); pg.wait_for_timeout(1500); still(pg, 'vokko/roles', (1024, 98, 236, 372))
+
+def people(): # a call with everybody in it, and nothing else
+    with page(URL, 430, 600, 1720, scheme='dark', mobile=True) as pg: join(pg, ['maya', 'theo']); still(pg, 'vokko/people')
+
+def people_wide():
+    with page(URL, 1440, 520, 1440 * 2560 / 1064, scheme='dark') as pg: join(pg, ['maya', 'theo']); still(pg, 'vokko/people-wide', (376, 82, 1064, 434))
+
+def bot(): # the commands of a bot
+    with page(URL, 430, 600, 1720, scheme='dark', mobile=True, init=SUMMER) as pg:
+        pg.set_default_timeout(9000); pg.wait_for_function("window.__vokkoMock && Object.keys(window.__vokko.appStore.getState().channels).length > 4")
+        pg.evaluate("""()=>{const m=window.__vokkoMock,g=Object.values(__vokko.appStore.getState().guilds).find(g=>g.name==='The Long Table').id,app=m.requestAs('maya','POST','/applications',{name:'Dice'});
+          m.requestAs('maya','POST',`/oauth2/authorize?client_id=${app.id}`,{guild_id:g,permissions:'3072'});
+          m.requestAs('maya','PUT',`/applications/${app.id}/commands`,[['roll','Throw the dice'],['teams','Split us into two teams'],['whose-turn','Who begins?'],['score','Show the score so far']].map(([name,description])=>({name,description})));const e=m.requestAs('maya','GET',`/guilds/${g}`).roles.find(r=>r.id===g);m.requestAs('maya','PATCH',`/guilds/${g}/roles/${g}`,{permissions:String(BigInt(e.permissions)|1n<<31n)})}"""); go(pg, 'game-night'); pg.wait_for_timeout(800)
+        pg.get_by_role('textbox').last.click(); pg.keyboard.type('/'); pg.wait_for_timeout(2000)
+        still(pg, 'vokko/bot')
+
+SHOTS = dict(call=call, chat=chat, chat_phone=chat_phone, chess=chess, chess_phone=chess_phone, game=game, servers=servers, thread=thread, roles=roles, people=people, people_wide=people_wide, bot=bot)
 if __name__ == '__main__':
     for n in sys.argv[1:] or SHOTS: SHOTS[n]()

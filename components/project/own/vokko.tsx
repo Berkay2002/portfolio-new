@@ -8,9 +8,14 @@ import "./vokko.css";
 // Vokko: the app is black, and the colour is in the people. Every field of this page comes and goes like a tile in a call.
 export const last = "#ffc8d2";
 
-const words: Record<"en" | "sv", ChangeWords & { said: string[] }> = {
+// The parts of the app, each with its picture. The last one is the server, and its command stands in docs/self-hosting.md.
+const parts = ["servers", "thread", "roles", "people", "bot"];
+
+const words: Record<"en" | "sv", ChangeWords & { said: string; parts: string[]; server: string }> = {
   en: {
-    said: ["On Discord some features cost extra,", "and the server is never yours.", "I wanted a chat app where everything is included", "and anyone can run their own."],
+    said: "On Discord some features cost extra, and the server is never yours. In Vokko everything is included.",
+    parts: ["Servers and channels", "Threads and polls", "Roles", "Voice and video", "Bots"],
+    server: "Your own server, written in Rust",
     pick: "Change channel",
     all: "All 5,000 drawn",
     seen: "The 27 you see",
@@ -21,7 +26,9 @@ const words: Record<"en" | "sv", ChangeWords & { said: string[] }> = {
     pace: "Both columns keep the times that were measured.",
   },
   sv: {
-    said: ["På Discord kostar vissa funktioner extra,", "och servern är aldrig din.", "Jag ville ha en chattapp där allt ingår", "och där vem som helst kan köra sin egen."],
+    said: "På Discord kostar vissa funktioner extra, och servern är aldrig din. I Vokko ingår allt.",
+    parts: ["Servrar och kanaler", "Trådar och omröstningar", "Roller", "Röst och video", "Botar"],
+    server: "Din egen server, skriven i Rust",
     pick: "Byt kanal",
     all: "Alla 5\u00a0000 ritade",
     seen: "De 27 man ser",
@@ -33,7 +40,7 @@ const words: Record<"en" | "sv", ChangeWords & { said: string[] }> = {
   },
 };
 
-// Four in a row, won by red, as in the picture above it. The discs fall in from the top, column by column.
+// Four in a row, one of the games in a call, won by red. The discs fall in from the top, column by column.
 const board = ["RY", "YRYY", "RYR", "YRYR", "YYR", "RR", ""];
 const won = new Set(["0.0", "1.1", "2.2", "3.3"]);
 const Board = () => (
@@ -50,9 +57,18 @@ export function Vokko({ t, lang, find }: { t: ReturnType<typeof texts>; lang: "e
     <div className="own vkk">
       <Band className="vkk-call" field="#000000" ink="#ffffff">
         <div aria-hidden="true" className="vkk-from" />
-        <p className="vkk-tiles">{w.said.map((s, i) => <span key={s} style={css({ "--n": i })}>{s} </span>)}</p>
-        <Pic className="melt if-wide" lang={lang} m={find("chat")} sizes="100vw" />
-        <Pic className="near if-narrow" lang={lang} m={find("chat-close")} sizes="100vw" />
+        <div className="vkk-tiles">
+          <p className="vkk-tile vkk-said">{w.said}</p>
+          {parts.map((name, i) => (
+            <div className={`vkk-tile vkk-${name}`} key={name}>
+              <p>{w.parts[i]}</p>
+              <Pic className={name === "people" ? "narrow" : ""} lang={lang} m={find(name)} sizes="(min-width: 900px) 37vw, 95vw" />
+              {name === "people" ? <Pic className="wide" lang={lang} m={find("people-wide")} sizes="60vw" /> : null}
+            </div>
+          ))}
+          <div className="vkk-tile vkk-own"><p>{w.server}</p><pre><code>{"cd deploy\ncp .env.example .env\n# edit .env\n"}<span>docker compose up</span> <span>-d --build</span></code></pre></div>
+        </div>
+        <p className="vkk-demo">{find("servers")?.caption?.[lang]}</p>
       </Band>
       <Band className="vkk-many" field="#4a47c9" ink="#ffffff">
         <div className="vkk-in">
@@ -65,10 +81,6 @@ export function Vokko({ t, lang, find }: { t: ReturnType<typeof texts>; lang: "e
       <Band className="vkk-play" field="#000000" ink="#ffffff">
         <Pic className="vkk-chess if-wide" lang={lang} m={find("chess")} sizes="88vw" />
         <Pic className="vkk-chess if-narrow" lang={lang} m={find("chess-phone")} sizes="100vw" />
-        <div className="vkk-pair">
-          <Pic className="vkk-four" lang={lang} m={find("four")} sizes="(min-width: 760px) 47vw, 82vw" />
-          <Pic className="if-wide" lang={lang} m={find("phone")} sizes="(min-width: 760px) 40vw, 60vw" />
-        </div>
       </Band>
       <Band className="vkk-end last" field={last} ink="#1d0a10"><div className="vkk-in"><Fin kind="turned" t={t}><Board /></Fin></div></Band>
     </div>

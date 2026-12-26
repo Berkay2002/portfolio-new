@@ -4,9 +4,21 @@
 .own.vkk { --arc: clamp(56px, 9vw, 210px); }
 .vkk-from { height: calc(var(--arc) + 2vw); background: #5b5bd6; border-radius: 0 0 50% 50% / 0 0 var(--arc) var(--arc); }
 .own.vkk .vkk-tiles { --gap: clamp(8px, 0.9vw, 18px); display: grid; max-width: none; gap: var(--gap); padding: clamp(28px, 4vw, 80px) var(--gap) var(--gap); }
-.vkk-tiles span { display: flex; align-items: flex-end; min-height: max(44vw, 33svh); padding: 0.6em 0.55em 0.5em; border-radius: clamp(26px, 2.6vw, 54px); color: #1d0a10; font: 900 min(clamp(2.3rem, 5.3vw, 6.6rem), 10.6vw)/0.98 var(--font-display), "Arial Black", sans-serif; font-stretch: 78%; text-wrap: balance; }
-.vkk-tiles span:nth-child(1) { background: #ff7a68; } .vkk-tiles span:nth-child(2) { background: #ffc53d; } .vkk-tiles span:nth-child(3) { background: #9db0ff; } .vkk-tiles span:nth-child(4) { background: #6fdca4; }
-.vkk .vkk-call .shot { padding: clamp(28px, 5vw, 100px) 0 clamp(40px, 6vw, 120px); }
+.vkk-tile { --in: clamp(22px, 2.6vw, 54px); min-width: 0; height: 64svh; display: flex; flex-direction: column; gap: var(--in); overflow: clip; border-radius: clamp(26px, 2.6vw, 54px); background: var(--tile); color: #1d0a10; }
+.own .vkk-tile p, .own p.vkk-tile { margin: 0; max-width: none; font: 900 min(clamp(2.3rem, 5.3vw, 6.6rem), 10.6vw)/0.98 var(--font-display), "Arial Black", sans-serif; font-stretch: 78%; text-wrap: balance; }
+.own .vkk-tile p { padding: var(--in) var(--in) 0; }
+.own p.vkk-said { --tile: #ff7a68; justify-content: flex-end; padding: var(--in); }
+.vkk-servers { --tile: #9db0ff; } .vkk-thread { --tile: #ffc53d; } .vkk-roles { --tile: #ff9ecb; } .vkk-people { --tile: #6fdca4; } .vkk-bot { --tile: #6fe0f0; } .vkk-own { --tile: #5b5bd6; }
+/* The app fills the tile, a thin frame of colour round it. */
+.vkk .vkk-tile .shot { flex: 1; min-height: 0; width: auto; margin: 0 var(--gap) var(--gap); padding: 0; }
+.vkk .vkk-tile .shot a { display: block; height: 100%; overflow: clip; border-radius: calc(clamp(26px, 2.6vw, 54px) - var(--gap)); background: #000; }
+.vkk .vkk-tile .shot img { width: 100%; height: 100%; object-fit: cover; object-position: 0 0; }
+.vkk .vkk-people .shot img { object-position: 50% 40%; }
+.vkk .vkk-people .wide { display: none; }
+.vkk-tile.vkk-own { color: #fff; }
+.vkk-own pre { flex: 1; margin: 0 var(--gap) var(--gap); padding: var(--in); border-radius: calc(clamp(26px, 2.6vw, 54px) - var(--gap)); background: #000; color: #6fdca4; font: 600 min(clamp(1.7rem, 3vw, 4.2rem), 7.4vw)/1.4 ui-monospace, Menlo, Consolas, monospace; white-space: pre-wrap; }
+.vkk-own span { display: inline-block; }
+.own .vkk-demo { padding: clamp(10px, 1vw, 20px) var(--m) clamp(40px, 5vw, 100px); }
 
 .own.vkk .vkk-many { background: #000; }
 .own.vkk .vkk-end { background: #000; }
@@ -44,18 +56,21 @@
 .own .vkk-pace { margin-top: 0.9em; }
 
 .vkk .vkk-play { overflow: clip; }
-.vkk .vkk-chess { padding-top: clamp(28px, 5vw, 100px); }
+.vkk .vkk-chess { padding: clamp(28px, 5vw, 100px) 0 clamp(48px, 6vw, 130px); }
 .vkk .vkk-chess :is(a, img) { display: block; }
 .vkk .vkk-chess img { width: 100%; }
-.vkk-pair { display: flex; justify-content: center; align-items: flex-start; gap: 4vw; padding: clamp(32px, 5vw, 100px) var(--m) clamp(48px, 7vw, 140px); }
-.vkk-pair .shot { width: 74vw; margin: 0; }
-.vkk-pair .shot img { width: 100%; border-radius: 26px; }
 /* The game. The people in the call are in the next picture. */
 @media (max-width: 759px) { .vkk .vkk-chess img { aspect-ratio: 430 / 652; object-fit: cover; object-position: 0 0; } }
-@media (min-width: 760px) { .vkk .vkk-chess { width: 88vw; margin-inline: auto; } .vkk-pair .shot { width: 30vw; } .vkk-pair .shot + .shot { margin-top: 9vw; } }
+@media (min-width: 760px) { .vkk .vkk-chess { width: 88vw; margin-inline: auto; } }
 @media (min-width: 900px) {
-  .own.vkk .vkk-tiles { grid-template-columns: 1fr 1fr; }
-  .vkk-tiles span { min-height: 25vw; }
+  /* Joined the way the app itself is: the servers tall on the left, the talk in the middle, the people at the side. */
+  .own.vkk .vkk-tiles { grid-template: auto 41vw 33vw 34vw / 5fr 4fr 4fr; grid-template-areas: "said said said" "servers thread roles" "servers people people" "own own bot"; }
+  .vkk-tile { height: auto; }
+  .vkk-said { grid-area: said; min-height: 27vw; } .vkk-servers { grid-area: servers; } .vkk-thread { grid-area: thread; } .vkk-roles { grid-area: roles; } .vkk-people { grid-area: people; } .vkk-bot { grid-area: bot; } .vkk-own { grid-area: own; }
+  .own .vkk-tile p { font-size: 3.3vw; }
+  .vkk-own pre { font-size: 2.9vw; }
+  .vkk .vkk-people .narrow { display: none; } .vkk .vkk-people .wide { display: block; }
+  .own p.vkk-said { font-size: clamp(3.2rem, 6.6vw, 8.6rem); }
   .vkk-choice { display: grid; grid-template-columns: 8fr 4fr; align-items: end; gap: 4vw; }
 }
 .vkk .vkk-board { --up: 27vw; --up-phone: 56vw; width: calc(100% - 2 * clamp(8px, 0.9vw, 18px)); margin-inline: auto; border-radius: clamp(26px, 2.6vw, 54px) clamp(26px, 2.6vw, 54px) 0 0; }
@@ -65,8 +80,8 @@
   /* Drawn from the top, row by row, for as long as it took. */
   .vkk-drawn { animation: vkk-draws 1.8s steps(125) both; }
   @supports (animation-timeline: view()) {
-    .vkk-tiles span { animation: vkk-joins linear both; animation-timeline: view(); animation-range: entry 0% entry 75%; transform-origin: 0 100%; }
-    .vkk-tiles span:nth-child(even) { transform-origin: 100% 100%; }
+    .vkk-tile { animation: vkk-joins linear both; animation-timeline: view(); animation-range: entry 0% entry 75%; transform-origin: 0 100%; }
+    .vkk-tile:nth-child(even) { transform-origin: 100% 100%; }
     .vkk-board { view-timeline: --vkk-board block; }
     .vkk-disc { animation: vkk-falls linear both; animation-timeline: --vkk-board; animation-range: entry calc(var(--n) * 6%) entry calc(40% + var(--n) * 6%); }
   }
@@ -75,7 +90,5 @@
 @keyframes vkk-joins { from { transform: scale(0.72); } }
 @keyframes vkk-falls { from { transform: translateY(-1100px); } }
 
-/* One flick of the thumb brings one new thing */
-@media (max-width: 759px) {
-  .vkk-tiles span { min-height: 64svh; }
-}
+/* The first screen of a phone: the whole app, and where a tall one crops it, the servers stay. */
+@media (max-width: 599px) { .lead.fit[data-project="vokko"] .view.wide :is(img, video) { object-position: 0 0; } }
