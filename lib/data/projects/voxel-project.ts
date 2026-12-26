@@ -69,7 +69,6 @@ export const voxelProject: Project = {
   ],
   link: "https://github.com/Berkay2002/voxel-project",
   githubLink: "https://github.com/Berkay2002/voxel-project",
-  image: "/images/projects/voxel-project/night-poster.avif",
   imageAlt: "The sun going down behind block hills in VoxelCraft",
   imageAltSv: "Solen på väg ner bakom blockkullar i VoxelCraft",
   detailedDescription:
@@ -116,7 +115,6 @@ export const voxelProject: Project = {
     "Som standard ser man 20 bitar av marken åt varje håll, och ny mark läggs till runt en medan man går. Dagen har en soluppgång och en natt med åtta månfaser, och molnen har volym. Koden är ungefär 10\u00a0000 rader C++ och 800 rader GLSL, grafikkortets språk. Testerna körs vid varje ändring och täcker de delar som inte behöver ett grafikkort.",
   gallery: [
     {
-      image: "/images/projects/voxel-project/night-poster.avif",
       alt: "The sun going down behind block hills in VoxelCraft",
       caption:
         "The sun goes down and it gets dark",
@@ -124,14 +122,12 @@ export const voxelProject: Project = {
         "Solen går ner och det blir mörkt",
     },
     {
-      image: "/images/projects/voxel-project/caves-poster.avif",
       alt: "Caves in VoxelCraft",
       caption: "Winding caves with openings in the hillsides",
       captionSv:
         "Slingrande grottor med öppningar i sluttningarna",
     },
     {
-      image: "/images/projects/voxel-project/caves-poster.avif",
       alt: "VoxelCraft being played",
       caption:
         "Playing: the land, the light, and placing and removing blocks",

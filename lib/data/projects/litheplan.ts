@@ -55,8 +55,6 @@ export const litheplan: Project = {
     film("litheplan/start-phone", { en: "The same plan on a phone", sv: "Samma plan på en mobil" }, { screen: "phone" }),
     image("litheplan/planner", { en: "A plan in the planner: two courses clash in red, and every open place says how many courses fit there", sv: "En plan i planeraren: två kurser krockar i rött, och varje ledig plats säger hur många kurser som får plats där" }, { screen: "desktop" }),
     image("litheplan/planner-close", { en: "The plan on a phone, where two courses in term 7 clash", sv: "Planen på en mobil, där två kurser i termin 7 krockar" }),
-    image("litheplan/count", { en: "Two courses can count as one: 6 + 6 = 6", sv: "Två kurser kan räknas som en: 6 + 6 = 6" }, { screen: "desktop" }),
-    image("litheplan/count-close", { en: "Two courses can count as one, on a phone", sv: "Två kurser kan räknas som en, på en mobil" }),
   ],
   title: "LiTHePlan: LIU Course Planner",
   description:
@@ -65,7 +63,6 @@ export const litheplan: Project = {
     "En gratis, inofficiell kursplanerare för de sista terminerna på en ingenjörsutbildning vid Linköpings universitet. Hitta kurserna du kan läsa, se när de går och sätt ihop en plan som kontrolleras mot krockar och examenskrav. Inget konto behövs.",
   technologies: ["Next.js", "TypeScript", "Supabase", "PostgreSQL"],
   link: "https://litheplan.vercel.app",
-  image: "/images/projects/litheplan/planner.avif",
   imageAlt: "LiTHePlan’s planner with a half-finished sample plan: two courses clash, and each open place says how many courses fit",
   imageAltSv: "LiTHePlans planerare med en halvfärdig exempelplan: två kurser krockar, och varje ledig plats visar hur många kurser som passar",
   detailedDescription:
@@ -111,19 +108,16 @@ export const litheplan: Project = {
   githubLink: "https://github.com/Berkay2002/LiTHePlan",
   gallery: [
     {
-      image: "/images/projects/litheplan/start-poster.avif",
       alt: "LiTHePlan start page with the headline Plan your last three terms and an example plan",
       caption: "The start page, with an example term and how many courses still fit in the open places",
       captionSv: "Startsidan, med en exempeltermin och hur många kurser som fortfarande passar på de lediga platserna",
     },
     {
-      image: "/images/projects/litheplan/course.webp",
       alt: "Course page showing Graph Theory metadata: credits, level, hours, and its place in the timetable",
       caption: "A course page: credits, level, hours of work, content and the exact time it takes",
       captionSv: "En kurssida: poäng, nivå, arbetstid, innehåll och exakt vilken tid den tar",
     },
     {
-      image: "/images/projects/litheplan/compare.webp",
       alt: "Machine Learning and Computer Graphics compared side by side",
       caption: "Two courses compared: when they run, how they are examined and what you should know before",
       captionSv: "Två kurser jämförda: när de går, hur de examineras och vad du bör kunna innan",

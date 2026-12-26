@@ -60,8 +60,6 @@ export const statsforspotify: Project = {
     image("upstage/artist-phone", { en: "The artist’s page on a phone, with the band and its months", sv: "Artistens sida på en mobil, med bandet och dess månader" }, { screen: "phone" }),
     film("upstage/friend", { en: "Two friends’ top ten side by side. The day is dragged from November back to the autumn and on, and the bands between the artists they share move", sv: "Två vänners tio i topp sida vid sida. Dagen dras från november bakåt till hösten och framåt igen, och banden mellan artisterna de har gemensamt flyttar sig" }, { screen: "desktop", caption: { en: "The friends are made up.", sv: "Vännerna är påhittade." } }),
     film("upstage/friend-close", { en: "The two lists on a phone, while the day is dragged", sv: "De två listorna på en mobil, medan dagen dras" }, { screen: "phone" }),
-    image("upstage/overview", { en: "The overview: Adele climbed from number 2 to number 1 in a month", sv: "Översikten: Adele klättrade från plats 2 till plats 1 på en månad" }, { screen: "desktop" }),
-    image("upstage/overview-phone", { en: "The overview on a phone", sv: "Översikten på en mobil" }, { screen: "phone" }),
   ],
   title: "Upstage: Your Spotify Top Lists Over Time",
   description:
@@ -71,7 +69,6 @@ export const statsforspotify: Project = {
   technologies: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Spotify API"],
   link: "https://upstage.berkay.se",
   githubLink: "https://github.com/Berkay2002/statsforspotify",
-  image: "/images/projects/statsforspotify-overview.webp",
   imageAlt: "Upstage’s overview with an example list: bands show who climbed to number one and into today’s list",
   imageAltSv: "Upstages översikt med en exempellista: band visar vilka som klättrade till ettan och in på dagens lista",
   detailedDescription:
@@ -120,19 +117,16 @@ export const statsforspotify: Project = {
     "Live på upstage.berkay.se, där startsidan visar en exempellista för alla. Koden är öppen under MIT-licensen, med instruktioner för att köra en egen kopia på Supabase och Vercel. Det är ett fristående projekt utan koppling till Spotify.",
   gallery: [
     {
-      image: "/images/projects/statsforspotify-start.webp",
       alt: "Upstage start page with an example list as crossing bands",
       caption: "The start page, with an example list: the number one was once number nine",
       captionSv: "Startsidan, med en exempellista: ettan var en gång nia",
     },
     {
-      image: "/images/projects/statsforspotify-friends.webp",
       alt: "Two people’s top lists side by side, joined by bands",
       caption: "Comparing with a friend: a band joins the same artist on both lists",
       captionSv: "Jämförelse med en vän: ett band binder ihop samma artist på båda listorna",
     },
     {
-      image: "/images/projects/statsforspotify-phone.webp",
       alt: "The Upstage overview on a phone",
       caption: "The overview on a phone",
       captionSv: "Översikten på en mobil",

@@ -11,18 +11,16 @@ const fields: Record<string, string> = {
   "ignition-lab": "#f58a1f", // the sun it comes out of
   statsforspotify: "#ffc8d2", // Upstage's own page
   "fractured-crown": "#dcb04a", // the gold of its own title and button
-  "free-tv-addon": "#7453ee",
   "voxel-project": "#86d2f7", // the sky its piece of the world floats in
   fasttalk: "#0a7f7e", // its teal, a little deeper so that light words can be read on it
 };
 // Kliv IF is red, white and black, and nothing else.
-export const ownWord: Record<string, string | undefined> = { kliv: "#ffffff", oversee: "#edc05b" /* the car on its page */, "fractured-crown": "#7d0c0c", "voxel-project": "#07004f", thesis: "#f58a1f" /* Ignition Lab's, two before it */, spotifast: "#35c27c" }; // the last three: deeper or lighter than the colour before them, or the word can hardly be read
+export const ownWord: Record<string, string | undefined> = { kliv: "#ffffff", oversee: "#edc05b" /* the car on its page */, "fractured-crown": "#7d0c0c", "voxel-project": "#07004f", thesis: "#f58a1f" /* Ignition Lab's, two before it */ }; // the last three: deeper or lighter than the colour before them, or the word can hardly be read
 // Where a long name breaks when it stands as a huge word.
 const breaks: Record<string, string> = {
   "municipality-chatbot": "Municipality|Chatbot",
   "ea-bygg-detalj": "EA Bygg|& Detalj",
   "fractured-crown": "Fractured|Crown",
-  "agent-tooling": "Agent|tooling",
 };
 
 export const fieldOf = (p: Project) => fields[p.id] ?? p.color;

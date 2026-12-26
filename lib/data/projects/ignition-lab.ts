@@ -54,8 +54,6 @@ export const ignitionLab: Project = {
     film("ignition-lab/lab", { en: "The V8 engine in the lab, whole and then pulled apart into its layers, turned round and cut open while it runs, with the pressure curve beside it", sv: "V8-motorn i labbet, hel och sedan isärdragen i sina lager, vriden ett varv och uppskuren medan den går, med tryckkurvan bredvid" }, { screen: "desktop" }),
     film("ignition-lab/lab-phone", { en: "The lab on a phone: the same engine comes apart and goes together again", sv: "Labbet på en mobil: samma motor dras isär och sätts ihop igen" }, { screen: "phone" }),
     film("ignition-lab/crank", { en: "Only the crankshaft and the eight pistons, moving, with the other parts taken away", sv: "Bara vevaxeln och de åtta kolvarna, i rörelse, utan de andra delarna" }, { screen: "desktop" }),
-    film("ignition-lab/drive", { en: "The driving lab: a run from 0 to 100 km/h, with speed, gear, engine speed and time, and the speed drawn as a curve", sv: "Körlabbet: en körning från 0 till 100\u00a0km/h, med fart, växel, varvtal och tid, och farten ritad som en kurva" }, { screen: "desktop" }),
-    film("ignition-lab/drive-phone", { en: "The driving lab on a phone: the same run, with the numbers under the engine", sv: "Körlabbet på en mobil: samma körning, med siffrorna under motorn" }, { screen: "phone" }),
   ],
   title: "Ignition Lab: An Interactive V8 from Equations",
   description:
@@ -114,7 +112,6 @@ export const ignitionLab: Project = {
   linkLabel: "Open the Lab",
   linkLabelSv: "Öppna labbet",
   githubLink: "https://github.com/Berkay2002/ignition-lab",
-  image: "/images/projects/ignition-lab/cutaway.webp",
   imageAlt:
     "Ignition Lab cutaway view of the V8 with the pressure-volume diagram, cycle work and exhaust pulse trace",
   imageAltSv: "Ignition Labs genomskurna V8 med tryck-volym-diagram, cykelarbete och avgaspulser",
@@ -162,13 +159,11 @@ export const ignitionLab: Project = {
     "Ett driftsatt interaktivt labb på ignition-lab-berkay.vercel.app med en presentationssida, genererade ljuddemos och nedladdningsbara Blender- och GLB-tillgångar under MIT-licens. Vid standardinställningarna ger modellen 663,2 J per cylinder och cykel och 106,1 kW indikerad effekt, och energiresten är 0,042 J. Repot är tydligt med att kontrollerna visar intern konsistens, inte överensstämmelse med en verklig motor.",
   gallery: [
     {
-      image: "/images/projects/ignition-lab/driving-lab.webp",
       alt: "Driving lab after a 0 to 100 km/h run, with the speed trace, run comparison and exhaust pulses",
       caption: "Driving lab: a calculated 0 to 100 km/h run with speed trace and exhaust pulses",
       captionSv: "Körlabb: en beräknad körning 0 till 100\u00a0km/h med hastighetskurva och avgaspulser",
     },
     {
-      image: "/images/projects/ignition-lab/exploded.webp",
       alt: "Exploded view of the V8 separated into its ten layers",
       caption: "Exploded view: the ten layers of the assembly pulled apart",
       captionSv: "Sprängvy: monteringens tio lager isärdragna",

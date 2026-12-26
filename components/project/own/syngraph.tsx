@@ -1,6 +1,6 @@
 import { cloneElement } from "react";
 import { look } from "@/lib/site/fields";
-import { sketch } from "../sketch";
+import { Send } from "../sketch";
 import type { texts } from "../story";
 import { Heads } from "./ends";
 import { Band, css } from "./parts";
@@ -55,7 +55,7 @@ export function Syngraph({ t, lang }: { t: ReturnType<typeof texts>; lang: "en" 
   return (
     <div className="own syng">
       <Band className="short syng-work" field={colours.field} ink={colours.ink}>
-        {sketch("researcher", colours, lang)!.picture}
+        {Send(colours, lang)}
         <div className="syng-lead">
           <p><span>{s.said[0]} </span><span className="title">{s.said[1]}</span></p>
           <fieldset>

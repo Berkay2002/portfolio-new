@@ -4,54 +4,12 @@ import { Tests } from "@/components/list/scenes/thesis";
 import type { Locale } from "@/types";
 import { css } from "./own/parts";
 
-// Most short pages have no pictures. Each gets one large flat drawing that says what the thing is, in the page's own colours.
+// Pages without a picture have one large flat drawing that says what the thing is, in the page's own colours.
 // A drawing is 1600 by 720 and is cut at the sides on a phone, so what matters stands in the middle 880. Everything moves with the scroll.
 type Colours = { field: string; ink: string; deep: string; pale: string; word: string };
 type Draw = (c: Colours, lang: Locale) => React.ReactNode;
 const board = (name: string, inside: React.ReactNode, box = "0 0 1600 720", fit = "xMidYMid slice") => <svg aria-hidden="true" className={`sketch ${name}`} preserveAspectRatio={fit} viewBox={box}>{inside}</svg>;
 const range = (n: number) => Array.from({ length: n }, (_, i) => i);
-
-// Free TV: a test card. The bars move on, as when the next source takes over.
-const bars = ["#f7f7fe", "#ffdf91", "#63d3e6", "#5fd08a", "#e06bd0", "#f0605a", "#3a55e6"];
-const Card: Draw = (c) => board("card", (
-  <>
-    <rect fill={c.deep} height="720" width="1600" />
-    <path d={range(17).map((i) => `M${i * 100} 0V720`).join("") + range(8).map((i) => `M0 ${i * 100 + 10}H1600`).join("")} stroke={c.field} strokeWidth="5" />
-    {range(16).map((i) => <rect fill={i % 2 ? c.pale : c.field} height="46" key={i} width="100" x={i * 100} />)}
-    {range(16).map((i) => <rect fill={i % 2 ? c.field : c.pale} height="46" key={i} width="100" x={i * 100} y="674" />)}
-    <clipPath id="disc"><circle cx="800" cy="360" r="342" /></clipPath>
-    <g clipPath="url(#disc)">
-      <rect fill={c.pale} height="720" width="720" x="440" />
-      <g className="bars">{range(17).map((i) => <rect fill={bars[i % 7]} height="250" key={i} width="99" x={450 + i * 98} y="130" />)}</g>
-      <rect fill={c.deep} height="90" width="720" x="440" y="380" />
-      <path d="M440 425H1160M800 380V470" stroke={c.pale} strokeWidth="8" />
-      {["#f1f1fe", "#c6b9fb", "#9c80f6", "#7453ee", "#4a34a0", "#22184b"].map((f, i) => <rect fill={f} height="100" key={f} width="121" x={440 + i * 120} y="470" />)}
-      <rect fill={c.word} height="150" width="720" x="440" y="570" />
-    </g>
-  </>
-));
-
-// Agent tooling: one knife, six tools.
-export const tools = [
-  "M0 -42H430C510 -42 560 -8 590 42H0Z",
-  `M0 -42H570V${14}${range(9).map((i) => `L${540 - i * 58} 44L${512 - i * 58} 14`).join("")}L0 44Z`,
-  "M0 -42H360L420 -20H560V20H420L360 42H0Z",
-];
-export const more = [
-  "M0 -42H470C560 -42 590 -6 590 42H520A54 54 0 0 0 412 42H0Z",
-  "M0 -40H520A40 40 0 0 1 520 40H0Z",
-  "M0 -42H300L560 -10V10L300 42H0Z",
-];
-// On a wide screen it stands upright beside the name, with the blades towards it.
-const Knife: Draw = (c) => <><div className="if-wide">{board("knife", <g transform="translate(0 1600) rotate(-90)">{knife(c)}</g>, "-30 -80 760 1760", "xMaxYMid meet")}</div><div className="if-narrow">{board("knife", knife(c), "-90 0 1780 720", "xMidYMid meet")}</div></>;
-const knife = (c: Colours) => (
-  <>
-    {tools.map((d, i) => <g key={d} transform="translate(470 590)"><path className="blade" d={d} fill={["#feefea", "#f3b79f", "#ffdccd"][i]} style={css({ "--open": `${[-158, -122, -86][i]}deg`, "--n": i })} /></g>)}
-    {more.map((d, i) => <g key={d} transform="translate(1130 590) scale(-1 1)"><path className="blade" d={d} fill={["#ffdccd", "#feefea", "#f3b79f"][i]} style={css({ "--open": `${[-156, -121, -87][i]}deg`, "--n": i + 0.5 })} /></g>)}
-    <rect fill={c.word} height="190" rx="95" width="900" x="350" y="495" />
-    <circle cx="470" cy="590" fill={c.field} r="26" /><circle cx="1130" cy="590" fill={c.field} r="26" />
-  </>
-);
 
 // Rust pantry: four starting points on the upper shelf, nine parts on the lower. One is taken down.
 const Jar = ({ x, y, w, h, full, of, lid }: { x: number; y: number; w: number; h: number; full: number; of: string; lid: string }) => (
@@ -61,7 +19,7 @@ const Jar = ({ x, y, w, h, full, of, lid }: { x: number; y: number; w: number; h
     <rect fill={lid} height="46" rx="10" width={w * 0.84} x={x - w * 0.42} y={y - h} />
   </>
 );
-const Shelves: Draw = (c) => {
+export const Shelves: Draw = (c) => {
   const f = [c.pale, c.word, "#f8c9a0", c.deep];
   return board("shelves", (
     <>
@@ -97,7 +55,7 @@ const hall = (c: Colours, lang: Locale, x: number, bare: number[], door: number[
 const Hall: Draw = (c, lang) => <><div className="if-wide">{hall(c, lang, 1180, [6, 7, 8, 9], [7, 8])}</div><div className="if-narrow">{hall(c, lang, 800, [5, 6, 7], [5], "540 0 520 720", "xMidYMax meet")}</div></>;
 
 // SynGraph: one agent sends out the others and gets them back.
-const Send: Draw = (c) => board("send", (
+export const Send: Draw = (c) => board("send", (
   <>
     {([[-29, 520], [29, 520], [0, 760], [151, 520], [180, 760], [209, 520]] as const).map(([a, l], i) => (
       <g key={a} transform={`translate(800 360) rotate(${a})`}>
@@ -106,22 +64,6 @@ const Send: Draw = (c) => board("send", (
       </g>
     ))}
     <circle cx="800" cy="360" fill={c.word} r="200" />
-  </>
-));
-
-// Clairvoyant: a crystal ball with the whole web in it. The curtains open and the globe turns.
-const fold = "M0 -10H330C300 120 352 240 306 380S330 600 290 740H0Z";
-const Ball: Draw = (c) => board("ball", (
-  <>
-    <rect fill={c.deep} height="110" width="1600" y="610" />
-    <path d="M610 560H990L1050 660H550Z" fill="#8f93d8" />
-    <clipPath id="ball"><circle cx="800" cy="320" r="288" /></clipPath>
-    <circle cx="800" cy="320" fill={c.pale} r="288" />
-    <g clipPath="url(#ball)" fill="none" stroke={c.field} strokeWidth="12">
-      <path d="M500 320H1100M536 180Q800 236 1064 180M536 460Q800 516 1064 460" />
-      <g transform="translate(800 320)">{range(5).map((i) => <path className="meridian" d="M0 -288A288 288 0 0 1 0 288" key={i} style={css({ "--from": Math.sin(((i * 36 - 90) * Math.PI) / 180).toFixed(3), "--mid": Math.sin(((i * 36 - 72) * Math.PI) / 180).toFixed(3), "--to": Math.sin(((i * 36 - 54) * Math.PI) / 180).toFixed(3) })} vectorEffect="non-scaling-stroke" />)}</g>
-    </g>
-    {["", "translate(1600 0) scale(-1 1)"].map((t) => <g key={t} transform={t || undefined}><g className="curtain"><path d={fold} fill={c.word} /><path d="M-600 -10H92C70 160 122 300 84 460S108 640 78 740H-600Z" fill="#b3842f" /><path d="M176 -10H232C206 140 262 280 214 440S236 640 200 740H150C186 620 158 520 176 400S150 120 176 -10Z" fill="#b3842f" /></g></g>)}
   </>
 ));
 
@@ -158,13 +100,6 @@ const Car = ({ c, of }: { c: Colours; of: string }) => (
   </>
 );
 const stripes = (h: number) => ["#1a45c2", "#2f62ec", "#1a45c2", "#2f62ec", "#1a45c2"].map((f, i) => <rect fill={f} height={h} key={i} width="321" x={i * 320} />);
-const Steps: Draw = (c) => board("moves", (
-  <>
-    {stripes(720)}
-    <rect fill={c.deep} height="56" width="1600" y="664" />
-    <g transform="translate(330 226) scale(1.45)"><g className="car"><Car c={c} of={c.word} /></g></g>
-  </>
-));
 // The board itself: every car stands in the column of the step it is at, and one is being dragged to another step.
 const queue = [[1, 0, 2], [0, 2, 9, 1], [2, -1, 0, 1], [1, 2, 0, 0], [0, 1]]; // 9: the place it was taken from. The fourth row is for upright screens
 const Board: Draw = (c) => board("board", (
@@ -195,53 +130,11 @@ const Index: Draw = (_, lang) => <Tests lang={lang} page />;
 const Line: Draw = (_, lang) => <Talk lang={lang} page />;
 const Plan: Draw = (_, lang) => <Terms lang={lang} page />;
 
-// Snapgredient: the six things in the example photo (snapgredient/ingredients), large and flat.
-const Tomato = () => <><circle fill="#d92d20" r="104" /><circle fill="#f4685a" r="84" />{[0, 120, 240].map((a) => <path d="M0 -14C34 -22 46 -56 24 -70Q0 -80 -24 -70C-46 -56 -34 -22 0 -14Z" fill="#ffd9a0" key={a} transform={`rotate(${a})`} />)}</>;
-const Bow = () => <><path d="M-112 -66L-96 -48L-112 -30L-96 -10L-112 8L-96 28L-112 46L-98 66L-20 24H20L98 66L112 46L96 28L112 8L96 -10L112 -30L96 -48L112 -66L20 -24H-20Z" fill="#ffdf85" /><path d="M-22 -26Q0 -8 22 -26V26Q0 8 -22 26Z" fill="#e9b64a" /></>;
-const Onion = () => <><path d="M0 -128C10 -96 104 -76 104 14C104 78 58 108 0 108S-104 78 -104 14C-104 -76 -10 -96 0 -128Z" fill="#c9862a" /><path d="M0 -92C10 -72 82 -56 82 14C82 64 46 88 0 88S-82 64 -82 14C-82 -56 -10 -72 0 -92Z" fill="#fff6df" /><g fill="none" stroke="#e3bd7c" strokeWidth="8"><path d="M0 -58C8 -44 54 -34 54 14C54 46 32 62 0 62S-54 46 -54 14C-54 -34 -8 -44 0 -58Z" /><path d="M0 -20C4 -14 26 -8 26 14C26 28 16 36 0 36S-26 28 -26 14C-26 -8 -4 -14 0 -20Z" /></g></>;
-const Feta = () => <><path d="M-78 -30L10 -66L84 -30L-4 10Z" fill="#fffdf5" /><path d="M-78 -30L-4 10V88L-78 46Z" fill="#e9e2cf" /><path d="M84 -30L-4 10V88L84 46Z" fill="#f7f1e1" /><path d="M-50 10h16v14h-16zM30 26h18v14h-18zM10 -40h20v10h-20z" fill="#d8cfb6" /></>;
-const Pepper = () => <><path d="M-8 -84C-34 -112 -108 -96 -106 -26C-104 44 -70 118 -34 116C-18 116 -12 108 0 108S18 116 34 116C70 118 104 44 106 -26C108 -96 34 -112 8 -84Z" fill="#b5121b" /><path d="M-64 -62C-86 -40 -78 24 -58 62" fill="none" stroke="#f0605a" strokeLinecap="round" strokeWidth="15" /><path d="M-14 -78C-10 -108 -22 -126 -34 -138L-8 -150C10 -130 14 -104 14 -78Q0 -66 -14 -78Z" fill="#3f8a3c" /></>;
-const Leaf = () => <><path d="M0 118C-10 84 -84 70 -84 -8C-84 -70 -34 -98 0 -128C34 -98 84 -70 84 -8C84 70 10 84 0 118Z" fill="#3f9a45" /><path d="M0 150V-84M0 34L-44 0M0 34L44 0M0 -18L-34 -46M0 -18L34 -46" fill="none" stroke="#a9d98a" strokeLinecap="round" strokeWidth="9" /></>;
-const food = [Tomato, Bow, Onion, Feta, Pepper, Leaf];
-export const Food = ({ of, x, y, a = 0, s = 1 }: { of: number; x: number; y: number; a?: number; s?: number }) => { const F = food[of]!; return <g transform={`translate(${x} ${y}) rotate(${a}) scale(${s})`}><F /></g>; };
-const Pan: Draw = () => board("pan", (
-  <>
-    <rect fill="#3d1500" height="124" rx="40" width="900" x="1130" y="388" />
-    <circle cx="800" cy="450" fill="#3d1500" r="436" /><circle cx="800" cy="450" fill="#5c2508" r="392" />
-    <g transform="translate(800 450)"><g className="stirred">
-      <Food of={0} s={1.2} x={-150} y={-200} /><Food a={24} of={4} s={1.1} x={150} y={-190} /><Food a={-18} of={2} s={1.2} x={-245} y={70} />
-      <Food a={70} of={5} s={1.1} x={262} y={56} /><Food a={12} of={3} s={1.25} x={0} y={6} /><Food a={34} of={1} s={1.15} x={-70} y={255} /><Food a={-30} of={1} s={1.05} x={170} y={232} />
-    </g></g>
-  </>
-), "0 0 1600 900");
-// And the same six on the table at the end.
-export const Larder = () => <svg aria-hidden="true" className="tail larder" preserveAspectRatio="xMidYMin slice" viewBox="0 0 1600 560">{[[5, 120, 250, -14, 1.7], [0, 420, 260, 0, 1.75], [1, 700, 230, -16, 1.5], [4, 960, 290, 8, 1.75], [3, 1240, 230, 0, 1.7], [2, 1500, 280, 10, 1.75]].map(([of, x, y, a, s], i) => <g className="rolls" key={x} style={css({ "--n": i })}><Food a={a} of={of!} s={s} x={x!} y={y!} /></g>)}</svg>;
-
-// Primitive UI: a switch, a ring, a slider and a button, as large as the page.
-export const Primitives = () => board("prims", (
-  <>
-    <g fill="none" strokeWidth="76"><circle cx="1180" cy="246" r="188" stroke="#ecd3f1" /><circle className="fills" cx="1180" cy="246" pathLength="100" r="188" stroke="#8a1fa3" strokeDasharray="72 100" strokeLinecap="round" transform="rotate(-90 1180 246)" /></g>
-    <rect fill="#3e9f42" height="376" rx="188" width="760" x="60" y="58" /><circle className="slides" cx="632" cy="246" fill="#fff" r="146" />
-    <rect fill="#bcdcf6" height="44" width="1600" y="578" /><rect className="pulled" fill="#1f86dd" height="44" width="1600" x="-820" y="578" /><circle className="pulled" cx="780" cy="600" fill="#1f86dd" r="104" />
-  </>
-));
-
-// `first`: the drawing stands before the text. `floor`: a drawing that ends its page stands on this colour, and the next project rises over it.
-const drawings: Record<string, { draw: Draw; first?: boolean; floor?: (c: Colours) => string } | undefined> = {
-  "free-tv-addon": { draw: Card, first: true },
-  "rust-pantry": { draw: Shelves, first: true },
-  researcher: { draw: Send, first: true },
-  clairvoyant: { draw: Ball, first: true },
-  oversee: { draw: Steps, floor: (c) => c.deep },
-  snapgredient: { draw: Pan },
-};
-// The pages without any picture have theirs on the first screen (lead.tsx).
-export const opens: Record<string, Draw | undefined> = { "agent-tooling": Knife, "municipality-chatbot": Hall, animatch: Alike, oversee: Board, alertz: Bell, thesis: Index, fasttalk: Line, litheplan: Plan };
+// These have theirs on the first screen (lead.tsx).
+export const opens: Record<string, Draw | undefined> = { "municipality-chatbot": Hall, animatch: Alike, oversee: Board, alertz: Bell, thesis: Index, fasttalk: Line, litheplan: Plan };
 // What the reader should know about such a drawing.
 export const notes: Record<string, Record<Locale, string> | undefined> = {
   albyradet: { en: "The games are from Botkyrka Chill, free activities that Albyrådet's young people plan and lead. The page is the new design, not live yet.", sv: "Spelen är från Botkyrka Chill, kostnadsfria aktiviteter som Albyrådets unga planerar och leder. Sidan är den nya designen, inte publicerad än." },
   fasttalk: { en: "A made-up conversation. The wait is 0.49 seconds, and both voices come from a speech model that is part of FastTalk.", sv: "Ett påhittat samtal. Väntan är 0,49 sekunder, och båda rösterna kommer från en talmodell som ingår i FastTalk." },
   litheplan: { en: "The example plan on LiTHePlan’s start page. Press a term to move Software Testing there.", sv: "Exempelplanen på LiTHePlans startsida. Tryck på en termin för att flytta Programvarutestning dit." },
 };
-export const isDrawn = (id: string) => id in drawings || id in opens;
-export const sketch = (id: string, c: Colours, lang: Locale) => { const d = drawings[id]; return d ? { first: d.first, floor: d.floor?.(c) ?? c.field, picture: d.draw(c, lang) } : undefined; };

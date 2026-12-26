@@ -6,7 +6,7 @@
 .lead { position: relative; padding-top: var(--bar); overflow: clip; }
 .lead .stand { position: relative; padding: 0 var(--m); }
 /* The line is lower than its tall letters, so from 900 px they would grow into the menu. A ring or dots stand higher still. */
-.lead:not(.through) .stand { padding-top: max(0px, 1.3vw - 12px); }
+.lead[data-project] .stand { padding-top: max(0px, 1.3vw - 12px); }
 .lead .stand.ringed { padding-top: max(0px, 2vw - 12px); }
 .lead .view { position: relative; }
 /* On a slow line the first screen arrives in pieces, and the text and the picture share the room. They come when the last piece is here, so neither pushes the other. */
@@ -20,18 +20,12 @@
 /* The word comes up from behind the picture once, and then stands on its edge. No picture covers a letter (lead.tsx). */
 @media (prefers-reduced-motion: no-preference) {
   .lead:not(.bare) .word { animation: up 900ms var(--ease-out) both; }
-  @supports (animation-timeline: scroll()) {
-    .through .stand { animation: sink linear both; animation-timeline: scroll(); animation-range: 0 60svh; }
-    .through .front, .through canvas { animation: leave linear both; animation-timeline: scroll(); animation-range: 8svh 34svh; }
-  }
 }
 @keyframes up { from { transform: translateY(var(--rise, 46%)); } }
 /* Where the sentence comes right after the name, the name only rises through the room between them. */
 :is([data-project="animatch"], [data-project="municipality-chatbot"], [data-project="litheplan"]) { --rise: 12px; }
 @media (max-width: 599px) { :is([data-project="finly"], [data-project="stackkit"], [data-project="ea-bygg-detalj"]) { --rise: 12px; } }
 @media (orientation: landscape) and (max-height: 520px) { .lead { --rise: 12px; } }
-@keyframes sink { to { transform: translateY(12vw); } }
-@keyframes leave { to { opacity: 0; } }
 
 @media (max-width: 599px) { .spoken { padding-bottom: clamp(22px, 15.5svh - 79px, 52px); } } /* room for the way down on load */
 
@@ -57,11 +51,6 @@
   [data-project="statsforspotify"].screen.fit .view.tall .film :is(img, video) { height: var(--film); object-position: 50% 0; }
   [data-project="statsforspotify"].fit .view.tall .film { padding: 0; }
   [data-project="statsforspotify"].fit .film button { color: #fff; bottom: calc((100cqh - var(--film) - 48px) / 2); }
-  /* The text comes up over the clouds as far as it must. */
-  .through { --up: clamp(0px, 150vw + 196px - 100svh, 28vw); }
-  .through .spoken { margin-top: calc(-1 * var(--up)); }
-  .through .cut button { bottom: var(--up); }
-  .through .cut::after { inset: calc(62% - var(--up)) 0 -1px; }
 }
 
 /* A screen, phone first */
@@ -73,13 +62,7 @@
 [data-project="kliv"] .view.tall { width: 100%; }
 @media (max-width: 599px) { [data-project="kliv"].screen .view.tall { width: 79%; margin-right: 0; } } /* its three lines, and its week, whole */
 [data-project="kliv"] .view.tall :is(img, video) { border-radius: 0; }
-@media (max-width: 599px) {
-  .fit .view.tall :is(img, video) { object-position: 50% 0; }
-  [data-project="primitive-ui"].fit .view.tall img { object-position: 50% 50%; } /* the card is in the middle, and whole */
-  /* The whole call, as large as the room under the word allows. On a low screen it keeps 62% of the width, and shows the game and who is there. */
-  [data-project="vokko"].fit .view.tall { width: 100%; container-type: size; }
-  [data-project="vokko"].fit .view.tall :is(img, video) { width: min(100%, max(62%, 70.26cqh)); margin-inline: auto; object-position: 50% 36%; }
-}
+@media (max-width: 599px) { .fit .view.tall :is(img, video) { object-position: 50% 0; } }
 [data-project="kliv"] .view.tall :is(img, video) { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 3vw), 0 calc(100% - 6.5vw)); }
 
 /* Phones: no two first screens are put together alike. The sentence first and then the screen, cut by the next colour, or edge to edge under the word. */
@@ -87,13 +70,12 @@
   :is([data-project="finly"], [data-project="stackkit"], [data-project="ea-bygg-detalj"].screen) { display: flex; flex-direction: column; }
   :is([data-project="finly"], [data-project="stackkit"], [data-project="ea-bygg-detalj"].screen) .spoken { padding-block: 22px 26px; }
   :is([data-project="finly"], [data-project="stackkit"], [data-project="ea-bygg-detalj"].screen) .view.tall { order: 3; margin-top: 0; }
-  :is([data-project="stackkit"], [data-project="statsforspotify"], [data-project="perfect-six"], [data-project="ea-bygg-detalj"]) .view.tall { width: 100%; }
-  :is([data-project="stackkit"], [data-project="statsforspotify"], [data-project="perfect-six"], [data-project="ea-bygg-detalj"]) .view.tall :is(img, video) { border-radius: 0; }
+  :is([data-project="stackkit"], [data-project="statsforspotify"], [data-project="ea-bygg-detalj"]) .view.tall { width: 100%; }
+  :is([data-project="stackkit"], [data-project="statsforspotify"], [data-project="ea-bygg-detalj"]) .view.tall :is(img, video) { border-radius: 0; }
   [data-project="stackkit"] .view.tall img { height: 97vw; object-fit: cover; object-position: 0 0; }
   [data-project="ea-bygg-detalj"] .view.tall :is(img, video) { height: 130.2vw; object-fit: cover; object-position: 0 0; }
   [data-project="finly"] .view.tall { width: 88%; margin-inline: auto calc(-1 * var(--m)); }
   [data-project="finly"] .view.tall img { height: 158vw; object-fit: cover; object-position: 0 0; border-radius: 30px 0 0 0; }
-  [data-project="spotifast"].fit .view.tall img { object-position: 50% 100%; } /* the field at its foot is whole */
 }
 /* One large detail of the window, edge to edge. */
 @media (max-width: 599px) {
@@ -101,8 +83,6 @@
   .has-near .view.tall :is(img, video) { border-radius: 0; }
 }
 @media (min-width: 600px) { [data-project="finly"] .view.wide img { aspect-ratio: 1440 / 777; object-fit: cover; object-position: 0 0; } } /* it ends between two rows of cards */
-@media (min-width: 600px) { [data-project="primitive-ui"] .view.wide img { aspect-ratio: 1100 / 640; } }
-@media (min-width: 600px) { [data-project="perfect-six"] .view.wide img { aspect-ratio: 1280 / 732; } }
 @media (min-width: 900px) { [data-project="stackkit"] .view.wide img { aspect-ratio: 1360 / 718; object-fit: cover; object-position: 0 0; } }
 
 /* The text beside a picture taller than the screen is held at the foot of the screen, but never leaves its own cell: with doubled
@@ -153,24 +133,15 @@
 .cut:not(.drawn) video, .cut:not(.drawn) canvas, .cut.loose video, .cut.drawn .front { visibility: hidden; }
 .cut.loose .front { position: static; }
 .cut.waits button { visibility: hidden; }
-.through .cut { background: linear-gradient(#7b6583, #cfa790 34%); } /* the film's own sky, until it is here: the dark name can be read from the start */
 .cut button { position: absolute; right: 0; bottom: 0; min-width: 48px; min-height: 48px; padding: 0 var(--m); font-size: 0.9375rem; font-weight: 700; }
-
-.through { padding: 0; }
-.through .stand { position: absolute; inset: 18.5% 0 auto; }
-@media (min-width: 760px) { .through .stand { top: max(8.5% + 18px, 84px); } }
-.through .cut::after, .vista .view::after { content: ""; position: absolute; inset: 62% 0 -1px; background: linear-gradient(in oklab, transparent, var(--field) 92%); pointer-events: none; }
-.vista .view::after { inset: 44% 0 -1px; background: linear-gradient(in oklab, transparent, var(--field) 76%); }
-.through .cut button, .vista .film button { z-index: 1; }
-.through .spoken { padding-top: 0; }
+.vista .view::after { content: ""; position: absolute; inset: 44% 0 -1px; background: linear-gradient(in oklab, transparent, var(--field) 76%); pointer-events: none; }
+.vista .film button { z-index: 1; }
 @media (min-width: 900px) {
-  .through .cut button { bottom: 24%; }
   .vista .view img { height: 58vw; max-height: max(57svh, 380px); }
   .vista .film button { bottom: 34%; right: var(--m); padding: 0; }
-  .through .spoken, .vista .spoken { margin-top: -11vw; }
   .vista .spoken { margin-top: -9vw; }
-  :is(.through, .vista) .spoken > div { display: flex; justify-content: space-between; align-items: start; gap: 3em; } /* held by its upper edge: it stays where it is when the font arrives */
-  .through .ways, .vista .ways { margin-top: 0; flex: 0 1 auto; justify-content: flex-end; }
+  .vista .spoken > div { display: flex; justify-content: space-between; align-items: start; gap: 3em; } /* held by its upper edge: it stays where it is when the font arrives */
+  .vista .ways { margin-top: 0; flex: 0 1 auto; justify-content: flex-end; }
 }
 
 .thing .view { --w: min(116%, 76svh); width: var(--w); margin: -4vw 0 0 calc((100% - var(--w)) / 2); }
@@ -201,7 +172,6 @@
 :is(.shot, .screen) .film { box-sizing: border-box; padding-bottom: 44px; }
 :is(.shot, .screen) .film video { bottom: 44px; height: calc(100% - 44px); }
 :is(.shot, .screen) .film button { min-height: 44px; padding: 0 var(--m); color: inherit; background: none; }
-:is(.atom, .voxl) .shot .film { padding: 0; } :is(.atom, .voxl) .shot .film video { height: 100%; } :is(.atom, .voxl) .shot .film button { padding: 0 0.7em; color: #fff; background: linear-gradient(#111 0 0) 50% / 100% 30px no-repeat; } /* sky, ground and black */
 .vista .film button { padding: 0 0.7em !important; }
 
 /* No picture */
@@ -233,7 +203,6 @@
   [data-project="oversee"].opens .stand { padding-bottom: 14px; }
   [data-project="fasttalk"].opens .view { min-height: max(71vw, 272px); }
   [data-project="litheplan"].opens .view { min-height: max(88vw, 330px); }
-  [data-project="agent-tooling"].opens .view { min-height: 34vw; }
   :is([data-project="animatch"], [data-project="municipality-chatbot"]).opens .view { order: 3; }
   :is([data-project="animatch"], [data-project="municipality-chatbot"]).opens .spoken { padding-bottom: 0; }
   [data-project="alertz"].opens .spoken { background: var(--word); color: var(--pale); margin-top: -1px; padding-top: 0; }
@@ -250,11 +219,9 @@
   [data-project="animatch"].opens { grid-template-columns: 34% minmax(0, 1fr); }
   [data-project="animatch"].opens .spoken { align-self: start; }
   [data-project="animatch"].opens .view { grid-column: 1 / -1; }
-  /* Names in two lines leave room beside them, for the knife and for the tower of the town hall. */
-  :is([data-project="agent-tooling"], [data-project="municipality-chatbot"]).opens { grid-template: auto 1fr / 58% minmax(0, 1fr); }
-  [data-project="agent-tooling"].opens { grid-template-columns: 72% minmax(0, 1fr); }
-  :is([data-project="agent-tooling"], [data-project="municipality-chatbot"]).opens .stand { grid-column: 1; }
-  [data-project="agent-tooling"].opens .view { grid-area: 1 / 2 / 3; margin: 0 var(--m) 2vw 0; }
+  /* A name in two lines leaves room beside it, for the tower of the town hall. */
+  [data-project="municipality-chatbot"].opens { grid-template: auto 1fr / 58% minmax(0, 1fr); }
+  [data-project="municipality-chatbot"].opens .stand { grid-column: 1; }
   [data-project="municipality-chatbot"].opens .view { grid-area: 1 / 1 / 3 / 3; align-self: end; }
   [data-project="municipality-chatbot"].opens .view .sketch { position: static; height: 45vw; }
   [data-project="municipality-chatbot"].opens :is(.stand, .spoken) { z-index: 1; }
@@ -283,7 +250,6 @@
   [data-project="animatch"].opens .view { grid-area: 3 / 1; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .opens .sketch .blade { animation: unfold 800ms calc(250ms + var(--n) * 60ms) var(--ease-out) backwards; }
   .opens .sketch .closes { animation: closes-once 1100ms 350ms var(--ease-out) backwards; }
   .opens .sketch .steeper { animation: steeper 1100ms 350ms var(--ease-out) backwards; }
   .opens .sketch .answers { animation: answers 260ms 700ms var(--ease-out) backwards; }
@@ -296,74 +262,42 @@
 @keyframes dragged { from { transform: translate(-228px, 200px); } }
 
 /* ---- After it: the pale part ---- */
-.story { padding: clamp(110px, 17vw, 320px) 0 clamp(56px, 7vw, 140px); }
 /* The pale colour rises only a little, so the text on it never stands on the strong one. */
-@supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) { .story > .liquid { animation-name: rise-low; } } }
-@keyframes rise-low { from { transform: translateY(clamp(34px, 3.4vw, 60px)); } }
-.story > section { padding: 0 var(--m); }
-.story > * + * { margin-top: clamp(72px, 10vw, 190px); }
-.story.pour { animation: none; } /* the colour hardly rises here, so the words needn't wait for it */
-.story > .liquid + section { margin-top: 3vw; } /* the wave has room of its own already */
 .large { max-width: 23em; font-size: clamp(1.625rem, 1rem + 2.35vw, 3.6rem); font-weight: 600; line-height: 1.18; letter-spacing: -0.012em; }
 .large.long { font-size: clamp(1.375rem, 1rem + 1.5vw, 2.6rem); line-height: 1.26; max-width: 28em; }
 /* Never wider than its longest word ("september", "beslutet"), also when the reader has doubled the text. */
-:is(.story, .own) .title { font-size: min(clamp(2.25rem, 1.4rem + 3.6vw, 5.4rem), 11.4vw); }
-.sum, :is(.story, .own) :is(p, li) { overflow-wrap: break-word; }
-:is(.story, .own) p { max-width: 36em; }
+.own .title { font-size: min(clamp(2.25rem, 1.4rem + 3.6vw, 5.4rem), 11.4vw); }
+.sum, .own :is(p, li) { overflow-wrap: break-word; }
+.own p { max-width: 36em; }
 .problem { font-weight: 700; }
-.decision p, .told p { margin-top: 1em; }
+.told p { margin-top: 1em; }
 .facts p + p { margin-top: 1em; }
 .facts a { font-weight: 700; text-underline-offset: 0.2em; }
-.end { padding: 0 var(--m); display: grid; gap: 64px; }
 @media (min-width: 900px) {
-  .decision p, .told p, .facts p { font-size: 1.08em; }
-  .decision { display: grid; grid-template-columns: 5fr 7fr; column-gap: 4vw; }
-  .decision .title { grid-row: 1 / 3; }
-  .decision p { margin-top: 0; }
-  .decision p + p { margin-top: 1em; }
-  .end { grid-template-columns: 7fr 5fr; column-gap: 6vw; align-items: start; }
-  .end > :only-child { grid-column: 1 / -1; }
+  .told p, .facts p { font-size: 1.08em; }
 }
 /* What is true today is the large text of its section. The day and his part are smaller. */
 .when .now { max-width: 21em; font-size: clamp(1.625rem, 1rem + 2.5vw, 3.8rem); font-weight: 600; line-height: 1.16; letter-spacing: -0.012em; text-wrap: pretty; }
 .when .now.wordy { font-size: clamp(1.5rem, 1rem + 1.9vw, 3.1rem); line-height: 1.2; max-width: 24em; }
-:is(.story, .own) .facts .title { font-size: clamp(1.375rem, 1.2rem + 0.6vw, 2.1rem); }
+.own .facts .title { font-size: clamp(1.375rem, 1.2rem + 0.6vw, 2.1rem); }
 .facts > div { margin-top: 0.6em; }
 
 
 /* ---- Pictures ---- */
-.gallery { display: grid; gap: clamp(28px, 4.6vw, 90px); }
 .shot { position: relative; min-width: 0; }
 .shot img { width: 100%; }
 .shot > a { display: block; }
 .shot .over { position: absolute; inset: 0; }
 .shot .film button { z-index: 1; }
 .shot figcaption { max-width: 34em; padding: 0.7em var(--m) 0; font-size: max(15px, 0.82em); }
-.row.phones, .row .tall { padding: 0; }
 .if-wide { display: none; }
 .tall img, .tall video { border-radius: 22px; }
-.row { display: grid; gap: clamp(28px, 4.6vw, 90px); }
-.row .tall { width: 66%; margin-inline: auto; }
 @media (min-width: 760px) {
   .if-wide { display: block; }
   .if-narrow { display: none; }
-  .row.pair { display: flex; align-items: flex-start; gap: 3vw; padding-right: var(--m); }
-  .row.pair .shot { flex: var(--r) 1 0; width: auto; margin: 0; }
-  .row.one { padding-left: 16vw; }
-  .row.one:nth-child(4n + 3) { padding: 0 16vw 0 0; }
-  .row.two { grid-template-columns: 7fr 5fr; align-items: end; }
 }
 
 /* The Meridian on a phone: the sizes go up and down there too. */
-@media (max-width: 759px) {
-  .gallery { gap: 12px; }
-  .row { gap: 12px; }
-  .row.one .shot:not(.tall) img { aspect-ratio: 4 / 5; object-fit: cover; }
-  .row.one:nth-child(4n + 3) .shot:not(.tall) img { aspect-ratio: 16 / 10; }
-  .row.two { grid-template-columns: 5fr 3fr; }
-  .row.two .shot img { height: 58vw; object-fit: cover; }
-  .row.two:nth-child(4n) { grid-template-columns: 3fr 5fr; }
-}
 
 /* ---- The long text ---- */
 .more { padding: 0 var(--m); }
@@ -372,7 +306,7 @@
 .more > div { display: grid; gap: 2.2em; margin-top: 1.4em; }
 .more h3 { margin-bottom: 0.5em; font-size: 1.15em; }
 .sum, .more :is(p, li) { -webkit-hyphens: auto; hyphens: auto; hyphenate-limit-chars: 14 5 5; }
-.more > div > *, .end > * { min-width: 0; }
+.more > div > * { min-width: 0; }
 .more li + li { margin-top: 0.7em; }
 .more ul { max-width: 36em; }
 @media (min-width: 900px) { .more > div { columns: 2; column-gap: 5vw; display: block; } .more > div section + section { padding-top: 2.2em; } .more > div h3 { break-after: avoid; } .more li, .more p { break-inside: avoid; } }
@@ -430,19 +364,11 @@
   .lead .word:has(> span + span) > span { font-size: min(calc(var(--ws) * 1cqw), 24svh); }
   .lead:has(.word > span + span) { --lap: min(var(--lap-wide), 4svh) !important; }
   .lead.thing .word > span { font-size: min(calc(var(--ws) * 1cqw), 46svh); }
-  .through .word > span { font-size: min(calc(var(--ws) * 1cqw), 40svh); }
-  .through .stand { top: 58px; }
-  /* The tower and the name fill the screen, and the text lies in the dusk at its foot. */
-  .through { --up: max(0px, 56.25vw + 146px - 100svh); }
-  .through .spoken { margin-top: calc(-1 * var(--up)); padding-bottom: 20px; }
-  .through .spoken > div { display: flex; justify-content: space-between; align-items: center; gap: 2em; }
-  .through .cut::after { inset: calc(100svh - 190px) 0 -1px; background: linear-gradient(in oklab, transparent, var(--field) 76px); }
-  .through .cut button { inset: 0 var(--m) auto auto; top: 200px; padding: 0; }
-  .lead:not(.through) { display: grid; grid-template-columns: 44% minmax(0, 1fr); align-items: start; }
-  .lead:not(.through, .bare) .stand { grid-column: 1 / -1; }
-  .lead:not(.through) .spoken { position: static; grid-column: 1; grid-row: 2; align-self: start; display: block; margin: 0; padding: 14px 20px 24px var(--m); }
+  .lead[data-project] { display: grid; grid-template-columns: 44% minmax(0, 1fr); align-items: start; }
+  .lead:not(.bare) .stand { grid-column: 1 / -1; }
+  .lead[data-project] .spoken { position: static; grid-column: 1; grid-row: 2; align-self: start; display: block; margin: 0; padding: 14px 20px 24px var(--m); }
   .lead .spoken > div { position: static !important; }
-  .lead:not(.through, .bare) .view { grid-column: 2; grid-row: 2; width: auto; margin: calc(-1 * var(--lap)) 0 0; padding: 0; }
+  .lead:not(.bare) .view { grid-column: 2; grid-row: 2; width: auto; margin: calc(-1 * var(--lap)) 0 0; padding: 0; }
   .lead.screen .view.tall { display: none; }
   .lead.screen .view.wide, .lead.no-wide .view.tall { display: block; }
   .lead.vista .view img { height: auto; max-height: 88svh; }

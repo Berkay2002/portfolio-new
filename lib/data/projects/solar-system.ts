@@ -37,7 +37,6 @@ export const solarSystem: Project = {
     "Euler Method",
   ],
   institution: "Linköping University",
-  image: "/images/projects/solar-system/planets-poster.avif",
   imageAlt: "Planets around a sun, made with the add-on",
   imageAltSv: "Planeter runt en sol, gjorda med tillägget",
   detailedDescription:

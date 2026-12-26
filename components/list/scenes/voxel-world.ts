@@ -1,4 +1,4 @@
-// A piece of VoxelCraft's world in real 3D: 48 by 48 blocks that the game's own generator made (voxel-piece.ts), with a day that goes round it.
+// A piece of VoxelCraft's world in real 3D: 32 by 32 blocks that the game's own generator made (voxel-piece.ts), with a day that goes round it.
 // Loaded only when the scene comes near (voxel-project.tsx). Nothing is drawn while it is out of sight.
 import { move, mul, program, ready, turn, type Program } from "@/components/start/scene/gl";
 import { HIGH, piece, WIDE } from "./voxel-piece";

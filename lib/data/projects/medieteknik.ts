@@ -39,7 +39,6 @@ export const medieteknik: Project = {
   ],
   link: "https://medieteknik.nu",
   institution: "Linköping University",
-  image: "/images/projects/medieteknik/start.avif",
   imageAlt: "Medieteknik student section website",
   imageAltSv: "Webbplatsen för sektionen Medieteknik",
   detailedDescription:
