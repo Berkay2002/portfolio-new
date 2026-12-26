@@ -1,5 +1,5 @@
 import type { Locale } from "@/types";
-import { ANSWER, ASKED, draw, PAUSE, parts, SPAN, type Turn, words } from "./fasttalk-line";
+import { ANSWER, ASKED, draw, PAUSE, parts, SPAN, type Turn } from "./fasttalk-line";
 import { Talking } from "./fasttalk-play";
 import { turns } from "./fasttalk-voice";
 import "./fasttalk.css";
@@ -12,7 +12,7 @@ const copy = {
   sv: { or: "eller mindre, i 95 procent av replikerna i mitt eget test", listen: "Lyssna", stop: "Stopp",
     label: "En enda tidslinje från vänster till höger. En röst frågar på engelska: Vad kan jag laga av kallt ris? Linjen ligger stilla i 0,49 sekunder. Sedan svarar en annan röst: Stekt ris, på tio minuter. Samtalet är påhittat." },
 };
-const Said = ({ text, from, long }: { text: string; from: number; long: number }) => words(text, from, long).map(({ w, s }) => <span data-at={s.toFixed(2)} key={s}>{w} </span>);
+const Said = ({ text, from, said }: { text: string; from: number; said?: number[] }) => text.split(" ").map((w, i) => <span data-at={(from + said![i]!).toFixed(2)} key={w + i}>{w} </span>);
 
 function One({ t, lang, k }: { t: Turn; lang: Locale; k: number }) {
   const d = draw(t, SPAN);
@@ -21,8 +21,8 @@ function One({ t, lang, k }: { t: Turn; lang: Locale; k: number }) {
       <i className="ftk-hush" />
       <svg preserveAspectRatio="none" viewBox="0 0 1000 1000"><path className="ftk-time" d="M0 500H1000" />{parts.map((p) => <path className={`ftk-${p}`} d={d[p]} key={p} />)}</svg>
       <p className="ftk-long"><b><span>{lang === "sv" ? "0,49" : PAUSE}</span> s</b> <small>{copy[lang].or}</small></p>
-      <p className="ftk-asks" lang="en"><Said from={ASKED - t.asks} long={t.asks} text={t.ask} /></p>
-      <p className="ftk-says" lang="en"><Said from={ANSWER} long={t.answers} text={t.answer} /></p>
+      <p className="ftk-asks" lang="en"><Said from={ASKED - t.asks} said={t.said[0]} text={t.ask} /></p>
+      <p className="ftk-says" lang="en"><Said from={ANSWER} said={t.said[1]} text={t.answer} /></p>
     </div>
   );
 }

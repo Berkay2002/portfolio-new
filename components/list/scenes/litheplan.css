@@ -29,15 +29,15 @@
 /* Upright: all of it above the wave at the lower edge. */
 @media (orientation: portrait) {
   .ltl { --gap: 5px; --name: max(15px, min(3.6cqw, 4.2cqh)); }
-  .ltl-board { left: 2cqw; right: 2cqw; top: 46px; bottom: calc(68px + 2.4cqw); rotate: -2deg; } .ltl .ltl-term { flex-wrap: nowrap; padding-bottom: 5px; }
- 
+  .ltl-board { left: 2cqw; right: 2cqw; top: 46px; bottom: calc(68px + 2.4cqw); rotate: -2deg; } .ltl .ltl-term { flex-flow: column; align-items: flex-start; justify-content: flex-end; padding-bottom: 4px; } .ltl-term span { font-size: 14px; line-height: 1.1; }
+  .ltl .ltl-course b { font-size: max(12px, min(3.6cqw, 4.2cqh)); } /* as wide as the plan, so the longest name keeps its two lines */
   .ltl .ltl-sum { left: 4cqw; right: 4cqw; bottom: 42px; } .ltl-sum b { font-size: 32px; } .ltl-sum > i { height: 12px; }
   .ltl .ltl-last em { bottom: -1.05em; }
-  @container (max-width: 380px) { .ltl-term span { display: none; } .scene .ltl-board { top: 40px; gap: 4px; } .ltl .ltl-last em { bottom: -1.5em; } .on-page .ltl-course b { -webkit-line-clamp: 3; } }
+  @container (max-width: 380px) { .scene .ltl-board { top: 40px; gap: 4px; } .ltl .ltl-last em { bottom: -1.5em; } .ltl .ltl-course { padding: 0 3px; } .on-page .ltl-course b { -webkit-line-clamp: 3; } }
   @container (max-height: 300px) { .scene .ltl-sum { display: none; } .scene .ltl-board { bottom: 44px; } }
 }
 /* The top of the project's own page, where the headings can be pressed. */
 .on-page.ltl { container-type: size; }
 .on-page .ltl-term { min-height: 44px; align-items: end; }
-@media (orientation: portrait) { .on-page .ltl-board { top: 6px; bottom: calc(40px + 2.4cqw); } .on-page .ltl-sum { bottom: 6px; } }
+@media (orientation: portrait) { .on-page .ltl-term { align-items: flex-start; } .on-page .ltl-board { top: 6px; bottom: calc(40px + 2.4cqw); } .on-page .ltl-sum { bottom: 6px; } }
 @media (orientation: landscape) { .on-page.ltl { --gap: 0.8cqw; --name: max(15px, min(2.5cqw, 4.8cqh)); } .on-page[data-at="0"] [data-rival] { transform: translate(-3%, -44%) rotate(-3deg); } .on-page .ltl-board { left: 2.4cqw; right: var(--m); top: 1.6cqw; bottom: 17cqh; rotate: -1.6deg; } .on-page.ltl .ltl-course { flex-direction: row; align-items: center; justify-content: space-between; gap: 0.8em; } .on-page .ltl-course b { font-stretch: 68%; } }

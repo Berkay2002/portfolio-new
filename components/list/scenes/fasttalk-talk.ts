@@ -39,11 +39,11 @@ export function play(root: HTMLElement, list: boolean, tell: (loud: boolean) => 
     const gone = Math.min(60, now - last); last = now;
     if (hand >= 0 && now - held > 900) hand = -1; // it was let go, or lies still: time goes on by itself
     if (hand >= 0) { pen += (hand - pen) * (1 - Math.exp(-gone / 55)); rest = 0; }
-    else if (sound) { pen = from(turn) + sound.currentTime; if (sound.ended) { heard = turn; hush(); } }
+    else if (sound) { pen = Math.min(SPAN, from(turn) + sound.currentTime); if (sound.ended) { heard = turn; hush(); } }
     else if (glide && pen < calm(turn)) pen = Math.min(calm(turn), pen + (gone / (GLIDE * 0.42)) * calm(turn));
     else pen = Math.min(SPAN, pen + gone / 1000);
     show(turn, pen);
-    if (pen >= SPAN && hand < 0) { rest += gone; if (!list) return; if (rest > REST) next(); }
+    if (pen >= SPAN && hand < 0 && !sound) { rest += gone; if (!list) return; if (rest > REST) next(); }
     frame = requestAnimationFrame(step);
   };
   const wake = () => { if (!frame && seen && !still) { last = performance.now(); frame = requestAnimationFrame(step); } };

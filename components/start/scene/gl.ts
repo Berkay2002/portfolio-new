@@ -40,7 +40,7 @@ export function bind(gl: GL, prog: Program, values: Values) {
     const hit = prog.u[k]
     if (!hit) continue
     const [loc, type] = hit, v = values[k]!
-    if (type === gl.SAMPLER_2D) {
+    if (type === gl.SAMPLER_2D || type === gl.UNSIGNED_INT_SAMPLER_2D) {
       gl.activeTexture(gl.TEXTURE0 + unit)
       gl.bindTexture(gl.TEXTURE_2D, v as WebGLTexture)
       gl.uniform1i(loc, unit++)
@@ -62,10 +62,10 @@ export function texture(gl: GL, min: number = gl.LINEAR) {
   return t
 }
 
-// A picture to draw a scene into, with smooth edges (4x) and, when asked, depth and smaller copies.
-export function target(gl: GL, { depth = false, mips = false } = {}) {
+// A picture to draw a scene into, with smooth edges (4x) and, when asked, smaller copies.
+export function target(gl: GL, { mips = false } = {}) {
   const tex = texture(gl, mips ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR)
-  const msaa = gl.createFramebuffer(), flat = gl.createFramebuffer(), color = gl.createRenderbuffer(), z = depth ? gl.createRenderbuffer() : null
+  const msaa = gl.createFramebuffer(), flat = gl.createFramebuffer(), color = gl.createRenderbuffer()
   let w = 0, h = 0
   return {
     tex,
@@ -80,11 +80,6 @@ export function target(gl: GL, { depth = false, mips = false } = {}) {
         gl.bindRenderbuffer(gl.RENDERBUFFER, color)
         gl.renderbufferStorageMultisample(gl.RENDERBUFFER, 4, gl.RGBA8, w, h)
         gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.RENDERBUFFER, color)
-        if (z) {
-          gl.bindRenderbuffer(gl.RENDERBUFFER, z)
-          gl.renderbufferStorageMultisample(gl.RENDERBUFFER, 4, gl.DEPTH_COMPONENT24, w, h)
-          gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, z)
-        }
       }
       gl.bindFramebuffer(gl.FRAMEBUFFER, msaa)
       gl.viewport(0, 0, w, h)
@@ -93,7 +88,7 @@ export function target(gl: GL, { depth = false, mips = false } = {}) {
       gl.bindFramebuffer(gl.READ_FRAMEBUFFER, msaa)
       gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, flat)
       gl.blitFramebuffer(0, 0, w, h, 0, 0, w, h, gl.COLOR_BUFFER_BIT, gl.NEAREST)
-      gl.invalidateFramebuffer(gl.READ_FRAMEBUFFER, z ? [gl.COLOR_ATTACHMENT0, gl.DEPTH_ATTACHMENT] : [gl.COLOR_ATTACHMENT0])
+      gl.invalidateFramebuffer(gl.READ_FRAMEBUFFER, [gl.COLOR_ATTACHMENT0])
       if (mips) { gl.bindTexture(gl.TEXTURE_2D, tex); gl.generateMipmap(gl.TEXTURE_2D) }
     },
   }

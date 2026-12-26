@@ -45,27 +45,6 @@ void main(){ vec3 c=airAt(px); c=mix(vec3(dot(c,vec3(.3,.59,.11))),c,1.16); c=mi
 export const FILM_LETTER_FS = `in vec2 px; out vec4 o; uniform vec3 ink; uniform float alpha; uniform vec2 foot; ${FILM}
 void main(){ float far=smoothstep(foot.x,foot.y,px.y); vec3 c=mix(ink,airAt(px),.02+.10*far); o=vec4(grain(c),(1.-smoothstep(.15,.85,inFront(px)))*alpha); }`
 
-// The engine. Steel and brass in a room the colour of its own field.
-export const ENGINE_VS = `
-layout(location=0) in vec3 pos; layout(location=1) in vec3 nor; layout(location=2) in vec4 mat;
-uniform mat4 vp,model,part; uniform float scale; out vec3 N,P; out vec4 M;
-void main(){ vec4 w=model*part*vec4(pos*scale,1); P=w.xyz; N=mat3(model)*mat3(part)*nor; M=mat; gl_Position=vp*w; }`
-export const ENGINE_FS = `
-in vec3 N,P; in vec4 M; out vec4 o; uniform vec3 eye,field,deep;
-vec3 room(vec3 r){ // floor in the old colour, walls in the field, one long soft lamp overhead and one strip at the side
-  vec3 c=mix(deep*.5,field*.8,smoothstep(-.8,.3,r.y)); c=mix(c,vec3(.93,.9,.95),smoothstep(.25,1.,r.y)*.8);
-  c+=vec3(1.,.97,.92)*(smoothstep(.72,.97,dot(r,normalize(vec3(-.35,.9,.45))))*.7+smoothstep(.95,.99,dot(r,normalize(vec3(.92,.2,.3))))*.3);
-  return c; }
-void main(){ vec3 n=normalize(N),v=normalize(eye-P); if(dot(n,v)<0.) n=-n; vec3 r=reflect(-v,n);
-  vec3 base=pow(M.rgb,vec3(2.2)); base=mix(base,base*vec3(.86,.95,1.22),.8); float metal=M.a;
-  float key=max(dot(n,normalize(vec3(-.45,.85,.55))),0.),rim=max(dot(n,normalize(vec3(.95,-.1,-.2))),0.),low=max(-n.y,0.);
-  vec3 F=pow(field,vec3(2.2)),D=pow(deep,vec3(2.2));
-  vec3 lit=base*(mix(D*1.6,vec3(.36,.36,.44),n.y*.5+.5)+vec3(1.,.97,.93)*key*.95+F*(rim*.8+low*.55));
-  float fr=.04+.55*pow(1.-max(dot(n,v),0.),4.); vec3 env=pow(clamp(room(r),0.,1.6),vec3(2.2));
-  lit+=env*mix(vec3(fr*.55),base*.6+fr*.8,metal*.75+.06);
-  lit=lit/(1.+lit*.45)*1.12;
-  o=vec4(pow(clamp(lit,0.,1.),vec3(1./2.2)),1); }`
-
 // Upstage: the real screenshot, whose own background is the field, so it has no edge. The artists' pictures aren't faded: from pics.w and
 // down their column (from pics.x on the first row, which ends at pics.z, and pics.y on the others) has the row's own colour instead.
 export const SHOT_FS = `in vec2 px; out vec4 o; uniform sampler2D shot; uniform vec4 box,pics; uniform vec3 field; uniform float top,drawn,there; uniform vec2 fade;
