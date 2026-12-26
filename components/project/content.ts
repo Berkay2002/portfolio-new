@@ -37,6 +37,7 @@ export function stage(p: Project) {
   if (p.id === "genomlyst") return { lead: "house" as const, rest: all }; // the same house as in the list
   if (p.id === "voxel-project") return { lead: "world" as const, rest: all }; // drawn by the same script as in the list
   if (p.id === "albyradet") return { lead: "square" as const, rest: all }; // the same square as in the list
+  if (p.id === "kliv") return { lead: "bars" as const, rest: all }; // the same bars as in the list
   if (drawn) return { lead: "bare" as const, rest: all }; // the drawing comes first
   if (!wide && !tall) return { lead: "bare" as const, rest };
   const r = wide && !wide.screen && !near ? wide.width / wide.height : 0;

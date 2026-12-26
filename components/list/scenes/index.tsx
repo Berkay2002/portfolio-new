@@ -4,8 +4,9 @@ import { Site } from "./ea-bygg";
 import { Talk } from "./fasttalk";
 import { Engine } from "./engine";
 import { House } from "./genomlyst";
-import { belt, ribbons } from "./shapes";
 import { Paper } from "./inkwell";
+import { Bars } from "./kliv";
+import { ribbons } from "./shapes";
 import { Terms } from "./litheplan";
 import "./scenes.css";
 import { Tests } from "./thesis";
@@ -20,21 +21,6 @@ const Draw = ({ children, from = "xMinYMin", view = "0 0 840 900", whole }: { ch
 );
 const n = (i: number) => ({ "--n": i }) as React.CSSProperties;
 
-// The club trains judo, and its colours are red, white and black: a jacket and the knot of its belt.
-const Belt = ({ of: { d, seams }, className }: { of: { d: string; seams: string }; className: string }) => <g className={className}><path className="round" d={d} /><path d={d} /><path className="seam" d={seams} /></g>;
-const Kliv = () => (
-  <Draw from="xMinYMax" view="24 60 800 890">
-    <path className="cloth" d="M250-60 84-14C44 40 40 130 58 220 76 340 74 440 66 560L10 1100H850L786 560C778 440 776 340 794 220 812 130 808 40 768-14L590-60Z" />
-    <path className="gap" d="M318-60H522L419 236Z" />
-    <path className="collar" d="M206-60H318L508 486 520 640 430 640Z" />
-    <path className="collar" d="M634-60H522L262 566 250 640 356 640Z" />
-    <path className="fold" d="M150 150C176 300 168 420 140 520M702 150C676 300 684 420 712 520M110 760C122 830 118 890 104 960M740 760C728 830 732 890 746 960" />
-    <Belt className="belt" of={belt.round} />
-    <Belt className="belt tied right" of={belt.right} />
-    <Belt className="belt tied left" of={belt.left} />
-    <Belt className="belt knot" of={belt.knot} />
-  </Draw>
-);
 const Upstage = () => (
   <Draw from="xMaxYMin" view="0 0 800 968" whole>
     {/* On an upright screen the ribbons come in from its left edge. */}
@@ -47,6 +33,6 @@ const Upstage = () => (
   </Draw>
 );
 const scenes: Record<string, ((p: { lang: Locale }) => React.ReactNode) | undefined> = {
-  kliv: Kliv, "ea-bygg-detalj": Site, albyradet: () => <Square />, genomlyst: House, statsforspotify: Upstage, litheplan: Terms, vokko: App, inkwell: Paper, "ignition-lab": Engine, thesis: Tests, fasttalk: Talk, "voxel-project": () => <VoxelWorld />,
+  kliv: ({ lang }) => <Bars lang={lang} />, "ea-bygg-detalj": Site, albyradet: () => <Square />, genomlyst: House, statsforspotify: Upstage, litheplan: Terms, vokko: App, inkwell: Paper, "ignition-lab": Engine, thesis: Tests, fasttalk: Talk, "voxel-project": () => <VoxelWorld />,
 };
 export const sceneOf = (p: Project) => scenes[p.id];

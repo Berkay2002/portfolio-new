@@ -18,9 +18,9 @@ const words: Record<"en" | "sv", ClubWords> = {
     days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
     month: "March",
     mon: "Mar",
-    sports: ["Boxing", "Floorball", "Chess"],
+    sports: ["Boxing", "Archery", "Gymnastics", "Floorball", "Chess", "Giant Jenga", "Football"],
     free: "Free",
-    paid: "50 kr",
+    paid: "Costs money",
     pick: "The day in the club’s calendar",
     other: "Another sport",
     price: "Another price",
@@ -31,8 +31,8 @@ const words: Record<"en" | "sv", ClubWords> = {
     says: "All four now say {d}, {s}, {p}.",
     home: "The start page",
     next: "Next holiday activity",
-    hours: "10.00 to 15.00, Kärsbyhallen",
-    costs: { free: "All children. Free.", paid: "All children. Costs 50 kr." },
+    place: "Kärsbyhallen",
+    costs: { free: "All children. Free.", paid: "All children. Costs money." },
     list: "The holiday page",
     heads: { free: "Free holiday activities", paid: "Holiday activities" },
     search: "What search engines read",
@@ -50,9 +50,9 @@ const words: Record<"en" | "sv", ClubWords> = {
     days: ["måndag", "tisdag", "onsdag", "torsdag", "fredag", "lördag", "söndag"],
     month: "mars",
     mon: "mars",
-    sports: ["Boxning", "Innebandy", "Schack"],
+    sports: ["Boxning", "Bågskytte", "Gymnastik", "Innebandy", "Schack", "Jättejenga", "Fotboll"],
     free: "Gratis",
-    paid: "50 kr",
+    paid: "Kostar",
     pick: "Dagen i föreningens kalender",
     other: "En annan idrott",
     price: "Ett annat pris",
@@ -63,8 +63,8 @@ const words: Record<"en" | "sv", ClubWords> = {
     says: "Alla fyra säger nu {d}, {s}, {p}.",
     home: "Startsidan",
     next: "Nästa lovaktivitet",
-    hours: "10.00 till 15.00, Kärsbyhallen",
-    costs: { free: "Alla barn. Gratis.", paid: "Alla barn. Kostar 50 kr." },
+    place: "Kärsbyhallen",
+    costs: { free: "Alla barn. Gratis.", paid: "Alla barn. Kostar pengar." },
     list: "Sidan om loven",
     heads: { free: "Gratis lovaktiviteter", paid: "Lovaktiviteter" },
     search: "Det sökmotorerna läser",
@@ -85,6 +85,7 @@ export function Kliv({ t, lang, find }: { t: ReturnType<typeof texts>; lang: "en
     <div className="own klv">
       <Band className="klv-club" field={GREEN} ink="#000000">
         <Calendar
+          film={<Pic lang={lang} m={find("week-phone", "film")} sizes="(max-width: 759px) 100vw, 26vw" />}
           mail={<p>{choice[lang].slice(cut + 1)}</p>}
           only={<>{t.title}<p>{choice[lang].slice(0, cut)}</p></>}
           problem={<p>{problem[lang]}</p>}

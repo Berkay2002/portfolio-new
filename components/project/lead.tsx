@@ -1,5 +1,6 @@
 import { Square } from "@/components/list/scenes/albyradet";
 import { House } from "@/components/list/scenes/genomlyst";
+import { Bars } from "@/components/list/scenes/kliv";
 import { VoxelWorld } from "@/components/list/scenes/voxel-project";
 import { Word } from "@/components/site/word";
 import { look, nameOf, wordOf } from "@/lib/site/fields";
@@ -34,7 +35,7 @@ export function Lead({ project, lang, stage, children }: { project: Project; lan
   const ratio = (tall: number, wide: number) => (two ? ([3.4, 9.5] as const) : ([tall, wide] as const));
   // A picture never covers a letter: the word stands on its upper edge, and a tail (g j p q y) has room to end above it. The line
   // has 0.185 em under the baseline, and the longest tail is 0.237 em.
-  const over = /[gjpqy]/.test(lines[lines.length - 1]!) ? -0.25 : project.id === "kliv" ? -0.045 : 0; // Kliv IF: a white word over a white page
+  const over = /[gjpqy]/.test(lines[lines.length - 1]!) ? -0.25 : 0;
   const lap = (tall: number, wide: number) => {
     const [t, w] = ratio(tall, wide).map((r) => fit(lines[lines.length - 1]!, r).size);
     return { "--lap": `${(t! * (0.185 + over) * 0.908).toFixed(2)}vw`, "--lap-wide": `${(w! * (0.185 + over) * 0.946).toFixed(2)}vw` } as React.CSSProperties;
@@ -92,6 +93,15 @@ export function Lead({ project, lang, stage, children }: { project: Project; lan
         <section {...here} className={`${root} thing court`} style={room()}>
           {word(2, 5.4)}
           <div className="view"><Square alt={words.square[lang]} eager pause={[words.pause[lang], words.play[lang]]} sizes="(max-width: 599px) 92vw, min(56vw, 86svh)" /></div>
+          {say}
+        </section>
+      );
+    // KLIV IF: the bars from the list, larger. They hang from the word.
+    case "bars":
+      return (
+        <section {...here} className={`${root} thing hung`} style={room()}>
+          {word(2, 5.8)}
+          <div className="view"><Bars alt={words.bars[lang]} eager lang={lang} pause={[words.pause[lang], words.play[lang]]} sizes="(max-width: 599px) 78vw, (min-width: 900px) min(58vw, 131svh - 24vw - 90px), 60vw" /></div>
           {say}
         </section>
       );

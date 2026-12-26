@@ -58,12 +58,7 @@
 .screen .view.tall { width: 66%; margin-inline: auto; }
 .screen .view.tall img, .screen .view.tall video { border-radius: 24px; }
 .screen.has-tall .view.wide { display: none; }
-/* The club's own week goes edge to edge, at the size it has on a phone. */
-[data-project="kliv"] .view.tall { width: 100%; }
-@media (max-width: 599px) { [data-project="kliv"].screen .view.tall { width: 79%; margin-right: 0; } } /* its three lines, and its week, whole */
-[data-project="kliv"] .view.tall :is(img, video) { border-radius: 0; }
 @media (max-width: 599px) { .fit .view.tall :is(img, video) { object-position: 50% 0; } }
-[data-project="kliv"] .view.tall :is(img, video) { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 3vw), 0 calc(100% - 6.5vw)); }
 
 /* Phones: no two first screens are put together alike. The sentence first and then the screen, cut by the next colour, or edge to edge under the word. */
 @media (max-width: 599px) {
