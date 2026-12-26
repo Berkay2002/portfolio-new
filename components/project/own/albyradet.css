@@ -1,0 +1,102 @@
+/* Albyrådet: a wall that is painted. Everything that moves is a stroke on its way along its own grain. */
+.albp-wall.band { padding: 0 0 clamp(60px, 9vw, 190px); }
+.albp-wall.band > * + * { margin-top: 0; }
+
+/* The coat that runs down from the first screen: nine pulls on a wide screen, five on a phone. */
+.albp-down { --n: 9; --most: 62vw; position: relative; height: calc(var(--most) * 0.92); overflow: clip; overflow-clip-margin: 60px; }
+.albp-down > div { position: absolute; inset: 0; } .albp-down > div + div { -webkit-mask: linear-gradient(transparent 1%, #000 62%); mask: linear-gradient(transparent 1%, #000 62%); }
+.albp-down i { background: #fcc107; -webkit-mask: var(--shape) 0 0 / 100% 100% no-repeat; mask: var(--shape) 0 0 / 100% 100% no-repeat; }
+.albp-down :is(i, img) { position: absolute; top: -2px; left: calc(100vw / var(--n) * var(--i) - 100vw / var(--n) * 0.24); width: calc(100vw / var(--n) * 1.48); height: calc(var(--most) * var(--long)); max-width: none; }
+.albp-down :is(i, img):nth-child(odd) { z-index: 1; }
+
+.own .albp-run.title { position: relative; z-index: 2; padding: 0 var(--m); font-size: 11.6vw; line-height: 1.32; margin-top: -6vw; }
+.albp-run > span { display: block; width: fit-content; } .albp-run > span:first-child { font-size: 0.6em; }
+.albp-mark { position: relative; z-index: 0; display: inline-block; white-space: nowrap; }
+.albp-go { position: absolute; z-index: -1; inset: -4% -34% -10% -0.24em; -webkit-mask: url(/images/own/paint/front.webp) 0 0 / 100% 100% no-repeat; mask: url(/images/own/paint/front.webp) 0 0 / 100% 100% no-repeat; pointer-events: none; }
+.albp-go > span { display: block; width: 100%; height: 100%; }
+.albp-go img { display: block; width: 84%; height: 100%; max-width: none; }
+
+.own .albp-wall > .albp-say { margin: clamp(80px, 11vw, 230px) 0 0; padding: 0 var(--m); font-size: 8.4vw; }
+.albp-wall > .shot { margin-top: clamp(28px, 4vw, 80px); }
+.albp-sheet :is(img, video), .albp-phone img, .lead[data-project="albyradet"] .view :is(img, video) { -webkit-mask: url(/images/own/paint/sheet.webp) 0 0 / 100% 100% no-repeat; mask: url(/images/own/paint/sheet.webp) 0 0 / 100% 100% no-repeat; }
+.albp-sheet :is(img, video) { width: 100%; }
+/* On a phone the wide pictures are shown larger than the page, and run out of it. */
+.albp-sheet { overflow: clip; }
+@media (max-width: 759px) { .albp-near img { aspect-ratio: 780 / 1240; object-fit: cover; object-position: 0 0; } .albp-words a { width: 172vw; } .albp-group a { width: 138vw; margin-left: -19vw; } }
+.own .albp-wall > .albp-apply { text-align: right; }
+
+.albp-why { margin-top: clamp(80px, 11vw, 230px) !important; padding: 0 var(--m); }
+.albp-why .problem { max-width: 26em; font-size: clamp(1.25rem, 1rem + 1.3vw, 2.4rem); font-weight: 650; line-height: 1.3; }
+.albp-kept { display: grid; margin-top: clamp(24px, 3vw, 60px) !important; }
+.albp-kept > * { grid-area: 1 / 1; }
+.albp-kept ul { display: grid; grid-auto-rows: 1fr; margin: 0; padding: 0; list-style: none; min-height: 118vw; }
+.albp-kept li { position: relative; display: grid; align-items: center; padding: 0 var(--m); font: 900 8.6vw/1 var(--font-display), "Arial Black", sans-serif; font-stretch: 78%; white-space: nowrap; }
+.albp-kept .albp-go { z-index: 0; inset: -19% -66vw -19% -2vw; }
+.albp-kept .albp-go img { width: 82%; } .albp-kept li:nth-child(even) .albp-go img { width: 86%; }
+.albp-kept > div { position: relative; z-index: 1; align-self: center; padding: 8vw var(--m); color: #fff; }
+.own .albp-kept .title { color: #fcc107; font-size: 13vw; }
+.albp-kept p { margin-top: 0.8em; max-width: 24em; font-size: clamp(1.1875rem, 1rem + 1vw, 2rem); font-weight: 600; line-height: 1.34; }
+
+/* The last coat goes on from both sides. The lowest pull lies there already, so that the colour never begins at a line. */
+.own .albp-coat.band { --row: 25vw; overflow: visible; padding: clamp(28px, 2.5vw, 60px) 0 calc(var(--sink) + 56px); }
+.albp-coat::before { content: ""; position: absolute; inset: 0 0 auto; height: min(100%, 150vw); background: url(/images/own/paint/coat.webp) 50% 0 / 100% 100% no-repeat; pointer-events: none; }
+.albp-over { position: absolute; inset: auto 0 calc(100% - var(--row) * 0.5); height: calc(var(--row) * 4); overflow-x: clip; pointer-events: none; }
+.albp-over img { --w: 150vw; position: absolute; left: -3vw; width: var(--w); height: calc(var(--row) * 1.2); max-width: none; top: calc(var(--row) * 0.7 * var(--j)); }
+.albp-over img:nth-child(even) { left: auto; right: -3vw; }
+.albp-over img:nth-child(1) { --j: 0; --w: 66vw; } .albp-over img:nth-child(2) { --j: 1; --w: 84vw; } .albp-over img:nth-child(3) { --j: 2; --w: 122vw; } .albp-over img:nth-child(4) { --j: 3; --w: 150vw; } .albp-over img:nth-child(5) { --j: 4; --w: 160vw; }
+.albp-wall.band { padding-bottom: calc(var(--row, 25vw) * 3.8 + 40px); }
+.albp-coat > * + * { position: relative; }
+.albp-coat .when { padding: 0 var(--m); } .albp-coat .now { text-wrap: pretty; }
+.own .albp-mine > .more { padding-bottom: 12px; }
+.albp-phone { width: 66vw; margin-left: auto; margin-right: var(--m); }
+.albp-phone img { width: 100%; aspect-ratio: 390 / 458; object-fit: cover; object-position: 0 100%; }
+.albp-mine { padding: 0 var(--m); }
+.own .albp-mine .title { font-size: 8.6vw; line-height: 1.12; } .own .albp-mine .facts { margin-top: 1.4em; } .own .albp-mine .more { padding: 0; margin-top: 1em; }
+.albp-mine .albp-mark { display: block; width: fit-content; margin-top: 0.42em; padding-left: 0.3em; color: #fcc107; } .albp-mine .albp-go { inset: -30% -105% -34% -0.1em; }
+
+@media (min-width: 760px) {
+  .albp-down { --n: 9; }
+  .own .albp-run.title { font-size: 9.4vw; margin-top: -9vw; }
+  .albp-run > span:nth-child(3) { margin-left: 16vw; }
+  .own .albp-wall > .albp-say { font-size: 5.6vw; }
+  .albp-chill img { width: 100vw; aspect-ratio: 1650 / 340; }
+  .albp-kept ul { min-height: 46vw; } .albp-kept li { font-size: 6vw; }
+  .albp-kept .albp-go { right: -17vw; } .albp-kept li:nth-child(1) .albp-go { right: -8vw; } .albp-kept li:nth-child(3) .albp-go { right: -4vw; }
+  .albp-kept > div { padding: 4vw 30vw 4vw var(--m); } .own .albp-kept .title { font-size: 8.4vw; } .albp-kept p { max-width: 38vw; }
+  .own .albp-coat.band { --row: 13vw; display: grid; grid-template-columns: 7fr 4fr; grid-template-rows: auto 1fr; column-gap: 5vw; padding-right: var(--m); }
+  .albp-coat::before { height: min(100%, 80vw); }
+  .albp-wall.band { padding-bottom: calc(13vw * 3.8 + 20px); }
+  .albp-phone { grid-area: 1 / 2 / 3 / 3; width: 100%; margin: 0; } .albp-phone img { aspect-ratio: 780 / 1688; }
+  .albp-mine { align-self: end; } .own .albp-mine .title { font-size: 4.4vw; }
+}
+@media (max-width: 759px) { .albp-down { --n: 5; --most: 128vw; } .albp-down :is(i, img):nth-child(n + 6) { display: none; } }
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .albp-down { view-timeline: --albpd block; }
+    .albp-down :is(i, img) { animation-name: albp-down; animation-duration: auto; animation-timing-function: cubic-bezier(0.3, 0.3, 0.4, 1); animation-fill-mode: both; animation-timeline: --albpd; animation-range: entry 0% cover var(--rest); }
+    :is(.albp-mark, .albp-kept li) { view-timeline: --albpm block; }
+    .albp-go, .albp-go > span { animation-name: albp-go; animation-duration: auto; animation-timing-function: cubic-bezier(0.4, 0.1, 0.4, 1); animation-fill-mode: both; animation-timeline: --albpm; animation-range: entry 90% cover 48%; }
+    .albp-go > span { animation-name: albp-stay; }
+    .albp-kept .albp-go, .albp-kept .albp-go > span { animation-timeline: --albpk; }
+    .albp-kept li:nth-child(1) .albp-go, .albp-kept li:nth-child(1) .albp-go > span { animation-range: cover 23% cover 38%; }
+    .albp-kept li:nth-child(2) .albp-go, .albp-kept li:nth-child(2) .albp-go > span { animation-range: cover 29% cover 44%; }
+    .albp-kept li:nth-child(3) .albp-go, .albp-kept li:nth-child(3) .albp-go > span { animation-range: cover 35% cover 50%; }
+    .albp-kept li:nth-child(4) .albp-go, .albp-kept li:nth-child(4) .albp-go > span { animation-range: cover 41% cover 56%; }
+    .albp-kept { view-timeline: --albpk block; }
+    .albp-kept li > span:first-child { animation-name: albp-gone; animation-duration: auto; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --albpk; animation-range: cover 50% cover 58%; } /* no letter is left between the bristles */
+    .albp-kept > div { animation-name: albp-seen; animation-duration: auto; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --albpk; animation-range: cover 52% cover 60%; }
+    .albp-over img { view-timeline: --albpo block; animation-name: albp-over; animation-duration: auto; animation-timing-function: cubic-bezier(0.3, 0.3, 0.4, 1); animation-fill-mode: both; animation-timeline: --albpo; animation-range: entry 0% cover 52%; }
+    .albp-over img:nth-child(even) { --from: 105%; }
+    .albp-over img:nth-child(5) { animation: none; }
+  }
+}
+@keyframes albp-down { from { transform: translateY(-86%); } }
+@keyframes albp-go { from { transform: translateX(-100%); } }
+@keyframes albp-stay { from { transform: translateX(100%); } }
+@keyframes albp-gone { to { opacity: 0; } }
+@keyframes albp-seen { from { opacity: 0; } }
+@keyframes albp-over { from { transform: translateX(var(--from, -105%)); } }
+
+/* The first screen's picture has painted edges too. */
+@media (max-width: 899px) { .lead[data-project="albyradet"] .view { overflow: clip; } .lead[data-project="albyradet"] .view.tall :is(img, video) { width: 108%; max-width: none; margin-left: -3%; border-radius: 0; height: 113vw; } } /* it ends between two lines */

@@ -1,0 +1,449 @@
+/* The project pages. Colours and type come from app/site.css; design/README.md has the rules. */
+
+
+/* ---- The first screen: the word and the picture stand in each other ---- */
+@media (min-width: 760px) { .lead { --lap: var(--lap-wide) !important; } }
+.lead { position: relative; padding-top: var(--bar); overflow: clip; }
+.lead .stand { position: relative; padding: 0 var(--m); }
+/* The line is lower than its tall letters, so from 900 px they would grow into the menu. A ring or dots stand higher still. */
+.lead:not(.through) .stand { padding-top: max(0px, 1.3vw - 12px); }
+.lead .stand.ringed { padding-top: max(0px, 2vw - 12px); }
+.lead .view { position: relative; }
+.lead .view img { width: 100%; }
+.spoken { position: relative; padding: clamp(20px, 2.4vw, 44px) var(--m) clamp(34px, 5vw, 90px); }
+.sum { max-width: 30em; font-weight: 600; font-size: clamp(1.1875rem, 1.02rem + 0.55vw, 1.85rem); line-height: 1.36; }
+.made { margin-top: 1em; font-size: max(15px, 0.82em); }
+.ways { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5em 1.5em; margin-top: 1.1em; }
+
+/* The word comes up from behind the picture once, and then stands on its edge. No picture covers a letter (lead.tsx). */
+@media (prefers-reduced-motion: no-preference) {
+  .lead:not(.bare) .word { animation: up 900ms var(--ease-out) both; }
+  @supports (animation-timeline: scroll()) {
+    .through .stand { animation: sink linear both; animation-timeline: scroll(); animation-range: 0 60svh; }
+    .through .front, .through canvas { animation: leave linear both; animation-timeline: scroll(); animation-range: 8svh 34svh; }
+  }
+}
+@keyframes up { from { transform: translateY(var(--rise, 46%)); } }
+/* Where the sentence comes right after the name, the name only rises through the room between them. */
+:is([data-project="animatch"], [data-project="municipality-chatbot"]) { --rise: 12px; }
+@media (max-width: 599px) { :is([data-project="albyradet"], [data-project="litheplan"], [data-project="finly"], [data-project="stackkit"], [data-project="ea-bygg-detalj"]) { --rise: 12px; } }
+@media (orientation: landscape) and (max-height: 520px) { .lead { --rise: 12px; } }
+@keyframes sink { to { transform: translateY(12vw); } }
+@keyframes leave { to { opacity: 0; } }
+
+@media (max-width: 599px) { .spoken { padding-bottom: clamp(22px, 15.5svh - 79px, 52px); } } /* room for the way down on load */
+
+/* Phones: name, picture, sentence and button in what is seen when the visit begins (lead.tsx). The picture takes what is left,
+   and with doubled text the page grows instead. */
+@media (max-width: 599px) and (orientation: portrait) {
+  .fit { display: grid; grid-template: auto minmax(52vw, 1fr) auto / minmax(0, 1fr); min-height: min(100svh, var(--most)); }
+  .fit .view { contain: size; }
+  .fit .view :is(.film, picture, img, video, svg) { display: block; height: 100%; object-fit: cover; }
+  .fit .view .film video { clip-path: inset(0 0 1px); } /* its still, which is there long before it, counts as the largest picture */
+  .fit.vista .view { margin-bottom: -1px; }
+  .fit.thing .view { width: 100%; margin: -4vw 0 -8vw; }
+  .fit.thing :is(.cut, .view > img) { position: absolute; top: 0; left: 50%; translate: -50%; width: auto; max-width: none; height: 100%; }
+  .fit.thing .cut { aspect-ratio: 1; }
+  .fit.thing .spoken { margin-top: 0; }
+  .fit.disc .view { margin: calc(-1 * var(--lap)) 0 0; }
+  .fit.disc .film { aspect-ratio: 1; max-width: 88%; margin-inline: auto; }
+  /* "Play" has the picture's own ground to itself. The film ends where it wants to, or sooner on a low screen. */
+  [data-project="statsforspotify"].fit .view { --free: (100cqh - 48px); --film: min(var(--free), 93vw); container-type: size; background: #3a0a18; }
+  [data-project="statsforspotify"].fit .view.tall .film :is(img, video) { height: var(--film); object-position: 50% 0; }
+  /* The chart scrolls by, so its last row fades into the ground instead of being sliced. */
+  [data-project="statsforspotify"].fit .film::after { content: ""; position: absolute; inset: calc(var(--film) - 26px) 0 auto; height: 27px; background: linear-gradient(transparent, #3a0a18); pointer-events: none; }
+  [data-project="statsforspotify"].fit .film button { bottom: calc((100cqh - var(--film) - 48px) / 2); }
+  /* The text comes up over the clouds as far as it must. */
+  .through { --up: clamp(0px, 150vw + 196px - 100svh, 28vw); }
+  .through .spoken { margin-top: calc(-1 * var(--up)); }
+  .through .cut button { bottom: var(--up); }
+  .through .cut::after { inset: calc(62% - var(--up)) 0 -1px; }
+}
+
+/* A screen, phone first */
+.screen .view { margin-top: calc(-1 * var(--lap)); }
+.screen .view.tall { width: 66%; margin-inline: auto; }
+.screen .view.tall img, .screen .view.tall video { border-radius: 24px; }
+.screen.has-tall .view.wide { display: none; }
+/* The club's own week and FastTalk's own window go edge to edge, at the size they have on a phone. */
+:is([data-project="kliv"], [data-project="fasttalk"]) .view.tall { width: 100%; }
+:is([data-project="kliv"], [data-project="fasttalk"]) .view.tall :is(img, video) { border-radius: 0; }
+@media (max-width: 599px) {
+  .fit .view.tall :is(img, video) { object-position: 50% 0; }
+  [data-project="primitive-ui"].fit .view.tall img { object-position: 50% 50%; } /* the card is in the middle, and whole */
+  /* The whole call, as large as the room under the word allows. On a low screen it keeps 62% of the width, and shows the game and who is there. */
+  [data-project="vokko"].fit .view.tall { width: 100%; container-type: size; }
+  [data-project="vokko"].fit .view.tall :is(img, video) { width: min(100%, max(62%, 70.26cqh)); margin-inline: auto; object-position: 50% 36%; }
+}
+[data-project="kliv"] .view.tall { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - 4vw)); }
+
+/* Phones: no two first screens are put together alike. The sentence first and then the screen, cut by the next colour, or edge to edge under the word. */
+@media (max-width: 599px) {
+  :is([data-project="albyradet"], [data-project="litheplan"], [data-project="finly"], [data-project="stackkit"], [data-project="ea-bygg-detalj"].screen) { display: flex; flex-direction: column; }
+  :is([data-project="albyradet"], [data-project="litheplan"], [data-project="finly"], [data-project="stackkit"], [data-project="ea-bygg-detalj"].screen) .spoken { padding-block: 22px 26px; }
+  :is([data-project="albyradet"], [data-project="litheplan"], [data-project="finly"], [data-project="stackkit"], [data-project="ea-bygg-detalj"].screen) .view.tall { order: 3; margin-top: 0; }
+  :is([data-project="albyradet"], [data-project="litheplan"], [data-project="stackkit"], [data-project="statsforspotify"], [data-project="perfect-six"], [data-project="ea-bygg-detalj"]) .view.tall { width: 100%; }
+  :is([data-project="albyradet"], [data-project="litheplan"], [data-project="stackkit"], [data-project="statsforspotify"], [data-project="perfect-six"], [data-project="ea-bygg-detalj"]) .view.tall :is(img, video) { border-radius: 0; }
+  [data-project="albyradet"] .view.tall :is(img, video) { height: 100vw; object-fit: cover; object-position: 0 0; }
+  [data-project="litheplan"] .view.tall :is(img, video) { height: 142vw; object-fit: cover; object-position: 0 0; }
+  [data-project="stackkit"] .view.tall img { height: 97vw; object-fit: cover; object-position: 0 0; }
+  [data-project="ea-bygg-detalj"] .view.tall :is(img, video) { height: 130.2vw; object-fit: cover; object-position: 0 0; }
+  [data-project="finly"] .view.tall { width: 88%; margin-inline: auto calc(-1 * var(--m)); }
+  [data-project="finly"] .view.tall img { height: 158vw; object-fit: cover; object-position: 0 0; border-radius: 30px 0 0 0; }
+  [data-project="spotifast"].fit .view.tall img { object-position: 50% 100%; } /* the field at its foot is whole */
+}
+/* One large detail of the window, edge to edge. */
+@media (max-width: 599px) {
+  .has-near .view.tall { width: 100%; }
+  .has-near .view.tall :is(img, video) { border-radius: 0; }
+}
+@media (min-width: 600px) { [data-project="finly"] .view.wide img { aspect-ratio: 1440 / 777; object-fit: cover; object-position: 0 0; } } /* it ends between two rows of cards */
+@media (min-width: 600px) { [data-project="primitive-ui"] .view.wide img { aspect-ratio: 1100 / 640; } }
+@media (min-width: 600px) { [data-project="perfect-six"] .view.wide img { aspect-ratio: 1280 / 732; } }
+@media (min-width: 900px) { [data-project="stackkit"] .view.wide img { aspect-ratio: 1360 / 718; object-fit: cover; object-position: 0 0; } }
+
+/* The text beside a picture taller than the screen is held at the foot of the screen, but never leaves its own cell: with doubled
+   text it begins under the name and the page grows. */
+@media (min-width: 600px) {
+  .lead { --foot: clamp(36px, 4vw, 80px); }
+  :is(.screen.no-wide, .thing) .spoken { display: flex; flex-direction: column; justify-content: end; }
+  :is(.screen.no-wide, .thing) .spoken > div { position: sticky; bottom: var(--foot); }
+}
+@media (min-width: 900px) {
+  .screen .spoken { display: flex; flex-direction: column; justify-content: end; }
+  .screen .spoken > div { position: sticky; bottom: var(--foot); }
+}
+/* A tablet: the wide screen goes edge to edge under the word. A project with only a tall one has it to the right, and the sentence beside it is in the first view. */
+@media (min-width: 600px) and (max-width: 899px) {
+  .screen.has-tall:not(.no-wide) .view.wide { display: block; }
+  .screen.has-tall:not(.no-wide) .view.tall { display: none; }
+  .screen.no-wide { display: grid; grid-template-columns: minmax(0, 1fr) 54%; }
+  .screen.no-wide .stand { grid-column: 1 / -1; }
+  .screen.no-wide .view.tall { grid-column: 2; grid-row: 2; width: auto; margin: calc(-1 * var(--lap)) var(--m) 0 0; }
+  .screen.no-wide .spoken { --foot: 40px; grid-column: 1; grid-row: 2; padding-bottom: var(--foot); }
+}
+@media (min-width: 900px) {
+  .screen { display: grid; grid-template-columns: minmax(0, 1fr) 72%; min-height: 100svh; align-content: start; }
+  .screen .stand { grid-column: 1 / -1; }
+  .screen .view { grid-column: 2; grid-row: 2; }
+  .screen.has-tall .view.wide { display: block; }
+  .screen.has-tall:not(.no-wide) .view.tall { display: none; }
+  .screen .spoken { grid-column: 1; grid-row: 2; padding: calc(max(0px, -1 * var(--lap)) + 10px) clamp(20px, 2.4vw, 48px) var(--foot) var(--m); }
+  /* The whole call is on the first screen: as wide as the height under the word lets it be. */
+  [data-project="vokko"].screen { grid-template-columns: minmax(0, 1fr) min(72%, max(46%, (100svh - 22vw - 18px) * 1.88)); }
+  .screen .sum { font-size: clamp(1.1875rem, 1.62vw, 2.1rem); }
+}
+
+/* A view, edge to edge. Its upper edge melts over the foot of the word, the lower one into the field. */
+.vista .view { margin-top: calc(-1 * var(--lap)); -webkit-mask: linear-gradient(transparent, #000 24%); mask: linear-gradient(transparent, #000 24%); }
+.vista .view img { height: 128vw; max-height: 66svh; object-fit: cover; }
+.vista .spoken { padding-top: 0; }
+/* The sun has a sharp edge; the stars in the middle of the picture are only light. */
+@media (max-width: 899px) and (orientation: portrait) { .lead[data-project="solar-system"] .view { overflow: clip; } .lead[data-project="solar-system"] .view :is(img, video) { object-position: 12% 0; } .lead[data-project="solar-system"] .view::after { content: none; } .lead[data-project="solar-system"] .spoken { padding-top: 22px; } }
+
+/* A film the word stands inside, and a thing in front of the word (cut.tsx) */
+.cut { position: relative; overflow: clip; }
+.cut img { width: 100%; }
+.cut .front, .cut video, .cut canvas { position: absolute; inset: 0; width: 100%; max-width: none; }
+.cut video { height: 150%; object-fit: fill; } /* its lower third is the matte */
+.cut canvas { height: 100%; }
+.cut:not(.drawn) video, .cut:not(.drawn) canvas, .cut.loose video, .cut.drawn .front { visibility: hidden; }
+.cut.loose .front { position: static; }
+.cut.waits button { visibility: hidden; }
+.through .cut { background: linear-gradient(#7b6583, #cfa790 34%); } /* the film's own sky, until it is here: the dark name can be read from the start */
+.cut button { position: absolute; right: 0; bottom: 0; min-width: 48px; min-height: 48px; padding: 0 var(--m); font-size: 0.9375rem; font-weight: 700; }
+
+.through { padding: 0; }
+.through .stand { position: absolute; inset: 18.5% 0 auto; }
+@media (min-width: 760px) { .through .stand { top: max(8.5% + 18px, 84px); } }
+.through .cut::after, .vista .view::after { content: ""; position: absolute; inset: 62% 0 -1px; background: linear-gradient(in oklab, transparent, var(--field) 92%); pointer-events: none; }
+.vista .view::after { inset: 44% 0 -1px; background: linear-gradient(in oklab, transparent, var(--field) 76%); }
+.through .cut button, .vista .film button { z-index: 1; }
+.through .spoken { padding-top: 0; }
+@media (min-width: 900px) {
+  .through .cut button { bottom: 24%; }
+  .vista .view img { height: 58vw; max-height: max(57svh, 380px); }
+  .vista .film button { bottom: 34%; right: var(--m); padding: 0; }
+  .through .spoken, .vista .spoken { margin-top: -11vw; }
+  .vista .spoken { margin-top: -9vw; }
+  :is(.through, .vista) .spoken > div { display: flex; justify-content: space-between; align-items: start; gap: 3em; } /* held by its upper edge: it stays where it is when the font arrives */
+  .through .ways, .vista .ways { margin-top: 0; flex: 0 1 auto; justify-content: flex-end; }
+}
+
+.thing .view { --w: min(116%, 76svh); width: var(--w); margin: -4vw 0 0 calc((100% - var(--w)) / 2); }
+.thing .cut { overflow: visible; pointer-events: none; }
+.thing .cut button { pointer-events: auto; right: 9%; bottom: 9%; padding: 0; }
+.thing .spoken { margin-top: -8vw; }
+@media (min-width: 600px) and (max-width: 899px) {
+  .figure .spoken { margin-top: 0; } /* below the drawing, not over her papers */
+  .thing .view { --w: min(116%, 64svh); } /* and the button on the first screen */
+}
+.disc .view { width: 88%; margin: calc(-1 * var(--lap)) auto 0; }
+.disc .film { overflow: clip; border-radius: 50%; }
+.disc .film button { right: 50%; translate: 50% 0; bottom: 7%; }
+.disc .spoken { margin-top: 0; }
+@media (min-width: 900px) {
+  .thing { --wide: min(70vw, 108svh); display: grid; grid-template-columns: minmax(0, 1fr) var(--wide); min-height: 100svh; align-content: start; }
+  .thing .stand { grid-column: 1 / -1; }
+  .thing .view { grid-column: 2; grid-row: 2; width: 100%; margin: -4vw 0 0; }
+  .thing .spoken { grid-column: 1; grid-row: 2; margin: 0; padding-bottom: var(--foot); padding-right: 2vw; }
+  .disc { --wide: min(56vw, 84svh); }
+  .disc .view { margin: calc(-1 * var(--lap)) 0 0; padding-right: var(--m); }
+}
+
+/* A film's button can be read on any picture: a dark strip behind the word, inside a full-size target. */
+.film button:focus-visible { outline-offset: -5px; } /* whole at the edge of the page too */
+:is(.shot, .screen, .vista, .disc) .film button { padding: 0 0.7em; background: linear-gradient(#111 0 0) 50% / 100% 30px no-repeat; text-shadow: none; }
+.vista .film button { padding: 0 0.7em !important; }
+
+/* No picture */
+@media (min-width: 760px) { .bare .word > span { font-size: min(calc(var(--ws) * 1cqw), 66svh); } } /* the button stays on a wide, low screen */
+.bare .spoken { padding-top: clamp(28px, 4vw, 72px); }
+.bare .sum { max-width: 24em; font-size: clamp(1.4375rem, 1rem + 1.75vw, 2.9rem); line-height: 1.24; letter-spacing: -0.008em; }
+@media (min-width: 1000px) {
+  .lower .word > span { font-size: min(calc(var(--ws) * 1cqw), 40svh); }
+  .lower .spoken { padding-block: clamp(14px, 1.6vw, 32px) clamp(8px, 1vw, 20px); }
+  .lower .spoken > div { display: flex; justify-content: space-between; align-items: start; gap: 0.6em 3em; }
+  .lower .sum { font-size: clamp(1.1875rem, 1rem + 1.1vw, 2.3rem); }
+  .lower .ways { flex: 0 1 auto; margin-top: 0; }
+  .short > .send:first-child { margin-top: -2.6vw; } /* its own box is empty at the top until the agents are sent out */
+}
+
+/* No picture, but a drawing of what the thing is, in the first screen and in a place of its own on every page. */
+.opens .view { overflow: clip; }
+.opens .view .sketch { height: 100%; }
+@media (orientation: landscape) { .opens .fourth { display: none; } } /* Oversee: there the board ends under the third row */
+.opens .if-narrow :is(.hall, .paths) { overflow: visible; } /* the ground and the ribbons go on to the edges */
+.opens .view > div { height: 100%; }
+@media (max-width: 899px) {
+  .opens .view > .if-wide { display: none; }
+  .opens .view > .if-narrow { display: block; }
+  .opens { display: flex; flex-direction: column; min-height: 100svh; }
+  .opens .view { flex: 1 1 auto; min-height: 62vw; display: grid; }
+  .opens .view .sketch { min-height: 0; height: 100%; position: absolute; inset: 0; }
+  .opens .spoken { flex: none; }
+  [data-project="oversee"].opens .stand { padding-bottom: 14px; }
+  [data-project="agent-tooling"].opens .view { min-height: 34vw; }
+  :is([data-project="animatch"], [data-project="municipality-chatbot"]).opens .view { order: 3; }
+  :is([data-project="animatch"], [data-project="municipality-chatbot"]).opens .spoken { padding-bottom: 0; }
+  [data-project="alertz"].opens .spoken { background: var(--word); color: var(--pale); margin-top: -1px; padding-top: 0; }
+}
+@media (min-width: 900px) {
+  .opens { display: grid; grid-template: auto minmax(30vw, 1fr) / 28% minmax(0, 1fr); min-height: 100svh; }
+  .opens .stand { grid-column: 1 / -1; grid-row: 1; }
+  .opens .view { grid-area: 2 / 2; }
+  .opens .view .sketch { position: absolute; inset: 0; }
+  .opens .spoken { grid-area: 2 / 1; align-self: end; padding-right: 1vw; }
+  .opens .sum { font-size: clamp(1.1875rem, 1.62vw, 2.1rem); }
+  [data-project="oversee"].opens .view { margin-top: 1.2vw; }
+  /* The arrows run under the sentence and out of the page. */
+  [data-project="animatch"].opens { grid-template-columns: 34% minmax(0, 1fr); }
+  [data-project="animatch"].opens .spoken { align-self: start; }
+  [data-project="animatch"].opens .view { grid-column: 1 / -1; }
+  /* Names in two lines leave room beside them, for the knife and for the tower of the town hall. */
+  :is([data-project="agent-tooling"], [data-project="municipality-chatbot"]).opens { grid-template: auto 1fr / 58% minmax(0, 1fr); }
+  [data-project="agent-tooling"].opens { grid-template-columns: 72% minmax(0, 1fr); }
+  :is([data-project="agent-tooling"], [data-project="municipality-chatbot"]).opens .stand { grid-column: 1; }
+  [data-project="agent-tooling"].opens .view { grid-area: 1 / 2 / 3; margin: 0 var(--m) 2vw 0; }
+  [data-project="municipality-chatbot"].opens .view { grid-area: 1 / 1 / 3 / 3; align-self: end; }
+  [data-project="municipality-chatbot"].opens .view .sketch { position: static; height: 45vw; }
+  [data-project="municipality-chatbot"].opens :is(.stand, .spoken) { z-index: 1; }
+  [data-project="municipality-chatbot"].opens .spoken { align-self: start; max-width: 40vw; padding-bottom: 27vw; }
+  [data-project="thesis"].opens .view { margin-right: 0; }
+  /* The sentence stands in what the price has under it. */
+  [data-project="alertz"].opens { grid-template-columns: 38% minmax(0, 1fr); }
+  [data-project="alertz"].opens .view { grid-column: 1 / -1; }
+  [data-project="alertz"].opens .spoken { z-index: 1; color: var(--pale); }
+  [data-project="alertz"].opens .spoken > div { margin: -0.3em -0.6em -0.3em calc(-1 * var(--m)); padding: 0.3em 0.6em 0.3em var(--m); background: var(--word); } /* with larger text the level begins after it */
+}
+/* The reader has set larger text (a width in em counts in it): the sentence gets more of the page, and nothing lies under it. */
+@media (min-width: 900px) and (max-width: 50em) {
+  .screen { grid-template-columns: minmax(0, 1fr) 54%; }
+  [data-project="animatch"].opens { grid-template: auto auto minmax(30vw, 1fr) / minmax(0, 1fr); }
+  [data-project="animatch"].opens .spoken { grid-area: 2 / 1; }
+  [data-project="animatch"].opens .view { grid-area: 3 / 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .opens .sketch .blade { animation: unfold 800ms calc(250ms + var(--n) * 60ms) var(--ease-out) backwards; }
+  .opens .sketch .closes { animation: closes-once 1100ms 350ms var(--ease-out) backwards; }
+  .opens .sketch .steeper { animation: steeper 1100ms 350ms var(--ease-out) backwards; }
+  .opens .sketch .answers { animation: answers 260ms 700ms var(--ease-out) backwards; }
+  .opens .sketch .rings { animation: rings-once 1300ms 700ms ease-in-out backwards; }
+  .opens .sketch .asked { animation: asked 1400ms calc(500ms + var(--n) * 90ms) cubic-bezier(0.77, 0, 0.175, 1) backwards; }
+  .opens .sketch .dragged { animation: dragged 1000ms 500ms var(--ease-in-out, cubic-bezier(0.77, 0, 0.175, 1)) backwards; }
+}
+@keyframes closes-once { from { transform: rotate(-39deg); } }
+@keyframes steeper { from { transform: rotate(-76deg); } }
+@keyframes rings-once { 20%, 60% { transform: rotate(11deg); } 40% { transform: rotate(-11deg); } 80% { transform: rotate(-5deg); } }
+.sketch .asked { offset-rotate: 0deg; offset-distance: 100%; }
+@keyframes asked { from { offset-distance: 8%; } }
+@keyframes dragged { from { transform: translate(-228px, 200px); } }
+
+/* ---- After it: the pale part ---- */
+.story { padding: clamp(110px, 17vw, 320px) 0 clamp(56px, 7vw, 140px); }
+/* The pale colour rises only a little, so the text on it never stands on the strong one. */
+@supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) { .story > .liquid { animation-name: rise-low; } } }
+@keyframes rise-low { from { transform: translateY(clamp(34px, 3.4vw, 60px)); } }
+.story > section { padding: 0 var(--m); }
+.story > * + * { margin-top: clamp(72px, 10vw, 190px); }
+.story.pour { animation: none; } /* the colour hardly rises here, so the words needn't wait for it */
+.story > .liquid + section { margin-top: 3vw; } /* the wave has room of its own already */
+.large { max-width: 23em; font-size: clamp(1.625rem, 1rem + 2.35vw, 3.6rem); font-weight: 600; line-height: 1.18; letter-spacing: -0.012em; }
+.large.long { font-size: clamp(1.375rem, 1rem + 1.5vw, 2.6rem); line-height: 1.26; max-width: 28em; }
+/* Never wider than its longest word ("september", "beslutet"), also when the reader has doubled the text. */
+:is(.story, .own) .title { font-size: min(clamp(2.25rem, 1.4rem + 3.6vw, 5.4rem), 11.4vw); }
+.sum, :is(.story, .own) :is(p, li) { overflow-wrap: break-word; }
+:is(.story, .own) p { max-width: 36em; }
+.problem { font-weight: 700; }
+.decision p, .told p { margin-top: 1em; }
+.facts p + p { margin-top: 1em; }
+.facts a { font-weight: 700; text-underline-offset: 0.2em; }
+.end { padding: 0 var(--m); display: grid; gap: 64px; }
+@media (min-width: 900px) {
+  .decision p, .told p, .facts p { font-size: 1.08em; }
+  .decision { display: grid; grid-template-columns: 5fr 7fr; column-gap: 4vw; }
+  .decision .title { grid-row: 1 / 3; }
+  .decision p { margin-top: 0; }
+  .decision p + p { margin-top: 1em; }
+  .end { grid-template-columns: 7fr 5fr; column-gap: 6vw; align-items: start; }
+  .end > :only-child { grid-column: 1 / -1; }
+}
+/* What is true today is the large text of its section. The day and his part are smaller. */
+.when .now { max-width: 21em; font-size: clamp(1.625rem, 1rem + 2.5vw, 3.8rem); font-weight: 600; line-height: 1.16; letter-spacing: -0.012em; text-wrap: pretty; }
+.when .now.wordy { font-size: clamp(1.5rem, 1rem + 1.9vw, 3.1rem); line-height: 1.2; max-width: 24em; }
+:is(.story, .own) .facts .title { font-size: clamp(1.375rem, 1.2rem + 0.6vw, 2.1rem); }
+.facts > div { margin-top: 0.6em; }
+
+
+/* ---- Pictures ---- */
+.gallery { display: grid; gap: clamp(28px, 4.6vw, 90px); }
+.shot { position: relative; min-width: 0; }
+.shot img { width: 100%; }
+.shot > a { display: block; }
+.shot .over { position: absolute; inset: 0; }
+.shot .film button { z-index: 1; }
+.shot figcaption { max-width: 34em; padding: 0.7em var(--m) 0; font-size: max(15px, 0.82em); }
+.row.phones, .row .tall { padding: 0; }
+.if-wide { display: none; }
+.tall img, .tall video { border-radius: 22px; }
+.row { display: grid; gap: clamp(28px, 4.6vw, 90px); }
+.row .tall { width: 66%; margin-inline: auto; }
+@media (min-width: 760px) {
+  .if-wide { display: block; }
+  .if-narrow { display: none; }
+  .row.pair { display: flex; align-items: flex-start; gap: 3vw; padding-right: var(--m); }
+  .row.pair .shot { flex: var(--r) 1 0; width: auto; margin: 0; }
+  .row.one { padding-left: 16vw; }
+  .row.one:nth-child(4n + 3) { padding: 0 16vw 0 0; }
+  .row.two { grid-template-columns: 7fr 5fr; align-items: end; }
+}
+
+/* The Meridian on a phone: the sizes go up and down there too. */
+@media (max-width: 759px) {
+  .gallery { gap: 12px; }
+  .row { gap: 12px; }
+  .row.one .shot:not(.tall) img { aspect-ratio: 4 / 5; object-fit: cover; }
+  .row.one:nth-child(4n + 3) .shot:not(.tall) img { aspect-ratio: 16 / 10; }
+  .row.two { grid-template-columns: 5fr 3fr; }
+  .row.two .shot img { height: 58vw; object-fit: cover; }
+  .row.two:nth-child(4n) { grid-template-columns: 3fr 5fr; }
+  /* Retrofy's phone screen from edge to edge. */
+  .hands .tall:has(a > img[src*="/retrofy/"]) { width: 100%; margin: 0; }
+  .band .hands .tall a > img[src*="/retrofy/"] { aspect-ratio: auto; border-radius: 0; }
+}
+
+/* ---- The long text ---- */
+.more { padding: 0 var(--m); }
+.more summary { display: inline-flex; align-items: center; min-height: 48px; font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.24em; list-style: none; cursor: pointer; }
+.more summary::-webkit-details-marker { display: none; }
+.more > div { display: grid; gap: 2.2em; margin-top: 1.4em; }
+.more h3 { margin-bottom: 0.5em; font-size: 1.15em; }
+.sum, .more :is(p, li) { -webkit-hyphens: auto; hyphens: auto; hyphenate-limit-chars: 14 5 5; }
+.more > div > *, .end > * { min-width: 0; }
+.more li + li { margin-top: 0.7em; }
+.more ul { max-width: 36em; }
+@media (min-width: 900px) { .more > div { columns: 2; column-gap: 5vw; display: block; } .more > div section + section { padding-top: 2.2em; } .more > div h3 { break-after: avoid; } .more li, .more p { break-inside: avoid; } }
+
+/* ---- Large pictures ---- */
+.viewer, .play { margin: 0; width: 100%; max-width: none; height: 100dvh; max-height: none; border: 0; background: var(--deep); color: var(--pale); overflow: clip; overscroll-behavior: contain; }
+.viewer[open], .play[open] { display: flex; flex-direction: column; }
+.viewer::backdrop, .play::backdrop { background: none; }
+.viewer { opacity: 0; transition: opacity 160ms ease, overlay 160ms allow-discrete, display 160ms allow-discrete; }
+.viewer[open] { opacity: 1; }
+@starting-style { .viewer[open] { opacity: 0; } }
+.viewer ul { flex: 1; min-height: 0; display: flex; overflow-x: auto; overscroll-behavior: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.viewer li { flex: 0 0 100%; display: grid; place-items: center; padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left)); container-type: size; scroll-snap-align: center; scroll-snap-stop: always; }
+.viewer li > * { width: min(100cqw, 100cqh * var(--r)); height: auto; aspect-ratio: var(--r); object-fit: contain; }
+.viewer img { touch-action: pan-x pinch-zoom; }
+.viewer p, .play p { max-width: none; display: flex; align-items: center; gap: 0 1.4em; padding: 8px max(18px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left)); font-size: 1rem; font-weight: 700; }
+.viewer p span { flex: 1; font-weight: 500; line-height: 1.35; }
+.viewer button, .play p > * { min-height: 48px; font-weight: 700; display: inline-flex; align-items: center; }
+.viewer button:disabled { opacity: 0.45; cursor: default; }
+/* On a phone a wide picture fills the height and is read sideways; at its end the next one follows. A very tall one is read downwards. */
+@media (max-width: 759px) and (orientation: portrait) {
+  .viewer .across { place-items: center start; padding-inline: 0; overflow-x: auto; scrollbar-width: none; }
+  .viewer .across > img { width: auto; height: min(100cqh, 86cqw * 1.9); max-width: none; }
+  .viewer .down { place-items: start center; overflow-y: auto; overscroll-behavior-y: contain; }
+  .viewer .down > img { width: 100cqw; touch-action: pan-x pan-y pinch-zoom; }
+}
+@media (max-width: 759px) { .viewer p { flex-wrap: wrap; } .viewer p span { flex: 0 0 100%; min-height: 2.7em; padding-top: 8px; } .viewer p button:last-child { margin-left: auto; } }
+
+/* The project itself, running over the page. Its colour comes from the place that was pressed. */
+.play { background: var(--field); color: var(--ink); clip-path: circle(0 at var(--x, 50%) var(--y, 50%)); transition: clip-path 420ms var(--ease-drawer), overlay 420ms allow-discrete, display 420ms allow-discrete; }
+.play[open] { clip-path: circle(150% at var(--x, 50%) var(--y, 50%)); }
+@starting-style { .play[open] { clip-path: circle(0 at var(--x, 50%) var(--y, 50%)); } }
+.play.still { transition: none; }
+.play p { justify-content: space-between; padding-top: max(4px, env(safe-area-inset-top)); padding-bottom: 4px; }
+.play iframe { flex: 1; width: 100%; border: 0; background: var(--field); }
+@media (prefers-reduced-motion: reduce) {
+  .play { clip-path: none; opacity: 0; transition: opacity 160ms ease, overlay 160ms allow-discrete, display 160ms allow-discrete; }
+  .play[open] { clip-path: none; opacity: 1; }
+  @starting-style { .play[open] { clip-path: none; opacity: 0; } }
+}
+
+/* ---- The next project ---- */
+.next > a:first-of-type { display: block; text-decoration: none; }
+@media (min-width: 760px) { .next .word:has(> span + span) > span { font-size: min(calc(var(--ws) * 1cqw), 40svh); } } /* a name in two lines is seen whole on the last screen */
+.next > a:first-of-type .link { float: left; margin: 0.7em 2em 0 0; } /* the two links share a line as long as they both fit on it */
+.next > a.link { float: right; margin-top: 0.7em; }
+.next > .foot-links { clear: both; margin-top: 0; padding-top: clamp(28px, 4vw, 72px); }
+
+/* ---- A phone on its side ---- */
+/* The name keeps the shape it has on a computer, and under it the sentence stands beside the picture. Nothing sticks, nothing lies on the name. */
+@media (orientation: landscape) and (max-height: 520px) {
+  .lead .word > span { font-size: calc(var(--ws) * 1cqw); font-stretch: calc(var(--ww) * 1%); }
+  .lead { --lap: var(--lap-wide) !important; --bar: 62px; min-height: 0 !important; }
+  /* A name in two lines takes at most half the height, so the button is on the screen too. */
+  .lead .word:has(> span + span) > span { font-size: min(calc(var(--ws) * 1cqw), 24svh); }
+  .lead:has(.word > span + span) { --lap: min(var(--lap-wide), 4svh) !important; }
+  .lead.thing .word > span { font-size: min(calc(var(--ws) * 1cqw), 46svh); }
+  .through .word > span { font-size: min(calc(var(--ws) * 1cqw), 40svh); }
+  .through .stand { top: 58px; }
+  [data-project="thesis"].opens .view > .if-wide { display: block; }
+  [data-project="thesis"].opens .view > .if-narrow { display: none; }
+  /* The tower and the name fill the screen, and the text lies in the dusk at its foot. */
+  .through { --up: max(0px, 56.25vw + 146px - 100svh); }
+  .through .spoken { margin-top: calc(-1 * var(--up)); padding-bottom: 20px; }
+  .through .spoken > div { display: flex; justify-content: space-between; align-items: center; gap: 2em; }
+  .through .cut::after { inset: calc(100svh - 190px) 0 -1px; background: linear-gradient(in oklab, transparent, var(--field) 76px); }
+  .through .cut button { inset: 0 var(--m) auto auto; top: 200px; padding: 0; }
+  .lead:not(.through) { display: grid; grid-template-columns: 44% minmax(0, 1fr); align-items: start; }
+  .lead:not(.through, .bare) .stand { grid-column: 1 / -1; }
+  .lead:not(.through) .spoken { position: static; grid-column: 1; grid-row: 2; align-self: start; display: block; margin: 0; padding: 14px 20px 24px var(--m); }
+  .lead .spoken > div { position: static !important; }
+  .lead:not(.through, .bare) .view { grid-column: 2; grid-row: 2; width: auto; margin: calc(-1 * var(--lap)) 0 0; padding: 0; }
+  .lead.screen .view.tall { display: none; }
+  .lead.screen .view.wide, .lead.no-wide .view.tall { display: block; }
+  .lead.vista .view img { height: auto; max-height: 88svh; }
+  .lead.disc .view { width: 78%; justify-self: center; }
+  .lead.thing .view { margin-top: 0; }
+  .lead .sum { font-size: 1.0625rem; line-height: 1.32; }
+  .lead .ways { margin-top: 0.6em; gap: 0.2em 1.2em; }
+  [data-project="kliv"] .film button { right: auto; left: 0; } /* on the empty red of its Monday, not on the words */
+  /* What is left of the screen is the drawing's. */
+  .lead.opens.opens { min-height: 100svh !important; grid-template: auto minmax(200px, 1fr) / 44% minmax(0, 1fr); }
+  .lead.opens.opens .view { grid-area: 2 / 2; min-height: 0; margin: 0; align-self: stretch; }
+  .lead.opens.opens .spoken { background: none; }
+  .lead.bare { grid-template-columns: 58% minmax(0, 1fr); align-items: start; padding-bottom: 24px; }
+  .lead.bare .spoken { grid-column: 2; grid-row: 1; align-self: start; padding-top: 12px; }
+}

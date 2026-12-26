@@ -1,0 +1,364 @@
+diff --git a/core/Application.cpp b/core/Application.cpp
+index 9365fc3..7e7a791 100644
+--- a/core/Application.cpp
++++ b/core/Application.cpp
+@@ -25,6 +25,9 @@
+ #define GLFW_INCLUDE_NONE
+ #include <GLFW/glfw3.h>
+ #include <cmath>
++#include <cstdio>
++#include <cstdlib>
++#include <vector>
+ #include <glm/glm.hpp>
+ #include <glm/gtc/matrix_transform.hpp>
+ #include <string>
+@@ -34,6 +37,7 @@ namespace Core {
+ // Static pointer for GLFW callback access (can't use glfwSetWindowUserPointer,
+ // it's already used by Window class for resize callback)
+ static Application *s_Instance = nullptr;
++unsigned int g_Screen = 0;
+ 
+ Application::Application() {
+   LOG_INFO("Initializing Application...");
+@@ -443,6 +447,84 @@ void Application::Run() {
+   LOG_INFO("Main loop ended");
+ }
+ 
++// FILM="5120 3200". Each line: x y z yaw pitch fov timeOfDay secondsSinceLast crosshair action block, where action 1 takes the block looked at
++// and 2 puts one there. Nothing is drawn before all land is there, so the film is the same however slow the computer is.
++void Application::Film() {
++  int w = 0, h = 0;
++  std::sscanf(std::getenv("FILM"), "%d %d", &w, &h);
++  m_Window->SetSize(w, h);
++  unsigned int colour = 0, depth = 0;
++  glGenFramebuffers(1, &g_Screen);
++  glBindFramebuffer(GL_FRAMEBUFFER, g_Screen);
++  glGenRenderbuffers(1, &colour);
++  glBindRenderbuffer(GL_RENDERBUFFER, colour);
++  glRenderbufferStorage(GL_RENDERBUFFER, GL_RGB8, w, h);
++  glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_RENDERBUFFER, colour);
++  glGenRenderbuffers(1, &depth);
++  glBindRenderbuffer(GL_RENDERBUFFER, depth);
++  glRenderbufferStorage(GL_RENDERBUFFER, GL_DEPTH_COMPONENT32F, w, h);
++  glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_RENDERBUFFER, depth);
++  SetupWorld();
++  std::vector<unsigned char> row(static_cast<size_t>(w) * h * 3);
++  float x, y, z, yaw, pitch, fov, time, dt;
++  int cross, action, block;
++  while (std::scanf("%f %f %f %f %f %f %f %f %d %d %d", &x, &y, &z, &yaw, &pitch, &fov, &time, &dt, &cross, &action, &block) == 11) {
++    m_Camera->SetView({x, y, z}, yaw, pitch);
++    m_Camera->SetFOV(fov);
++    UpdateTargetedBlock();
++    if (action == 1 && m_TargetedBlock.hit)
++      m_ChunkManager->SetBlock(m_TargetedBlock.blockPos.x, m_TargetedBlock.blockPos.y, m_TargetedBlock.blockPos.z, Voxel::BLOCK_AIR);
++    if (action == 2 && m_TargetedBlock.hit)
++      m_ChunkManager->SetBlock(m_TargetedBlock.previousPos.x, m_TargetedBlock.previousPos.y, m_TargetedBlock.previousPos.z, static_cast<Voxel::BlockID>(block));
++    m_SkySystem->SetTimeOfDay(time);
++    m_SkySystem->Update(dt, m_Camera->GetPosition());
++    m_SkySystem->SetTimeOfDay(time);
++    do {
++      m_ChunkManager->Update(m_Camera->GetPosition());
++      m_ChunkManager->ProcessPendingMeshes();
++    } while (!m_ChunkManager->Idle());
++    UpdateTargetedBlock();
++    if (!cross) m_TargetedBlock.hit = false;
++    int ground = 255;
++    while (ground > 0 && m_ChunkManager->GetBlock(static_cast<int>(std::floor(x)), ground, static_cast<int>(std::floor(z))) == Voxel::BLOCK_AIR) --ground;
++    if (std::getenv("CAVES")) {
++      // Rooms under the land with a thin wall to the open air: where they are, which way out, how thick the wall is, how large the room is.
++      auto open = [&](int a, int b, int c) { return m_ChunkManager->GetBlock(a, b, c) == Voxel::BLOCK_AIR; };
++      auto top = [&](int a, int c) { int t = 200; while (t > 0 && open(a, t, c)) --t; return t; };
++      for (int a = int(x) - 120; a < int(x) + 120; a += 2) for (int c = int(z) - 120; c < int(z) + 120; c += 2) {
++        int t = top(a, c);
++        for (int b = 38; b < t - 3; ++b) {
++          if (!open(a, b, c) || !open(a, b + 1, c) || open(a, b - 1, c)) continue;
++          int room = 0;
++          for (int i = -4; i <= 4; ++i) for (int j = 0; j <= 4; ++j) for (int k = -4; k <= 4; ++k) room += open(a + i, b + j, c + k);
++          if (room < 130) continue;
++          const int way[4][2] = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
++          for (auto &d : way) {
++            int solid = 0, n = 1;
++            for (; n < 16; ++n) { if (!open(a + d[0] * n, b + 1, c + d[1] * n)) ++solid; else if (top(a + d[0] * n, c + d[1] * n) < b + 1) break; }
++            if (n < 16 && solid >= 2 && solid <= 6) std::fprintf(stderr, "cave %d %d %d way %d %d wall %d at %d room %d\n", a, b, c, d[0], d[1], solid, n, room);
++          }
++        }
++      }
++    }
++    if (const char *d = std::getenv("BLOCKS")) { // every solid block of a box: x0 x1 y0 y1 z0 z1
++      int b[6];
++      std::sscanf(d, "%d %d %d %d %d %d", b, b + 1, b + 2, b + 3, b + 4, b + 5);
++      for (int i = b[0]; i <= b[1]; ++i) for (int j = b[2]; j <= b[3]; ++j) for (int k = b[4]; k <= b[5]; ++k)
++        if (int t = m_ChunkManager->GetBlock(i, j, k)) std::fprintf(stderr, "block %d %d %d %d\n", i, j, k, t);
++    }
++    std::fprintf(stderr, "ground %.1f %.1f %d %d\n", x, z, ground, m_TargetedBlock.hit ? static_cast<int>(m_TargetedBlock.blockType) : 0);
++    glBindFramebuffer(GL_FRAMEBUFFER, g_Screen);
++    glViewport(0, 0, w, h);
++    m_FilmCrosshair = cross != 0;
++    Render();
++    glPixelStorei(GL_PACK_ALIGNMENT, 1);
++    glReadPixels(0, 0, w, h, GL_RGB, GL_UNSIGNED_BYTE, row.data());
++    std::fwrite(row.data(), 1, row.size(), stdout);
++    std::fflush(stdout);
++  }
++}
++
+ void Application::Update(float deltaTime) {
+   // Note: glfwPollEvents called in Run() before state switch
+   ProcessInput(deltaTime);
+@@ -739,7 +821,7 @@ void Application::Render() {
+   }
+ 
+   // === PASS 3: Render UI (crosshair) ===
+-  RenderCrosshair();
++  if (m_FilmCrosshair) RenderCrosshair();
+ }
+ 
+ void Application::UpdateTargetedBlock() {
+diff --git a/core/Application.h b/core/Application.h
+index 5a5d47c..e14f329 100644
+--- a/core/Application.h
++++ b/core/Application.h
+@@ -44,6 +44,7 @@ public:
+   Application &operator=(Application &&) = delete;
+ 
+   void Run();
++  void Film(); // one line of numbers on stdin for each picture, raw pictures on stdout
+ 
+   // Mouse button callback (called from GLFW callback)
+   void OnMouseButton(int button, int action);
+@@ -118,6 +119,7 @@ private:
+   float m_LastY = 300.0f;
+   bool m_bFirstMouse = true;
+   bool m_bCursorCaptured = false;
++  bool m_FilmCrosshair = true;
+ };
+ 
+ } // namespace Core
+diff --git a/core/Logger.h b/core/Logger.h
+index a3d4d5a..46d3a66 100644
+--- a/core/Logger.h
++++ b/core/Logger.h
+@@ -33,12 +33,12 @@ constexpr const char *Cyan = "\033[36m";
+ 
+ inline void LogInfo(std::string_view msg) {
+   EnableConsoleColors();
+-  std::cout << LogColors::Green << "[INFO] " << LogColors::Reset << msg << '\n';
++  std::cerr << LogColors::Green << "[INFO] " << LogColors::Reset << msg << '\n';
+ }
+ 
+ inline void LogWarn(std::string_view msg) {
+   EnableConsoleColors();
+-  std::cout << LogColors::Yellow << "[WARN] " << LogColors::Reset << msg
++  std::cerr << LogColors::Yellow << "[WARN] " << LogColors::Reset << msg
+             << '\n';
+ }
+ 
+@@ -49,7 +49,7 @@ inline void LogError(std::string_view msg) {
+ 
+ inline void LogDebug(std::string_view msg) {
+   EnableConsoleColors();
+-  std::cout << LogColors::Cyan << "[DEBUG] " << LogColors::Reset << msg << '\n';
++  std::cerr << LogColors::Cyan << "[DEBUG] " << LogColors::Reset << msg << '\n';
+ }
+ 
+ } // namespace Core
+diff --git a/core/graphics/Shader.cpp b/core/graphics/Shader.cpp
+index 32692fc..22ed9af 100644
+--- a/core/graphics/Shader.cpp
++++ b/core/graphics/Shader.cpp
+@@ -14,6 +14,10 @@ Shader::Shader(const std::string &vertexPath, const std::string &fragmentPath) {
+   std::string vertexSource = ReadFile(vertexPath);
+   std::string fragmentSource = ReadFile(fragmentPath);
+ 
++  for (std::string *s : {&vertexSource, &fragmentSource}) { // OpenGL 4.1 is what a Mac has
++    if (auto at = s->find("#version 460"); at != std::string::npos) s->replace(at, 12, "#version 410");
++    if (auto at = s->find("std140, binding = 0"); at != std::string::npos) s->replace(at, 19, "std140");
++  }
+   if (vertexSource.empty() || fragmentSource.empty()) {
+     LogError("Failed to read shader files");
+     return;
+diff --git a/core/rendering/SSAO.cpp b/core/rendering/SSAO.cpp
+index 9708fc4..0f3d4c0 100644
+--- a/core/rendering/SSAO.cpp
++++ b/core/rendering/SSAO.cpp
+@@ -8,6 +8,7 @@
+ #include <cmath>
+ 
+ namespace Core {
++extern unsigned int g_Screen; // the picture being filmed
+ 
+ SSAO::~SSAO() {
+     CleanupResources();
+@@ -131,7 +132,7 @@ bool SSAO::Setup(int width, int height) {
+ 
+     if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE) {
+         LOG_ERROR("SSAO: Depth FBO not complete");
+-        glBindFramebuffer(GL_FRAMEBUFFER, 0);
++        glBindFramebuffer(GL_FRAMEBUFFER, g_Screen);
+         return false;
+     }
+ 
+@@ -153,7 +154,7 @@ bool SSAO::Setup(int width, int height) {
+ 
+     if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE) {
+         LOG_ERROR("SSAO: SSAO FBO not complete");
+-        glBindFramebuffer(GL_FRAMEBUFFER, 0);
++        glBindFramebuffer(GL_FRAMEBUFFER, g_Screen);
+         return false;
+     }
+ 
+@@ -175,11 +176,11 @@ bool SSAO::Setup(int width, int height) {
+ 
+     if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE) {
+         LOG_ERROR("SSAO: Blur FBO not complete");
+-        glBindFramebuffer(GL_FRAMEBUFFER, 0);
++        glBindFramebuffer(GL_FRAMEBUFFER, g_Screen);
+         return false;
+     }
+ 
+-    glBindFramebuffer(GL_FRAMEBUFFER, 0);
++    glBindFramebuffer(GL_FRAMEBUFFER, g_Screen);
+ 
+     // Generate kernel and noise
+     GenerateKernel();
+@@ -345,7 +346,7 @@ void SSAO::BeginDepthPass() {
+ }
+ 
+ void SSAO::EndDepthPass() {
+-    glBindFramebuffer(GL_FRAMEBUFFER, 0);
++    glBindFramebuffer(GL_FRAMEBUFFER, g_Screen);
+ }
+ 
+ void SSAO::Calculate(const glm::mat4& projection, const glm::mat4& view) {
+@@ -413,7 +414,7 @@ void SSAO::Calculate(const glm::mat4& projection, const glm::mat4& view) {
+     glBindVertexArray(0);
+ 
+     // Restore default framebuffer
+-    glBindFramebuffer(GL_FRAMEBUFFER, 0);
++    glBindFramebuffer(GL_FRAMEBUFFER, g_Screen);
+ }
+ 
+ void SSAO::BindAOTexture(int slot) {
+diff --git a/core/rendering/ShadowMap.cpp b/core/rendering/ShadowMap.cpp
+index a6ee183..41fd42b 100644
+--- a/core/rendering/ShadowMap.cpp
++++ b/core/rendering/ShadowMap.cpp
+@@ -4,6 +4,7 @@
+ #include <string>
+ 
+ namespace Core {
++extern unsigned int g_Screen; // the picture being filmed
+ 
+ ShadowMap::~ShadowMap() {
+   if (m_DepthTexture != 0) {
+@@ -55,11 +56,11 @@ bool ShadowMap::Create(int width, int height) {
+   GLenum status = glCheckFramebufferStatus(GL_FRAMEBUFFER);
+   if (status != GL_FRAMEBUFFER_COMPLETE) {
+     LOG_ERROR("ShadowMap FBO not complete! Status: " + std::to_string(status));
+-    glBindFramebuffer(GL_FRAMEBUFFER, 0);
++    glBindFramebuffer(GL_FRAMEBUFFER, g_Screen);
+     return false;
+   }
+ 
+-  glBindFramebuffer(GL_FRAMEBUFFER, 0);
++  glBindFramebuffer(GL_FRAMEBUFFER, g_Screen);
+   glBindTexture(GL_TEXTURE_2D, 0);
+ 
+   LOG_INFO("Created shadow map: " + std::to_string(width) + "x" +
+@@ -69,7 +70,7 @@ bool ShadowMap::Create(int width, int height) {
+ 
+ void ShadowMap::Bind() { glBindFramebuffer(GL_FRAMEBUFFER, m_FBO); }
+ 
+-void ShadowMap::Unbind() { glBindFramebuffer(GL_FRAMEBUFFER, 0); }
++void ShadowMap::Unbind() { glBindFramebuffer(GL_FRAMEBUFFER, g_Screen); }
+ 
+ void ShadowMap::BindTexture(int slot) {
+   glActiveTexture(GL_TEXTURE0 + slot);
+diff --git a/core/scene/Camera.h b/core/scene/Camera.h
+index bb463b1..83efec8 100644
+--- a/core/scene/Camera.h
++++ b/core/scene/Camera.h
+@@ -35,6 +35,7 @@ public:
+ 
+   // Setters
+   void SetPosition(const glm::vec3 &position) { m_Position = position; }
++  void SetView(const glm::vec3 &p, float yaw, float pitch) { m_Position = p; m_Yaw = yaw; m_Pitch = pitch; UpdateCameraVectors(); }
+   void SetSpeed(float speed) { m_Speed = speed; }
+   void SetSensitivity(float sensitivity) { m_Sensitivity = sensitivity; }
+   void SetFOV(float fov) { m_FOV = fov; }
+diff --git a/core/window/Window.cpp b/core/window/Window.cpp
+index 49cac89..ff6c702 100644
+--- a/core/window/Window.cpp
++++ b/core/window/Window.cpp
+@@ -19,10 +19,12 @@ Window::Window(int width, int height, const std::string &title)
+ 
+   // OpenGL 4.6 Core Profile
+   glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 4);
+-  glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 6);
++  glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 1);
+   glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
+ #ifdef __APPLE__
+-  glfwWindowHint(GLFW_OPENGL_FORWARD_COMPAT, GL_TRUE);
++  glfwWindowHint(GLFW_VISIBLE, GLFW_FALSE); // filming happens out of sight
++  glfwWindowHint(GLFW_COCOA_RETINA_FRAMEBUFFER, GLFW_FALSE);
++  glfwWindowHint(GLFW_OPENGL_FORWARD_COMPAT, GLFW_TRUE);
+ #endif
+ 
+   m_Window = glfwCreateWindow(width, height, title.c_str(), nullptr, nullptr);
+diff --git a/core/window/Window.h b/core/window/Window.h
+index 58fe51c..4cad38e 100644
+--- a/core/window/Window.h
++++ b/core/window/Window.h
+@@ -22,6 +22,7 @@ public:
+ 
+   [[nodiscard]] bool ShouldClose() const;
+   void SwapBuffers();
++  void SetSize(int w, int h) { m_Width = w; m_Height = h; }
+ 
+   [[nodiscard]] GLFWwindow *GetHandle() const { return m_Window; }
+   [[nodiscard]] int GetWidth() const { return m_Width; }
+diff --git a/main.cpp b/main.cpp
+index a3f4fdc..f4efc5e 100644
+--- a/main.cpp
++++ b/main.cpp
+@@ -1,12 +1,13 @@
+ #include "core/Application.h"
+ #include "core/Logger.h"
+ 
++#include <cstdlib>
+ #include <exception>
+ 
+ int main() {
+   try {
+     Core::Application app;
+-    app.Run();
++    if (std::getenv("FILM")) app.Film(); else app.Run();
+   } catch (const std::exception &e) {
+     LOG_ERROR(std::string("Fatal error: ") + e.what());
+     return 1;
+diff --git a/world/ChunkManager.h b/world/ChunkManager.h
+index 2a7ca83..aa3fbf5 100644
+--- a/world/ChunkManager.h
++++ b/world/ChunkManager.h
+@@ -73,6 +73,8 @@ public:
+     // Get chunk at given chunk coordinates (nullptr if not loaded)
+     Chunk* GetChunk(int chunkX, int chunkZ);
+ 
++    // Everything asked for is made and on the graphics card
++    bool Idle() { m_ThreadPool.wait(); std::lock_guard<std::mutex> lock(m_PendingMeshMutex); return m_PendingMeshes.empty(); }
+     // Get number of loaded chunks
+     size_t GetLoadedChunkCount() const { return m_Chunks.size(); }
+ 
+diff --git a/world/ChunkMeshBuilder.cpp b/world/ChunkMeshBuilder.cpp
+index d5c85df..6c9b518 100644
+--- a/world/ChunkMeshBuilder.cpp
++++ b/world/ChunkMeshBuilder.cpp
+@@ -412,7 +412,7 @@ void ChunkMeshBuilder::ComputeHeightMap(const Chunk& chunk) {
+                     break;
+                 }
+             }
+-            m_HeightMap[x][z] = highestSolid + 1;  // +1 so blocks AT the surface have sky access
++            m_HeightMap[x][z] = highestSolid;  // +1 so blocks AT the surface have sky access
+         }
+     }
+ }

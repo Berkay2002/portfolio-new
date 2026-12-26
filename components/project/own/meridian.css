@@ -1,0 +1,106 @@
+/* The Meridian's page: the scroll is the film's time (own/meridian-stage.ts). Without a script the same words and pictures follow each other. */
+.mfl { position: relative; background: #35245f; transition: background-color 300ms linear; color: #f3f0fe; --m-top: 100svh; }
+.mfl-view { position: relative; overflow: clip; height: 100svh; background: linear-gradient(#7b6583, #cfa790 34%, #6a4a66 80%); }
+.mfl-first, .mfl-front, .mfl-sharp, .mfl-canvas, .mfl-before { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.mfl-name { position: absolute; inset: 17.5svh 0 auto; padding: 0 var(--m); transform-origin: 0 0; }
+.mfl-dusk { position: absolute; inset: 52% 0 0; background: linear-gradient(in oklab, transparent, rgb(53 36 95 / 0.62) 46%, #35245f 92%); }
+.mfl.timed .mfl-dusk { top: 14%; }
+@media (max-height: 620px) and (max-aspect-ratio: 4/5) { /* a small phone: the sentence reaches up into the bright sky */
+  .mfl .mfl-dusk, .mfl.timed .mfl-dusk { top: 0; background: linear-gradient(in oklab, transparent 16%, rgb(53 36 95 / 0.66) 36%, #35245f 92%); }
+}
+.mfl-air { position: absolute; inset: 0; }
+.mfl-sharp { opacity: 0; }
+.mfl-sharp.on { opacity: 1; transition: opacity 260ms ease; }
+.mfl-line, .mfl-scene p, .mfl-in h2 { margin: 0; font: 900 min(clamp(2.125rem, 1.2rem + 3.3vw, 6rem), 11vw) / 1.04 var(--font-display), "Arial Black", sans-serif; font-variation-settings: "wdth" 78; letter-spacing: -0.005em; text-wrap: balance; text-shadow: 0 0 0.9em rgb(12 5 32 / 0.55); }
+.mfl-line { position: absolute; left: 0; top: 0; width: max-content; transform-origin: 0 0; opacity: 0; visibility: hidden; } /* hidden, so that a search in the page finds the line in its place */
+:is(.mfl-line, .mfl-scene p).dark { color: #1b0d45; text-shadow: 0 0 0.9em rgb(255 255 255 / 0.5); }
+.mfl-line.small { font-size: clamp(1.375rem, 1.1rem + 1.4vw, 2.75rem); }
+.mfl-line.large { font-size: clamp(2.75rem, 1.4rem + 5.6vw, 8.5rem); }
+.mfl-lids { position: absolute; inset: 0; width: 100%; height: 100%; display: none; fill: #07040f; }
+.mfl-lids path { fill-rule: evenodd; }
+.mfl-lids path:first-child { fill-opacity: 0.55; }
+.mfl-say { position: relative; z-index: 2; padding: 0 var(--m) 26px; }
+.mfl-scene { position: relative; }
+.mfl-scene img, .mfl-stop img { width: 100%; height: 100svh; object-fit: cover; }
+.mfl-scene p { position: absolute; inset: auto var(--m) 12svh; }
+.mfl-tap { min-height: 44px; padding: 0.4em 0; background: none; border: 0; color: inherit; font: inherit; font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.24em; cursor: pointer; user-select: none; -webkit-user-select: none; touch-action: manipulation; transition: scale 160ms var(--ease-out); }
+.mfl-tap:active { scale: 0.97; }
+.mfl-hand, .mfl:not(.live) :is(.mfl-listen, .mfl-this, .mfl-dial, .mfl-drag) { display: none; }
+
+/* The three sounds in the dark */
+.mfl-ear { background: #07040f; }
+.mfl-in { padding: 88px var(--m) 40px; }
+.mfl-in p { max-width: 34em; margin: 0.7em 0 0; }
+.mfl-ear ul { list-style: none; margin: 0; padding: 0; }
+.mfl-ear li { position: relative; --at: -100%; }
+.mfl-shape { position: relative; display: block; width: 100%; aspect-ratio: 1080 / 300; padding: 0; background: none; border: 0; cursor: pointer; touch-action: manipulation; }
+.mfl-shape i { position: absolute; inset: 0; background: var(--heard) 50% / 100% 100% no-repeat; opacity: 0.42; }
+.mfl-shape i + i { opacity: 1; -webkit-mask-image: linear-gradient(90deg, transparent calc(var(--at) - 34%), #000 var(--at), transparent calc(var(--at) + 5%)); mask-image: linear-gradient(90deg, transparent calc(var(--at) - 34%), #000 var(--at), transparent calc(var(--at) + 5%)); }
+
+/* The time in one's hand */
+.mfl-time { position: relative; }
+.mfl-clock { display: block; font: 900 clamp(6.5rem, 4rem + 13vw, 17rem) / 0.86 var(--font-display), "Arial Black", sans-serif; font-variation-settings: "wdth" 78; font-variant-numeric: tabular-nums; }
+.mfl-high { display: block; margin-top: 0.5em; font-size: 1.125em; font-weight: 700; font-variant-numeric: tabular-nums; }
+.mfl-ticks { display: block; height: 46px; margin: 14px calc(-1 * var(--m)) 0; background: repeating-linear-gradient(90deg, currentcolor 0 2px, transparent 2px 120px) 50% 0 / 120px 46px repeat-x; }
+
+.mfl.live { display: grid; height: calc(100lvh + var(--screens) * 100lvh); }
+.mfl.live > * { grid-area: 1 / 1; }
+.mfl.live .mfl-view { position: sticky; top: 0; height: 100lvh; }
+.mfl.live .mfl-say { align-self: start; width: 100%; top: 100svh; transform: translateY(-100%); height: max-content; padding-bottom: 72px; }
+.mfl.live .mfl-scene { position: absolute; top: calc(var(--u) * 100lvh + 30lvh); left: var(--m); right: var(--m); height: max-content; opacity: 0; pointer-events: none; }
+.mfl.live .mfl-scene p { position: static; }
+.mfl.live :is(.mfl-scene, .mfl-stop) picture { display: none; }
+.mfl:not(.on) :is(.mfl-canvas, .mfl-before), .mfl.stood .mfl-front, .mfl.on:not(.stood) .mfl-before, .mfl.on.away:not(.stood) .mfl-front { visibility: hidden; }
+.mfl.live .mfl-stop { position: absolute; top: calc(var(--u) * 100lvh); left: 0; right: 0; height: calc(var(--for) * 100lvh + 100svh); background: none; visibility: hidden; opacity: 0; pointer-events: none; }
+.mfl.live .mfl-in { position: sticky; top: 0; display: flex; flex-direction: column; height: 100svh; padding-bottom: 20px; box-sizing: border-box; }
+.mfl.live .mfl-in :is(button, .mfl-dial) { pointer-events: auto; }
+.mfl.live .mfl-ear ul { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; margin: 0 calc(-0.4 * var(--m)); }
+.mfl.live .mfl-ear li { flex: 0 1 auto; min-height: 0; }
+.mfl.live .mfl-shape { height: min(21svh, 100vw * 0.277); aspect-ratio: auto; }
+.mfl.live .mfl-listen { align-self: start; order: 3; }
+.mfl.live :is(.mfl-this, .mfl-place) { position: absolute; right: calc(0.4 * var(--m)); bottom: -6px; visibility: hidden; opacity: 0; transition: opacity 240ms ease; }
+.mfl.live .mfl-place { right: auto; left: calc(0.4 * var(--m)); bottom: 6px; font-weight: 700; }
+.mfl.live li.heard:not(.named) .mfl-this, .mfl.live li.named .mfl-place { visibility: visible; opacity: 1; }
+.mfl.live li.wrong .mfl-shape { opacity: 0.45; }
+.mfl.live .mfl-time .mfl-in { justify-content: flex-end; padding-bottom: 76px; }
+.mfl.live .mfl-dial { margin-top: 18px; padding-top: 10px; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+.mfl.live .mfl-dial.held { cursor: grabbing; }
+.mfl.live .mfl-ticks { background: repeating-linear-gradient(90deg, currentcolor 0 2px, transparent 2px 12px) 50% 100% / 12px 40% repeat-x; -webkit-mask-image: linear-gradient(90deg, transparent, #000 30% 70%, transparent); mask-image: linear-gradient(90deg, transparent, #000 30% 70%, transparent); }
+.mfl.live .mfl-hand { box-sizing: border-box; width: 100%; position: sticky; top: calc(100svh - 58px); z-index: 3; align-self: start; display: flex; gap: 1.6em; justify-content: space-between; height: 44px; padding: 0 var(--m); white-space: pre; font-variant-numeric: tabular-nums; pointer-events: none; transition: opacity 200ms ease; }
+.mfl.live .mfl-hand button { pointer-events: auto; }
+.mfl.live .mfl-hand :is(button, a) { text-shadow: 0 0 0.7em rgb(12 5 32 / 0.6); }
+.mfl.bright .mfl-hand { color: #1b0d45; }
+.mfl.live.bright .mfl-hand :is(button, a) { text-shadow: 0 0 0.7em rgb(255 255 255 / 0.6); }
+.mfl.away .mfl-pause, .mfl.shut .mfl-hand, .mfl.ends .mfl-hand, .mfl:not(.on) .mfl-hand { visibility: hidden; opacity: 0; }
+.mfl.away .mfl-pause { display: none; }
+.mfl-moment { position: absolute; right: var(--m); top: 0; margin: 0; visibility: hidden; opacity: 0; transition: opacity 240ms ease; }
+.mfl-moment img { display: none; }
+.mfl-moment a { display: inline-flex; align-items: center; pointer-events: auto; }
+.mfl-moment.on { visibility: visible; opacity: 1; }
+
+/* A phone on its side: the name between the sentence and the sky, and words beside what they are about */
+@media (max-height: 520px) and (min-aspect-ratio: 1) {
+  .mfl-name { inset: 13svh 24vw auto; padding: 0; }
+  .mfl-say { font-size: 0.9375rem; }
+  .mfl-line, .mfl-scene p, .mfl-in h2 { font-size: 2rem; }
+  .mfl-line.small { font-size: 1.375rem; }
+  .mfl-line.large { font-size: 2.75rem; }
+  .mfl.live .mfl-say { padding-bottom: 54px; }
+  .mfl.live .mfl-in { display: grid; grid-template-columns: 38% 1fr; column-gap: 5%; padding-top: 64px; align-content: center; }
+  .mfl.live .mfl-ear .mfl-in { grid-template-rows: auto auto 1fr; }
+  .mfl.live .mfl-ear ul { grid-area: 1 / 2 / 4 / 3; margin: 0; }
+  .mfl.live .mfl-listen { order: 0; justify-self: start; }
+  .mfl.live .mfl-shape { height: 27svh; }
+  .mfl.live .mfl-time .mfl-in { padding-bottom: 60px; grid-template-rows: auto 1fr; }
+  .mfl.live .mfl-dial { grid-area: 1 / 2 / 3 / 3; margin: 0; }
+  .mfl-clock { font-size: 38svh; }
+  .mfl-ticks { margin-inline: 0; }
+}
+
+/* The end, in the dusk under the tower */
+.mfl-end { position: relative; padding: clamp(20px, 4vw, 64px) var(--m) 0; background: linear-gradient(in oklab, #35245f calc(100% - var(--sink) - 46vh), #5e2456 calc(100% - var(--sink) - 12vh), #8f2636); color: #f3f0fe; }
+.mfl-end > * + * { margin-top: 1.6em; }
+.mfl-end .more { padding: 0; }
+.mfl-thanks { max-width: 40em; font-size: 0.9375rem; }
+.mfl-thanks a { text-underline-offset: 0.2em; }
+.mfl-glow { height: calc(var(--sink) + 26vh); }

@@ -89,7 +89,7 @@ export const animatchPaper = {
           Genre & 0.25 \\\\
       \\end{tabular}
       
-      With these weights, the system recommended titles like Demon Slayer, Jujutsu Kaisen, Hell's Paradise, Dr. Stone: Stone Wars, and Chainsaw Man - all sharing thematic similarities with Attack on Titan such as survival, moral complexity, and high-stakes battles.`,
+      With these weights, the system recommended titles like Demon Slayer, Jujutsu Kaisen, Hell’s Paradise, Dr. Stone: Stone Wars, and Chainsaw Man - all sharing thematic similarities with Attack on Titan such as survival, moral complexity, and high-stakes battles.`,
     },
     {
       title: "Discussion",
@@ -121,13 +121,13 @@ export const animatchPaper = {
       AniMatch demonstrates the potential of content-based filtering using BERT embeddings and cosine similarity in anime recommendation systems. The model provides accurate and relevant recommendations while ensuring privacy.
       
       \\subsection{Reconnection to Research Question}
-      This study demonstrates that a content-based approach utilizing BERT embeddings and cosine similarity is highly effective in generating relevant anime recommendations. The use of embeddings captures nuanced context from metadata, and computational costs are minimal since embedding generation is a one-time preprocessing task. The results validate the approach's efficacy in meeting the study's goals of relevance and efficiency.`,
+      This study demonstrates that a content-based approach utilizing BERT embeddings and cosine similarity is highly effective in generating relevant anime recommendations. The use of embeddings captures nuanced context from metadata, and computational costs are minimal since embedding generation is a one-time preprocessing task. The results validate the approach’s efficacy in meeting the study’s goals of relevance and efficiency.`,
     },
     {
       title: "References",
       content: `\\begin{enumerate}
           \\item Devlin, J., Chang, M.-W., Lee, K., \\& Toutanova, K. (2019). BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding. \\textit{arXiv preprint arXiv:1810.04805}.
-          \\item Kaggle. (2024). Top Anime Dataset 2024. Retrieved from \\url{https://www.kaggle.com/datasets/bhavyadhingra00020/top-anime-dataset-2024}.
+          \\item Kaggle. (2024). \\href{https://www.kaggle.com/datasets/bhavyadhingra00020/top-anime-dataset-2024}{Top Anime Dataset 2024}.
           \\item Jikan. (2024). 
           \\item Manning, C. D., Raghavan, P., \\& Schütze, H. (2008). Introduction to Information Retrieval. Cambridge University Press.
       \\end{enumerate}`,

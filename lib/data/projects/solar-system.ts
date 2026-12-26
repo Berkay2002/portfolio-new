@@ -1,12 +1,34 @@
 import type { Project } from "@/types";
+import { film } from "../media";
 
 export const solarSystem: Project = {
   id: "solar-system",
+  name: "Solar System",
+  nameSv: "Solsystemet",
+  group: "other",
+  entry: "short",
+  summary: {
+    en: "A Blender add-on that builds and animates solar systems.",
+    sv: "Ett tillägg till Blender som bygger och animerar solsystem.",
+  },
+  color: "#1b2a5c",
+  colorInk: "#ffffff",
+  why: { en: "A course project about modelling movement with mathematics.", sv: "Ett kursprojekt om att modellera rörelse med matematik." },
+  result: { date: "2025-01-27", text: { en: "Build your own solar system in Blender, press play and watch the planets find their paths.", sv: "Bygg ditt eget solsystem i Blender, tryck på play och se planeterna hitta sina banor." } },
+  role: { en: "One of four in the course TNM085 at Linköping University.", sv: "En av fyra i kursen TNM085 vid Linköpings universitet." },
+  stack: ["Python", "Blender", "NumPy"],
+  links: [
+    { kind: "download", label: { en: "Download the add-on", sv: "Ladda ner tillägget" }, href: "/downloads/SolarSystem.zip" },
+    { kind: "source", label: { en: "Source code", sv: "Källkod" }, href: "https://github.com/Sahriz/BlenderSolarsystemSim" },
+  ],
+  media: [
+    film("solar-system/planets", { en: "Mercury, Venus, Earth, Mars and Jupiter move around a glowing sun, with stars behind them", sv: "Merkurius, Venus, jorden, Mars och Jupiter rör sig runt en glödande sol, med stjärnor bakom" }),
+  ],
   title: "Interactive Solar System Simulation",
   description:
-    "Blender add-on that simulates planetary orbits using Euler approximation, with keyframe animations, procedural shaders, and a sidebar UI for building custom solar systems.",
+    "A Blender add-on that calculates the planets’ paths step by step and turns them into an animation. A panel in Blender lets you build your own solar system.",
   descriptionSv:
-    "Blender-tillägg som simulerar planetbanor med Euler-approximation, med keyframe-animationer, procedurella shaders och ett sidofälts-UI för att bygga egna solsystem.",
+    "Ett tillägg till Blender som beräknar planeternas banor steg för steg och gör dem till en animation. I en panel i Blender bygger man sitt eget solsystem.",
   technologies: [
     "Blender",
     "Python",
@@ -15,47 +37,47 @@ export const solarSystem: Project = {
     "Euler Method",
   ],
   institution: "Linköping University",
-  image: "/images/projects/solar-system.png",
-  imageAlt: "Interactive Solar System Simulation screenshot",
-  imageAltSv: "Skärmbild från den interaktiva solsystemssimuleringen",
+  image: "/images/projects/solar-system/planets-poster.avif",
+  imageAlt: "Planets around a sun, made with the add-on",
+  imageAltSv: "Planeter runt en sol, gjorda med tillägget",
   detailedDescription:
-    "A Blender 4.0+ add-on, made for the TNM085 Modelling Project course by a team of four, that models planetary orbits around a sun using Euler integration. Planets are created as UV spheres with procedural noise-based materials or mapped textures for the eight real planets. The simulation runs in two modes: standard (only sun gravity) and advanced (N-body with inter-planet gravitational forces). Results are baked into keyframe animations so you can scrub through the timeline or render the orbits directly in Blender.",
+    "The add-on is for Blender 4.0 and later. Four of us made it in the course TNM085 Modelling Project. It calculates how planets move around a sun with Euler’s method: in every small step, gravity changes the speed and the speed changes the position. The eight real planets have pictures of their surfaces, and planets of your own get a pattern made by code. There are two modes. The simple one only counts the sun’s gravity, and the advanced one also counts the pull between the planets. The result is saved as an animation in Blender, so you can move back and forth in time or render the orbits as a film.",
   detailedDescriptionSv:
-    "Ett Blender 4.0+-tillägg, gjort för kursen TNM085 Modelleringsprojekt av en grupp på fyra, som modellerar planetbanor runt en sol med Euler-integration. Planeterna skapas som UV-sfärer med procedurella brusmaterial eller texturkartor för de åtta riktiga planeterna. Simuleringen körs i två lägen: standard (bara solens gravitation) och avancerat (N-kropp med gravitationskrafter mellan planeter). Resultaten bakas in i keyframe-animationer så att man kan skrubba genom tidslinjen eller rendera banorna direkt i Blender.",
+    "Tillägget är för Blender 4.0 och senare. Vi var fyra som gjorde det i kursen TNM085 Modelleringsprojekt. Det beräknar hur planeter rör sig runt en sol med Eulers metod: i varje litet steg ändrar gravitationen farten, och farten ändrar läget. De åtta riktiga planeterna har bilder av sina ytor, och egna planeter får ett mönster som görs med kod. Det finns två lägen. Det enkla räknar bara med solens gravitation, och det avancerade räknar också med hur planeterna drar i varandra. Resultatet sparas som en animation i Blender, så att man kan flytta sig fram och tillbaka i tiden eller rendera banorna som film.",
   features: [
-    "Euler integration: calculates orbital positions step-by-step using gravitational acceleration from the sun, with a fixed 300-second time step and a configurable simulation length in years",
-    "Preset planets: Mercury through Neptune with real aphelion distances and masses; each body starts at the circular orbital speed for its distance, √(GM/r)",
-    "Advanced N-body mode: toggles inter-planet gravitational forces on top of sun gravity, which gets expensive fast with more planets",
-    "Procedural materials: custom planets get noise-based shaders through a color ramp with random colors, while preset planets load actual texture maps",
-    "Sun shader: emission-based material with noise textures and a cardinal color ramp for that fiery look",
-    "Keyframe baking: simulation results are written directly to Blender keyframes, so orbits play back in the viewport timeline",
+    "The orbits are calculated in steps of 300 seconds, for as many years as you choose",
+    "Mercury to Neptune are ready to use, with their real masses and their real greatest distances from the sun. Each starts at the speed that would give a circular orbit, √(GM/r)",
+    "An advanced mode where the planets also pull at each other. It soon becomes slow with many planets",
+    "Your own planets get a pattern and random colours made by code, and the real ones have pictures of their surfaces",
+    "The sun glows, with a pattern that moves between a few fiery colours",
+    "The result becomes an ordinary animation on Blender’s timeline",
   ],
   featuresSv: [
-    "Euler-integration: beräknar banpositioner steg-för-steg med gravitationsacceleration från solen, med ett fast tidssteg på 300 sekunder och en inställbar simuleringstid i år",
-    "Förinställda planeter: Merkurius till Neptunus med verkliga aphelieavstånd och massor; varje kropp startar med den cirkulära banhastigheten för sitt avstånd, √(GM/r)",
-    "Avancerat N-kroppsläge: slår på gravitationskrafter mellan planeter utöver solens gravitation, vilket blir dyrt snabbt med fler planeter",
-    "Procedurella material: egna planeter får brusbaserade shaders via en färgramp med slumpade färger, medan förinställda planeter laddar riktiga texturer",
-    "Sol-shader: emissionsbaserat material med brustexturer och en cardinal-färgramp för ett eldigt utseende",
-    "Keyframe-bakning: simuleringsresultat skrivs direkt till Blender-keyframes, så banorna spelas upp i viewportens tidslinje",
+    "Banorna beräknas i steg om 300\u00a0sekunder, för så många år som man väljer",
+    "Merkurius till Neptunus finns färdiga, med sina verkliga massor och sina verkliga största avstånd till solen. Var och en startar med farten som skulle ge en cirkelrund bana, √(GM/r)",
+    "Ett avancerat läge där planeterna också drar i varandra. Det blir snabbt långsamt med många planeter",
+    "Egna planeter får ett mönster och slumpade färger som görs med kod, och de riktiga har bilder av sina ytor",
+    "Solen lyser, med ett mönster i några eldiga färger",
+    "Resultatet blir en vanlig animation på Blenders tidslinje",
   ],
   challenges: [
-    "Shader node names changed in newer Blender versions, so the material code had to be updated to match",
-    "The advanced simulation scales quadratically — every planet pair needs force calculations each timestep, and with 300-second steps over simulated years, that adds up",
-    "Long simulations: the whole run happens synchronously on Blender's main thread, so Blender is busy until it finishes",
+    "Newer versions of Blender had changed names in the system for materials, so the code for the surfaces had to be updated.",
+    "In the advanced mode every pair of planets has to be calculated in every step. Twice as many planets means about four times as much work, and there are many steps of 300 seconds in a year.",
+    "The whole calculation runs in Blender’s main thread, so Blender cannot be used until it has finished.",
   ],
   challengesSv: [
-    "Shader-noderna bytte namn i nyare Blender-versioner, så materialkoden fick uppdateras",
-    "Den avancerade simuleringen skalar kvadratiskt — varje planetpar kräver kraftberäkningar varje tidssteg, och med 300-sekunders steg över simulerade år blir det mycket",
-    "Långa simuleringar: hela körningen sker synkront på Blenders huvudtråd, så Blender är upptaget tills den är klar",
+    "Nyare versioner av Blender hade bytt namn på delar av systemet för material, så koden för ytorna fick uppdateras.",
+    "I det avancerade läget måste varje par av planeter beräknas i varje steg. Dubbelt så många planeter ger ungefär fyra gånger så mycket arbete, och det går många steg om 300\u00a0sekunder på ett år.",
+    "Hela beräkningen körs i Blenders huvudtråd, så Blender går inte att använda förrän den är klar.",
   ],
   solution:
-    "Built as a standard Blender add-on with register/unregister hooks and a custom N-panel. The physics uses a CelestialBody base class with Planet and Moon subclasses, NumPy arrays for position/velocity/acceleration vectors, and Euler integration in a tight loop. Positions are sampled every 100 steps and converted to keyframes after the simulation finishes. While it runs, a flag replaces the panel with a “Running simulation, please wait” message.",
+    "The add-on has a panel of its own in Blender’s sidebar. In the code, planets and moons are built on the same description of a celestial body, with position, speed and acceleration in NumPy. Every hundredth position is saved, and when the calculation is finished they become the animation. While it runs, the panel says “Running simulation, please wait”.",
   solutionSv:
-    "Byggt som ett standard Blender-tillägg med register/unregister-hooks och en anpassad N-panel. Fysiken använder en CelestialBody-basklass med Planet- och Moon-subklasser, NumPy-arrayer för positions-/hastighets-/accelerationsvektorer och Euler-integration i en tät loop. Positioner samplas var 100:e steg och konverteras till keyframes efter att simuleringen är klar. Under körningen ersätter en flagga panelen med meddelandet “Running simulation, please wait”.",
+    "Tillägget har en egen panel i Blenders sidofält. I koden bygger planeter och månar på samma beskrivning av en himlakropp, med läge, fart och acceleration i NumPy. Vart hundrade läge sparas, och när beräkningen är klar blir de till animationen. Under tiden står det “Running simulation, please wait” i panelen.",
   outcome:
-    "The add-on installs into Blender's sidebar and lets you build a solar system from scratch or use real planet presets, run the simulation, and get a playable animation out of it. The standard mode is the quick one. The advanced mode adds gravity between the planets but can take a long while depending on planet count and simulation length — the README warns you to save your project and keep a backup first, which about sums it up.",
+    "You can build a solar system from nothing or start from the real planets, run the calculation and get an animation. The simple mode is the quick one. The advanced one can take a long time, depending on how many planets there are and how many years you choose. The instructions therefore say that you should save your project and keep a copy first.",
   outcomeSv:
-    "Tillägget installeras i Blenders sidofält och låter dig bygga ett solsystem från grunden eller använda riktiga planetförinställningar, köra simuleringen och få ut en animation som går att spela upp. Standardläget är det snabba. Det avancerade läget lägger till gravitation mellan planeterna men kan ta lång tid beroende på antal planeter och simuleringstid — README:n varnar att man bör spara sitt projekt och ha en backup först, vilket säger det mesta.",
+    "Man kan bygga ett solsystem från noll eller utgå från de riktiga planeterna, köra beräkningen och få en animation. Det enkla läget är det snabba. Det avancerade kan ta lång tid, beroende på hur många planeter det finns och hur många år man väljer. Därför står det i instruktionerna att man ska spara sitt projekt och ha en kopia först.",
   link: "/downloads/SolarSystem.zip",
   linkLabel: "Download Add-on (.zip)",
   linkLabelSv: "Ladda ner tillägg (.zip)",

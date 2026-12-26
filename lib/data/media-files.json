@@ -1,0 +1,3985 @@
+{
+ "/images/projects/agent-mesh.png": {
+  "width": 1180,
+  "height": 1255,
+  "bytes": 100037
+ },
+ "/images/projects/albyradet.png": {
+  "width": 1666,
+  "height": 1259,
+  "bytes": 1782504
+ },
+ "/images/projects/albyradet/goals-phone-860.avif": {
+  "width": 860,
+  "height": 1432,
+  "bytes": 72469
+ },
+ "/images/projects/albyradet/goals-phone.avif": {
+  "width": 1290,
+  "height": 2148,
+  "bytes": 104845
+ },
+ "/images/projects/albyradet/join-1290.avif": {
+  "width": 1290,
+  "height": 645,
+  "bytes": 48355
+ },
+ "/images/projects/albyradet/join-1720.avif": {
+  "width": 1720,
+  "height": 860,
+  "bytes": 67657
+ },
+ "/images/projects/albyradet/join-860.avif": {
+  "width": 860,
+  "height": 430,
+  "bytes": 27457
+ },
+ "/images/projects/albyradet/join-phone-860.avif": {
+  "width": 860,
+  "height": 1040,
+  "bytes": 46664
+ },
+ "/images/projects/albyradet/join-phone.avif": {
+  "width": 1290,
+  "height": 1560,
+  "bytes": 66915
+ },
+ "/images/projects/albyradet/join.avif": {
+  "width": 2560,
+  "height": 1280,
+  "bytes": 96787
+ },
+ "/images/projects/albyradet/member-1290.avif": {
+  "width": 1290,
+  "height": 806,
+  "bytes": 94745
+ },
+ "/images/projects/albyradet/member-1720.avif": {
+  "width": 1720,
+  "height": 1075,
+  "bytes": 136130
+ },
+ "/images/projects/albyradet/member-860.avif": {
+  "width": 860,
+  "height": 538,
+  "bytes": 53707
+ },
+ "/images/projects/albyradet/member.avif": {
+  "width": 2560,
+  "height": 1600,
+  "bytes": 212725
+ },
+ "/images/projects/albyradet/start-phone-860.avif": {
+  "width": 860,
+  "height": 1864,
+  "bytes": 115913
+ },
+ "/images/projects/albyradet/start-phone.avif": {
+  "width": 1290,
+  "height": 2796,
+  "bytes": 185146
+ },
+ "/images/projects/albyradet/start-poster-1290.avif": {
+  "width": 1290,
+  "height": 774,
+  "bytes": 89416
+ },
+ "/images/projects/albyradet/start-poster-1720.avif": {
+  "width": 1720,
+  "height": 1032,
+  "bytes": 130883
+ },
+ "/images/projects/albyradet/start-poster-860.avif": {
+  "width": 860,
+  "height": 516,
+  "bytes": 50287
+ },
+ "/images/projects/albyradet/start-poster.avif": {
+  "width": 2560,
+  "height": 1536,
+  "bytes": 208307
+ },
+ "/images/projects/albyradet/start-sm.webp": {
+  "width": 800,
+  "height": 500,
+  "bytes": 56782
+ },
+ "/images/projects/albyradet/start.webp": {
+  "width": 1600,
+  "height": 1000,
+  "bytes": 163832
+ },
+ "/images/projects/albyradet/words-phone-poster-860.avif": {
+  "width": 860,
+  "height": 860,
+  "bytes": 47602
+ },
+ "/images/projects/albyradet/words-phone-poster.avif": {
+  "width": 1290,
+  "height": 1290,
+  "bytes": 68490
+ },
+ "/images/projects/albyradet/words-phone-sm.webp": {
+  "width": 780,
+  "height": 1688,
+  "bytes": 113058
+ },
+ "/images/projects/albyradet/words-phone.webp": {
+  "width": 780,
+  "height": 1688,
+  "bytes": 128222
+ },
+ "/images/projects/albyradet/words-poster-1290.avif": {
+  "width": 1290,
+  "height": 568,
+  "bytes": 44727
+ },
+ "/images/projects/albyradet/words-poster-1720.avif": {
+  "width": 1720,
+  "height": 758,
+  "bytes": 59440
+ },
+ "/images/projects/albyradet/words-poster-860.avif": {
+  "width": 860,
+  "height": 379,
+  "bytes": 27220
+ },
+ "/images/projects/albyradet/words-poster.avif": {
+  "width": 2560,
+  "height": 1128,
+  "bytes": 81243
+ },
+ "/images/projects/albyradet/words-sm.webp": {
+  "width": 800,
+  "height": 500,
+  "bytes": 43650
+ },
+ "/images/projects/albyradet/words.webp": {
+  "width": 1600,
+  "height": 1000,
+  "bytes": 121518
+ },
+ "/images/projects/alertz/analytics.png": {
+  "width": 1997,
+  "height": 1200,
+  "bytes": 299281
+ },
+ "/images/projects/alertz/pick-detail.png": {
+  "width": 1997,
+  "height": 1200,
+  "bytes": 169003
+ },
+ "/images/projects/alertz/picks-dashboard.png": {
+  "width": 1997,
+  "height": 1200,
+  "bytes": 195069
+ },
+ "/images/projects/animatch.png": {
+  "width": 1861,
+  "height": 1299,
+  "bytes": 2460263
+ },
+ "/images/projects/atom/3d-poster-1290.avif": {
+  "width": 1290,
+  "height": 1290,
+  "bytes": 7814
+ },
+ "/images/projects/atom/3d-poster-860.avif": {
+  "width": 860,
+  "height": 860,
+  "bytes": 5020
+ },
+ "/images/projects/atom/3d-poster.avif": {
+  "width": 1440,
+  "height": 1440,
+  "bytes": 8860
+ },
+ "/images/projects/atom/4f-poster-1290.avif": {
+  "width": 1290,
+  "height": 1290,
+  "bytes": 8025
+ },
+ "/images/projects/atom/4f-poster-860.avif": {
+  "width": 860,
+  "height": 860,
+  "bytes": 5054
+ },
+ "/images/projects/atom/4f-poster.avif": {
+  "width": 1440,
+  "height": 1440,
+  "bytes": 9060
+ },
+ "/images/projects/atom/controls-poster-1290.avif": {
+  "width": 1290,
+  "height": 806,
+  "bytes": 16301
+ },
+ "/images/projects/atom/controls-poster-1720.avif": {
+  "width": 1720,
+  "height": 1075,
+  "bytes": 22750
+ },
+ "/images/projects/atom/controls-poster-860.avif": {
+  "width": 860,
+  "height": 538,
+  "bytes": 10155
+ },
+ "/images/projects/atom/controls-poster.avif": {
+  "width": 2560,
+  "height": 1600,
+  "bytes": 28447
+ },
+ "/images/projects/claude-xml-agent.png": {
+  "width": 1397,
+  "height": 1260,
+  "bytes": 151792
+ },
+ "/images/projects/ea-bygg-detalj/quote-close-poster-860.avif": {
+  "width": 860,
+  "height": 872,
+  "bytes": 29351
+ },
+ "/images/projects/ea-bygg-detalj/quote-close-poster.avif": {
+  "width": 1290,
+  "height": 1308,
+  "bytes": 43534
+ },
+ "/images/projects/ea-bygg-detalj/quote-close-sm.webp": {
+  "width": 800,
+  "height": 860,
+  "bytes": 29502
+ },
+ "/images/projects/ea-bygg-detalj/quote-close.webp": {
+  "width": 1200,
+  "height": 1290,
+  "bytes": 50284
+ },
+ "/images/projects/ea-bygg-detalj/quote-poster-1290.avif": {
+  "width": 1290,
+  "height": 649,
+  "bytes": 49901
+ },
+ "/images/projects/ea-bygg-detalj/quote-poster-1720.avif": {
+  "width": 1720,
+  "height": 865,
+  "bytes": 72560
+ },
+ "/images/projects/ea-bygg-detalj/quote-poster-860.avif": {
+  "width": 860,
+  "height": 433,
+  "bytes": 27656
+ },
+ "/images/projects/ea-bygg-detalj/quote-poster.avif": {
+  "width": 2560,
+  "height": 1288,
+  "bytes": 103118
+ },
+ "/images/projects/ea-bygg-detalj/quote-sm.webp": {
+  "width": 800,
+  "height": 406,
+  "bytes": 30320
+ },
+ "/images/projects/ea-bygg-detalj/quote.webp": {
+  "width": 1600,
+  "height": 812,
+  "bytes": 84216
+ },
+ "/images/projects/ea-bygg-detalj/start-phone-poster-860.avif": {
+  "width": 860,
+  "height": 1120,
+  "bytes": 59984
+ },
+ "/images/projects/ea-bygg-detalj/start-phone-poster.avif": {
+  "width": 1290,
+  "height": 1680,
+  "bytes": 98106
+ },
+ "/images/projects/ea-bygg-detalj/start-phone-sm.webp": {
+  "width": 780,
+  "height": 1688,
+  "bytes": 88650
+ },
+ "/images/projects/ea-bygg-detalj/start-phone.webp": {
+  "width": 780,
+  "height": 1688,
+  "bytes": 101014
+ },
+ "/images/projects/ea-bygg-detalj/start-poster-1290.avif": {
+  "width": 1290,
+  "height": 806,
+  "bytes": 56961
+ },
+ "/images/projects/ea-bygg-detalj/start-poster-1720.avif": {
+  "width": 1720,
+  "height": 1075,
+  "bytes": 87595
+ },
+ "/images/projects/ea-bygg-detalj/start-poster-860.avif": {
+  "width": 860,
+  "height": 538,
+  "bytes": 30058
+ },
+ "/images/projects/ea-bygg-detalj/start-poster.avif": {
+  "width": 2560,
+  "height": 1600,
+  "bytes": 157907
+ },
+ "/images/projects/ea-bygg-detalj/start-sm.webp": {
+  "width": 800,
+  "height": 500,
+  "bytes": 30976
+ },
+ "/images/projects/ea-bygg-detalj/start.webp": {
+  "width": 1600,
+  "height": 1000,
+  "bytes": 102000
+ },
+ "/images/projects/fasttalk/conversation-close-poster-860.avif": {
+  "width": 860,
+  "height": 860,
+  "bytes": 13132
+ },
+ "/images/projects/fasttalk/conversation-close-poster.avif": {
+  "width": 1290,
+  "height": 1290,
+  "bytes": 16998
+ },
+ "/images/projects/fasttalk/conversation-poster-1290.avif": {
+  "width": 1290,
+  "height": 806,
+  "bytes": 28362
+ },
+ "/images/projects/fasttalk/conversation-poster-1720.avif": {
+  "width": 1720,
+  "height": 1075,
+  "bytes": 40330
+ },
+ "/images/projects/fasttalk/conversation-poster-860.avif": {
+  "width": 860,
+  "height": 538,
+  "bytes": 15857
+ },
+ "/images/projects/fasttalk/conversation-poster.avif": {
+  "width": 2400,
+  "height": 1500,
+  "bytes": 46838
+ },
+ "/images/projects/finly/afford-1290.avif": {
+  "width": 1290,
+  "height": 968,
+  "bytes": 56188
+ },
+ "/images/projects/finly/afford-1720.avif": {
+  "width": 1720,
+  "height": 1291,
+  "bytes": 84827
+ },
+ "/images/projects/finly/afford-2560.avif": {
+  "width": 2560,
+  "height": 1922,
+  "bytes": 136385
+ },
+ "/images/projects/finly/afford-860.avif": {
+  "width": 860,
+  "height": 646,
+  "bytes": 29317
+ },
+ "/images/projects/finly/afford-close-860.avif": {
+  "width": 860,
+  "height": 1025,
+  "bytes": 39301
+ },
+ "/images/projects/finly/afford-close.avif": {
+  "width": 1290,
+  "height": 1537,
+  "bytes": 63711
+ },
+ "/images/projects/finly/afford.avif": {
+  "width": 2880,
+  "height": 2162,
+  "bytes": 141984
+ },
+ "/images/projects/finly/dashboard-1290.avif": {
+  "width": 1290,
+  "height": 696,
+  "bytes": 52323
+ },
+ "/images/projects/finly/dashboard-1720.avif": {
+  "width": 1720,
+  "height": 928,
+  "bytes": 80237
+ },
+ "/images/projects/finly/dashboard-2560.avif": {
+  "width": 2560,
+  "height": 1381,
+  "bytes": 123647
+ },
+ "/images/projects/finly/dashboard-860.avif": {
+  "width": 860,
+  "height": 464,
+  "bytes": 28096
+ },
+ "/images/projects/finly/dashboard-phone-860.avif": {
+  "width": 860,
+  "height": 1864,
+  "bytes": 45306
+ },
+ "/images/projects/finly/dashboard-phone.avif": {
+  "width": 1290,
+  "height": 2796,
+  "bytes": 59281
+ },
+ "/images/projects/finly/dashboard.avif": {
+  "width": 2880,
+  "height": 1554,
+  "bytes": 132711
+ },
+ "/images/projects/formula-racing/race-hud-sm.webp": {
+  "width": 800,
+  "height": 450,
+  "bytes": 33478
+ },
+ "/images/projects/formula-racing/race-hud.webp": {
+  "width": 1280,
+  "height": 720,
+  "bytes": 74470
+ },
+ "/images/projects/formula-racing/race-poster-sm.webp": {
+  "width": 640,
+  "height": 360,
+  "bytes": 26218
+ },
+ "/images/projects/formula-racing/race-poster.webp": {
+  "width": 1280,
+  "height": 720,
+  "bytes": 69122
+ },
+ "/images/projects/formula-racing/silverstone-aerial-sm.webp": {
+  "width": 800,
+  "height": 450,
+  "bytes": 28978
+ },
+ "/images/projects/formula-racing/silverstone-aerial.webp": {
+  "width": 1280,
+  "height": 720,
+  "bytes": 67622
+ },
+ "/images/projects/formula-racing/silverstone-straight-sm.webp": {
+  "width": 800,
+  "height": 450,
+  "bytes": 19014
+ },
+ "/images/projects/formula-racing/silverstone-straight.webp": {
+  "width": 1280,
+  "height": 720,
+  "bytes": 46928
+ },
+ "/images/projects/fractured-crown/council-1290.avif": {
+  "width": 1290,
+  "height": 687,
+  "bytes": 26945
+ },
+ "/images/projects/fractured-crown/council-1720.avif": {
+  "width": 1720,
+  "height": 916,
+  "bytes": 42361
+ },
+ "/images/projects/fractured-crown/council-2560.avif": {
+  "width": 2560,
+  "height": 1363,
+  "bytes": 71716
+ },
+ "/images/projects/fractured-crown/council-860.avif": {
+  "width": 860,
+  "height": 458,
+  "bytes": 13916
+ },
+ "/images/projects/fractured-crown/council-close-860.avif": {
+  "width": 860,
+  "height": 1692,
+  "bytes": 53142
+ },
+ "/images/projects/fractured-crown/council-close.avif": {
+  "width": 1290,
+  "height": 2538,
+  "bytes": 91083
+ },
+ "/images/projects/fractured-crown/council.avif": {
+  "width": 2880,
+  "height": 1533,
+  "bytes": 83535
+ },
+ "/images/projects/genomlyst/compare.webp": {
+  "width": 1440,
+  "height": 786,
+  "bytes": 56164
+ },
+ "/images/projects/genomlyst/monthly-cost-close-poster-860.avif": {
+  "width": 860,
+  "height": 1240,
+  "bytes": 38089
+ },
+ "/images/projects/genomlyst/monthly-cost-close-poster.avif": {
+  "width": 1290,
+  "height": 1860,
+  "bytes": 45759
+ },
+ "/images/projects/genomlyst/monthly-cost-close-sm.webp": {
+  "width": 800,
+  "height": 1005,
+  "bytes": 43206
+ },
+ "/images/projects/genomlyst/monthly-cost-close.webp": {
+  "width": 1200,
+  "height": 1508,
+  "bytes": 74014
+ },
+ "/images/projects/genomlyst/monthly-cost-poster-1290.avif": {
+  "width": 1290,
+  "height": 746,
+  "bytes": 57035
+ },
+ "/images/projects/genomlyst/monthly-cost-poster-1720.avif": {
+  "width": 1720,
+  "height": 994,
+  "bytes": 77956
+ },
+ "/images/projects/genomlyst/monthly-cost-poster-860.avif": {
+  "width": 860,
+  "height": 497,
+  "bytes": 31422
+ },
+ "/images/projects/genomlyst/monthly-cost-poster.avif": {
+  "width": 2560,
+  "height": 1480,
+  "bytes": 117760
+ },
+ "/images/projects/genomlyst/monthly-cost-sm.webp": {
+  "width": 800,
+  "height": 500,
+  "bytes": 26772
+ },
+ "/images/projects/genomlyst/monthly-cost.webp": {
+  "width": 1440,
+  "height": 900,
+  "bytes": 65070
+ },
+ "/images/projects/genomlyst/report-phone-poster-860.avif": {
+  "width": 860,
+  "height": 1716,
+  "bytes": 51685
+ },
+ "/images/projects/genomlyst/report-phone-poster.avif": {
+  "width": 1290,
+  "height": 2574,
+  "bytes": 75746
+ },
+ "/images/projects/genomlyst/report-phone-sm.webp": {
+  "width": 800,
+  "height": 2923,
+  "bytes": 97706
+ },
+ "/images/projects/genomlyst/report-phone.webp": {
+  "width": 1170,
+  "height": 4275,
+  "bytes": 167856
+ },
+ "/images/projects/genomlyst/report-poster-1290.avif": {
+  "width": 1290,
+  "height": 720,
+  "bytes": 43660
+ },
+ "/images/projects/genomlyst/report-poster-1720.avif": {
+  "width": 1720,
+  "height": 959,
+  "bytes": 62620
+ },
+ "/images/projects/genomlyst/report-poster-860.avif": {
+  "width": 860,
+  "height": 480,
+  "bytes": 24016
+ },
+ "/images/projects/genomlyst/report-poster.avif": {
+  "width": 2560,
+  "height": 1428,
+  "bytes": 93349
+ },
+ "/images/projects/genomlyst/report-sm.webp": {
+  "width": 800,
+  "height": 500,
+  "bytes": 24210
+ },
+ "/images/projects/genomlyst/report.webp": {
+  "width": 1440,
+  "height": 900,
+  "bytes": 59940
+ },
+ "/images/projects/ignition-lab/crank-poster-1290.avif": {
+  "width": 1290,
+  "height": 1103,
+  "bytes": 20748
+ },
+ "/images/projects/ignition-lab/crank-poster-1720.avif": {
+  "width": 1720,
+  "height": 1470,
+  "bytes": 28720
+ },
+ "/images/projects/ignition-lab/crank-poster-860.avif": {
+  "width": 860,
+  "height": 735,
+  "bytes": 12808
+ },
+ "/images/projects/ignition-lab/crank-poster.avif": {
+  "width": 2536,
+  "height": 2168,
+  "bytes": 48542
+ },
+ "/images/projects/ignition-lab/cutaway-sm.webp": {
+  "width": 800,
+  "height": 500,
+  "bytes": 28670
+ },
+ "/images/projects/ignition-lab/cutaway.webp": {
+  "width": 1440,
+  "height": 900,
+  "bytes": 72636
+ },
+ "/images/projects/ignition-lab/drive-phone-poster-860.avif": {
+  "width": 860,
+  "height": 1798,
+  "bytes": 48703
+ },
+ "/images/projects/ignition-lab/drive-phone-poster.avif": {
+  "width": 1290,
+  "height": 2697,
+  "bytes": 75713
+ },
+ "/images/projects/ignition-lab/drive-poster-1290.avif": {
+  "width": 1290,
+  "height": 847,
+  "bytes": 42595
+ },
+ "/images/projects/ignition-lab/drive-poster-1720.avif": {
+  "width": 1720,
+  "height": 1129,
+  "bytes": 61449
+ },
+ "/images/projects/ignition-lab/drive-poster-860.avif": {
+  "width": 860,
+  "height": 564,
+  "bytes": 24665
+ },
+ "/images/projects/ignition-lab/drive-poster.avif": {
+  "width": 2560,
+  "height": 1680,
+  "bytes": 98197
+ },
+ "/images/projects/ignition-lab/driving-lab-sm.webp": {
+  "width": 800,
+  "height": 500,
+  "bytes": 28202
+ },
+ "/images/projects/ignition-lab/driving-lab.webp": {
+  "width": 1440,
+  "height": 900,
+  "bytes": 69878
+ },
+ "/images/projects/ignition-lab/engine-open-front.webp": {
+  "width": 1800,
+  "height": 1800,
+  "bytes": 138846
+ },
+ "/images/projects/ignition-lab/engine-open-phone-front.webp": {
+  "width": 1440,
+  "height": 1440,
+  "bytes": 124590
+ },
+ "/images/projects/ignition-lab/exploded-sm.webp": {
+  "width": 800,
+  "height": 500,
+  "bytes": 26780
+ },
+ "/images/projects/ignition-lab/exploded.webp": {
+  "width": 1440,
+  "height": 900,
+  "bytes": 67314
+ },
+ "/images/projects/ignition-lab/lab-phone-poster-860.avif": {
+  "width": 860,
+  "height": 1572,
+  "bytes": 46790
+ },
+ "/images/projects/ignition-lab/lab-phone-poster.avif": {
+  "width": 1290,
+  "height": 2358,
+  "bytes": 76734
+ },
+ "/images/projects/ignition-lab/lab-poster-1290.avif": {
+  "width": 1290,
+  "height": 847,
+  "bytes": 46156
+ },
+ "/images/projects/ignition-lab/lab-poster-1720.avif": {
+  "width": 1720,
+  "height": 1129,
+  "bytes": 67135
+ },
+ "/images/projects/ignition-lab/lab-poster-860.avif": {
+  "width": 860,
+  "height": 564,
+  "bytes": 27336
+ },
+ "/images/projects/ignition-lab/lab-poster.avif": {
+  "width": 2560,
+  "height": 1680,
+  "bytes": 108743
+ },
+ "/images/projects/inkwell/assistant-close-poster-860.avif": {
+  "width": 860,
+  "height": 800,
+  "bytes": 28375
+ },
+ "/images/projects/inkwell/assistant-close-poster.avif": {
+  "width": 1290,
+  "height": 1200,
+  "bytes": 37022
+ },
+ "/images/projects/inkwell/assistant-poster-1290.avif": {
+  "width": 1290,
+  "height": 753,
+  "bytes": 39231
+ },
+ "/images/projects/inkwell/assistant-poster-1720.avif": {
+  "width": 1720,
+  "height": 1003,
+  "bytes": 53107
+ },
+ "/images/projects/inkwell/assistant-poster-860.avif": {
+  "width": 860,
+  "height": 502,
+  "bytes": 22108
+ },
+ "/images/projects/inkwell/assistant-poster.avif": {
+  "width": 2400,
+  "height": 1400,
+  "bytes": 67784
+ },
+ "/images/projects/inkwell/fill-close-poster-860.avif": {
+  "width": 860,
+  "height": 1385,
+  "bytes": 28364
+ },
+ "/images/projects/inkwell/fill-close-poster.avif": {
+  "width": 1290,
+  "height": 2077,
+  "bytes": 36786
+ },
+ "/images/projects/inkwell/fill-poster-1290.avif": {
+  "width": 1290,
+  "height": 591,
+  "bytes": 25159
+ },
+ "/images/projects/inkwell/fill-poster-1720.avif": {
+  "width": 1720,
+  "height": 788,
+  "bytes": 34590
+ },
+ "/images/projects/inkwell/fill-poster-860.avif": {
+  "width": 860,
+  "height": 394,
+  "bytes": 14822
+ },
+ "/images/projects/inkwell/fill-poster.avif": {
+  "width": 2560,
+  "height": 1173,
+  "bytes": 46776
+ },
+ "/images/projects/inkwell/viewer-1290.avif": {
+  "width": 1290,
+  "height": 806,
+  "bytes": 54874
+ },
+ "/images/projects/inkwell/viewer-1720.avif": {
+  "width": 1720,
+  "height": 1075,
+  "bytes": 78831
+ },
+ "/images/projects/inkwell/viewer-2560.avif": {
+  "width": 2560,
+  "height": 1600,
+  "bytes": 122660
+ },
+ "/images/projects/inkwell/viewer-860.avif": {
+  "width": 860,
+  "height": 537,
+  "bytes": 30334
+ },
+ "/images/projects/inkwell/viewer.avif": {
+  "width": 3024,
+  "height": 1890,
+  "bytes": 132056
+ },
+ "/images/projects/kliv.webp": {
+  "width": 2000,
+  "height": 1250,
+  "bytes": 42110
+ },
+ "/images/projects/kliv/first-time-1290.avif": {
+  "width": 1290,
+  "height": 645,
+  "bytes": 18003
+ },
+ "/images/projects/kliv/first-time-1720.avif": {
+  "width": 1720,
+  "height": 860,
+  "bytes": 24982
+ },
+ "/images/projects/kliv/first-time-2560.avif": {
+  "width": 2560,
+  "height": 1280,
+  "bytes": 38233
+ },
+ "/images/projects/kliv/first-time-860.avif": {
+  "width": 860,
+  "height": 430,
+  "bytes": 11353
+ },
+ "/images/projects/kliv/first-time-close-860.avif": {
+  "width": 860,
+  "height": 1120,
+  "bytes": 23632
+ },
+ "/images/projects/kliv/first-time-close.avif": {
+  "width": 1290,
+  "height": 1680,
+  "bytes": 28891
+ },
+ "/images/projects/kliv/first-time.avif": {
+  "width": 3024,
+  "height": 1512,
+  "bytes": 44879
+ },
+ "/images/projects/kliv/monday-phone-860.avif": {
+  "width": 860,
+  "height": 1864,
+  "bytes": 38771
+ },
+ "/images/projects/kliv/monday-phone.avif": {
+  "width": 1290,
+  "height": 2796,
+  "bytes": 49555
+ },
+ "/images/projects/kliv/way-1290.avif": {
+  "width": 1290,
+  "height": 651,
+  "bytes": 12376
+ },
+ "/images/projects/kliv/way-1720.avif": {
+  "width": 1720,
+  "height": 868,
+  "bytes": 16702
+ },
+ "/images/projects/kliv/way-860.avif": {
+  "width": 860,
+  "height": 434,
+  "bytes": 8641
+ },
+ "/images/projects/kliv/way-close-860.avif": {
+  "width": 860,
+  "height": 1188,
+  "bytes": 26006
+ },
+ "/images/projects/kliv/way-close.avif": {
+  "width": 1290,
+  "height": 1782,
+  "bytes": 29973
+ },
+ "/images/projects/kliv/way.avif": {
+  "width": 2560,
+  "height": 1292,
+  "bytes": 20486
+ },
+ "/images/projects/kliv/week-phone-poster-860.avif": {
+  "width": 860,
+  "height": 1864,
+  "bytes": 35346
+ },
+ "/images/projects/kliv/week-phone-poster.avif": {
+  "width": 1290,
+  "height": 2796,
+  "bytes": 45331
+ },
+ "/images/projects/kliv/week-phone-sm.webp": {
+  "width": 780,
+  "height": 1688,
+  "bytes": 52130
+ },
+ "/images/projects/kliv/week-phone.webp": {
+  "width": 780,
+  "height": 1688,
+  "bytes": 57468
+ },
+ "/images/projects/kliv/week-poster-1290.avif": {
+  "width": 1290,
+  "height": 794,
+  "bytes": 21270
+ },
+ "/images/projects/kliv/week-poster-1720.avif": {
+  "width": 1720,
+  "height": 1059,
+  "bytes": 27991
+ },
+ "/images/projects/kliv/week-poster-860.avif": {
+  "width": 860,
+  "height": 529,
+  "bytes": 14390
+ },
+ "/images/projects/kliv/week-poster.avif": {
+  "width": 2560,
+  "height": 1576,
+  "bytes": 34755
+ },
+ "/images/projects/kliv/week-sm.webp": {
+  "width": 800,
+  "height": 500,
+  "bytes": 23632
+ },
+ "/images/projects/kliv/week.webp": {
+  "width": 1650,
+  "height": 1032,
+  "bytes": 56682
+ },
+ "/images/projects/litheplan/compare.webp": {
+  "width": 2000,
+  "height": 1250,
+  "bytes": 57422
+ },
+ "/images/projects/litheplan/count-1290.avif": {
+  "width": 1290,
+  "height": 629,
+  "bytes": 18081
+ },
+ "/images/projects/litheplan/count-1720.avif": {
+  "width": 1720,
+  "height": 838,
+  "bytes": 22509
+ },
+ "/images/projects/litheplan/count-2560.avif": {
+  "width": 2560,
+  "height": 1248,
+  "bytes": 34162
+ },
+ "/images/projects/litheplan/count-860.avif": {
+  "width": 860,
+  "height": 419,
+  "bytes": 11791
+ },
+ "/images/projects/litheplan/count-close-860.avif": {
+  "width": 860,
+  "height": 1180,
+  "bytes": 25554
+ },
+ "/images/projects/litheplan/count-close.avif": {
+  "width": 1290,
+  "height": 1770,
+  "bytes": 32761
+ },
+ "/images/projects/litheplan/count.avif": {
+  "width": 3024,
+  "height": 1474,
+  "bytes": 33296
+ },
+ "/images/projects/litheplan/course.webp": {
+  "width": 2000,
+  "height": 1250,
+  "bytes": 64008
+ },
+ "/images/projects/litheplan/planner-1290.avif": {
+  "width": 1290,
+  "height": 796,
+  "bytes": 42511
+ },
+ "/images/projects/litheplan/planner-1720.avif": {
+  "width": 1720,
+  "height": 1061,
+  "bytes": 57532
+ },
+ "/images/projects/litheplan/planner-2560.avif": {
+  "width": 2560,
+  "height": 1580,
+  "bytes": 86064
+ },
+ "/images/projects/litheplan/planner-860.avif": {
+  "width": 860,
+  "height": 531,
+  "bytes": 23161
+ },
+ "/images/projects/litheplan/planner-close-860.avif": {
+  "width": 860,
+  "height": 1120,
+  "bytes": 31334
+ },
+ "/images/projects/litheplan/planner-close.avif": {
+  "width": 1290,
+  "height": 1680,
+  "bytes": 44669
+ },
+ "/images/projects/litheplan/planner.avif": {
+  "width": 3024,
+  "height": 1866,
+  "bytes": 93703
+ },
+ "/images/projects/litheplan/start-phone-poster-860.avif": {
+  "width": 860,
+  "height": 1222,
+  "bytes": 22891
+ },
+ "/images/projects/litheplan/start-phone-poster.avif": {
+  "width": 1290,
+  "height": 1833,
+  "bytes": 30550
+ },
+ "/images/projects/litheplan/start-phone-sm.webp": {
+  "width": 780,
+  "height": 1688,
+  "bytes": 52090
+ },
+ "/images/projects/litheplan/start-phone.webp": {
+  "width": 780,
+  "height": 1688,
+  "bytes": 56360
+ },
+ "/images/projects/litheplan/start-poster-1290.avif": {
+  "width": 1290,
+  "height": 806,
+  "bytes": 26887
+ },
+ "/images/projects/litheplan/start-poster-1720.avif": {
+  "width": 1720,
+  "height": 1075,
+  "bytes": 35161
+ },
+ "/images/projects/litheplan/start-poster-860.avif": {
+  "width": 860,
+  "height": 538,
+  "bytes": 18283
+ },
+ "/images/projects/litheplan/start-poster.avif": {
+  "width": 2560,
+  "height": 1600,
+  "bytes": 46501
+ },
+ "/images/projects/litheplan/start-sm.webp": {
+  "width": 800,
+  "height": 500,
+  "bytes": 22654
+ },
+ "/images/projects/litheplan/start.webp": {
+  "width": 1600,
+  "height": 1000,
+  "bytes": 48846
+ },
+ "/images/projects/livenotes.png": {
+  "width": 3830,
+  "height": 1822,
+  "bytes": 206005
+ },
+ "/images/projects/medieteknik/start-1290.avif": {
+  "width": 1290,
+  "height": 781,
+  "bytes": 87190
+ },
+ "/images/projects/medieteknik/start-1720.avif": {
+  "width": 1720,
+  "height": 1042,
+  "bytes": 121084
+ },
+ "/images/projects/medieteknik/start-2560.avif": {
+  "width": 2560,
+  "height": 1550,
+  "bytes": 188908
+ },
+ "/images/projects/medieteknik/start-860.avif": {
+  "width": 860,
+  "height": 521,
+  "bytes": 52065
+ },
+ "/images/projects/medieteknik/start-close-860.avif": {
+  "width": 860,
+  "height": 1180,
+  "bytes": 50829
+ },
+ "/images/projects/medieteknik/start-close.avif": {
+  "width": 1290,
+  "height": 1770,
+  "bytes": 75976
+ },
+ "/images/projects/medieteknik/start.avif": {
+  "width": 2880,
+  "height": 1744,
+  "bytes": 212042
+ },
+ "/images/projects/perfect-six/cards-1290.avif": {
+  "width": 1290,
+  "height": 738,
+  "bytes": 50422
+ },
+ "/images/projects/perfect-six/cards-1720.avif": {
+  "width": 1720,
+  "height": 984,
+  "bytes": 71763
+ },
+ "/images/projects/perfect-six/cards-2560.avif": {
+  "width": 2560,
+  "height": 1464,
+  "bytes": 111036
+ },
+ "/images/projects/perfect-six/cards-860.avif": {
+  "width": 860,
+  "height": 492,
+  "bytes": 28510
+ },
+ "/images/projects/perfect-six/cards-phone-860.avif": {
+  "width": 860,
+  "height": 1864,
+  "bytes": 39524
+ },
+ "/images/projects/perfect-six/cards-phone.avif": {
+  "width": 1290,
+  "height": 2796,
+  "bytes": 57648
+ },
+ "/images/projects/perfect-six/cards.avif": {
+  "width": 2880,
+  "height": 1647,
+  "bytes": 113541
+ },
+ "/images/projects/perfect-six/owned-1290.avif": {
+  "width": 1290,
+  "height": 447,
+  "bytes": 27942
+ },
+ "/images/projects/perfect-six/owned-1720.avif": {
+  "width": 1720,
+  "height": 597,
+  "bytes": 38070
+ },
+ "/images/projects/perfect-six/owned-2560.avif": {
+  "width": 2560,
+  "height": 888,
+  "bytes": 57485
+ },
+ "/images/projects/perfect-six/owned-860.avif": {
+  "width": 860,
+  "height": 298,
+  "bytes": 16188
+ },
+ "/images/projects/perfect-six/owned-close-860.avif": {
+  "width": 860,
+  "height": 1192,
+  "bytes": 33263
+ },
+ "/images/projects/perfect-six/owned-close.avif": {
+  "width": 1290,
+  "height": 1788,
+  "bytes": 40824
+ },
+ "/images/projects/perfect-six/owned.avif": {
+  "width": 2880,
+  "height": 999,
+  "bytes": 54974
+ },
+ "/images/projects/primitive-ui/button-1290.avif": {
+  "width": 1290,
+  "height": 981,
+  "bytes": 34458
+ },
+ "/images/projects/primitive-ui/button-1720.avif": {
+  "width": 1720,
+  "height": 1309,
+  "bytes": 48791
+ },
+ "/images/projects/primitive-ui/button-2560.avif": {
+  "width": 2560,
+  "height": 1948,
+  "bytes": 71587
+ },
+ "/images/projects/primitive-ui/button-860.avif": {
+  "width": 860,
+  "height": 654,
+  "bytes": 21247
+ },
+ "/images/projects/primitive-ui/button-close-860.avif": {
+  "width": 860,
+  "height": 771,
+  "bytes": 5930
+ },
+ "/images/projects/primitive-ui/button-close.avif": {
+  "width": 1224,
+  "height": 1098,
+  "bytes": 6444
+ },
+ "/images/projects/primitive-ui/button.avif": {
+  "width": 2880,
+  "height": 2191,
+  "bytes": 63570
+ },
+ "/images/projects/primitive-ui/slider-1290.avif": {
+  "width": 1290,
+  "height": 751,
+  "bytes": 16399
+ },
+ "/images/projects/primitive-ui/slider-1720.avif": {
+  "width": 1720,
+  "height": 1001,
+  "bytes": 22155
+ },
+ "/images/projects/primitive-ui/slider-2560.avif": {
+  "width": 2560,
+  "height": 1490,
+  "bytes": 31388
+ },
+ "/images/projects/primitive-ui/slider-860.avif": {
+  "width": 860,
+  "height": 500,
+  "bytes": 10035
+ },
+ "/images/projects/primitive-ui/slider-close-860.avif": {
+  "width": 860,
+  "height": 960,
+  "bytes": 7587
+ },
+ "/images/projects/primitive-ui/slider-close.avif": {
+  "width": 1290,
+  "height": 1440,
+  "bytes": 11084
+ },
+ "/images/projects/primitive-ui/slider.avif": {
+  "width": 2880,
+  "height": 1676,
+  "bytes": 32253
+ },
+ "/images/projects/retrofy/edit-1290.avif": {
+  "width": 1290,
+  "height": 665,
+  "bytes": 37424
+ },
+ "/images/projects/retrofy/edit-1720.avif": {
+  "width": 1720,
+  "height": 887,
+  "bytes": 58289
+ },
+ "/images/projects/retrofy/edit-2560.avif": {
+  "width": 2560,
+  "height": 1320,
+  "bytes": 109689
+ },
+ "/images/projects/retrofy/edit-860.avif": {
+  "width": 860,
+  "height": 443,
+  "bytes": 19926
+ },
+ "/images/projects/retrofy/edit-phone-860.avif": {
+  "width": 860,
+  "height": 1160,
+  "bytes": 30285
+ },
+ "/images/projects/retrofy/edit-phone.avif": {
+  "width": 1290,
+  "height": 1740,
+  "bytes": 49459
+ },
+ "/images/projects/retrofy/edit.avif": {
+  "width": 2880,
+  "height": 1485,
+  "bytes": 131347
+ },
+ "/images/projects/snapgredient/ingredients-860.avif": {
+  "width": 860,
+  "height": 1455,
+  "bytes": 22595
+ },
+ "/images/projects/snapgredient/ingredients.avif": {
+  "width": 1290,
+  "height": 2183,
+  "bytes": 27146
+ },
+ "/images/projects/snapgredient/recipe-860.avif": {
+  "width": 860,
+  "height": 1455,
+  "bytes": 30038
+ },
+ "/images/projects/snapgredient/recipe.avif": {
+  "width": 1290,
+  "height": 2183,
+  "bytes": 36323
+ },
+ "/images/projects/solar-system/planets-poster-1290.avif": {
+  "width": 1290,
+  "height": 726,
+  "bytes": 13413
+ },
+ "/images/projects/solar-system/planets-poster-1720.avif": {
+  "width": 1720,
+  "height": 968,
+  "bytes": 19114
+ },
+ "/images/projects/solar-system/planets-poster-860.avif": {
+  "width": 860,
+  "height": 484,
+  "bytes": 8462
+ },
+ "/images/projects/solar-system/planets-poster.avif": {
+  "width": 2560,
+  "height": 1440,
+  "bytes": 30492
+ },
+ "/images/projects/spotifast/dj-approval-1290.avif": {
+  "width": 1290,
+  "height": 330,
+  "bytes": 11257
+ },
+ "/images/projects/spotifast/dj-approval-1720.avif": {
+  "width": 1720,
+  "height": 440,
+  "bytes": 16126
+ },
+ "/images/projects/spotifast/dj-approval-2560.avif": {
+  "width": 2560,
+  "height": 654,
+  "bytes": 24164
+ },
+ "/images/projects/spotifast/dj-approval-860.avif": {
+  "width": 860,
+  "height": 220,
+  "bytes": 7020
+ },
+ "/images/projects/spotifast/dj-approval-close-1290.avif": {
+  "width": 1290,
+  "height": 624,
+  "bytes": 21431
+ },
+ "/images/projects/spotifast/dj-approval-close-860.avif": {
+  "width": 860,
+  "height": 416,
+  "bytes": 14622
+ },
+ "/images/projects/spotifast/dj-approval-close.avif": {
+  "width": 1464,
+  "height": 708,
+  "bytes": 20141
+ },
+ "/images/projects/spotifast/dj-approval.avif": {
+  "width": 3024,
+  "height": 773,
+  "bytes": 29157
+ },
+ "/images/projects/spotifast/dj-chat-1290.avif": {
+  "width": 1290,
+  "height": 806,
+  "bytes": 47626
+ },
+ "/images/projects/spotifast/dj-chat-1720.avif": {
+  "width": 1720,
+  "height": 1075,
+  "bytes": 68685
+ },
+ "/images/projects/spotifast/dj-chat-2560.avif": {
+  "width": 2560,
+  "height": 1600,
+  "bytes": 116178
+ },
+ "/images/projects/spotifast/dj-chat-860.avif": {
+  "width": 860,
+  "height": 538,
+  "bytes": 25516
+ },
+ "/images/projects/spotifast/dj-chat-close-1290.avif": {
+  "width": 1290,
+  "height": 1275,
+  "bytes": 26498
+ },
+ "/images/projects/spotifast/dj-chat-close-860.avif": {
+  "width": 860,
+  "height": 850,
+  "bytes": 17510
+ },
+ "/images/projects/spotifast/dj-chat-close.avif": {
+  "width": 1506,
+  "height": 1488,
+  "bytes": 27067
+ },
+ "/images/projects/spotifast/dj-chat.avif": {
+  "width": 2880,
+  "height": 1800,
+  "bytes": 115986
+ },
+ "/images/projects/spotifast/home-1290.avif": {
+  "width": 1290,
+  "height": 331,
+  "bytes": 37789
+ },
+ "/images/projects/spotifast/home-1720.avif": {
+  "width": 1720,
+  "height": 441,
+  "bytes": 58267
+ },
+ "/images/projects/spotifast/home-2560.avif": {
+  "width": 2560,
+  "height": 657,
+  "bytes": 99200
+ },
+ "/images/projects/spotifast/home-860.avif": {
+  "width": 860,
+  "height": 221,
+  "bytes": 22123
+ },
+ "/images/projects/spotifast/home-close-1290.avif": {
+  "width": 1290,
+  "height": 888,
+  "bytes": 41613
+ },
+ "/images/projects/spotifast/home-close-860.avif": {
+  "width": 860,
+  "height": 592,
+  "bytes": 24967
+ },
+ "/images/projects/spotifast/home-close.avif": {
+  "width": 1464,
+  "height": 1008,
+  "bytes": 41831
+ },
+ "/images/projects/spotifast/home.avif": {
+  "width": 3024,
+  "height": 776,
+  "bytes": 122958
+ },
+ "/images/projects/stackkit/choices-1290.avif": {
+  "width": 1290,
+  "height": 1024,
+  "bytes": 23623
+ },
+ "/images/projects/stackkit/choices-860.avif": {
+  "width": 860,
+  "height": 683,
+  "bytes": 15503
+ },
+ "/images/projects/stackkit/choices.avif": {
+  "width": 1845,
+  "height": 1465,
+  "bytes": 27982
+ },
+ "/images/projects/stackkit/customizer-1290.avif": {
+  "width": 1290,
+  "height": 681,
+  "bytes": 59473
+ },
+ "/images/projects/stackkit/customizer-1720.avif": {
+  "width": 1720,
+  "height": 908,
+  "bytes": 85301
+ },
+ "/images/projects/stackkit/customizer-2560.avif": {
+  "width": 2560,
+  "height": 1352,
+  "bytes": 129891
+ },
+ "/images/projects/stackkit/customizer-860.avif": {
+  "width": 860,
+  "height": 454,
+  "bytes": 28173
+ },
+ "/images/projects/stackkit/customizer-phone-860.avif": {
+  "width": 860,
+  "height": 1864,
+  "bytes": 43551
+ },
+ "/images/projects/stackkit/customizer-phone.avif": {
+  "width": 1290,
+  "height": 2796,
+  "bytes": 61405
+ },
+ "/images/projects/stackkit/customizer.avif": {
+  "width": 2856,
+  "height": 1508,
+  "bytes": 138437
+ },
+ "/images/projects/stackkit/needed-860.avif": {
+  "width": 860,
+  "height": 885,
+  "bytes": 19761
+ },
+ "/images/projects/stackkit/needed.avif": {
+  "width": 1363,
+  "height": 1402,
+  "bytes": 27463
+ },
+ "/images/projects/statsforspotify-friends.webp": {
+  "width": 2560,
+  "height": 1600,
+  "bytes": 102726
+ },
+ "/images/projects/statsforspotify-overview.webp": {
+  "width": 2560,
+  "height": 1642,
+  "bytes": 110464
+ },
+ "/images/projects/statsforspotify-phone.webp": {
+  "width": 1170,
+  "height": 2532,
+  "bytes": 112110
+ },
+ "/images/projects/statsforspotify-start.webp": {
+  "width": 2560,
+  "height": 1600,
+  "bytes": 125618
+ },
+ "/images/projects/the-meridian/crown-poster-sm.webp": {
+  "width": 800,
+  "height": 450,
+  "bytes": 23016
+ },
+ "/images/projects/the-meridian/crown-poster.webp": {
+  "width": 1600,
+  "height": 900,
+  "bytes": 66014
+ },
+ "/images/projects/the-meridian/flight/0000-t-sm.webp": {
+  "width": 640,
+  "height": 1120,
+  "bytes": 49404
+ },
+ "/images/projects/the-meridian/flight/0000-t.avif": {
+  "width": 1234,
+  "height": 2160,
+  "bytes": 100173
+ },
+ "/images/projects/the-meridian/flight/0000-w-sm.webp": {
+  "width": 1280,
+  "height": 720,
+  "bytes": 43316
+ },
+ "/images/projects/the-meridian/flight/0000-w.avif": {
+  "width": 2560,
+  "height": 1440,
+  "bytes": 100646
+ },
+ "/images/projects/the-meridian/flight/0102-t-sm.webp": {
+  "width": 640,
+  "height": 1120,
+  "bytes": 29842
+ },
+ "/images/projects/the-meridian/flight/0102-t.avif": {
+  "width": 1234,
+  "height": 2160,
+  "bytes": 67366
+ },
+ "/images/projects/the-meridian/flight/0102-w-sm.webp": {
+  "width": 1280,
+  "height": 720,
+  "bytes": 34858
+ },
+ "/images/projects/the-meridian/flight/0102-w.avif": {
+  "width": 2560,
+  "height": 1440,
+  "bytes": 83997
+ },
+ "/images/projects/the-meridian/flight/0152-t-sm.webp": {
+  "width": 640,
+  "height": 1120,
+  "bytes": 23300
+ },
+ "/images/projects/the-meridian/flight/0152-t.avif": {
+  "width": 1234,
+  "height": 2160,
+  "bytes": 54448
+ },
+ "/images/projects/the-meridian/flight/0152-w-sm.webp": {
+  "width": 1280,
+  "height": 720,
+  "bytes": 37184
+ },
+ "/images/projects/the-meridian/flight/0152-w.avif": {
+  "width": 2560,
+  "height": 1440,
+  "bytes": 90705
+ },
+ "/images/projects/the-meridian/flight/0200-t-sm.webp": {
+  "width": 640,
+  "height": 1120,
+  "bytes": 41768
+ },
+ "/images/projects/the-meridian/flight/0200-t.avif": {
+  "width": 1234,
+  "height": 2160,
+  "bytes": 101313
+ },
+ "/images/projects/the-meridian/flight/0200-w-sm.webp": {
+  "width": 1280,
+  "height": 720,
+  "bytes": 59142
+ },
+ "/images/projects/the-meridian/flight/0200-w.avif": {
+  "width": 2560,
+  "height": 1440,
+  "bytes": 140125
+ },
+ "/images/projects/the-meridian/flight/0258-t-sm.webp": {
+  "width": 640,
+  "height": 1120,
+  "bytes": 62808
+ },
+ "/images/projects/the-meridian/flight/0258-t.avif": {
+  "width": 1234,
+  "height": 2160,
+  "bytes": 154377
+ },
+ "/images/projects/the-meridian/flight/0258-w-sm.webp": {
+  "width": 1280,
+  "height": 720,
+  "bytes": 107058
+ },
+ "/images/projects/the-meridian/flight/0258-w.avif": {
+  "width": 2560,
+  "height": 1440,
+  "bytes": 228128
+ },
+ "/images/projects/the-meridian/flight/0320-t-sm.webp": {
+  "width": 640,
+  "height": 1120,
+  "bytes": 85306
+ },
+ "/images/projects/the-meridian/flight/0320-t.avif": {
+  "width": 1234,
+  "height": 2160,
+  "bytes": 201066
+ },
+ "/images/projects/the-meridian/flight/0320-w-sm.webp": {
+  "width": 1280,
+  "height": 720,
+  "bytes": 111576
+ },
+ "/images/projects/the-meridian/flight/0320-w.avif": {
+  "width": 2560,
+  "height": 1440,
+  "bytes": 244796
+ },
+ "/images/projects/the-meridian/flight/0392-t-sm.webp": {
+  "width": 640,
+  "height": 1120,
+  "bytes": 87136
+ },
+ "/images/projects/the-meridian/flight/0392-t.avif": {
+  "width": 1234,
+  "height": 2160,
+  "bytes": 202202
+ },
+ "/images/projects/the-meridian/flight/0392-w-sm.webp": {
+  "width": 1280,
+  "height": 720,
+  "bytes": 113330
+ },
+ "/images/projects/the-meridian/flight/0392-w.avif": {
+  "width": 2560,
+  "height": 1440,
+  "bytes": 251918
+ },
+ "/images/projects/the-meridian/flight/0476-t-sm.webp": {
+  "width": 640,
+  "height": 1120,
+  "bytes": 54712
+ },
+ "/images/projects/the-meridian/flight/0476-t.avif": {
+  "width": 1234,
+  "height": 2160,
+  "bytes": 139652
+ },
+ "/images/projects/the-meridian/flight/0476-w-sm.webp": {
+  "width": 1280,
+  "height": 720,
+  "bytes": 79614
+ },
+ "/images/projects/the-meridian/flight/0476-w.avif": {
+  "width": 2560,
+  "height": 1440,
+  "bytes": 195791
+ },
+ "/images/projects/the-meridian/flight/0550-t-sm.webp": {
+  "width": 640,
+  "height": 1120,
+  "bytes": 56424
+ },
+ "/images/projects/the-meridian/flight/0550-t.avif": {
+  "width": 1234,
+  "height": 2160,
+  "bytes": 159043
+ },
+ "/images/projects/the-meridian/flight/0550-w-sm.webp": {
+  "width": 1280,
+  "height": 720,
+  "bytes": 71620
+ },
+ "/images/projects/the-meridian/flight/0550-w.avif": {
+  "width": 2560,
+  "height": 1440,
+  "bytes": 195129
+ },
+ "/images/projects/the-meridian/flight/0622-t-sm.webp": {
+  "width": 640,
+  "height": 1120,
+  "bytes": 60128
+ },
+ "/images/projects/the-meridian/flight/0622-t.avif": {
+  "width": 1234,
+  "height": 2160,
+  "bytes": 170560
+ },
+ "/images/projects/the-meridian/flight/0622-w-sm.webp": {
+  "width": 1280,
+  "height": 720,
+  "bytes": 73658
+ },
+ "/images/projects/the-meridian/flight/0622-w.avif": {
+  "width": 2560,
+  "height": 1440,
+  "bytes": 205438
+ },
+ "/images/projects/the-meridian/flight/0704-t-sm.webp": {
+  "width": 640,
+  "height": 1120,
+  "bytes": 54614
+ },
+ "/images/projects/the-meridian/flight/0704-t.avif": {
+  "width": 1234,
+  "height": 2160,
+  "bytes": 129572
+ },
+ "/images/projects/the-meridian/flight/0704-w-sm.webp": {
+  "width": 1280,
+  "height": 720,
+  "bytes": 53462
+ },
+ "/images/projects/the-meridian/flight/0704-w.avif": {
+  "width": 2560,
+  "height": 1440,
+  "bytes": 128867
+ },
+ "/images/projects/the-meridian/flight/0757-t-sm.webp": {
+  "width": 640,
+  "height": 1120,
+  "bytes": 37082
+ },
+ "/images/projects/the-meridian/flight/0757-t.avif": {
+  "width": 1234,
+  "height": 2160,
+  "bytes": 94885
+ },
+ "/images/projects/the-meridian/flight/0757-w-sm.webp": {
+  "width": 1280,
+  "height": 720,
+  "bytes": 59732
+ },
+ "/images/projects/the-meridian/flight/0757-w.avif": {
+  "width": 2560,
+  "height": 1440,
+  "bytes": 135659
+ },
+ "/images/projects/the-meridian/flight/0805-t-sm.webp": {
+  "width": 640,
+  "height": 1120,
+  "bytes": 46550
+ },
+ "/images/projects/the-meridian/flight/0805-t.avif": {
+  "width": 1234,
+  "height": 2160,
+  "bytes": 105451
+ },
+ "/images/projects/the-meridian/flight/0805-w-sm.webp": {
+  "width": 1280,
+  "height": 720,
+  "bytes": 52094
+ },
+ "/images/projects/the-meridian/flight/0805-w.avif": {
+  "width": 2560,
+  "height": 1440,
+  "bytes": 120285
+ },
+ "/images/projects/the-meridian/flight/0872-t-sm.webp": {
+  "width": 640,
+  "height": 1120,
+  "bytes": 26590
+ },
+ "/images/projects/the-meridian/flight/0872-t.avif": {
+  "width": 1234,
+  "height": 2160,
+  "bytes": 76103
+ },
+ "/images/projects/the-meridian/flight/0872-w-sm.webp": {
+  "width": 1280,
+  "height": 720,
+  "bytes": 34132
+ },
+ "/images/projects/the-meridian/flight/0872-w.avif": {
+  "width": 2560,
+  "height": 1440,
+  "bytes": 96025
+ },
+ "/images/projects/the-meridian/flight/0954-t-sm.webp": {
+  "width": 640,
+  "height": 1120,
+  "bytes": 30000
+ },
+ "/images/projects/the-meridian/flight/0954-t.avif": {
+  "width": 1234,
+  "height": 2160,
+  "bytes": 72484
+ },
+ "/images/projects/the-meridian/flight/0954-w-sm.webp": {
+  "width": 1280,
+  "height": 720,
+  "bytes": 42672
+ },
+ "/images/projects/the-meridian/flight/0954-w.avif": {
+  "width": 2560,
+  "height": 1440,
+  "bytes": 107281
+ },
+ "/images/projects/the-meridian/flight/1030-t-sm.webp": {
+  "width": 640,
+  "height": 1120,
+  "bytes": 41412
+ },
+ "/images/projects/the-meridian/flight/1030-t.avif": {
+  "width": 1234,
+  "height": 2160,
+  "bytes": 84208
+ },
+ "/images/projects/the-meridian/flight/1030-w-sm.webp": {
+  "width": 1280,
+  "height": 720,
+  "bytes": 62576
+ },
+ "/images/projects/the-meridian/flight/1030-w.avif": {
+  "width": 2560,
+  "height": 1440,
+  "bytes": 134729
+ },
+ "/images/projects/the-meridian/flight/1098-t-sm.webp": {
+  "width": 640,
+  "height": 1120,
+  "bytes": 84656
+ },
+ "/images/projects/the-meridian/flight/1098-t.avif": {
+  "width": 1234,
+  "height": 2160,
+  "bytes": 162796
+ },
+ "/images/projects/the-meridian/flight/1098-w-sm.webp": {
+  "width": 1280,
+  "height": 720,
+  "bytes": 121116
+ },
+ "/images/projects/the-meridian/flight/1098-w.avif": {
+  "width": 2560,
+  "height": 1440,
+  "bytes": 223676
+ },
+ "/images/projects/the-meridian/flight/1170-t-sm.webp": {
+  "width": 640,
+  "height": 1120,
+  "bytes": 109070
+ },
+ "/images/projects/the-meridian/flight/1170-t.avif": {
+  "width": 1234,
+  "height": 2160,
+  "bytes": 216432
+ },
+ "/images/projects/the-meridian/flight/1170-w-sm.webp": {
+  "width": 1280,
+  "height": 720,
+  "bytes": 157010
+ },
+ "/images/projects/the-meridian/flight/1170-w.avif": {
+  "width": 2560,
+  "height": 1440,
+  "bytes": 282266
+ },
+ "/images/projects/the-meridian/flight/1242-t-sm.webp": {
+  "width": 640,
+  "height": 1120,
+  "bytes": 99516
+ },
+ "/images/projects/the-meridian/flight/1242-t.avif": {
+  "width": 1234,
+  "height": 2160,
+  "bytes": 189966
+ },
+ "/images/projects/the-meridian/flight/1242-w-sm.webp": {
+  "width": 1280,
+  "height": 720,
+  "bytes": 150674
+ },
+ "/images/projects/the-meridian/flight/1242-w.avif": {
+  "width": 2560,
+  "height": 1440,
+  "bytes": 266627
+ },
+ "/images/projects/the-meridian/flight/1318-t-sm.webp": {
+  "width": 640,
+  "height": 1120,
+  "bytes": 57792
+ },
+ "/images/projects/the-meridian/flight/1318-t.avif": {
+  "width": 1234,
+  "height": 2160,
+  "bytes": 119947
+ },
+ "/images/projects/the-meridian/flight/1318-w-sm.webp": {
+  "width": 1280,
+  "height": 720,
+  "bytes": 117492
+ },
+ "/images/projects/the-meridian/flight/1318-w.avif": {
+  "width": 2560,
+  "height": 1440,
+  "bytes": 215195
+ },
+ "/images/projects/the-meridian/flight/1386-t-sm.webp": {
+  "width": 640,
+  "height": 1120,
+  "bytes": 46910
+ },
+ "/images/projects/the-meridian/flight/1386-t.avif": {
+  "width": 1234,
+  "height": 2160,
+  "bytes": 119801
+ },
+ "/images/projects/the-meridian/flight/1386-w-sm.webp": {
+  "width": 1280,
+  "height": 720,
+  "bytes": 68932
+ },
+ "/images/projects/the-meridian/flight/1386-w.avif": {
+  "width": 2560,
+  "height": 1440,
+  "bytes": 155885
+ },
+ "/images/projects/the-meridian/flight/1443-t-sm.webp": {
+  "width": 640,
+  "height": 1120,
+  "bytes": 12430
+ },
+ "/images/projects/the-meridian/flight/1443-t.avif": {
+  "width": 1234,
+  "height": 2160,
+  "bytes": 32976
+ },
+ "/images/projects/the-meridian/flight/1443-w-sm.webp": {
+  "width": 1280,
+  "height": 720,
+  "bytes": 34702
+ },
+ "/images/projects/the-meridian/flight/1443-w.avif": {
+  "width": 2560,
+  "height": 1440,
+  "bytes": 96682
+ },
+ "/images/projects/the-meridian/flight/1467-t-sm.webp": {
+  "width": 640,
+  "height": 1120,
+  "bytes": 4184
+ },
+ "/images/projects/the-meridian/flight/1467-t.avif": {
+  "width": 1234,
+  "height": 2160,
+  "bytes": 7302
+ },
+ "/images/projects/the-meridian/flight/1467-w-sm.webp": {
+  "width": 1280,
+  "height": 720,
+  "bytes": 11412
+ },
+ "/images/projects/the-meridian/flight/1467-w.avif": {
+  "width": 2560,
+  "height": 1440,
+  "bytes": 35219
+ },
+ "/images/projects/the-meridian/flight/1513-t-sm.webp": {
+  "width": 640,
+  "height": 1120,
+  "bytes": 61056
+ },
+ "/images/projects/the-meridian/flight/1513-t.avif": {
+  "width": 1234,
+  "height": 2160,
+  "bytes": 158127
+ },
+ "/images/projects/the-meridian/flight/1513-w-sm.webp": {
+  "width": 1280,
+  "height": 720,
+  "bytes": 69388
+ },
+ "/images/projects/the-meridian/flight/1513-w.avif": {
+  "width": 2560,
+  "height": 1440,
+  "bytes": 192228
+ },
+ "/images/projects/the-meridian/flight/1549-t-sm.webp": {
+  "width": 640,
+  "height": 1120,
+  "bytes": 60668
+ },
+ "/images/projects/the-meridian/flight/1549-t.avif": {
+  "width": 1234,
+  "height": 2160,
+  "bytes": 153164
+ },
+ "/images/projects/the-meridian/flight/1549-w-sm.webp": {
+  "width": 1280,
+  "height": 720,
+  "bytes": 71212
+ },
+ "/images/projects/the-meridian/flight/1549-w.avif": {
+  "width": 2560,
+  "height": 1440,
+  "bytes": 172365
+ },
+ "/images/projects/the-meridian/flight/1602-t-sm.webp": {
+  "width": 640,
+  "height": 1120,
+  "bytes": 60318
+ },
+ "/images/projects/the-meridian/flight/1602-t.avif": {
+  "width": 1234,
+  "height": 2160,
+  "bytes": 138881
+ },
+ "/images/projects/the-meridian/flight/1602-w-sm.webp": {
+  "width": 1280,
+  "height": 720,
+  "bytes": 86232
+ },
+ "/images/projects/the-meridian/flight/1602-w.avif": {
+  "width": 2560,
+  "height": 1440,
+  "bytes": 169945
+ },
+ "/images/projects/the-meridian/flight/1645-t-sm.webp": {
+  "width": 640,
+  "height": 1120,
+  "bytes": 54612
+ },
+ "/images/projects/the-meridian/flight/1645-t.avif": {
+  "width": 1234,
+  "height": 2160,
+  "bytes": 111072
+ },
+ "/images/projects/the-meridian/flight/1645-w-sm.webp": {
+  "width": 1280,
+  "height": 720,
+  "bytes": 74402
+ },
+ "/images/projects/the-meridian/flight/1645-w.avif": {
+  "width": 2560,
+  "height": 1440,
+  "bytes": 132635
+ },
+ "/images/projects/the-meridian/flight/1717-t-sm.webp": {
+  "width": 640,
+  "height": 1120,
+  "bytes": 50930
+ },
+ "/images/projects/the-meridian/flight/1717-t.avif": {
+  "width": 1234,
+  "height": 2160,
+  "bytes": 108701
+ },
+ "/images/projects/the-meridian/flight/1717-w-sm.webp": {
+  "width": 1280,
+  "height": 720,
+  "bytes": 55632
+ },
+ "/images/projects/the-meridian/flight/1717-w.avif": {
+  "width": 2560,
+  "height": 1440,
+  "bytes": 116986
+ },
+ "/images/projects/the-meridian/flight/1760-t-sm.webp": {
+  "width": 640,
+  "height": 1120,
+  "bytes": 47812
+ },
+ "/images/projects/the-meridian/flight/1760-t.avif": {
+  "width": 1234,
+  "height": 2160,
+  "bytes": 77674
+ },
+ "/images/projects/the-meridian/flight/1760-w-sm.webp": {
+  "width": 1280,
+  "height": 720,
+  "bytes": 81452
+ },
+ "/images/projects/the-meridian/flight/1760-w.avif": {
+  "width": 2560,
+  "height": 1440,
+  "bytes": 154325
+ },
+ "/images/projects/the-meridian/flight/1822-t-sm.webp": {
+  "width": 640,
+  "height": 1120,
+  "bytes": 45120
+ },
+ "/images/projects/the-meridian/flight/1822-t.avif": {
+  "width": 1234,
+  "height": 2160,
+  "bytes": 105616
+ },
+ "/images/projects/the-meridian/flight/1822-w-sm.webp": {
+  "width": 1280,
+  "height": 720,
+  "bytes": 47418
+ },
+ "/images/projects/the-meridian/flight/1822-w.avif": {
+  "width": 2560,
+  "height": 1440,
+  "bytes": 105052
+ },
+ "/images/projects/the-meridian/flight/1880-t-sm.webp": {
+  "width": 640,
+  "height": 1120,
+  "bytes": 59414
+ },
+ "/images/projects/the-meridian/flight/1880-t.avif": {
+  "width": 1234,
+  "height": 2160,
+  "bytes": 135504
+ },
+ "/images/projects/the-meridian/flight/1880-w-sm.webp": {
+  "width": 1280,
+  "height": 720,
+  "bytes": 69178
+ },
+ "/images/projects/the-meridian/flight/1880-w.avif": {
+  "width": 2560,
+  "height": 1440,
+  "bytes": 151650
+ },
+ "/images/projects/the-meridian/flight/1947-t-sm.webp": {
+  "width": 640,
+  "height": 1120,
+  "bytes": 53980
+ },
+ "/images/projects/the-meridian/flight/1947-t.avif": {
+  "width": 1234,
+  "height": 2160,
+  "bytes": 100384
+ },
+ "/images/projects/the-meridian/flight/1947-w-sm.webp": {
+  "width": 1280,
+  "height": 720,
+  "bytes": 82566
+ },
+ "/images/projects/the-meridian/flight/1947-w.avif": {
+  "width": 2560,
+  "height": 1440,
+  "bytes": 172977
+ },
+ "/images/projects/the-meridian/flight/2010-t-sm.webp": {
+  "width": 640,
+  "height": 1120,
+  "bytes": 62364
+ },
+ "/images/projects/the-meridian/flight/2010-t.avif": {
+  "width": 1234,
+  "height": 2160,
+  "bytes": 135712
+ },
+ "/images/projects/the-meridian/flight/2010-w-sm.webp": {
+  "width": 1280,
+  "height": 720,
+  "bytes": 78974
+ },
+ "/images/projects/the-meridian/flight/2010-w.avif": {
+  "width": 2560,
+  "height": 1440,
+  "bytes": 172432
+ },
+ "/images/projects/the-meridian/flight/2077-t-sm.webp": {
+  "width": 640,
+  "height": 1120,
+  "bytes": 50096
+ },
+ "/images/projects/the-meridian/flight/2077-t.avif": {
+  "width": 1234,
+  "height": 2160,
+  "bytes": 106327
+ },
+ "/images/projects/the-meridian/flight/2077-w-sm.webp": {
+  "width": 1280,
+  "height": 720,
+  "bytes": 72268
+ },
+ "/images/projects/the-meridian/flight/2077-w.avif": {
+  "width": 2560,
+  "height": 1440,
+  "bytes": 145017
+ },
+ "/images/projects/the-meridian/flight/2144-t-sm.webp": {
+  "width": 640,
+  "height": 1120,
+  "bytes": 36106
+ },
+ "/images/projects/the-meridian/flight/2144-t.avif": {
+  "width": 1234,
+  "height": 2160,
+  "bytes": 77236
+ },
+ "/images/projects/the-meridian/flight/2144-w-sm.webp": {
+  "width": 1280,
+  "height": 720,
+  "bytes": 56016
+ },
+ "/images/projects/the-meridian/flight/2144-w.avif": {
+  "width": 2560,
+  "height": 1440,
+  "bytes": 118872
+ },
+ "/images/projects/the-meridian/flight/2235-t-sm.webp": {
+  "width": 640,
+  "height": 1120,
+  "bytes": 26696
+ },
+ "/images/projects/the-meridian/flight/2235-t.avif": {
+  "width": 1234,
+  "height": 2160,
+  "bytes": 58747
+ },
+ "/images/projects/the-meridian/flight/2235-w-sm.webp": {
+  "width": 1280,
+  "height": 720,
+  "bytes": 37976
+ },
+ "/images/projects/the-meridian/flight/2235-w.avif": {
+  "width": 2560,
+  "height": 1440,
+  "bytes": 80635
+ },
+ "/images/projects/the-meridian/flight/2288-t-sm.webp": {
+  "width": 640,
+  "height": 1120,
+  "bytes": 39284
+ },
+ "/images/projects/the-meridian/flight/2288-t.avif": {
+  "width": 1234,
+  "height": 2160,
+  "bytes": 88507
+ },
+ "/images/projects/the-meridian/flight/2288-w-sm.webp": {
+  "width": 1280,
+  "height": 720,
+  "bytes": 63114
+ },
+ "/images/projects/the-meridian/flight/2288-w.avif": {
+  "width": 2560,
+  "height": 1440,
+  "bytes": 129144
+ },
+ "/images/projects/the-meridian/flight/2362-t-sm.webp": {
+  "width": 640,
+  "height": 1120,
+  "bytes": 73324
+ },
+ "/images/projects/the-meridian/flight/2362-t.avif": {
+  "width": 1234,
+  "height": 2160,
+  "bytes": 163465
+ },
+ "/images/projects/the-meridian/flight/2362-w-sm.webp": {
+  "width": 1280,
+  "height": 720,
+  "bytes": 81280
+ },
+ "/images/projects/the-meridian/flight/2362-w.avif": {
+  "width": 2560,
+  "height": 1440,
+  "bytes": 168189
+ },
+ "/images/projects/the-meridian/flight/2432-t-sm.webp": {
+  "width": 640,
+  "height": 1120,
+  "bytes": 54278
+ },
+ "/images/projects/the-meridian/flight/2432-t.avif": {
+  "width": 1234,
+  "height": 2160,
+  "bytes": 121641
+ },
+ "/images/projects/the-meridian/flight/2432-w-sm.webp": {
+  "width": 1280,
+  "height": 720,
+  "bytes": 74240
+ },
+ "/images/projects/the-meridian/flight/2432-w.avif": {
+  "width": 2560,
+  "height": 1440,
+  "bytes": 154091
+ },
+ "/images/projects/the-meridian/flight/2514-t-sm.webp": {
+  "width": 640,
+  "height": 1120,
+  "bytes": 31906
+ },
+ "/images/projects/the-meridian/flight/2514-t.avif": {
+  "width": 1234,
+  "height": 2160,
+  "bytes": 74782
+ },
+ "/images/projects/the-meridian/flight/2514-w-sm.webp": {
+  "width": 1280,
+  "height": 720,
+  "bytes": 44518
+ },
+ "/images/projects/the-meridian/flight/2514-w.avif": {
+  "width": 2560,
+  "height": 1440,
+  "bytes": 97269
+ },
+ "/images/projects/the-meridian/flight/2557-t-sm.webp": {
+  "width": 640,
+  "height": 1120,
+  "bytes": 16292
+ },
+ "/images/projects/the-meridian/flight/2557-t.avif": {
+  "width": 1234,
+  "height": 2160,
+  "bytes": 41905
+ },
+ "/images/projects/the-meridian/flight/2557-w-sm.webp": {
+  "width": 1280,
+  "height": 720,
+  "bytes": 25188
+ },
+ "/images/projects/the-meridian/flight/2557-w.avif": {
+  "width": 2560,
+  "height": 1440,
+  "bytes": 52810
+ },
+ "/images/projects/the-meridian/flight/2614-t-sm.webp": {
+  "width": 640,
+  "height": 1120,
+  "bytes": 29742
+ },
+ "/images/projects/the-meridian/flight/2614-t.avif": {
+  "width": 1234,
+  "height": 2160,
+  "bytes": 65926
+ },
+ "/images/projects/the-meridian/flight/2614-w-sm.webp": {
+  "width": 1280,
+  "height": 720,
+  "bytes": 25318
+ },
+ "/images/projects/the-meridian/flight/2614-w.avif": {
+  "width": 2560,
+  "height": 1440,
+  "bytes": 56880
+ },
+ "/images/projects/the-meridian/flight/2682-t-sm.webp": {
+  "width": 640,
+  "height": 1120,
+  "bytes": 43008
+ },
+ "/images/projects/the-meridian/flight/2682-t.avif": {
+  "width": 1234,
+  "height": 2160,
+  "bytes": 77577
+ },
+ "/images/projects/the-meridian/flight/2682-w-sm.webp": {
+  "width": 1280,
+  "height": 720,
+  "bytes": 58666
+ },
+ "/images/projects/the-meridian/flight/2682-w.avif": {
+  "width": 2560,
+  "height": 1440,
+  "bytes": 113571
+ },
+ "/images/projects/the-meridian/flight/2718-t-sm.webp": {
+  "width": 640,
+  "height": 1120,
+  "bytes": 45788
+ },
+ "/images/projects/the-meridian/flight/2718-t.avif": {
+  "width": 1234,
+  "height": 2160,
+  "bytes": 76866
+ },
+ "/images/projects/the-meridian/flight/2718-w-sm.webp": {
+  "width": 1280,
+  "height": 720,
+  "bytes": 72852
+ },
+ "/images/projects/the-meridian/flight/2718-w.avif": {
+  "width": 2560,
+  "height": 1440,
+  "bytes": 129548
+ },
+ "/images/projects/the-meridian/flight/2778-t-sm.webp": {
+  "width": 640,
+  "height": 1120,
+  "bytes": 40938
+ },
+ "/images/projects/the-meridian/flight/2778-t.avif": {
+  "width": 1234,
+  "height": 2160,
+  "bytes": 86510
+ },
+ "/images/projects/the-meridian/flight/2778-w-sm.webp": {
+  "width": 1280,
+  "height": 720,
+  "bytes": 70644
+ },
+ "/images/projects/the-meridian/flight/2778-w.avif": {
+  "width": 2560,
+  "height": 1440,
+  "bytes": 137310
+ },
+ "/images/projects/the-meridian/flight/2840-t-sm.webp": {
+  "width": 640,
+  "height": 1120,
+  "bytes": 43640
+ },
+ "/images/projects/the-meridian/flight/2840-t.avif": {
+  "width": 1234,
+  "height": 2160,
+  "bytes": 90017
+ },
+ "/images/projects/the-meridian/flight/2840-w-sm.webp": {
+  "width": 1280,
+  "height": 720,
+  "bytes": 62270
+ },
+ "/images/projects/the-meridian/flight/2840-w.avif": {
+  "width": 2560,
+  "height": 1440,
+  "bytes": 128005
+ },
+ "/images/projects/the-meridian/flight/2907-t-sm.webp": {
+  "width": 640,
+  "height": 1120,
+  "bytes": 32602
+ },
+ "/images/projects/the-meridian/flight/2907-t.avif": {
+  "width": 1234,
+  "height": 2160,
+  "bytes": 64400
+ },
+ "/images/projects/the-meridian/flight/2907-w-sm.webp": {
+  "width": 1280,
+  "height": 720,
+  "bytes": 50316
+ },
+ "/images/projects/the-meridian/flight/2907-w.avif": {
+  "width": 2560,
+  "height": 1440,
+  "bytes": 99409
+ },
+ "/images/projects/the-meridian/flight/2965-t-sm.webp": {
+  "width": 640,
+  "height": 1120,
+  "bytes": 26766
+ },
+ "/images/projects/the-meridian/flight/2965-t.avif": {
+  "width": 1234,
+  "height": 2160,
+  "bytes": 51940
+ },
+ "/images/projects/the-meridian/flight/2965-w-sm.webp": {
+  "width": 1280,
+  "height": 720,
+  "bytes": 57810
+ },
+ "/images/projects/the-meridian/flight/2965-w.avif": {
+  "width": 2560,
+  "height": 1440,
+  "bytes": 104174
+ },
+ "/images/projects/the-meridian/flight/3102-t-sm.webp": {
+  "width": 640,
+  "height": 1120,
+  "bytes": 24466
+ },
+ "/images/projects/the-meridian/flight/3102-t.avif": {
+  "width": 1234,
+  "height": 2160,
+  "bytes": 54626
+ },
+ "/images/projects/the-meridian/flight/3102-w-sm.webp": {
+  "width": 1280,
+  "height": 720,
+  "bytes": 31268
+ },
+ "/images/projects/the-meridian/flight/3102-w.avif": {
+  "width": 2560,
+  "height": 1440,
+  "bytes": 73053
+ },
+ "/images/projects/the-meridian/flight/3130-t-sm.webp": {
+  "width": 640,
+  "height": 1120,
+  "bytes": 36196
+ },
+ "/images/projects/the-meridian/flight/3130-t.avif": {
+  "width": 1234,
+  "height": 2160,
+  "bytes": 79433
+ },
+ "/images/projects/the-meridian/flight/3130-w-sm.webp": {
+  "width": 1280,
+  "height": 720,
+  "bytes": 36050
+ },
+ "/images/projects/the-meridian/flight/3130-w.avif": {
+  "width": 2560,
+  "height": 1440,
+  "bytes": 89099
+ },
+ "/images/projects/the-meridian/flight/3157-t-sm.webp": {
+  "width": 640,
+  "height": 1120,
+  "bytes": 21212
+ },
+ "/images/projects/the-meridian/flight/3157-t.avif": {
+  "width": 1234,
+  "height": 2160,
+  "bytes": 43827
+ },
+ "/images/projects/the-meridian/flight/3157-w-sm.webp": {
+  "width": 1280,
+  "height": 720,
+  "bytes": 24496
+ },
+ "/images/projects/the-meridian/flight/3157-w.avif": {
+  "width": 2560,
+  "height": 1440,
+  "bytes": 54968
+ },
+ "/images/projects/the-meridian/flight/3214-t-sm.webp": {
+  "width": 640,
+  "height": 1120,
+  "bytes": 19584
+ },
+ "/images/projects/the-meridian/flight/3214-t.avif": {
+  "width": 1234,
+  "height": 2160,
+  "bytes": 39278
+ },
+ "/images/projects/the-meridian/flight/3214-w-sm.webp": {
+  "width": 1280,
+  "height": 720,
+  "bytes": 24236
+ },
+ "/images/projects/the-meridian/flight/3214-w.avif": {
+  "width": 2560,
+  "height": 1440,
+  "bytes": 59849
+ },
+ "/images/projects/the-meridian/flight/3238-t-sm.webp": {
+  "width": 640,
+  "height": 1120,
+  "bytes": 15654
+ },
+ "/images/projects/the-meridian/flight/3238-t.avif": {
+  "width": 1234,
+  "height": 2160,
+  "bytes": 32866
+ },
+ "/images/projects/the-meridian/flight/3238-w-sm.webp": {
+  "width": 1280,
+  "height": 720,
+  "bytes": 24362
+ },
+ "/images/projects/the-meridian/flight/3238-w.avif": {
+  "width": 2560,
+  "height": 1440,
+  "bytes": 59450
+ },
+ "/images/projects/the-meridian/flight/3310-t-sm.webp": {
+  "width": 640,
+  "height": 1120,
+  "bytes": 18466
+ },
+ "/images/projects/the-meridian/flight/3310-t.avif": {
+  "width": 1234,
+  "height": 2160,
+  "bytes": 46125
+ },
+ "/images/projects/the-meridian/flight/3310-w-sm.webp": {
+  "width": 1280,
+  "height": 720,
+  "bytes": 19294
+ },
+ "/images/projects/the-meridian/flight/3310-w.avif": {
+  "width": 2560,
+  "height": 1440,
+  "bytes": 50799
+ },
+ "/images/projects/the-meridian/flight/3370-t-sm.webp": {
+  "width": 640,
+  "height": 1120,
+  "bytes": 15182
+ },
+ "/images/projects/the-meridian/flight/3370-t.avif": {
+  "width": 1234,
+  "height": 2160,
+  "bytes": 38123
+ },
+ "/images/projects/the-meridian/flight/3370-w-sm.webp": {
+  "width": 1280,
+  "height": 720,
+  "bytes": 19608
+ },
+ "/images/projects/the-meridian/flight/3370-w.avif": {
+  "width": 2560,
+  "height": 1440,
+  "bytes": 53983
+ },
+ "/images/projects/the-meridian/flight/3416-t-sm.webp": {
+  "width": 640,
+  "height": 1120,
+  "bytes": 13650
+ },
+ "/images/projects/the-meridian/flight/3416-t.avif": {
+  "width": 1234,
+  "height": 2160,
+  "bytes": 34795
+ },
+ "/images/projects/the-meridian/flight/3416-w-sm.webp": {
+  "width": 1280,
+  "height": 720,
+  "bytes": 20316
+ },
+ "/images/projects/the-meridian/flight/3416-w.avif": {
+  "width": 2560,
+  "height": 1440,
+  "bytes": 54790
+ },
+ "/images/projects/the-meridian/flight/3471-t-sm.webp": {
+  "width": 640,
+  "height": 1120,
+  "bytes": 24818
+ },
+ "/images/projects/the-meridian/flight/3471-t.avif": {
+  "width": 1234,
+  "height": 2160,
+  "bytes": 53392
+ },
+ "/images/projects/the-meridian/flight/3471-w-sm.webp": {
+  "width": 1280,
+  "height": 720,
+  "bytes": 27020
+ },
+ "/images/projects/the-meridian/flight/3471-w.avif": {
+  "width": 2560,
+  "height": 1440,
+  "bytes": 67871
+ },
+ "/images/projects/the-meridian/flight/3507-t-sm.webp": {
+  "width": 640,
+  "height": 1120,
+  "bytes": 32880
+ },
+ "/images/projects/the-meridian/flight/3507-t.avif": {
+  "width": 1234,
+  "height": 2160,
+  "bytes": 73028
+ },
+ "/images/projects/the-meridian/flight/3507-w-sm.webp": {
+  "width": 1280,
+  "height": 720,
+  "bytes": 30638
+ },
+ "/images/projects/the-meridian/flight/3507-w.avif": {
+  "width": 2560,
+  "height": 1440,
+  "bytes": 74009
+ },
+ "/images/projects/the-meridian/flight/3565-t-sm.webp": {
+  "width": 640,
+  "height": 1120,
+  "bytes": 8580
+ },
+ "/images/projects/the-meridian/flight/3565-t.avif": {
+  "width": 1234,
+  "height": 2160,
+  "bytes": 17073
+ },
+ "/images/projects/the-meridian/flight/3565-w-sm.webp": {
+  "width": 1280,
+  "height": 720,
+  "bytes": 7172
+ },
+ "/images/projects/the-meridian/flight/3565-w.avif": {
+  "width": 2560,
+  "height": 1440,
+  "bytes": 13816
+ },
+ "/images/projects/the-meridian/flight/3608-t-sm.webp": {
+  "width": 640,
+  "height": 1120,
+  "bytes": 23846
+ },
+ "/images/projects/the-meridian/flight/3608-t.avif": {
+  "width": 1234,
+  "height": 2160,
+  "bytes": 64955
+ },
+ "/images/projects/the-meridian/flight/3608-w-sm.webp": {
+  "width": 1280,
+  "height": 720,
+  "bytes": 28402
+ },
+ "/images/projects/the-meridian/flight/3608-w.avif": {
+  "width": 2560,
+  "height": 1440,
+  "bytes": 68299
+ },
+ "/images/projects/the-meridian/flight/3666-t-sm.webp": {
+  "width": 640,
+  "height": 1120,
+  "bytes": 51082
+ },
+ "/images/projects/the-meridian/flight/3666-t.avif": {
+  "width": 1234,
+  "height": 2160,
+  "bytes": 110682
+ },
+ "/images/projects/the-meridian/flight/3666-w-sm.webp": {
+  "width": 1280,
+  "height": 720,
+  "bytes": 50688
+ },
+ "/images/projects/the-meridian/flight/3666-w.avif": {
+  "width": 2560,
+  "height": 1440,
+  "bytes": 106490
+ },
+ "/images/projects/the-meridian/flight/3718-t-sm.webp": {
+  "width": 640,
+  "height": 1120,
+  "bytes": 34882
+ },
+ "/images/projects/the-meridian/flight/3718-t.avif": {
+  "width": 1234,
+  "height": 2160,
+  "bytes": 70436
+ },
+ "/images/projects/the-meridian/flight/3718-w-sm.webp": {
+  "width": 1280,
+  "height": 720,
+  "bytes": 29836
+ },
+ "/images/projects/the-meridian/flight/3718-w.avif": {
+  "width": 2560,
+  "height": 1440,
+  "bytes": 55150
+ },
+ "/images/projects/the-meridian/flight/3786-t-sm.webp": {
+  "width": 640,
+  "height": 1120,
+  "bytes": 6420
+ },
+ "/images/projects/the-meridian/flight/3786-t.avif": {
+  "width": 1234,
+  "height": 2160,
+  "bytes": 12195
+ },
+ "/images/projects/the-meridian/flight/3786-w-sm.webp": {
+  "width": 1280,
+  "height": 720,
+  "bytes": 7522
+ },
+ "/images/projects/the-meridian/flight/3786-w.avif": {
+  "width": 2560,
+  "height": 1440,
+  "bytes": 13038
+ },
+ "/images/projects/the-meridian/flight/3834-t-sm.webp": {
+  "width": 640,
+  "height": 1120,
+  "bytes": 59888
+ },
+ "/images/projects/the-meridian/flight/3834-t.avif": {
+  "width": 1234,
+  "height": 2160,
+  "bytes": 108875
+ },
+ "/images/projects/the-meridian/flight/3834-w-sm.webp": {
+  "width": 1280,
+  "height": 720,
+  "bytes": 39924
+ },
+ "/images/projects/the-meridian/flight/3834-w.avif": {
+  "width": 2560,
+  "height": 1440,
+  "bytes": 76012
+ },
+ "/images/projects/the-meridian/flight/3925-t-sm.webp": {
+  "width": 640,
+  "height": 1120,
+  "bytes": 69506
+ },
+ "/images/projects/the-meridian/flight/3925-t.avif": {
+  "width": 1234,
+  "height": 2160,
+  "bytes": 131388
+ },
+ "/images/projects/the-meridian/flight/3925-w-sm.webp": {
+  "width": 1280,
+  "height": 720,
+  "bytes": 56502
+ },
+ "/images/projects/the-meridian/flight/3925-w.avif": {
+  "width": 2560,
+  "height": 1440,
+  "bytes": 120950
+ },
+ "/images/projects/the-meridian/flight/4002-t-sm.webp": {
+  "width": 640,
+  "height": 1120,
+  "bytes": 67800
+ },
+ "/images/projects/the-meridian/flight/4002-t.avif": {
+  "width": 1234,
+  "height": 2160,
+  "bytes": 128392
+ },
+ "/images/projects/the-meridian/flight/4002-w-sm.webp": {
+  "width": 1280,
+  "height": 720,
+  "bytes": 52914
+ },
+ "/images/projects/the-meridian/flight/4002-w.avif": {
+  "width": 2560,
+  "height": 1440,
+  "bytes": 113888
+ },
+ "/images/projects/the-meridian/flight/front-t.webp": {
+  "width": 823,
+  "height": 1440,
+  "bytes": 114418
+ },
+ "/images/projects/the-meridian/flight/front-w.webp": {
+  "width": 1600,
+  "height": 900,
+  "bytes": 107126
+ },
+ "/images/projects/the-meridian/flight/heard-air.webp": {
+  "width": 1080,
+  "height": 300,
+  "bytes": 41444
+ },
+ "/images/projects/the-meridian/flight/heard-canyon.webp": {
+  "width": 1080,
+  "height": 300,
+  "bytes": 28234
+ },
+ "/images/projects/the-meridian/flight/heard-lower.webp": {
+  "width": 1080,
+  "height": 300,
+  "bytes": 36038
+ },
+ "/images/projects/thesis/title-page-sm.webp": {
+  "width": 800,
+  "height": 614,
+  "bytes": 23746
+ },
+ "/images/projects/thesis/title-page.webp": {
+  "width": 1400,
+  "height": 1075,
+  "bytes": 52088
+ },
+ "/images/projects/thesis/two-designs-close-sm.webp": {
+  "width": 800,
+  "height": 954,
+  "bytes": 23468
+ },
+ "/images/projects/thesis/two-designs-close.webp": {
+  "width": 1040,
+  "height": 1240,
+  "bytes": 35664
+ },
+ "/images/projects/thesis/two-designs-sm.webp": {
+  "width": 800,
+  "height": 441,
+  "bytes": 14886
+ },
+ "/images/projects/thesis/two-designs.webp": {
+  "width": 1807,
+  "height": 995,
+  "bytes": 44946
+ },
+ "/images/projects/upstage/artist-1290.avif": {
+  "width": 1290,
+  "height": 1000,
+  "bytes": 33831
+ },
+ "/images/projects/upstage/artist-1720.avif": {
+  "width": 1720,
+  "height": 1333,
+  "bytes": 45627
+ },
+ "/images/projects/upstage/artist-2560.avif": {
+  "width": 2560,
+  "height": 1984,
+  "bytes": 70835
+ },
+ "/images/projects/upstage/artist-860.avif": {
+  "width": 860,
+  "height": 667,
+  "bytes": 20679
+ },
+ "/images/projects/upstage/artist-phone-860.avif": {
+  "width": 860,
+  "height": 1328,
+  "bytes": 28752
+ },
+ "/images/projects/upstage/artist-phone.avif": {
+  "width": 1290,
+  "height": 1992,
+  "bytes": 40169
+ },
+ "/images/projects/upstage/artist.avif": {
+  "width": 3024,
+  "height": 2344,
+  "bytes": 77804
+ },
+ "/images/projects/upstage/friend-close-poster-860.avif": {
+  "width": 860,
+  "height": 1512,
+  "bytes": 42362
+ },
+ "/images/projects/upstage/friend-close-poster.avif": {
+  "width": 1290,
+  "height": 2268,
+  "bytes": 53449
+ },
+ "/images/projects/upstage/friend-poster-1290.avif": {
+  "width": 1290,
+  "height": 818,
+  "bytes": 35422
+ },
+ "/images/projects/upstage/friend-poster-1720.avif": {
+  "width": 1720,
+  "height": 1091,
+  "bytes": 49413
+ },
+ "/images/projects/upstage/friend-poster-860.avif": {
+  "width": 860,
+  "height": 546,
+  "bytes": 22043
+ },
+ "/images/projects/upstage/friend-poster.avif": {
+  "width": 2560,
+  "height": 1624,
+  "bytes": 68843
+ },
+ "/images/projects/upstage/overview-1290.avif": {
+  "width": 1290,
+  "height": 828,
+  "bytes": 34399
+ },
+ "/images/projects/upstage/overview-1720.avif": {
+  "width": 1720,
+  "height": 1103,
+  "bytes": 47951
+ },
+ "/images/projects/upstage/overview-2560.avif": {
+  "width": 2560,
+  "height": 1642,
+  "bytes": 68854
+ },
+ "/images/projects/upstage/overview-860.avif": {
+  "width": 860,
+  "height": 552,
+  "bytes": 22143
+ },
+ "/images/projects/upstage/overview-phone-860.avif": {
+  "width": 860,
+  "height": 1446,
+  "bytes": 41823
+ },
+ "/images/projects/upstage/overview-phone.avif": {
+  "width": 1290,
+  "height": 2169,
+  "bytes": 57429
+ },
+ "/images/projects/upstage/overview.avif": {
+  "width": 3024,
+  "height": 1940,
+  "bytes": 74220
+ },
+ "/images/projects/upstage/start-phone-poster-860.avif": {
+  "width": 860,
+  "height": 800,
+  "bytes": 26684
+ },
+ "/images/projects/upstage/start-phone-poster.avif": {
+  "width": 1290,
+  "height": 1200,
+  "bytes": 37620
+ },
+ "/images/projects/upstage/start-poster-1290.avif": {
+  "width": 1290,
+  "height": 806,
+  "bytes": 38114
+ },
+ "/images/projects/upstage/start-poster-1720.avif": {
+  "width": 1720,
+  "height": 1075,
+  "bytes": 50021
+ },
+ "/images/projects/upstage/start-poster-860.avif": {
+  "width": 860,
+  "height": 538,
+  "bytes": 23699
+ },
+ "/images/projects/upstage/start-poster.avif": {
+  "width": 2560,
+  "height": 1600,
+  "bytes": 63980
+ },
+ "/images/projects/vokko/call-1290.avif": {
+  "width": 1290,
+  "height": 686,
+  "bytes": 36777
+ },
+ "/images/projects/vokko/call-1720.avif": {
+  "width": 1720,
+  "height": 915,
+  "bytes": 51220
+ },
+ "/images/projects/vokko/call-2560.avif": {
+  "width": 2560,
+  "height": 1361,
+  "bytes": 78318
+ },
+ "/images/projects/vokko/call-860.avif": {
+  "width": 860,
+  "height": 457,
+  "bytes": 22772
+ },
+ "/images/projects/vokko/call-phone-860.avif": {
+  "width": 860,
+  "height": 1224,
+  "bytes": 29502
+ },
+ "/images/projects/vokko/call-phone.avif": {
+  "width": 1290,
+  "height": 1836,
+  "bytes": 37213
+ },
+ "/images/projects/vokko/call.avif": {
+  "width": 3024,
+  "height": 1608,
+  "bytes": 84646
+ },
+ "/images/projects/vokko/chat-1290.avif": {
+  "width": 1290,
+  "height": 778,
+  "bytes": 60069
+ },
+ "/images/projects/vokko/chat-1720.avif": {
+  "width": 1720,
+  "height": 1037,
+  "bytes": 89142
+ },
+ "/images/projects/vokko/chat-2560.avif": {
+  "width": 2560,
+  "height": 1544,
+  "bytes": 150964
+ },
+ "/images/projects/vokko/chat-860.avif": {
+  "width": 860,
+  "height": 519,
+  "bytes": 34643
+ },
+ "/images/projects/vokko/chat-close-860.avif": {
+  "width": 860,
+  "height": 1432,
+  "bytes": 67403
+ },
+ "/images/projects/vokko/chat-close.avif": {
+  "width": 1290,
+  "height": 2148,
+  "bytes": 110489
+ },
+ "/images/projects/vokko/chat.avif": {
+  "width": 3024,
+  "height": 1824,
+  "bytes": 176173
+ },
+ "/images/projects/vokko/chess-1290.avif": {
+  "width": 1290,
+  "height": 811,
+  "bytes": 34544
+ },
+ "/images/projects/vokko/chess-1720.avif": {
+  "width": 1720,
+  "height": 1081,
+  "bytes": 47432
+ },
+ "/images/projects/vokko/chess-2560.avif": {
+  "width": 2560,
+  "height": 1609,
+  "bytes": 71546
+ },
+ "/images/projects/vokko/chess-860.avif": {
+  "width": 860,
+  "height": 541,
+  "bytes": 22197
+ },
+ "/images/projects/vokko/chess-phone-860.avif": {
+  "width": 860,
+  "height": 1800,
+  "bytes": 30068
+ },
+ "/images/projects/vokko/chess-phone.avif": {
+  "width": 1290,
+  "height": 2700,
+  "bytes": 33831
+ },
+ "/images/projects/vokko/chess.avif": {
+  "width": 3024,
+  "height": 1901,
+  "bytes": 66679
+ },
+ "/images/projects/vokko/four-860.avif": {
+  "width": 860,
+  "height": 1800,
+  "bytes": 42008
+ },
+ "/images/projects/vokko/four.avif": {
+  "width": 1290,
+  "height": 2700,
+  "bytes": 59232
+ },
+ "/images/projects/vokko/phone-860.avif": {
+  "width": 860,
+  "height": 1440,
+  "bytes": 117214
+ },
+ "/images/projects/vokko/phone.avif": {
+  "width": 1290,
+  "height": 2160,
+  "bytes": 214529
+ },
+ "/images/projects/voxel-project/caves-poster-1290.avif": {
+  "width": 1290,
+  "height": 806,
+  "bytes": 34643
+ },
+ "/images/projects/voxel-project/caves-poster-1720.avif": {
+  "width": 1720,
+  "height": 1075,
+  "bytes": 48495
+ },
+ "/images/projects/voxel-project/caves-poster-860.avif": {
+  "width": 860,
+  "height": 538,
+  "bytes": 21727
+ },
+ "/images/projects/voxel-project/caves-poster.avif": {
+  "width": 2560,
+  "height": 1600,
+  "bytes": 73125
+ },
+ "/images/projects/voxel-project/hills-poster-1290.avif": {
+  "width": 1290,
+  "height": 806,
+  "bytes": 82259
+ },
+ "/images/projects/voxel-project/hills-poster-1720.avif": {
+  "width": 1720,
+  "height": 1075,
+  "bytes": 142942
+ },
+ "/images/projects/voxel-project/hills-poster-860.avif": {
+  "width": 860,
+  "height": 538,
+  "bytes": 37944
+ },
+ "/images/projects/voxel-project/hills-poster.avif": {
+  "width": 2560,
+  "height": 1600,
+  "bytes": 310048
+ },
+ "/images/projects/voxel-project/night-poster-1290.avif": {
+  "width": 1290,
+  "height": 806,
+  "bytes": 32538
+ },
+ "/images/projects/voxel-project/night-poster-1720.avif": {
+  "width": 1720,
+  "height": 1075,
+  "bytes": 57088
+ },
+ "/images/projects/voxel-project/night-poster-860.avif": {
+  "width": 860,
+  "height": 538,
+  "bytes": 15424
+ },
+ "/images/projects/voxel-project/night-poster.avif": {
+  "width": 2560,
+  "height": 1600,
+  "bytes": 140808
+ },
+ "/videos/albyradet/start-1290.mp4": {
+  "width": 1290,
+  "height": 774,
+  "bytes": 2899903,
+  "seconds": 9.2
+ },
+ "/videos/albyradet/start-1720.mp4": {
+  "width": 1720,
+  "height": 1032,
+  "bytes": 5926958,
+  "seconds": 9.2
+ },
+ "/videos/albyradet/start-860.mp4": {
+  "width": 860,
+  "height": 516,
+  "bytes": 1082760,
+  "seconds": 9.2
+ },
+ "/videos/albyradet/start.mp4": {
+  "width": 2560,
+  "height": 1536,
+  "bytes": 8166667,
+  "seconds": 9.2
+ },
+ "/videos/albyradet/words-1290.mp4": {
+  "width": 1290,
+  "height": 568,
+  "bytes": 1935738,
+  "seconds": 8.4
+ },
+ "/videos/albyradet/words-1720.mp4": {
+  "width": 1720,
+  "height": 758,
+  "bytes": 2958925,
+  "seconds": 8.4
+ },
+ "/videos/albyradet/words-860.mp4": {
+  "width": 860,
+  "height": 378,
+  "bytes": 667716,
+  "seconds": 8.4
+ },
+ "/videos/albyradet/words-phone-860.mp4": {
+  "width": 860,
+  "height": 860,
+  "bytes": 944596,
+  "seconds": 9.4
+ },
+ "/videos/albyradet/words-phone.mp4": {
+  "width": 1290,
+  "height": 1290,
+  "bytes": 2575176,
+  "seconds": 9.4
+ },
+ "/videos/albyradet/words.mp4": {
+  "width": 2560,
+  "height": 1128,
+  "bytes": 3816949,
+  "seconds": 8.4
+ },
+ "/videos/atom/3d-1290.mp4": {
+  "width": 1290,
+  "height": 1290,
+  "bytes": 822602,
+  "seconds": 12
+ },
+ "/videos/atom/3d-860.mp4": {
+  "width": 860,
+  "height": 860,
+  "bytes": 291275,
+  "seconds": 12
+ },
+ "/videos/atom/3d.mp4": {
+  "width": 1440,
+  "height": 1440,
+  "bytes": 1009813,
+  "seconds": 12
+ },
+ "/videos/atom/4f-1290.mp4": {
+  "width": 1290,
+  "height": 1290,
+  "bytes": 841924,
+  "seconds": 12
+ },
+ "/videos/atom/4f-860.mp4": {
+  "width": 860,
+  "height": 860,
+  "bytes": 297215,
+  "seconds": 12
+ },
+ "/videos/atom/4f.mp4": {
+  "width": 1440,
+  "height": 1440,
+  "bytes": 988615,
+  "seconds": 12
+ },
+ "/videos/atom/controls-1290.mp4": {
+  "width": 1290,
+  "height": 806,
+  "bytes": 529842,
+  "seconds": 12.4
+ },
+ "/videos/atom/controls-1720.mp4": {
+  "width": 1720,
+  "height": 1076,
+  "bytes": 753586,
+  "seconds": 12.4
+ },
+ "/videos/atom/controls-860.mp4": {
+  "width": 860,
+  "height": 538,
+  "bytes": 258711,
+  "seconds": 12.4
+ },
+ "/videos/atom/controls.mp4": {
+  "width": 2560,
+  "height": 1600,
+  "bytes": 1229509,
+  "seconds": 12.4
+ },
+ "/videos/ea-bygg-detalj/quote-1290.mp4": {
+  "width": 1290,
+  "height": 650,
+  "bytes": 509358,
+  "seconds": 7.4
+ },
+ "/videos/ea-bygg-detalj/quote-1720.mp4": {
+  "width": 1720,
+  "height": 866,
+  "bytes": 743581,
+  "seconds": 7.4
+ },
+ "/videos/ea-bygg-detalj/quote-860.mp4": {
+  "width": 860,
+  "height": 432,
+  "bytes": 240126,
+  "seconds": 7.4
+ },
+ "/videos/ea-bygg-detalj/quote-close-860.mp4": {
+  "width": 860,
+  "height": 872,
+  "bytes": 244611,
+  "seconds": 7.4
+ },
+ "/videos/ea-bygg-detalj/quote-close.mp4": {
+  "width": 1290,
+  "height": 1308,
+  "bytes": 504435,
+  "seconds": 7.4
+ },
+ "/videos/ea-bygg-detalj/quote.mp4": {
+  "width": 2560,
+  "height": 1288,
+  "bytes": 1193197,
+  "seconds": 7.4
+ },
+ "/videos/ea-bygg-detalj/start-1290.mp4": {
+  "width": 1290,
+  "height": 806,
+  "bytes": 4777246,
+  "seconds": 6.6
+ },
+ "/videos/ea-bygg-detalj/start-1720.mp4": {
+  "width": 1720,
+  "height": 1076,
+  "bytes": 9543394,
+  "seconds": 6.6
+ },
+ "/videos/ea-bygg-detalj/start-860.mp4": {
+  "width": 860,
+  "height": 538,
+  "bytes": 1371499,
+  "seconds": 6.6
+ },
+ "/videos/ea-bygg-detalj/start-phone-860.mp4": {
+  "width": 860,
+  "height": 1120,
+  "bytes": 3522761,
+  "seconds": 6.8
+ },
+ "/videos/ea-bygg-detalj/start-phone.mp4": {
+  "width": 1290,
+  "height": 1680,
+  "bytes": 10539912,
+  "seconds": 6.8
+ },
+ "/videos/ea-bygg-detalj/start.mp4": {
+  "width": 2560,
+  "height": 1600,
+  "bytes": 10157419,
+  "seconds": 6.6
+ },
+ "/videos/fasttalk/conversation-1290.mp4": {
+  "width": 1290,
+  "height": 806,
+  "bytes": 496619,
+  "seconds": 11.8
+ },
+ "/videos/fasttalk/conversation-1720.mp4": {
+  "width": 1720,
+  "height": 1076,
+  "bytes": 682048,
+  "seconds": 11.8
+ },
+ "/videos/fasttalk/conversation-860.mp4": {
+  "width": 860,
+  "height": 538,
+  "bytes": 238652,
+  "seconds": 11.8
+ },
+ "/videos/fasttalk/conversation-close-860.mp4": {
+  "width": 860,
+  "height": 860,
+  "bytes": 264813,
+  "seconds": 11.8
+ },
+ "/videos/fasttalk/conversation-close.mp4": {
+  "width": 1290,
+  "height": 1290,
+  "bytes": 549682,
+  "seconds": 11.8
+ },
+ "/videos/fasttalk/conversation.mp4": {
+  "width": 2400,
+  "height": 1500,
+  "bytes": 964806,
+  "seconds": 11.8
+ },
+ "/videos/formula-racing/race-sm.mp4": {
+  "width": 640,
+  "height": 360,
+  "bytes": 583213,
+  "seconds": 12
+ },
+ "/videos/formula-racing/race.mp4": {
+  "width": 1280,
+  "height": 720,
+  "bytes": 1920187,
+  "seconds": 12
+ },
+ "/videos/fractured-crown-intro.mp4": {
+  "width": 1280,
+  "height": 720,
+  "bytes": 2143263,
+  "seconds": 8
+ },
+ "/videos/genomlyst/monthly-cost-1290.mp4": {
+  "width": 1290,
+  "height": 746,
+  "bytes": 586860,
+  "seconds": 8.2
+ },
+ "/videos/genomlyst/monthly-cost-1720.mp4": {
+  "width": 1720,
+  "height": 994,
+  "bytes": 872149,
+  "seconds": 8.2
+ },
+ "/videos/genomlyst/monthly-cost-860.mp4": {
+  "width": 860,
+  "height": 498,
+  "bytes": 257508,
+  "seconds": 8.2
+ },
+ "/videos/genomlyst/monthly-cost-close-860.mp4": {
+  "width": 860,
+  "height": 1240,
+  "bytes": 356130,
+  "seconds": 8.2
+ },
+ "/videos/genomlyst/monthly-cost-close.mp4": {
+  "width": 1290,
+  "height": 1860,
+  "bytes": 716327,
+  "seconds": 8.2
+ },
+ "/videos/genomlyst/monthly-cost.mp4": {
+  "width": 2560,
+  "height": 1480,
+  "bytes": 1434390,
+  "seconds": 8.2
+ },
+ "/videos/genomlyst/report-1290.mp4": {
+  "width": 1290,
+  "height": 720,
+  "bytes": 973570,
+  "seconds": 12.3
+ },
+ "/videos/genomlyst/report-1720.mp4": {
+  "width": 1720,
+  "height": 960,
+  "bytes": 1443043,
+  "seconds": 12.3
+ },
+ "/videos/genomlyst/report-860.mp4": {
+  "width": 860,
+  "height": 480,
+  "bytes": 405830,
+  "seconds": 12.3
+ },
+ "/videos/genomlyst/report-phone-860.mp4": {
+  "width": 860,
+  "height": 1716,
+  "bytes": 1150456,
+  "seconds": 12.3
+ },
+ "/videos/genomlyst/report-phone.mp4": {
+  "width": 1290,
+  "height": 2574,
+  "bytes": 2580465,
+  "seconds": 12.3
+ },
+ "/videos/genomlyst/report.mp4": {
+  "width": 2560,
+  "height": 1428,
+  "bytes": 2171010,
+  "seconds": 12.3
+ },
+ "/videos/ignition-lab/crank-1290.mp4": {
+  "width": 1290,
+  "height": 1102,
+  "bytes": 1630754,
+  "seconds": 4
+ },
+ "/videos/ignition-lab/crank-1720.mp4": {
+  "width": 1720,
+  "height": 1470,
+  "bytes": 2407107,
+  "seconds": 4
+ },
+ "/videos/ignition-lab/crank-860.mp4": {
+  "width": 860,
+  "height": 736,
+  "bytes": 661602,
+  "seconds": 4
+ },
+ "/videos/ignition-lab/crank.mp4": {
+  "width": 2536,
+  "height": 2168,
+  "bytes": 4416225,
+  "seconds": 4
+ },
+ "/videos/ignition-lab/drive-1290.mp4": {
+  "width": 1290,
+  "height": 846,
+  "bytes": 965156,
+  "seconds": 8
+ },
+ "/videos/ignition-lab/drive-1720.mp4": {
+  "width": 1720,
+  "height": 1128,
+  "bytes": 1370604,
+  "seconds": 8
+ },
+ "/videos/ignition-lab/drive-860.mp4": {
+  "width": 860,
+  "height": 564,
+  "bytes": 429936,
+  "seconds": 8
+ },
+ "/videos/ignition-lab/drive-phone-860.mp4": {
+  "width": 860,
+  "height": 1798,
+  "bytes": 605496,
+  "seconds": 7.5
+ },
+ "/videos/ignition-lab/drive-phone.mp4": {
+  "width": 1290,
+  "height": 2698,
+  "bytes": 1386648,
+  "seconds": 7.5
+ },
+ "/videos/ignition-lab/drive.mp4": {
+  "width": 2560,
+  "height": 1680,
+  "bytes": 2242901,
+  "seconds": 8
+ },
+ "/videos/ignition-lab/engine-open-phone.mp4": {
+  "width": 1440,
+  "height": 2160,
+  "bytes": 940351,
+  "seconds": 6.6
+ },
+ "/videos/ignition-lab/engine-open.mp4": {
+  "width": 1800,
+  "height": 2700,
+  "bytes": 1383374,
+  "seconds": 6.6
+ },
+ "/videos/ignition-lab/lab-1290.mp4": {
+  "width": 1290,
+  "height": 846,
+  "bytes": 2354440,
+  "seconds": 10.6
+ },
+ "/videos/ignition-lab/lab-1720.mp4": {
+  "width": 1720,
+  "height": 1128,
+  "bytes": 3509900,
+  "seconds": 10.6
+ },
+ "/videos/ignition-lab/lab-860.mp4": {
+  "width": 860,
+  "height": 564,
+  "bytes": 987918,
+  "seconds": 10.6
+ },
+ "/videos/ignition-lab/lab-phone-860.mp4": {
+  "width": 860,
+  "height": 1572,
+  "bytes": 1155308,
+  "seconds": 7.6
+ },
+ "/videos/ignition-lab/lab-phone.mp4": {
+  "width": 1290,
+  "height": 2358,
+  "bytes": 3234951,
+  "seconds": 7.6
+ },
+ "/videos/ignition-lab/lab.mp4": {
+  "width": 2560,
+  "height": 1680,
+  "bytes": 6633209,
+  "seconds": 10.6
+ },
+ "/videos/inkwell/assistant-1290.mp4": {
+  "width": 1290,
+  "height": 752,
+  "bytes": 525860,
+  "seconds": 9.1
+ },
+ "/videos/inkwell/assistant-1720.mp4": {
+  "width": 1720,
+  "height": 1004,
+  "bytes": 746210,
+  "seconds": 9.1
+ },
+ "/videos/inkwell/assistant-860.mp4": {
+  "width": 860,
+  "height": 502,
+  "bytes": 267827,
+  "seconds": 9.1
+ },
+ "/videos/inkwell/assistant-close-860.mp4": {
+  "width": 860,
+  "height": 800,
+  "bytes": 423425,
+  "seconds": 7.6
+ },
+ "/videos/inkwell/assistant-close.mp4": {
+  "width": 1290,
+  "height": 1200,
+  "bytes": 789378,
+  "seconds": 7.6
+ },
+ "/videos/inkwell/assistant.mp4": {
+  "width": 2400,
+  "height": 1400,
+  "bytes": 932723,
+  "seconds": 9.1
+ },
+ "/videos/inkwell/fill-1290.mp4": {
+  "width": 1290,
+  "height": 592,
+  "bytes": 437683,
+  "seconds": 9.8
+ },
+ "/videos/inkwell/fill-1720.mp4": {
+  "width": 1720,
+  "height": 788,
+  "bytes": 610629,
+  "seconds": 9.8
+ },
+ "/videos/inkwell/fill-860.mp4": {
+  "width": 860,
+  "height": 394,
+  "bytes": 214620,
+  "seconds": 9.8
+ },
+ "/videos/inkwell/fill-close-860.mp4": {
+  "width": 860,
+  "height": 1384,
+  "bytes": 421543,
+  "seconds": 9.8
+ },
+ "/videos/inkwell/fill-close.mp4": {
+  "width": 1290,
+  "height": 2078,
+  "bytes": 846898,
+  "seconds": 9.8
+ },
+ "/videos/inkwell/fill.mp4": {
+  "width": 2560,
+  "height": 1174,
+  "bytes": 900831,
+  "seconds": 9.8
+ },
+ "/videos/kliv/week-1290.mp4": {
+  "width": 1290,
+  "height": 794,
+  "bytes": 1390158,
+  "seconds": 8.6
+ },
+ "/videos/kliv/week-1720.mp4": {
+  "width": 1720,
+  "height": 1058,
+  "bytes": 1740179,
+  "seconds": 8.6
+ },
+ "/videos/kliv/week-860.mp4": {
+  "width": 860,
+  "height": 530,
+  "bytes": 529960,
+  "seconds": 8.6
+ },
+ "/videos/kliv/week-phone-860.mp4": {
+  "width": 860,
+  "height": 1864,
+  "bytes": 516754,
+  "seconds": 8.6
+ },
+ "/videos/kliv/week-phone.mp4": {
+  "width": 1290,
+  "height": 2796,
+  "bytes": 1031577,
+  "seconds": 8.6
+ },
+ "/videos/kliv/week.mp4": {
+  "width": 2560,
+  "height": 1576,
+  "bytes": 854396,
+  "seconds": 8.6
+ },
+ "/videos/litheplan/start-1290.mp4": {
+  "width": 1290,
+  "height": 806,
+  "bytes": 1654530,
+  "seconds": 12.2
+ },
+ "/videos/litheplan/start-1720.mp4": {
+  "width": 1720,
+  "height": 1076,
+  "bytes": 2107091,
+  "seconds": 12.2
+ },
+ "/videos/litheplan/start-860.mp4": {
+  "width": 860,
+  "height": 538,
+  "bytes": 749271,
+  "seconds": 12.2
+ },
+ "/videos/litheplan/start-phone-860.mp4": {
+  "width": 860,
+  "height": 1222,
+  "bytes": 1436688,
+  "seconds": 12.1
+ },
+ "/videos/litheplan/start-phone.mp4": {
+  "width": 1290,
+  "height": 1834,
+  "bytes": 2837435,
+  "seconds": 12.1
+ },
+ "/videos/litheplan/start.mp4": {
+  "width": 2560,
+  "height": 1600,
+  "bytes": 2859696,
+  "seconds": 12.2
+ },
+ "/videos/solar-system/planets-1290.mp4": {
+  "width": 1290,
+  "height": 726,
+  "bytes": 582297,
+  "seconds": 9
+ },
+ "/videos/solar-system/planets-1720.mp4": {
+  "width": 1720,
+  "height": 968,
+  "bytes": 893135,
+  "seconds": 9
+ },
+ "/videos/solar-system/planets-860.mp4": {
+  "width": 860,
+  "height": 484,
+  "bytes": 225650,
+  "seconds": 9
+ },
+ "/videos/solar-system/planets.mp4": {
+  "width": 2560,
+  "height": 1440,
+  "bytes": 1635516,
+  "seconds": 9
+ },
+ "/videos/the-meridian/flight/small-t.webp": {
+  "width": 2040,
+  "height": 2100,
+  "bytes": 344330
+ },
+ "/videos/the-meridian/flight/small-w.webp": {
+  "width": 4080,
+  "height": 1350,
+  "bytes": 417108
+ },
+ "/videos/upstage/friend-1290.mp4": {
+  "width": 1290,
+  "height": 818,
+  "bytes": 1019038,
+  "seconds": 9.3
+ },
+ "/videos/upstage/friend-1720.mp4": {
+  "width": 1720,
+  "height": 1092,
+  "bytes": 1390206,
+  "seconds": 9.3
+ },
+ "/videos/upstage/friend-860.mp4": {
+  "width": 860,
+  "height": 546,
+  "bytes": 466664,
+  "seconds": 9.3
+ },
+ "/videos/upstage/friend-close-860.mp4": {
+  "width": 860,
+  "height": 1512,
+  "bytes": 912943,
+  "seconds": 9.3
+ },
+ "/videos/upstage/friend-close.mp4": {
+  "width": 1290,
+  "height": 2268,
+  "bytes": 1787046,
+  "seconds": 9.3
+ },
+ "/videos/upstage/friend.mp4": {
+  "width": 2560,
+  "height": 1624,
+  "bytes": 2005021,
+  "seconds": 9.3
+ },
+ "/videos/upstage/start-1290.mp4": {
+  "width": 1290,
+  "height": 806,
+  "bytes": 3008981,
+  "seconds": 10.8
+ },
+ "/videos/upstage/start-1720.mp4": {
+  "width": 1720,
+  "height": 1076,
+  "bytes": 4777832,
+  "seconds": 10.8
+ },
+ "/videos/upstage/start-860.mp4": {
+  "width": 860,
+  "height": 538,
+  "bytes": 1087069,
+  "seconds": 10.8
+ },
+ "/videos/upstage/start-phone-860.mp4": {
+  "width": 860,
+  "height": 800,
+  "bytes": 295705,
+  "seconds": 8
+ },
+ "/videos/upstage/start-phone.mp4": {
+  "width": 1290,
+  "height": 1200,
+  "bytes": 702684,
+  "seconds": 8
+ },
+ "/videos/upstage/start.mp4": {
+  "width": 2560,
+  "height": 1600,
+  "bytes": 8927693,
+  "seconds": 10.8
+ },
+ "/videos/voxel-project/caves-1290.mp4": {
+  "width": 1290,
+  "height": 806,
+  "bytes": 2556163,
+  "seconds": 8.7
+ },
+ "/videos/voxel-project/caves-1720.mp4": {
+  "width": 1720,
+  "height": 1076,
+  "bytes": 4250479,
+  "seconds": 8.7
+ },
+ "/videos/voxel-project/caves-860.mp4": {
+  "width": 860,
+  "height": 538,
+  "bytes": 791207,
+  "seconds": 8.7
+ },
+ "/videos/voxel-project/caves.mp4": {
+  "width": 2560,
+  "height": 1600,
+  "bytes": 8671990,
+  "seconds": 8.7
+ },
+ "/videos/voxel-project/hills-1290.mp4": {
+  "width": 1290,
+  "height": 806,
+  "bytes": 1907280,
+  "seconds": 10.6
+ },
+ "/videos/voxel-project/hills-1720.mp4": {
+  "width": 1720,
+  "height": 1076,
+  "bytes": 3119193,
+  "seconds": 10.6
+ },
+ "/videos/voxel-project/hills-860.mp4": {
+  "width": 860,
+  "height": 538,
+  "bytes": 548330,
+  "seconds": 10.6
+ },
+ "/videos/voxel-project/hills.mp4": {
+  "width": 2560,
+  "height": 1600,
+  "bytes": 6193716,
+  "seconds": 10.6
+ },
+ "/videos/voxel-project/night-1290.mp4": {
+  "width": 1290,
+  "height": 806,
+  "bytes": 1426921,
+  "seconds": 9.6
+ },
+ "/videos/voxel-project/night-1720.mp4": {
+  "width": 1720,
+  "height": 1076,
+  "bytes": 2753993,
+  "seconds": 9.6
+ },
+ "/videos/voxel-project/night-860.mp4": {
+  "width": 860,
+  "height": 538,
+  "bytes": 300033,
+  "seconds": 9.6
+ },
+ "/videos/voxel-project/night.mp4": {
+  "width": 2560,
+  "height": 1600,
+  "bytes": 8142351,
+  "seconds": 9.6
+ }
+}

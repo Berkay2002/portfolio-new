@@ -1,45 +1,17 @@
 import type { MetadataRoute } from "next";
+
 import { papers } from "@/lib/data/papers";
 import { projects } from "@/lib/data/portfolio-data";
+import { to } from "@/lib/site/i18n";
 
+const SITE = "https://berkay.se";
+
+// Every page in both languages, each pointing at the other.
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://berkay.se";
-  const currentDate = new Date().toISOString();
-
-  // Generate sitemap entries for each project
-  const projectSitemapEntries = projects.map((project) => ({
-    url: `${baseUrl}/projects/${project.id}`,
-    lastModified: currentDate,
-    changeFrequency: "monthly" as const,
-    priority: 0.7,
-  }));
-
-  // Generate sitemap entries for papers
-  const paperSitemapEntries = papers.map((paper) => ({
-    url: `${baseUrl}/papers/${paper.id}`,
-    lastModified: currentDate,
-    changeFrequency: "monthly" as const,
-    priority: 0.6,
-  }));
-
-  const pageSitemapEntries = ["/projects", "/papers", "/playground", "/playground/tdde19", "/photography", "/ask"].map((path) => ({
-    url: `${baseUrl}${path}`,
-    lastModified: currentDate,
-    changeFrequency: "monthly" as const,
-    priority: 0.8,
-  }));
-
-  return [
-    {
-      url: baseUrl,
-      lastModified: currentDate,
-      changeFrequency: "monthly",
-      priority: 1,
-    },
-    ...pageSitemapEntries,
-    // Add project detail pages
-    ...projectSitemapEntries,
-    // Add paper pages
-    ...paperSitemapEntries,
-  ];
+  const paths = ["/", "/projects", "/papers", "/playground", "/playground/tdde19", "/photography", "/ask", ...projects.map((p) => `/projects/${p.id}`), ...papers.map((p) => `/papers/${p.id}`)];
+  const address = (lang: "en" | "sv", path: string) => SITE + to(lang, path).replace(/^\/$/, "");
+  return paths.flatMap((path) => {
+    const languages = { en: address("en", path), sv: address("sv", path) };
+    return [{ url: languages.en, alternates: { languages } }, { url: languages.sv, alternates: { languages } }];
+  });
 }

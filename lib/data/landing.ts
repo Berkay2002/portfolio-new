@@ -96,8 +96,8 @@ export const landingCopy: Record<Locale, Copy> = {
       open: "Or ask me about my work",
       close: "Close",
       ask: "Ask me anything about my work",
-      failed: "The model didn't answer this time.",
-      rate: "That's enough questions for a while.",
+      failed: "The model didn’t answer this time.",
+      rate: "That’s enough questions for a while.",
       none: "Nothing on the site matches that.",
       follow: "Ask a follow-up",
       reset: "New question",
@@ -105,7 +105,7 @@ export const landingCopy: Record<Locale, Copy> = {
     },
     work: {
       index: "02 / WORK",
-      title: "Things I've shipped.",
+      title: "Things I’ve shipped.",
       all: (n) => `All ${n} projects →`,
       caption: "FastTalk: a real-time voice assistant, streamed end to end over WebSocket.",
       stations: [
@@ -117,7 +117,7 @@ export const landingCopy: Record<Locale, Copy> = {
     },
     research: {
       index: "03 / RESEARCH",
-      title: ["My master's thesis,", "at Ericsson."],
+      title: ["My master’s thesis,", "at Ericsson."],
       meta: "When Agentic Workflows Help · Ericsson · Jan–Jun 2026",
       question: "which tests cover this change?",
       field: "11,366 production test cases",
@@ -130,7 +130,7 @@ export const landingCopy: Record<Locale, Copy> = {
     },
     experience: {
       index: "04 / EXPERIENCE",
-      title: "Where I've been.",
+      title: "Where I’ve been.",
       moments: [
         { title: "BSc, Media Technology", line: "Linköping University · 2021–2024" },
         { title: "MSc, Machine Learning", line: "Linköping University · 2024–2026" },
@@ -164,7 +164,7 @@ export const landingCopy: Record<Locale, Copy> = {
     pages: {
       projects: {
         index: "WORK",
-        title: "Things I've shipped.",
+        title: "Things I’ve shipped.",
         count: (n) => `${n} projects`,
         filters: [
           ["all", "All"],
@@ -196,7 +196,7 @@ export const landingCopy: Record<Locale, Copy> = {
         abstract: "Abstract",
         read: "Read the paper →",
         benchmark: "Benchmark →",
-        kinds: { thesis: "MASTER'S THESIS · ERICSSON", project: "PROJECT PAPER" },
+        kinds: { thesis: "MASTER’S THESIS · ERICSSON", project: "PROJECT PAPER" },
         pdf: "Download PDF ↓",
         project: "Project →",
       },
@@ -213,7 +213,7 @@ export const landingCopy: Record<Locale, Copy> = {
       ask: {
         index: "ASK",
         title: "Ask the site.",
-        lede: "Ask about my projects, my thesis or where I've worked. The search runs in your browser, and Claude adds a short answer.",
+        lede: "Ask about my projects, my thesis or where I’ve worked. The search runs in your browser, and Claude adds a short answer.",
         placeholder: "Has he shipped anything with voice?",
         submit: "Ask",
         try: "Try",
@@ -224,8 +224,8 @@ export const landingCopy: Record<Locale, Copy> = {
         thinking: "Reading the matches…",
         found: (n) => (n === 1 ? "1 match" : `${n} matches`),
         none: "Nothing on the site matches that. Try a project, a tool or a year.",
-        rate: "That's enough questions for a while. The search still works.",
-        failed: "The model didn't answer this time. Here's what the search found.",
+        rate: "That’s enough questions for a while. The search still works.",
+        failed: "The model didn’t answer this time. Here’s what the search found.",
       },
     },
   },
@@ -253,7 +253,7 @@ export const landingCopy: Record<Locale, Copy> = {
       all: (n) => `Alla ${n} projekt →`,
       caption: "FastTalk: en röstassistent i realtid, strömmad hela vägen över WebSocket.",
       stations: [
-        ["du pratar", "48 kHz ljud"],
+        ["du pratar", "48\u00a0kHz ljud"],
         ["Whisper", "tal till text"],
         ["LLM", "strömmar tokens"],
         ["Kokoro", "svarar med röst"],
@@ -264,7 +264,7 @@ export const landingCopy: Record<Locale, Copy> = {
       title: ["Mitt examensarbete,", "på Ericsson."],
       meta: "When Agentic Workflows Help · Ericsson · jan–jun 2026",
       question: "vilka tester täcker ändringen?",
-      field: "11 366 testfall från produktion",
+      field: "11\u00a0366\u00a0testfall från produktion",
       few: "de få som spelar roll",
       body: "En assistent som hjälper ingenjörer att hitta rätt tester. Jag byggde 52 sökuppgifter för hand och körde dem genom två agentdesigner, ReAct och orchestrator-worker, på tre öppna modeller.",
       read: "Läs uppsatsen",
@@ -348,7 +348,7 @@ export const landingCopy: Record<Locale, Copy> = {
         index: "LEKPLATS",
         title: "Experiment.",
         lede: "Saker du kan köra och peta på.",
-        back: "← Lekplats",
+        back: "← Prova själv",
         item: ["FastTalk-benchmark", "Tre lokala modeller i en röstloop i realtid, jämförda på latens, jämnhet och tillförlitlighet."],
         open: "Öppna →",
         soon: "Mer kommer.",
@@ -386,10 +386,10 @@ export const stack = [
 
 // The projects built on each layer, as [name, project id]: a selection of the ones whose stack uses that layer's tools.
 export const shipped: [string, string][][] = [
-  [["Stats for Spotify", "statsforspotify"], ["Oversee", "oversee"], ["Alertz", "alertz"], ["LiTHePlan", "litheplan"], ["Fractured Crown", "fractured-crown"]],
+  [["Upstage", "statsforspotify"], ["Oversee", "oversee"], ["Alertz", "alertz"], ["LiTHePlan", "litheplan"], ["Fractured Crown", "fractured-crown"]],
   [["Municipality Chatbot", "municipality-chatbot"], ["SynGraph", "researcher"], ["FastTalk", "fasttalk"]],
   [["FastTalk", "fasttalk"]],
-  [["Stats for Spotify", "statsforspotify"], ["Alertz", "alertz"], ["Municipality Chatbot", "municipality-chatbot"], ["Clairvoyant", "clairvoyant"]],
+  [["Upstage", "statsforspotify"], ["Alertz", "alertz"], ["Municipality Chatbot", "municipality-chatbot"], ["Clairvoyant", "clairvoyant"]],
   [["FastTalk", "fasttalk"], ["Municipality Chatbot", "municipality-chatbot"]],
 ];
 

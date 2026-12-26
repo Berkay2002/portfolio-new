@@ -1,0 +1,140 @@
+/* How the project pages end (own/ends.tsx). The next project's colour doesn't rise over an empty field but over the page's own last shape:
+   the foot lies over the end of the page by --sink, and is see-through that far down. */
+:root { --sink: calc(clamp(56px, 13vw, 230px) * 0.96 + clamp(24px, 3.4vw, 56px)); }
+.next { z-index: 2; margin-top: calc(-1 * var(--sink)); background: linear-gradient(var(--before) 0 0) 0 var(--sink) / 100% 100% no-repeat; pointer-events: none; }
+.next > :not(.liquid) { pointer-events: auto; }
+@supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) { .next.next { animation: none; } .next > .liquid { animation-name: rise-next; animation-range: entry 0% entry 60%; } .next > .liquid svg { animation-name: settle-next; } } }
+@keyframes rise-next { from { transform: translateY(clamp(24px, 3.4vw, 56px)); } }
+@keyframes settle-next { from { transform: scaleY(1.18) translateX(-6%) scaleX(1.12); } to { transform: scaleY(0.8); } } /* it rises less than the others, so its swells must start lower or their tops are cut */
+
+.band.last { padding-bottom: 0; }
+.band.last > .fin:last-child, .band.last > .more:last-child { padding-bottom: calc(var(--sink) + 12px); }
+.tail { display: block; width: 100%; height: calc(var(--sink) + var(--up, 14vw)); overflow: clip; pointer-events: none; }
+.band > .tail { margin-top: clamp(40px, 4.6vw, 96px); }
+@media (max-width: 759px) { .tail { height: calc(var(--sink) + var(--up-phone, 34vw)); } }
+
+/* The texts, placed in five ways */
+.fin { display: grid; gap: clamp(36px, 4vw, 80px) 5vw; padding: 0 var(--m); }
+.fin > * { min-width: 0; }
+/* The link has a row of its own at the left edge, so it stays where it was pressed and the text opens under it, as wide as the page. */
+.fin .more { grid-column: 1 / -1; padding: 0; }
+@media (min-width: 900px) {
+  .fin.split { grid-template-columns: 7fr 5fr; }
+  .fin:not(.beside) .more { margin-top: -1em; }
+  .fin.turned { grid-template-columns: 4fr 8fr; }
+  .fin.turned .when { grid-area: 1 / 2; }
+  .fin.turned .facts { grid-area: 1 / 1; }
+  .fin.big { grid-template-columns: 7fr 5fr; }
+  /* As wide as the page, and the rest in a row under it. */
+  .fin.big .when { grid-column: 1 / -1; }
+  .fin.big .when .now { max-width: none; font-size: clamp(2.4rem, 4.7vw, 6.4rem); line-height: 1.04; letter-spacing: -0.02em; }
+  .fin.big .when .now.wordy { font-size: clamp(2.2rem, 3.9vw, 5.4rem); line-height: 1.08; }
+  /* The small lines first, and then the large text, at the same edge. */
+  .fin.low { grid-template-columns: 7fr 5fr; }
+  .fin.low .when { grid-row: 2; grid-column: 1 / -1; }
+  .fin.beside { width: 48vw; grid-template-columns: 1fr; }
+  .fin.beside .when .now { font-size: clamp(1.625rem, 1rem + 1.7vw, 3rem); }
+  .fin.beside .more > div { columns: 1; }
+}
+
+/* The shapes */
+.stand7 { display: grid; grid-template-columns: repeat(7, 1fr); gap: 1.15vw; padding: 0 var(--m); align-items: end; --up: 15vw; }
+.stand7 i { height: calc(38% + var(--n) * 10%); background: #000; clip-path: polygon(0 5.6vw, 100% 0, 100% 100%, 0 100%); }
+.stand7 i:first-child { background: #fff; }
+.grades { display: flex; justify-content: space-between; margin-inline: -4vw; width: auto; --up: 13vw; --up-phone: 26vw; }
+.grades b { flex: 0 0 25vw; display: grid; place-items: center; aspect-ratio: 1; margin-left: -3vw; border-radius: 50%; border: max(4px, 0.45vw) solid; outline: max(2px, 0.16vw) solid; outline-offset: max(-20px, -1.5vw); rotate: var(--turn); translate: 0 calc(1vw + var(--n) * var(--n) * 0.35vw); font: 900 13vw/1 var(--font-display), "Arial Black", sans-serif; color: #ffd98a; }
+.grades b:nth-child(4) { background: #fbc45a; color: #b4532a; outline-color: #b4532a; border-color: #fbc45a; }
+@media (max-width: 759px) { .grades b { flex-basis: 48vw; font-size: 25vw; } .grades b:nth-child(-n + 2) { display: none; } }
+.trail { --up: 20vw; --up-phone: 44vw; }
+.band > .gauge { position: absolute; right: -7vw; bottom: calc(var(--sink) * 0.28); width: 54vw; height: auto; }
+.finl .last { min-height: 60vw; }
+/* The shape stands beside these words and not under them, so the words keep themselves clear of the wave. */
+@media (min-width: 900px) { .band.last > .fin.beside { padding-bottom: calc(var(--sink) + 12px); } }
+.band > .dial { position: absolute; right: -15vw; bottom: calc(var(--sink) * 0.35 - 12vw); width: 58vw; height: auto; }
+@media (max-width: 899px) {
+  .fin.beside { width: auto; }
+  .band > .gauge { position: static; width: 112vw; margin-left: -6vw; margin-bottom: calc(var(--sink) * 0.3); }
+  .band > .dial { position: static; width: 120vw; margin: 40px 0 calc(var(--sink) - 62vw) -10vw; }
+  .finl .last { min-height: 0; }
+}
+.label { --up: 21vw; --up-phone: 40vw; }
+.spun { transform-origin: 500px 480px; }
+.kerb { position: relative; clip-path: polygon(0 7vw, 100% 0, 100% 100%, 0 100%); }
+.kerb i { position: absolute; inset: 0 -40vw; background: repeating-linear-gradient(118deg, #e10600 0 clamp(80px, 13vw, 260px), #fff 0 clamp(160px, 26vw, 520px)); }
+.rock { shape-rendering: crispEdges; --up: 13vw; }
+.cloud { --up: 28vw; --up-phone: 52vw; }
+.shell { transform-origin: 500px 500px; }
+.planets { --up: 20vw; --up-phone: 48vw; }
+.pistons { display: flex; gap: 1.4vw; padding: 0 var(--m); --up: 15vw; }
+.pistons i { flex: 1; transform: translateY(calc(var(--p) * 1.1vw)); border-radius: 1.2vw 1.2vw 0 0; background: linear-gradient(transparent 2.2vw, #f58a1f 0 2.7vw, transparent 0 4vw, #f58a1f 0 4.5vw, transparent 0 5.8vw, #f58a1f 0 6.3vw, transparent 0), #22323a; }
+@media (max-width: 759px) { .pistons { gap: 3vw; } .pistons i:nth-child(n + 5) { display: none; } .pistons i { border-radius: 2.4vw 2.4vw 0 0; transform: translateY(calc(var(--p) * 2.4vw)); background: linear-gradient(transparent 5vw, #f58a1f 0 6vw, transparent 0 9vw, #f58a1f 0 10vw, transparent 0 13vw, #f58a1f 0 14vw, transparent 0), #22323a; } }
+.curl { --up: 18vw; --up-phone: 42vw; }
+.bead { offset-distance: 38%; offset-rotate: 0deg; }
+.badges { --up: 18vw; }
+.badge { transform: rotate(var(--turn)); }
+.heads { --up: 22vw; }
+.curtains { position: relative; --up: 22vw; --up-phone: 52vw; background: #22265e; border-top: clamp(12px, 1.4vw, 28px) solid #8f93d8; }
+.curtains i { position: absolute; top: 0; bottom: 0; left: -2vw; width: 51vw; transform-origin: 0 50%; background: repeating-linear-gradient(90deg, #ddae4f 0 4vw, #b3842f 0 6.5vw); }
+.curtains i + i { left: auto; right: -2vw; transform-origin: 100% 50%; }
+.evening { --up: 20vw; }
+.jars { --up: 21vw; --up-phone: 48vw; }
+.larder { --up: 17vw; --up-phone: 40vw; }
+.rolls { transform-box: fill-box; transform-origin: 50% 60%; }
+.points-up { --up: 14vw; }
+.tools { --up: 23vw; --up-phone: 50vw; }
+.same { --up: 25vw; --up-phone: 54vw; }
+.nearer { transform: rotate(-99deg); }
+.floor { padding-bottom: calc(var(--sink) * 0.75); }
+.band.short > .floor { margin-top: clamp(40px, 4.6vw, 96px); }
+.story .fin { margin-top: clamp(64px, 8vw, 150px); }
+.story { padding-bottom: 0; }
+/* The last picture begins with a wave too. */
+.shored { position: relative; }
+.shored > svg { position: absolute; top: -1px; left: 0; width: 100%; height: clamp(48px, 9vw, 170px); fill: var(--field); pointer-events: none; }
+.lastly img { height: calc(var(--sink) + min(46vw, 62svh)); width: 100%; object-fit: cover; }
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .tail { view-timeline: --tail block; }
+    .tail :is(.part, .spun, .shell, .bead, .badge, .rolls, .sun, .head, .tool, .lamp, .nearer, i, b, .trail path) { animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --tail; animation-range: entry 0% entry 95%; }
+    .stand7 i { animation-name: from-below; }
+    .grades b { animation-name: stamp; animation-range: entry calc(20% + var(--n) * 7%) entry calc(38% + var(--n) * 8%) !important; }
+    .gauge .part { animation-name: grows; animation-range: entry 10% cover 55% !important; }
+    .dial .part { animation-name: grows; animation-range: entry 0% cover 60% !important; }
+    .spun { animation-name: spun; animation-range: cover !important; }
+    .kerb i { animation-name: along-road; animation-range: cover !important; }
+    .shell { animation-name: shell; }
+    .planets g { animation: from-below linear both; animation-timeline: --tail; animation-range: entry 0% entry calc(50% + var(--n) * 15%); }
+    .pistons i { animation-name: fires; animation-range: cover !important; }
+    .bead { animation-name: along; animation-range: cover 5% cover 70% !important; }
+    .badge { animation-name: sewn; }
+    .tool { animation-name: drawn; animation-range: entry 0% entry calc(60% + var(--n) * 8%) !important; }
+    .lamp { animation-name: lights; animation-range: entry 70% entry 90% !important; }
+    .nearer { animation-name: nearer; animation-range: entry 0% cover 55% !important; }
+    .head { animation-name: returns; animation-range: entry 0% cover 45% !important; }
+    .curtains i { animation-name: shuts; animation-range: entry 15% cover 48% !important; }
+    .sun { animation-name: sets; animation-range: entry 20% cover 60% !important; }
+    .jars .rolls { animation-name: stands !important; }
+    .rolls { animation-name: rolls-in; animation-range: entry 0% cover 45% !important; }
+    .trail path { animation-name: drift; animation-range: cover !important; }
+    .rock path { animation: from-below linear both; animation-timeline: --tail; animation-range: entry 0% entry 70%; }
+    .points-up { transform-origin: 50% 100%; animation: run linear both; animation-timeline: view(); animation-range: entry 0% cover 40%; }
+    .inkw .long i { animation: run linear both; animation-timeline: view(); animation-range: entry 0% cover calc(40% + var(--n) * 3%); }
+  }
+}
+@keyframes from-below { from { transform: translateY(26%); } }
+@keyframes from-below-bar { from { transform: translateY(46%); } }
+@keyframes grows { from { stroke-dasharray: 2 200; } }
+@keyframes spun { from { transform: rotate(-120deg); } to { transform: rotate(80deg); } }
+@keyframes along-road { from { transform: translateX(-14vw); } to { transform: translateX(14vw); } }
+@keyframes shell { from { transform: scale(0.72); } }
+@keyframes fires { from { transform: translateY(calc(var(--p) * 1.1vw)); } to { transform: translateY(calc((7 - var(--p)) * 1.1vw)); } }
+@keyframes sewn { from { transform: rotate(calc(var(--turn) * -2.4)); } }
+@keyframes returns { from { transform: translateY(-90px); } } /* the clouds and the ground they stand on, as one */
+@keyframes shuts { from { transform: scaleX(0.42); } }
+@keyframes drawn { from { transform: translateX(-190px); } }
+@keyframes lights { from { fill: #0f3f6e; } }
+@keyframes nearer { from { transform: rotate(-124deg); } }
+@keyframes sets { from { transform: translateY(-16px); } to { transform: translateY(40px); } }
+@keyframes stands { from { transform: rotate(-5deg); } }
+@keyframes rolls-in { from { transform: rotate(-14deg); } to { transform: rotate(5deg); } }

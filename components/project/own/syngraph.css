@@ -1,0 +1,70 @@
+/* SynGraph: discs and thick arms, as in its drawing. --d is the lead's size, --e an agent's. */
+.syng-work.band { isolation: isolate; --d: 132vw; --e: 45vw; --arm: 3.6vw; padding-bottom: 0; }
+.syng-work > * + * { margin-top: 0; }
+.syng-lead { position: relative; width: var(--d); min-height: var(--d); margin: 14vw calc(50% - var(--d) / 2) 0; padding: calc(var(--d) * 0.16) calc((var(--d) - 100vw) / 2 + var(--m)); display: grid; align-content: center; background: #dcb04a; color: #072829; border-radius: calc(var(--d) / 2); } /* with larger text it grows longer, and its ends stay round */
+/* The arm that comes down to a disc from the one before it. */
+.syng-lead::before { content: ""; position: absolute; z-index: -1; left: calc(50% - var(--arm) / 2); bottom: 96%; width: var(--arm); height: 56vw; background: #3b6b6b; }
+/* As many as the question gets look out from under it, at once when one chooses. */
+.syng-lead > i { position: absolute; z-index: -1; left: calc(50% - 8vw); bottom: -7vw; width: 16vw; height: 16vw; border-radius: 50%; background: #eaf5f5; transition: transform 320ms var(--ease-out); }
+.syng-lead > i:nth-of-type(1) { margin-left: -24vw; bottom: -4.8vw; } .syng-lead > i:nth-of-type(3) { margin-left: 24vw; bottom: -4.8vw; }
+.syng-lead:has(#syng-one:checked) > i:not(:nth-of-type(2)) { transform: translateY(-16vw); }
+.syng-lead p > span { display: block; }
+.syng-lead p > span:first-child { font-weight: 650; font-size: 1.15em; }
+.own .syng-lead .title { margin-top: 0.12em; font-size: 10.6vw; }
+.syng-lead fieldset { display: grid; gap: 6px; margin: 7vw 0 0; padding: 0; border: 0; min-width: 0; }
+.syng-lead legend { padding: 0 0 10px; font-weight: 750; font-size: 1.15em; }
+.syng-lead label { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 14px; min-height: 58px; font-weight: 600; font-size: 1.05em; line-height: 1.25; cursor: pointer; }
+.syng-lead input { appearance: none; width: 34px; height: 34px; margin: 0; border: 4px solid #072829; border-radius: 50%; background: radial-gradient(circle, #072829 0 8px, transparent 8.5px) no-repeat 50% / 0 0; cursor: pointer; }
+.syng-lead input:checked { background-size: 100% 100%; }
+.syng-lead input:focus-visible { outline: 3px solid #072829; outline-offset: 4px; }
+.syng-sent { position: relative; padding: 18vw var(--m) 0; text-align: center; }
+.syng-work:has(#syng-one:checked) .of-three, .syng-work:not(:has(#syng-one:checked)) .of-one { display: none; }
+.own .syng-sent .title { font-size: 9.4vw; }
+.syng-sent > p { max-width: 22em; margin: 0.8em auto 0; font-size: 1.1em; }
+.syng-sent ul { position: relative; height: calc(var(--e) * 2.32); margin: 12vw 0 0; padding: 0; list-style: none; }
+.of-one ul { height: calc(var(--e) * 1.45); }
+.syng-sent li { position: absolute; width: var(--e); height: var(--e); display: grid; place-items: center; color: #072829; }
+.syng-sent li::after { content: ""; position: absolute; z-index: -1; inset: 0; border-radius: 50%; background: #eaf5f5; }
+.syng-sent li b { font: 900 7.4vw/1 var(--font-display), "Arial Black", sans-serif; font-stretch: 78%; max-width: 5.2em; }
+.of-three li:nth-child(1) { left: 0; top: 0; } .of-three li:nth-child(2) { right: 0; top: 0; } .of-three li:nth-child(3), .of-one li { left: calc(50% - var(--e) / 2); top: calc(var(--e) * 1.08); } .of-one li { top: 0; }
+/* From every agent an arm to the report. */
+.syng-sent li::before { content: ""; position: absolute; z-index: -1; left: calc(50% - var(--arm) / 2); top: 50%; width: var(--arm); height: calc(var(--e) * var(--reach, 1.9)); background: #3b6b6b; transform-origin: 50% 0; transform: rotate(var(--lean, 0deg)); }
+.of-three li:nth-child(1) { --lean: -17deg; --reach: 2.4; } .of-three li:nth-child(2) { --lean: 17deg; --reach: 2.4; } .of-three li:nth-child(3), .of-one li { --reach: 1.5; }
+/* Five sources stop at its rim. */
+.syng-sent li i { font-style: normal; position: absolute; left: 50%; top: 50%; width: 32px; height: 32px; margin: -16px; transform: rotate(var(--at)) translateX(calc(var(--e) / 2)) rotate(calc(-1 * var(--at))); }
+.syng-sent li i span { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; background: #dcb04a; font-size: 15px; font-weight: 750; line-height: 1; }
+.syng-report { margin-top: 0; } .own .syng-report .title { font-size: 15vw; } .syng-report::before { content: none; }
+.syng-report p { margin-top: 0.9em; font-size: clamp(1.125rem, 1rem + 0.5vw, 1.5rem); line-height: 1.4; font-weight: 550; }
+.syng-lead .syng-note { font-size: 1em; }
+.syng-now { display: grid; gap: clamp(36px, 4vw, 80px) 5vw; padding: clamp(56px, 7vw, 130px) var(--m) 0; }
+.syng-now h2:not(.vh) { font-size: 1.3em; font-weight: 750; line-height: 1.25; } .syng-now .facts > div { margin-top: 0.5em; } .syng-now .more { padding: 0; }
+.syng-work > .tail { margin-top: clamp(40px, 4.6vw, 96px); }
+@media (min-width: 760px) {
+  .syng-work.band { --d: min(66vw, 1100px); --e: min(23vw, 400px); --arm: 1.6vw; }
+  .syng-lead { margin-top: 6vw; padding: calc(var(--d) * 0.16) calc(var(--d) * 0.13); font-size: 1.08em; } .syng-lead::before { height: 30vw; }
+  .own .syng-lead .title { font-size: calc(var(--d) * 0.082); } .syng-lead fieldset { margin-top: calc(var(--d) * 0.05); }
+  .syng-lead > i { left: calc(50% - 3.6vw); width: 7.2vw; height: 7.2vw; bottom: -3.4vw; } .syng-lead > i:nth-of-type(1) { margin-left: -10vw; bottom: -2.6vw; } .syng-lead > i:nth-of-type(3) { margin-left: 10vw; bottom: -2.6vw; } .syng-lead:has(#syng-one:checked) > i:not(:nth-of-type(2)) { transform: translateY(-7vw); }
+  .syng-sent { padding-top: 9vw; } .own .syng-sent .title { font-size: min(5.4vw, 6rem); }
+  .syng-sent ul { height: calc(var(--e) * 1.5); margin-top: 6vw; } .syng-sent li b { font-size: calc(var(--e) * 0.16); }
+  .syng-sent li i { width: 42px; height: 42px; margin: -21px; } .syng-sent li i span { font-size: 18px; }
+  .syng-sent li:nth-child(n) { top: 0; left: calc(50% - var(--e) / 2); --lean: 0deg; --reach: 1.6; }
+  .of-three li:nth-child(1) { left: calc(50% - var(--e) * 1.8); --lean: -46deg; --reach: 2.4; } .of-three li:nth-child(3) { left: calc(50% + var(--e) * 0.8); --lean: 46deg; --reach: 2.4; }
+  .of-three li:nth-child(2) { --from: 0; } .of-three li:nth-child(3) { --from: -30vw; }
+  .own .syng-report .title { font-size: calc(var(--d) * 0.13); }
+  .syng-now { grid-template-columns: 7fr 4fr; } .syng-now .more { grid-column: 1 / -1; }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .syng-lead, .syng-sent ul { view-timeline: --syng block; }
+    .syng-lead::before, .syng-sent :is(li, li::before, i span) { animation-duration: auto; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --syng; }
+    .syng-lead::before { transform-origin: 50% 0; }
+    .syng-sent li { animation-name: syng-out; animation-range: entry 0% entry 80%; }
+    .of-three li:nth-child(1) { --from: 26vw; } .of-three li:nth-child(2) { --from: -26vw; }
+    .syng-sent li::before { animation-name: syng-arm; animation-range: contain 0% contain 70%; }
+    .syng-sent li i span { animation-name: syng-found; animation-range: entry calc(56% + var(--n) * 9%) entry calc(84% + var(--n) * 9%); }
+  }
+}
+@keyframes syng-out { from { transform: translate(var(--from, 0)) scale(0.3); } }
+@keyframes syng-arm { from { transform: rotate(var(--lean, 0deg)) scaleY(0); } }
+@keyframes syng-found { from { transform: translate(calc(cos(var(--at)) * 26vw), calc(sin(var(--at)) * 26vw)); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .syng-lead > i { transition: none; } }

@@ -2,9 +2,23 @@ import type { Project } from "@/types";
 
 export const chatbot: Project = {
   id: "municipality-chatbot",
+  name: "Municipality Chatbot",
+  nameSv: "Kommunchattboten",
+  group: "other",
+  entry: "short",
+  summary: {
+    en: "Answers questions about a municipality from its own pages and documents.",
+    sv: "Svarar på frågor om en kommun utifrån kommunens egna sidor och dokument.",
+  },
+  color: "#0f5ea8",
+  colorInk: "#ffffff",
+  why: { en: "People ask their municipality about opening hours, rubbish and permits when nobody is there to answer. The answers are often on the website already.", sv: "Människor frågar kommunen om öppettider, sopor och bygglov när ingen är där och kan svara. Svaren finns ofta redan på webbplatsen." },
+  result: { date: "2025-12-11", text: { en: "Ask in your own words and get an answer from the municipality’s own pages. It is a prototype, built so that everything can stay on the municipality’s servers.", sv: "Fråga med egna ord och få svar från kommunens egna sidor. Det är en prototyp, byggd så att allt kan stanna på kommunens servrar." } },
+  role: { en: "My own project: the search, the answers and the chat on the page.", sv: "Mitt eget projekt: sökningen, svaren och chatten på sidan." },
+  stack: ["Python", "TypeScript", "LangGraph", "PostgreSQL", "Neo4j"],
   title: "Municipality Chatbot: AI-Powered Citizen Services",
   description:
-    "Self-hosted AI chatbot platform for Swedish municipalities with GraphRAG, multi-provider LLM support, and an embeddable React widget. Conversations and the knowledge base stay on the municipality's own infrastructure.",
+    "Self-hosted AI chatbot platform for Swedish municipalities with GraphRAG, multi-provider LLM support, and an embeddable React widget. Conversations and the knowledge base stay on the municipality’s own infrastructure.",
   descriptionSv:
     "Självhostad AI-chattbot för svenska kommuner med GraphRAG, stöd för flera LLM-leverantörer och en inbäddningsbar React-widget. Samtal och kunskapsbas ligger kvar på kommunens egen infrastruktur.",
   technologies: [
@@ -27,7 +41,6 @@ export const chatbot: Project = {
     "i18next",
   ],
   // Repo is private (404 for visitors); uncomment when public.
-  // githubLink: "https://github.com/Berkay2002/chatbot",
   image: undefined,
   imageAlt: "Municipality Chatbot AI Platform",
   imageAltSv: "Kommunchattbotens AI-plattform",
@@ -37,7 +50,7 @@ export const chatbot: Project = {
     "En AI-chattbot för svenska kommuner som hjälper medborgare att hitta information om kommunala tjänster dygnet runt. Plattformen orkestreras med LangChain/LangGraph och använder GraphRAG som kombinerar vektorsökning (pgvector) med kunskapsgrafer (Neo4j) och nyckelordsmatchning. Stöder flera LLM-leverantörer: Google Gemini, OpenAI, Azure OpenAI, Vertex AI, AWS Bedrock och lokala modeller via valfri OpenAI-kompatibel endpoint. Den inbäddningsbara React-widgeten integreras med vilken webbplats som helst via script-tagg, JavaScript eller React-komponent. Självhostad drift håller databasen, samtalshistoriken och kunskapsbasen på kommunens infrastruktur, och med en lokal modell stannar även frågorna där. Inkluderar CLI-verktyg för innehållsimport från webbplatser (sitemap), enskilda URL:er, PDF-filer och lokala filer, med OCR för skannade PDF:er, extrahering till kunskapsgraf och schemalagd synkronisering. För driftsättning finns Docker Compose-profiler, en hälsoändpunkt, förfrågningsloggning och sparade samtal.",
   features: [
     "GraphRAG technology combining vector search (pgvector), knowledge graphs (Neo4j), and BM25 keyword search, with a hybrid mode that weights vector and keyword results",
-    "Multi-provider LLM support with Google Gemini, OpenAI, Azure OpenAI, Vertex AI, AWS Bedrock, and local models via OpenAI-compatible endpoints, switched in config.yaml through LangChain's init_chat_model",
+    "Multi-provider LLM support with Google Gemini, OpenAI, Azure OpenAI, Vertex AI, AWS Bedrock, and local models via OpenAI-compatible endpoints, switched in config.yaml through LangChain’s init_chat_model",
     "Embeddable React 19 widget with three integration methods: simple script tag, JavaScript initialization, or React component import",
     "Self-hosted architecture built for GDPR: database, conversation history and knowledge base stay on municipal infrastructure, and a local model keeps inference there too",
     "CLI for content ingestion from sitemaps, individual URLs, PDFs, and local files with OCR for scanned PDFs, checkpoint/resume support, and a sync scheduler for nightly updates",
@@ -59,7 +72,7 @@ export const chatbot: Project = {
     "Keeping data on municipal infrastructure while still supporting cloud LLM providers",
     "Building a flexible retrieval system that works for diverse municipal content (policies, forms, organizational info)",
     "Creating a widget that embeds on any website, whichever CMS it runs (WordPress, Drupal, Episerver, Sitevision, custom)",
-    "Managing conversation state and streaming responses with LangGraph's async architecture",
+    "Managing conversation state and streaming responses with LangGraph’s async architecture",
     "Designing a CLI ingestion system that handles large websites with resumable checkpointing",
   ],
   challengesSv: [
@@ -70,7 +83,7 @@ export const chatbot: Project = {
     "Designa ett CLI-importsystem som hanterar stora webbplatser med återuppta-checkpoint",
   ],
   solution:
-    "Implemented a layered architecture with LangGraph agent orchestration, PostgreSQL+pgvector for vector search, and Neo4j for relationship mapping. LangChain's init_chat_model provides one interface across all providers. The React widget builds both as a standalone embed script and as an importable component library, supporting multiple integration patterns. SSE streaming with LangGraph checkpointing enables real-time responses while persisting conversation state. The CLI uses BeautifulSoup for web scraping, PyMuPDF for PDFs, and implements checkpoint/resume with progress tracking. Services run in Docker containers with Compose profiles for development and production.",
+    "Implemented a layered architecture with LangGraph agent orchestration, PostgreSQL+pgvector for vector search, and Neo4j for relationship mapping. LangChain’s init_chat_model provides one interface across all providers. The React widget builds both as a standalone embed script and as an importable component library, supporting multiple integration patterns. SSE streaming with LangGraph checkpointing enables real-time responses while persisting conversation state. The CLI uses BeautifulSoup for web scraping, PyMuPDF for PDFs, and implements checkpoint/resume with progress tracking. Services run in Docker containers with Compose profiles for development and production.",
   solutionSv:
     "Implementerade en lagerad arkitektur med LangGraph-agentorkestrering, PostgreSQL+pgvector för vektorsökning och Neo4j för relationskartläggning. LangChains init_chat_model ger ett gemensamt gränssnitt mot alla leverantörer. React-widgeten byggs både som ett fristående inbäddningsskript och som ett importerbart komponentbibliotek, vilket stöder flera integrationsmönster. SSE-strömning med LangGraph-checkpointing möjliggör realtidssvar samtidigt som samtalsstatus sparas. CLI:n använder BeautifulSoup för webbskrapning, PyMuPDF för PDF-filer och implementerar checkpoint/återuppta med framstegsföljning. Tjänsterna körs i Docker-containrar med Compose-profiler för utveckling och produktion.",
   outcome:

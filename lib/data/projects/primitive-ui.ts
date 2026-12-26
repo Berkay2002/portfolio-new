@@ -1,12 +1,37 @@
 import type { Project } from "@/types";
+import { image } from "../media";
 
 export const primitiveUi: Project = {
   id: "primitive-ui",
+  name: "Primitive UI",
+  group: "other",
+  entry: "short",
+  summary: {
+    en: "Buttons, sliders and other parts for apps, drawn from scratch instead of taken ready-made.",
+    sv: "Knappar, reglage och andra delar till appar, ritade från grunden i stället för hämtade färdiga.",
+  },
+  color: "#0468d7",
+  colorInk: "#ffffff",
+  why: { en: "I wanted to understand what Flutter, a toolkit for building apps, does before anything shows on the screen.", sv: "Jag ville förstå vad Flutter, en verktygslåda för att bygga appar, gör innan något syns på skärmen." },
+  result: { date: "2025-12-18", text: { en: "Buttons, sliders and other parts are drawn line by line, with a page of documentation where they can be tried.", sv: "Knappar, reglage och andra delar ritas streck för streck, med en dokumentationssida där de går att prova." } },
+  role: { en: "A course project in TDDC73 at Linköping University.", sv: "Ett kursprojekt i TDDC73 vid Linköpings universitet." },
+  stack: ["Flutter", "Dart", "Next.js"],
+  links: [
+    { kind: "live", label: { en: "Read the documentation", sv: "Läs dokumentationen" }, href: "https://tddc73.vercel.app" },
+    { kind: "source", label: { en: "Source code", sv: "Källkod" }, href: "https://github.com/Berkay2002/TDDC73" },
+  ],
+  repos: ["Berkay2002/TDDC73"],
+  media: [
+    image("primitive-ui/slider", { en: "The slider in the documentation: three of them running, in blue, purple and green", sv: "Reglaget i dokumentationen: tre stycken i gång, i blått, lila och grönt" }, { screen: "desktop" }),
+    image("primitive-ui/button", { en: "The button in the documentation, in its six variants", sv: "Knappen i dokumentationen, i sina sex varianter" }, { screen: "desktop" }),
+    image("primitive-ui/slider-close", { en: "The three sliders close up, each with its value", sv: "De tre reglagen på nära håll, vart och ett med sitt värde" }),
+    image("primitive-ui/button-close", { en: "The six variants of the button close up: filled in purple, grey and red, with an outline, and as text only", sv: "Knappens sex varianter på nära håll: fyllda i lila, grått och rött, med kontur och som bara text" }),
+  ],
   title: "Primitive UI Library",
   description:
-    "Flutter component library built from scratch using only CustomPaint, Canvas, and custom RenderBox — no high-level widgets. Ships with a Nextra docs site featuring live embedded demos.",
+    "Flutter components drawn from scratch with CustomPaint, Canvas and RenderBox instead of the ready-made widgets, with a documentation site where they can be tried.",
   descriptionSv:
-    "Flutter-komponentbibliotek byggt från grunden med enbart CustomPaint, Canvas och egen RenderBox — inga högnivå-widgets. Levereras med en Nextra-dokumentationssajt med inbäddade livedemos.",
+    "Flutter-komponenter ritade från grunden med CustomPaint, Canvas och RenderBox i stället för de färdiga widgetarna, med en dokumentationssajt där de går att prova.",
   technologies: [
     "Flutter",
     "Dart",
@@ -23,42 +48,42 @@ export const primitiveUi: Project = {
   imageAlt: "Primitive UI components and documentation site",
   imageAltSv: "Primitive UI:s komponenter och dokumentationssajt",
   detailedDescription:
-    "Nine UI and layout components (cards, toggles, sliders, progress indicators, buttons, inputs, VStack/HStack/ZStack) implemented using only CustomPaint, GestureDetector, custom RenderBox subclasses, and AnimationController. Every component draws directly to the Canvas — no Column, Row, Stack, or Card widgets anywhere. The library is paired with a Nextra 4 docs site that embeds live Flutter demos via AppEmbed iframes alongside editable DartPad snippets, plus auto-generated API tables for each component's properties.",
+    "There are nine components: a card, a toggle switch, a slider, a progress ring, a button, a text field, and three that place other components beside, below or on top of each other. Each one draws itself directly on the canvas, and none uses Flutter’s ready-made Column, Row, Stack or Card. The documentation site is built with Nextra 4. It shows the components running, has code that can be edited in DartPad and lists every component’s settings in a table.",
   detailedDescriptionSv:
-    "Nio UI- och layoutkomponenter (kort, toggles, sliders, progressindikatorer, knappar, inputs, VStack/HStack/ZStack) implementerade med enbart CustomPaint, GestureDetector, egna RenderBox-subklasser och AnimationController. Varje komponent ritar direkt till Canvas — inga Column-, Row-, Stack- eller Card-widgets. Biblioteket har en Nextra 4-dokumentationssajt med inbäddade Flutter-livedemos via AppEmbed-iframes, redigerbara DartPad-snippets och autogenererade API-tabeller för varje komponents egenskaper.",
+    "Det finns nio komponenter: ett kort, en strömbrytare, ett reglage, en förloppsring, en knapp, ett textfält och tre som placerar andra komponenter bredvid, under eller ovanpå varandra. Var och en ritar sig själv direkt på ytan, och ingen använder Flutters färdiga Column, Row, Stack eller Card. Dokumentationssajten är byggd med Nextra 4. Den visar komponenterna i gång, har kod som går att ändra i DartPad och listar varje komponents inställningar i en tabell.",
   features: [
-    "Six UI components (Card, ToggleSwitch, Slider, CircularProgress, Button, Input) and three layout containers (VStack, HStack, ZStack), all rendered from primitives",
-    "Canvas-level rendering: shadows via drawShadow, color interpolation with Color.lerp, rounded rectangles with RRect, and MaskFilter.blur for depth",
-    "Custom multi-child RenderBox layout that handles flex factors, intrinsic sizing, and main/cross axis alignment without Flutter's built-in flex system",
-    "Implicit animations using AnimationController and TweenAnimationBuilder for smooth state transitions on toggles, elevation changes, and color shifts",
-    "Nextra 4 docs site with 20+ live AppEmbed demos, DartPad code snippets, API parameter tables, full-text search via Pagefind, and architecture explainers",
-    "Widget test suite covering tap behavior, state transitions, and edge cases across all components",
+    "Six components to look at and press (Card, ToggleSwitch, Slider, CircularProgress, Button, Input) and three that arrange others (VStack, HStack, ZStack)",
+    "Shadows, rounded corners, colour changes and blur are drawn directly on the canvas",
+    "A layout of its own that shares out the space, works out sizes and aligns the parts, without Flutter’s built-in layout",
+    "Soft transitions when a switch is flipped, a card is lifted or a colour changes",
+    "A documentation site with more than 20 running examples, code to edit, tables of settings, search and pages that explain how it works",
+    "Tests for every component: presses, changes of state and unusual cases",
   ],
   featuresSv: [
-    "Sex UI-komponenter (Card, ToggleSwitch, Slider, CircularProgress, Button, Input) och tre layoutcontainrar (VStack, HStack, ZStack), alla renderade från primitiv",
-    "Canvas-nivå rendering: skuggor via drawShadow, färginterpolering med Color.lerp, rundade rektanglar med RRect och MaskFilter.blur för djup",
-    "Egen multi-child RenderBox-layout som hanterar flexfaktorer, intrinsic sizing och main/cross axis-alignment utan Flutters inbyggda flexsystem",
-    "Implicita animationer med AnimationController och TweenAnimationBuilder för mjuka övergångar på toggles, elevation och färgskiften",
-    "Nextra 4-dokumentationssajt med 20+ live AppEmbed-demos, DartPad-kodsnippets, API-parametertabeller, fulltextsökning via Pagefind och arkitekturförklaringar",
-    "Widgettester som täcker tap-beteende, tillståndsövergångar och edge cases för alla komponenter",
+    "Sex komponenter att se och trycka på (Card, ToggleSwitch, Slider, CircularProgress, Button, Input) och tre som ordnar andra (VStack, HStack, ZStack)",
+    "Skuggor, rundade hörn, färgbyten och oskärpa ritas direkt på ytan",
+    "En egen layout som fördelar utrymmet, räknar ut storlekar och justerar delarna, utan Flutters inbyggda layout",
+    "Mjuka övergångar när en strömbrytare slås om, ett kort lyfts eller en färg ändras",
+    "En dokumentationssajt med mer än 20 exempel i gång, kod att ändra i, tabeller med inställningar, sökning och sidor som förklarar hur det fungerar",
+    "Tester för varje komponent: tryck, byten av läge och ovanliga fall",
   ],
   challenges: [
-    "Building flex layout from scratch — VStack/HStack needed two-pass constraint propagation, flex factor division, and intrinsic size computation without any of Flutter's layout helpers",
-    "Getting smooth animations on components that draw directly to Canvas, where you can't lean on widget-level animation helpers",
-    "Embedding live Flutter demos inside a static docs site without it feeling clunky or slow to load",
+    "The layout had to be built from scratch. The parts are measured in two rounds: first those with a fixed size, then those that share the space that is left.",
+    "Flutter’s ready-made animations work on widgets. Here every frame of a movement has to be drawn on the canvas.",
+    "The documentation is static pages, but the examples are running Flutter apps. They must not make the pages slow or clumsy.",
   ],
   challengesSv: [
-    "Bygga flexlayout från grunden — VStack/HStack krävde tvåstegs constraint-propagering, flexfaktoruppdelning och intrinsic size-beräkning utan Flutters layouthjälpare",
-    "Få mjuka animationer på komponenter som ritar direkt till Canvas, där man inte kan luta sig mot widget-nivåns animationshjälpare",
-    "Bädda in live Flutter-demos i en statisk dokumentationssajt utan att det känns klumpigt eller långsamt att ladda",
+    "Layouten fick byggas från grunden. Delarna mäts i två omgångar: först de som har en fast storlek, sedan de som delar på utrymmet som blir över.",
+    "Flutters färdiga animationer arbetar med widgetar. Här måste varje bild i en rörelse ritas på ytan.",
+    "Dokumentationen är statiska sidor, men exemplen är Flutter-appar som är i gång. De får inte göra sidorna långsamma eller klumpiga.",
   ],
   solution:
-    "Each component uses CustomPainter subclasses for rendering and ContainerRenderObjectMixin for multi-child layout, with AnimationController driving interpolated canvas redraws. The docs site uses Nextra 4 with AppEmbed iframes pointing at compiled Flutter web snippets, so demos load independently of the docs build.",
+    "Every component has a painter of its own that draws it, and a clock (AnimationController) that asks for a new picture as long as something moves. The three that arrange others are built on Flutter’s lowest layer for layout, RenderBox. In the documentation the examples are finished Flutter apps in frames of their own, so they load separately from the text.",
   solutionSv:
-    "Varje komponent använder CustomPainter-subklasser för rendering och ContainerRenderObjectMixin för multi-child-layout, med AnimationController som driver interpolerade canvas-omritningar. Dokumentationssajten använder Nextra 4 med AppEmbed-iframes som pekar på kompilerade Flutter-webbsnippets, så demos laddas oberoende av docs-bygget.",
+    "Varje komponent har en egen målare som ritar den, och en klocka (AnimationController) som ber om en ny bild så länge något rör sig. De tre som ordnar andra bygger på Flutters lägsta lager för layout, RenderBox. I dokumentationen är exemplen färdiga Flutter-appar i egna ramar, så de laddas för sig, skilda från texten.",
   outcome:
-    "A working Flutter component library where every pixel is owner-drawn — useful as both a course deliverable (TDDC73, grade 5) and a reference for how Flutter's rendering pipeline works under the abstraction layer. The docs site at tddc73.vercel.app serves as a living showcase with interactive examples.",
+    "A component library where everything you see is drawn by its own code. It was the project in the course TDDC73 and got grade 5. It also shows how Flutter draws beneath its ready-made widgets. All the examples can be tried at tddc73.vercel.app.",
   outcomeSv:
-    "Ett fungerande Flutter-komponentbibliotek där varje pixel ritas manuellt — användbart både som kursleverans (TDDC73, betyg 5) och referens för hur Flutters renderingspipeline fungerar under abstraktionslagret. Dokumentationssajten på tddc73.vercel.app fungerar som ett levande skyltfönster med interaktiva exempel.",
+    "Ett komponentbibliotek där allt man ser ritas av den egna koden. Det var projektet i kursen TDDC73 och fick betyg 5. Det visar också hur Flutter ritar under de färdiga widgetarna. Alla exempel går att prova på tddc73.vercel.app.",
   githubLink: "https://github.com/Berkay2002/tddc73",
 };

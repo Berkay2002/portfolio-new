@@ -1,0 +1,82 @@
+/* The municipality chatbot: the front of the town hall (chatbot-hall.tsx), and the cellar with the servers under it. */
+.kom .kom-wall { padding: clamp(56px, 6vw, 120px) 0 clamp(56px, 6vw, 120px); }
+.kom-hall { display: grid; gap: clamp(20px, 2.4vw, 44px); padding: 0 var(--m); }
+.own .kom-asks .large { max-width: 21em; }
+.kom-questions { display: grid; justify-items: start; gap: 14px; margin-top: 1.7em; }
+/* The questions are asked in the same bubbles as at the door on the first screen. */
+.kom-questions button { position: relative; padding: 0.62em 0.95em 0.68em; border: 0; border-radius: 14px; background: #0f3f6e; color: #eaf4ff; font: inherit; font-weight: 650; line-height: 1.25; text-align: left; cursor: pointer; touch-action: manipulation; transition: transform 160ms var(--ease-out), background-color 160ms ease, color 160ms ease; }
+.kom-questions button::after { content: ""; position: absolute; left: 24px; top: calc(100% - 1px); width: 17px; height: 11px; background: inherit; clip-path: polygon(0 0, 100% 0, 0 100%); }
+.kom-questions button[aria-pressed="true"] { background: #edc05b; color: #002347; }
+.kom-questions button:active { transform: scale(0.97); }
+.kom-questions button:focus-visible { outline: 3px solid #eaf4ff; outline-offset: 3px; }
+.kom-answers { display: grid; min-height: 7.6em; }
+.kom-answers > * { grid-area: 1 / 1; }
+.kom-ways { font-size: clamp(1.25rem, 1rem + 1vw, 2.1rem); font-weight: 600; line-height: 1.3; }
+.kom-ways span { transition: opacity 300ms ease; }
+@starting-style { .kom-ways span { opacity: 0; } }
+.own .kom-answer > p:first-child { font-size: clamp(1.45rem, 1rem + 1.9vw, 3.1rem); font-weight: 650; line-height: 1.16; letter-spacing: -0.012em; color: #ffd98a; text-wrap: balance; transition: opacity 260ms ease, transform 260ms var(--ease-out); }
+@starting-style { .own .kom-answer > p:first-child { opacity: 0; transform: translateY(10px); } }
+.own .kom-found { margin-top: 0.6em; }
+/* Sixteen windows. The panes are what lies between the bars. */
+.kom-front { position: relative; }
+.kom-front ul { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0; padding: 0; list-style: none; }
+.kom-front li { display: flex; flex-direction: column; align-items: center; gap: 6px; height: clamp(92px, 23vw, 210px); text-align: center; }
+.kom-front li i { position: relative; flex: 1; width: 74%; border-radius: 50vw 50vw 0 0; background: #0f3f6e; overflow: clip; }
+.kom-front li i::before { content: ""; position: absolute; inset: 0; background: #7fb4ea; opacity: 0; transition: opacity 260ms ease; }
+.kom-front li.hit i::before { opacity: 1; }
+.kom-front li.near i::before { opacity: 0.42; }
+.kom-front li.right i::before { background: #edc05b; opacity: 1; }
+.kom-front li i::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#002347 0 0) 50% 0 / clamp(4px, 0.5vw, 9px) 100% no-repeat, linear-gradient(#002347 0 0) 0 52% / 100% clamp(4px, 0.5vw, 9px) no-repeat; }
+.kom-front li span { position: relative; z-index: 2; flex: none; padding: 0 0.3em; background: linear-gradient(#002347 0 0) 0 0 / 100% 1.2em no-repeat; height: 2.2em; font-size: clamp(15px, 0.6vw + 11px, 22px); font-stretch: 82%; font-weight: 600; line-height: 1.05; color: #b9d6f3; hyphens: manual; }
+.kom-front li:is(.hit, .right) span { color: #fff; }
+.kom-front li.right span { color: #ffd98a; font-weight: 800; }
+.kom-links { position: absolute; z-index: 1; inset: 0 0 auto; width: 100%; height: calc(4 * clamp(92px, 23vw, 210px)); fill: none; stroke: #eaf4ff; stroke-width: 3; stroke-dasharray: 2 9; stroke-linecap: round; opacity: 0; transition: opacity 300ms ease; pointer-events: none; }
+.kom-links.on { opacity: 1; }
+.own .kom-made { margin-top: 0.4em; color: #b9d6f3; font-size: max(15px, 0.86em); }
+.kom-hall:has(button:focus-visible) :is(.kom-links, .kom-front i::before, .kom-answer > p) { transition: none; }
+
+/* The ground, and what stands under it. */
+.kom .kom-cellar { padding: clamp(56px, 6vw, 120px) 0 0; border-top: clamp(16px, 2vw, 40px) solid #0f5ea8; }
+.kom-now { display: grid; gap: 1.4em; padding: 0 var(--m); }
+.kom-now :is(.facts > div, .more) { margin: 0; padding: 0; }
+.kom-now .facts { display: block; }
+.kom-now .facts p { font-size: 1em; }
+.kom-now .facts .title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.kom .kom-cellar > .kom-servers { display: grid; grid-template-columns: repeat(3, 1fr); align-items: end; gap: 0 2.4vw; margin-top: clamp(48px, 6vw, 110px); padding: 0 var(--m) var(--sink); }
+.kom-servers > div { display: grid; gap: 1.5vw; padding: 2.6vw 2vw 5vw; background: #0b3157; }
+.kom-servers > div:nth-child(n + 4) { display: none; }
+.kom-servers i { position: relative; height: 5.6vw; background: #06203d; }
+.kom-servers i::before, .kom-servers i::after { content: ""; position: absolute; top: 50%; translate: 0 -50%; }
+.kom-servers i::before { left: 8%; width: 46%; height: 26%; background: repeating-linear-gradient(90deg, #14497d 0 0.9vw, #0000 0 1.6vw); }
+.kom-servers i::after { right: 10%; width: 1.9vw; height: 1.9vw; border-radius: 50%; background: #edc05b; }
+@media (min-width: 760px) {
+  .kom .kom-cellar > .kom-servers { grid-template-columns: repeat(6, 1fr); gap: 1.4vw; }
+  .kom-servers > div:nth-child(n + 4) { display: grid; }
+  .kom-servers > div { gap: 0.7vw; padding: 1.2vw 1vw 2.4vw; }
+  .kom-servers i { height: 2.7vw; }
+  .kom-servers i::before { background: repeating-linear-gradient(90deg, #14497d 0 0.45vw, #0000 0 0.8vw); }
+  .kom-servers i::after { width: 0.9vw; height: 0.9vw; }
+}
+@media (min-width: 900px) {
+  .kom-hall { grid-template: auto 1fr / minmax(0, 5fr) minmax(0, 7fr); column-gap: 4vw; }
+  .kom-front { grid-area: 1 / 2 / 3; }
+  .own .kom-asks .large { font-size: clamp(1.4rem, 2.1vw, 3rem); }
+  .kom-front li { height: clamp(120px, 11.6vw, 250px); }
+  .kom-links { height: calc(4 * clamp(120px, 11.6vw, 250px)); }
+  .kom-now { grid-template-columns: 7fr 5fr; gap: 1em 4vw; }
+  .kom-now .when { grid-row: 1 / 3; }
+}
+@media (hover: hover) and (pointer: fine) { .kom-questions button:not([aria-pressed="true"]):hover { background: #17558f; } }
+@media (prefers-reduced-motion: reduce) { .own .kom-answer > p:first-child, .kom-questions button { transition-property: opacity, background-color, color; } }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    /* The lamps come on rack by rack, and rest. */
+    .kom-servers { view-timeline: --kom-servers block; }
+    .kom-servers i::after { animation: kom-lamp steps(1, jump-start) both; animation-timeline: --kom-servers; animation-range: entry calc(20% + var(--n) * 6%) entry calc(21% + var(--n) * 6%); }
+  }
+}
+@keyframes kom-lamp { from { opacity: 0.12; } }
+
+/* The first screen: air between the words and the roof on an upright screen, and no line where the drawing meets the page. */
+@media (orientation: portrait) { .opens.opens[data-project="municipality-chatbot"] .spoken { padding-bottom: 4.5vw; } }
+.kom .kom-wall { margin-top: -2px; }

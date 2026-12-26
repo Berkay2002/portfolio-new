@@ -2,6 +2,24 @@ import type { Project } from "@/types";
 
 export const researcher: Project = {
   id: "researcher",
+  name: "SynGraph",
+  group: "other",
+  entry: "short",
+  summary: {
+    en: "One agent plans the research, others search, and the answer comes back as a report.",
+    sv: "En agent planerar arbetet, andra söker, och svaret blir en rapport.",
+  },
+  color: "#1c3c3c",
+  colorInk: "#ffffff",
+  why: { en: "A course project about agents that share the work.", sv: "Ett kursprojekt om agenter som delar på arbetet." },
+  result: { date: "2025-12-08", text: { en: "It asks what you mean, lets several agents search at once and writes a report with its sources. The method is described in a course report.", sv: "Den frågar vad du menar, låter flera agenter söka samtidigt och skriver en rapport med källor. Metoden beskrivs i en kursrapport." } },
+  role: { en: "A course project in TNM114 at Linköping University.", sv: "Ett kursprojekt i TNM114 vid Linköpings universitet." },
+  stack: ["TypeScript", "LangGraph", "Next.js", "Gemini"],
+  links: [
+    { kind: "source", label: { en: "Source code", sv: "Källkod" }, href: "https://github.com/Berkay2002/researcher" },
+    { kind: "paper", label: { en: "Read the report", sv: "Läs rapporten" }, href: "/papers/researcher" },
+  ],
+  repos: ["Berkay2002/researcher"],
   title: "SynGraph: Deep Research Agent",
   description:
     "LangGraph + Next.js workflow that orchestrates supervisor/worker agents for deep research with Tavily and Exa search and clarifying questions to the user.",
@@ -31,11 +49,11 @@ export const researcher: Project = {
     "Report generation pipeline producing cited research briefs",
   ],
   featuresSv: [
-    "Supervisor-worker-LangGraph med typad state och parallella forskare",
+    "En ledande agent och flera sökande agenter som arbetar samtidigt, byggt i LangGraph",
     "Ställer en förtydligande fråga när en förfrågan är otydlig, innan planeringen",
     "Sökning med Tavily eller Exa (väljs per körning) med komprimering och källspårning",
     "Uppföljningshantering som slår ihop tidigare kontext med nya frågor",
-    "Rapportgenereringspipeline som producerar citerade research-briefs",
+    "Rapporter skrivs med källhänvisningar",
   ],
   challenges: [
     "Routing between new research and follow-up answers reliably",
@@ -44,8 +62,8 @@ export const researcher: Project = {
   ],
   challengesSv: [
     "Pålitlig routing mellan ny research och uppföljningssvar",
-    "Behålla transparens i researchloopar med citerade källor",
-    "Balansera djup kontra hastighet med en separat modellinställning per grafnod",
+    "Det ska gå att följa var uppgifterna kommer ifrån",
+    "Att väga djup mot hastighet, med en egen modellinställning för varje steg",
   ],
   solution:
     "Implements typed graph nodes for route/clarify/brief/supervisor/report, integrates Tavily and Exa connectors, and gives each role (routing, follow-up, research, compression, report) its own configurable model, with Gemini 3 Pro as the default.",
