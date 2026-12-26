@@ -87,8 +87,8 @@ const ericsson = {
 };
 // Only what the projects' own pages say about who they are for.
 const users = {
-  en: "A sports club, a building company, a youth organisation and a student section use websites that I have built or helped build: KLIV IF, EA Bygg & Detalj, Albyrådet and the Media Technology section. Genomlyst and LiTHePlan are open to anyone, Upstage is by invitation, and a group of friends shares Alertz.",
-  sv: "En idrottsförening, ett byggföretag, en ungdomsorganisation och en studentsektion använder webbplatser som jag har byggt eller hjälpt till att bygga: KLIV IF, EA Bygg & Detalj, Albyrådet och Medietekniksektionen. Genomlyst och LiTHePlan är öppna för alla, Upstage är på inbjudan, och en grupp vänner delar Alertz.",
+  en: "A sports club, a building company, a youth organisation and a student section use websites that I have built or helped build: KLIV IF, EA Bygg & Detalj, Albyrådet and the Media Technology section. Genomlyst and LiTHePlan are open to anyone, and a group of friends shares Alertz.",
+  sv: "En idrottsförening, ett byggföretag, en ungdomsorganisation och en studentsektion använder webbplatser som jag har byggt eller hjälpt till att bygga: KLIV IF, EA Bygg & Detalj, Albyrådet och Medietekniksektionen. Genomlyst och LiTHePlan är öppna för alla, och en grupp vänner delar Alertz.",
 };
 
 // What a question about him, and not about a project, is answered with (lib/ask/intent.ts). Only what the site already says elsewhere.
