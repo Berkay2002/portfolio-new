@@ -3,7 +3,6 @@ import { Animatch, last as anim } from "./animatch";
 import { Albyradet, last as alby } from "./albyradet";
 import { Alertz, last as alrt } from "./alertz";
 import { Crown, last as crwn } from "./crown";
-import * as drawn from "./drawn";
 import { Eabygg, last as eab } from "./ea-bygg";
 import { Fasttalk, last as ftlk } from "./fasttalk";
 import { Finly, last as finl } from "./finly";
@@ -19,6 +18,8 @@ import { Chatbot, last as kom } from "./municipality-chatbot";
 import { last as ovs, Oversee } from "./oversee";
 import type { Find } from "./parts";
 import { last as pan, Pantry } from "./rust-pantry";
+import { last as rfy, Retrofy } from "./retrofy";
+import { last as sly, Solar } from "./solar-system";
 import { last as stk, Stackkit } from "./stackkit";
 import { last as syng, Syngraph } from "./syngraph";
 import { last as thes, Thesis } from "./thesis";
@@ -48,7 +49,8 @@ export const owns: Record<string, Own | undefined> = {
   "fractured-crown": own(Crown, crwn),
   medieteknik: own(Medieteknik, mtk),
   "voxel-project": own(Voxel, vxlc),
-  "solar-system": own(drawn.Solar, "#ffc94a"),
+  retrofy: own(Retrofy, rfy),
+  "solar-system": own(Solar, sly),
   "ignition-lab": own(Ignition, iglb),
   "rust-pantry": own(Pantry, pan),
   alertz: own(Alertz, alrt),

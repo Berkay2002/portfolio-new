@@ -1,0 +1,42 @@
+/* Solar System: space from the film to the last sun */
+.own.sly .band { padding-top: clamp(20px, 5vw, 120px); }
+.own.sly .band > * { margin: 0; }
+.own .sly-say { max-width: 15em; margin: 0; font-size: min(clamp(1.75rem, 1rem + 2.9vw, 4.9rem), 9.4vw); font-weight: 650; line-height: 1.1; letter-spacing: -0.02em; text-wrap: balance; }
+.own.sly .band > .sly-say { padding: 0 var(--m); }
+
+.sly-sky canvas { display: block; width: 100%; height: min(112vw, 72svh); cursor: crosshair; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.sly-panel { display: grid; gap: 22px; padding: 8px var(--m) 0; }
+.own .sly-do { max-width: 24em; margin: 0; font-size: clamp(1.375rem, 1rem + 1.3vw, 2.6rem); font-weight: 650; line-height: 1.2; letter-spacing: -0.01em; text-wrap: balance; }
+.own .sly-lap { min-height: 2.8em; margin: 14px 0 0; color: #ffd97a; font-weight: 600; line-height: 1.4; }
+.sly-buttons, .sly-buttons > div { display: flex; flex-wrap: wrap; gap: 10px; }
+.sly-buttons { align-items: center; }
+.sly-buttons > div { display: contents; }
+.sly-buttons button { display: inline-flex; align-items: center; gap: 0.5em; min-height: 46px; padding: 0 1em; border: 2px solid #7f90cf; border-radius: 23px; background: none; color: #fff; font: inherit; font-size: clamp(1rem, 0.95rem + 0.25vw, 1.25rem); font-weight: 600; cursor: pointer; touch-action: manipulation; transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1); }
+.sly-buttons button:active { transform: scale(0.97); }
+.sly-buttons button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.sly-buttons button:disabled { opacity: 0.5; cursor: default; }
+.sly-buttons button[aria-pressed="true"] { border-color: #fff; background: #fff; color: #14204a; }
+.sly-buttons .sly-play { min-width: 6em; justify-content: center; border-color: #ffc94a; background: #ffc94a; color: #2a1c00; }
+.sly-buttons i { width: 0.8em; height: 0.8em; border-radius: 50%; }
+[aria-pressed="true"] i { box-shadow: 0 0 0 1.5px #14204a; }
+
+.sly-steps { display: grid; gap: 8px; padding-top: clamp(110px, 12vw, 260px); }
+.sly-steps .sly-told { padding: 0 var(--m); }
+.sly-steps canvas { display: block; width: 100%; height: min(104vw, 70svh); }
+.sly-lengths { display: grid; align-content: start; gap: 16px; padding: 0 var(--m); }
+.own .sly-lengths p { min-height: 2.5em; margin: 0; max-width: 20em; font-size: clamp(1.375rem, 1rem + 1.3vw, 2.6rem); font-weight: 650; line-height: 1.2; text-wrap: balance; }
+.own.sly .band > .fin { padding-top: clamp(110px, 11vw, 230px); }
+.own.sly .band > .sly-sun { margin-top: clamp(56px, 6vw, 130px); }
+
+@media (min-width: 900px) {
+  .sly-sky canvas { height: min(54vw, 74svh); }
+  .sly-panel { grid-template-columns: 5fr 6fr; gap: 5vw; align-items: start; }
+  .sly-steps { grid-template-columns: minmax(0, 1fr) 54vw; grid-template-rows: auto 1fr; column-gap: 3vw; row-gap: 40px; }
+  .sly-steps .sly-told { align-self: end; padding-right: 0; }
+  .sly-steps canvas { grid-area: 1 / 2 / 3; height: 50vw; }
+  .sly-steps .sly-lengths { padding-right: 0; }
+  .own .sly-steps .sly-say { font-size: clamp(2.2rem, 3.6vw, 5.4rem); }
+}
+
+/* One flick of the thumb brings one new thing */
+@media (max-width: 759px) { .own.sly .band { padding-top: 84px; } }

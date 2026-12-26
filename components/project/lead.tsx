@@ -16,6 +16,7 @@ const engine = { wide: opening("", 1800), tall: opening("-phone", 1440) };
 // Genomlyst: the woman who reads the report, from its own start page (design/tools/own_shapes.py), or the report itself (design/tools/genomlyst_report.mjs).
 // Which of them stands on its first screen is chosen here, and nothing else on the page depends on it.
 const GENOMLYST: "reader" | "genomlyst-report" = "reader";
+const genomlystSizes = { reader: [640, 740, 860, 1147].map((w) => `/images/own/reader-${w}.avif ${w}w`).join(", "), "genomlyst-report": "/images/own/genomlyst-report-sm.webp 640w, /images/own/genomlyst-report-md.webp 860w, /images/own/genomlyst-report.webp 1147w" };
 
 // Phones: the whole first screen, down to under the button, is never taller than what is seen when the visit begins. The picture takes
 // what the word and the text leave (.fit in project.css). This is the height it stops at, in hundredths of the width.
@@ -62,7 +63,7 @@ export function Lead({ project, lang, stage, children }: { project: Project; lan
         <section {...here} className={`${root} thing figure`} style={room()}>
           {word(2, 5.4)}
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <div className="view"><img alt={words[GENOMLYST][lang]} fetchPriority="high" height={1046} sizes="(min-width: 900px) 62vw, 100vw" src={`/images/own/${GENOMLYST}.webp`} srcSet={`/images/own/${GENOMLYST}-sm.webp 640w, /images/own/${GENOMLYST}-md.webp 860w, /images/own/${GENOMLYST}.webp 1147w`} width={1147} /></div>
+          <div className="view"><img alt={words[GENOMLYST][lang]} fetchPriority="high" height={1046} sizes="(min-width: 900px) 62vw, 100vw" src={`/images/own/${GENOMLYST}.webp`} srcSet={genomlystSizes[GENOMLYST]} width={1147} /></div>
           {say}
         </section>
       );

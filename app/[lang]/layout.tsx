@@ -17,6 +17,7 @@ const text = localFont({
     { path: "../fonts/text-italic.woff2", weight: "400 800", style: "italic" },
   ],
   variable: "--font-text",
+  adjustFontFallback: false, // "Text waits" in site.css
   preload: false,
 });
 

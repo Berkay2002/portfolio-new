@@ -20,7 +20,7 @@ const words = {
 const band = (l: Look) => (apart(l.field, HOME) < 0.16 ? { ...l, ...tones(l.word), word: l.field } : l);
 
 // What people look for by a word that is not in the name or the sentence.
-const kinds: Record<string, string | undefined> = { "voxel-project": "game spel", "formula-racing": "game spel", "fractured-crown": "game spel", "perfect-six": "game spel" };
+const kinds: Record<string, string | undefined> = { "voxel-project": "game spel", "formula-racing": "game spel", "fractured-crown": "game spel" };
 // The words of the longer texts, each once, for a search that finds nothing else.
 const also = (p: Project, lang: Locale) => [...new Set([p.why?.[lang], (lang === "sv" && p.descriptionSv) || p.description].join(" ").toLowerCase().match(/[\p{L}\d+#]{4,}/gu))].join(" ");
 

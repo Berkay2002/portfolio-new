@@ -17,7 +17,7 @@ html {
   scrollbar-color: var(--word) var(--field);
 }
 body {
-  font: 450 clamp(1.0625rem, 0.95rem + 0.3vw, 1.5rem) / 1.5 var(--font-text), system-ui, sans-serif;
+  font: 450 clamp(1.0625rem, 0.95rem + 0.3vw, 1.5rem) / 1.5 var(--font-text), "Text waits", system-ui, sans-serif;
   color: var(--ink);
   background: linear-gradient(var(--field) 0 0); /* the ground one sees. A colour here would be the one Safari takes. */
   isolation: isolate;
@@ -49,6 +49,10 @@ h1, h2, h3 { font-weight: 700; text-wrap: balance; }
 /* The huge word. lib/site/type.ts gives each line its stretch and size, one pair for the phone and one for wide screens. It fills its
    line exactly; when the reader's own setting makes the text larger, it breaks instead of leaving the page. */
 /* Stands in, small, until the display face is here: a wide one would break the lines and move the page when the face arrives. */
+/* Stands in until the text typeface is here, as wide as it at each weight, so that no line breaks again (measured on the texts of the project pages). */
+@font-face { font-family: "Text waits"; font-weight: 400 500; src: local("Arial"), local("Liberation Sans"); size-adjust: 104.5%; ascent-override: 96.5%; descent-override: 24.1%; line-gap-override: 0%; }
+@font-face { font-family: "Text waits"; font-weight: 501 625; src: local("Arial Bold"), local("Liberation Sans Bold"); size-adjust: 98.7%; ascent-override: 102.1%; descent-override: 25.5%; line-gap-override: 0%; }
+@font-face { font-family: "Text waits"; font-weight: 626 900; src: local("Arial Bold"), local("Liberation Sans Bold"); size-adjust: 99.8%; ascent-override: 101.0%; descent-override: 25.3%; line-gap-override: 0%; }
 @font-face { font-family: "Word waits"; src: local("Arial"), local("Roboto"), local("Liberation Sans"); size-adjust: 40%; }
 .word { display: block; container-type: inline-size; color: var(--word); font-family: var(--font-display), "Word waits", "Arial Black", sans-serif; font-weight: 900; letter-spacing: 0; }
 .word > span { display: block; margin-right: -0.02em; overflow-wrap: anywhere; hyphens: auto; font-size: calc(var(--ts) * 1cqw); font-stretch: calc(var(--tw) * 1%); line-height: 0.92; }
