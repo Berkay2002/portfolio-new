@@ -56,9 +56,10 @@ void main(){ vec3 n=normalize(N),v=normalize(eye-P); if(dot(n,v)<0.) n=-n; vec3 
   lit=lit/(1.+lit*.45)*1.12;
   o=vec4(pow(clamp(lit,0.,1.),vec3(1./2.2)),1); }`
 
-// Upstage: the real screenshot, whose own background is the field, so it has no edge.
-export const SHOT_FS = `in vec2 px; out vec4 o; uniform sampler2D shot; uniform vec4 box; uniform vec3 field; uniform float top,drawn,there; uniform vec2 fade;
-void main(){ vec2 uv=(px-box.xy)/box.zw; vec3 c=texture(shot,clamp(uv,0.,1.)).rgb; float a=step(0.,uv.x)*step(uv.x,1.)*step(top,uv.y)*step(uv.y,1.);
+// Upstage: the real screenshot, whose own background is the field, so it has no edge. The artists' pictures aren't faded: from pics.w and
+// down their column (from pics.x on the first row, which ends at pics.z, and pics.y on the others) has the row's own colour instead.
+export const SHOT_FS = `in vec2 px; out vec4 o; uniform sampler2D shot; uniform vec4 box,pics; uniform vec3 field; uniform float top,drawn,there; uniform vec2 fade;
+void main(){ vec2 uv=(px-box.xy)/box.zw; if(uv.y>pics.w) uv.x=min(uv.x,uv.y<pics.z?pics.x:pics.y); vec3 c=texture(shot,clamp(uv,0.,1.)).rgb; float a=step(0.,uv.x)*step(uv.x,1.)*step(top,uv.y)*step(uv.y,1.);
   o=vec4(c,a*(1.-smoothstep(drawn-.16,drawn,uv.x))*smoothstep(.02,.06,distance(c,field))*(1.-smoothstep(fade.x,fade.y,px.y))*there); }`
 
 // Under the words of the bar the picture falls into the field's own colour, slowly.

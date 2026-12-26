@@ -51,10 +51,10 @@
   .fit.disc .view { margin: calc(-1 * var(--lap)) 0 0; }
   .fit.disc .film { aspect-ratio: 1; max-width: 88%; margin-inline: auto; }
   /* "Play" has the picture's own ground to itself. The film ends where it wants to, or sooner on a low screen. */
-  [data-project="statsforspotify"].fit .view { --free: (100cqh - 48px); --film: min(var(--free), 93vw); container-type: size; background: #3a0a18; }
+  [data-project="statsforspotify"].fit .view { --free: (100cqh - 48px); --film: min(var(--free), 96.28vw); container-type: size; background: #3a0a18; }
+  /* A low screen shows fewer of the chart's rows (10.73vw each), but whole ones: an artist's picture is never cut. */
+  @supports (width: round(up, 1px, 1px)) { [data-project="statsforspotify"].fit .view { --film: calc(96.28vw - round(up, max(0px, 96.28vw - var(--free)), 10.73vw)); } }
   [data-project="statsforspotify"].screen.fit .view.tall .film :is(img, video) { height: var(--film); object-position: 50% 0; }
-  /* The chart scrolls by, so its last row fades into the ground instead of being sliced. */
-  [data-project="statsforspotify"].fit .film::after { content: ""; position: absolute; inset: calc(var(--film) - 26px) 0 auto; height: 27px; background: linear-gradient(transparent, #3a0a18); pointer-events: none; }
   [data-project="statsforspotify"].fit .view.tall .film { padding: 0; }
   [data-project="statsforspotify"].fit .film button { color: #fff; bottom: calc((100cqh - var(--film) - 48px) / 2); }
   /* The text comes up over the clouds as far as it must. */
@@ -200,8 +200,6 @@
 /* A film's button can be read on any picture: a dark strip behind the word, inside a full-size target. */
 .film button:focus-visible { outline-offset: -5px; } /* whole at the edge of the page too */
 :is(.shot, .screen, .vista, .disc) .film button { padding: 0 0.7em; background: linear-gradient(#111 0 0) 50% / 100% 30px no-repeat; text-shadow: none; }
-/* Upstage's chart scrolls by on wide screens too. */
-[data-project="statsforspotify"] .view.wide .film::after { content: ""; position: absolute; inset: auto 0 44px; height: 9%; background: linear-gradient(transparent, #3a0a18 90%); pointer-events: none; }
 /* A film of a screen has something in every corner, so there the button has a strip of its own under the film. */
 :is(.shot, .screen) .film { box-sizing: border-box; padding-bottom: 44px; }
 :is(.shot, .screen) .film video { bottom: 44px; height: calc(100% - 44px); }

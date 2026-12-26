@@ -1,7 +1,7 @@
 import type { Project } from "@/types";
 import { film, image } from "../media";
 
-const madeUp = { en: "The artists are made up.", sv: "Artisterna är påhittade." };
+const example = { en: "An example list. Pictures from Spotify.", sv: "En exempellista. Bilder från Spotify." };
 
 export const statsforspotify: Project = {
   id: "statsforspotify",
@@ -54,13 +54,13 @@ export const statsforspotify: Project = {
   ],
   repos: ["Berkay2002/statsforspotify"],
   media: [
-    film("upstage/start", { en: "The start page: a pink band climbs from number nine to number one, and further down two friends’ lists cross each other", sv: "Startsidan: ett rosa band klättrar från nian till ettan, och längre ner korsar två vänners listor varandra" }, { screen: "desktop", caption: madeUp }),
+    film("upstage/start", { en: "The start page: a pink band climbs from number nine to number one, and further down two friends’ lists cross each other", sv: "Startsidan: ett rosa band klättrar från nian till ettan, och längre ner korsar två vänners listor varandra" }, { screen: "desktop", caption: example }),
     film("upstage/start-phone", { en: "The same chart on a phone: the pink band is followed from number one down to number nine", sv: "Samma diagram på en mobil: det rosa bandet följs från ettan ner till nian" }, { screen: "phone" }),
-    image("upstage/artist", { en: "One artist’s page: over the months the band goes from 9 up to 3, down to 20 and up to number 1", sv: "En artists sida: bandet går genom månaderna från 9 upp till 3, ner till 20 och upp till plats 1" }, { screen: "desktop" }),
+    image("upstage/artist", { en: "One artist’s page, here Adele: over the months the band goes from 9 up to 3, down to 20 and up to number 1", sv: "En artists sida, här Adele: bandet går genom månaderna från 9 upp till 3, ner till 20 och upp till plats 1" }, { screen: "desktop" }),
     image("upstage/artist-phone", { en: "The artist’s page on a phone, with the band and its months", sv: "Artistens sida på en mobil, med bandet och dess månader" }, { screen: "phone" }),
-    film("upstage/friend", { en: "Two friends’ top ten side by side. The day is dragged from November back to the autumn and on, and the bands between the artists they share move", sv: "Två vänners tio i topp sida vid sida. Dagen dras från november bakåt till hösten och framåt igen, och banden mellan artisterna de har gemensamt flyttar sig" }, { screen: "desktop", caption: { en: "The friends are made up too.", sv: "Vännerna är också påhittade." } }),
+    film("upstage/friend", { en: "Two friends’ top ten side by side. The day is dragged from November back to the autumn and on, and the bands between the artists they share move", sv: "Två vänners tio i topp sida vid sida. Dagen dras från november bakåt till hösten och framåt igen, och banden mellan artisterna de har gemensamt flyttar sig" }, { screen: "desktop", caption: { en: "The friends are made up.", sv: "Vännerna är påhittade." } }),
     film("upstage/friend-close", { en: "The two lists on a phone, while the day is dragged", sv: "De två listorna på en mobil, medan dagen dras" }, { screen: "phone" }),
-    image("upstage/overview", { en: "The overview: Ferro Norte climbed from number 2 to number 1 in a month", sv: "Översikten: Ferro Norte klättrade från plats 2 till plats 1 på en månad" }, { screen: "desktop" }),
+    image("upstage/overview", { en: "The overview: Adele climbed from number 2 to number 1 in a month", sv: "Översikten: Adele klättrade från plats 2 till plats 1 på en månad" }, { screen: "desktop" }),
     image("upstage/overview-phone", { en: "The overview on a phone", sv: "Översikten på en mobil" }, { screen: "phone" }),
   ],
   title: "Upstage: Your Spotify Top Lists Over Time",
@@ -72,8 +72,8 @@ export const statsforspotify: Project = {
   link: "https://upstage.berkay.se",
   githubLink: "https://github.com/Berkay2002/statsforspotify",
   image: "/images/projects/statsforspotify-overview.webp",
-  imageAlt: "Upstage’s overview with made-up artists: bands show who climbed to number one and into today’s list",
-  imageAltSv: "Upstages översikt med påhittade artister: band visar vilka som klättrade till ettan och in på dagens lista",
+  imageAlt: "Upstage’s overview with an example list: bands show who climbed to number one and into today’s list",
+  imageAltSv: "Upstages översikt med en exempellista: band visar vilka som klättrade till ettan och in på dagens lista",
   detailedDescription:
     "Spotify only has your top lists as they are now. Upstage saves them at most once a day, so that you can see them change. It keeps your top artists, songs and albums for about 4 weeks, 6 months and a year, and draws the movement between then and now as solid bands that climb, fall and cross each other. Press a band to follow that artist through the saved lists. Friends who accept each other can put their lists side by side, on any day both have one, and see who had an artist first. You can also play songs on your own Spotify and control it from the app, which needs Spotify Premium. The code is open, so you can also run your own copy.",
   detailedDescriptionSv:
@@ -122,8 +122,8 @@ export const statsforspotify: Project = {
     {
       image: "/images/projects/statsforspotify-start.webp",
       alt: "Upstage start page with an example list as crossing bands",
-      caption: "The start page, with made-up artists: the number one was once number nine",
-      captionSv: "Startsidan, med påhittade artister: ettan var en gång nia",
+      caption: "The start page, with an example list: the number one was once number nine",
+      captionSv: "Startsidan, med en exempellista: ettan var en gång nia",
     },
     {
       image: "/images/projects/statsforspotify-friends.webp",

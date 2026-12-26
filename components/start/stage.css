@@ -15,7 +15,7 @@
   .hello .first.t { --cap: calc((100vw - 2 * var(--m)) / var(--berkay-t)); top: calc(var(--eyes) - 465 * var(--s) + var(--cap) * (0.2 - 1.2)); }
   .hello .last.t { --cap: calc((100vw - 2 * var(--m)) / var(--orhan-t)); top: calc(var(--eyes) + 385 * var(--s) + var(--cap) * (1.3 - 1.2)); }
 }
-.stage { --still-1: url(/scene/still-wide-1.jpg); --still-2: url(/scene/still-wide-2.jpg); --still-3: url(/scene/still-wide-3.jpg); }
+.stage { --still-1: url(/scene/still-wide-1.jpg); --still-2: url(/scene/still-wide-2.jpg); --still-3: url(/scene/still-wide-3.webp); }
 @media (max-aspect-ratio: 4/5) { .stage { --still-1: url(/scene/still-1.jpg); --still-2: url(/scene/still-2.jpg); --still-3: url(/scene/still-3.jpg); } }
 .stage.done { --still-1: none; --still-2: none; --still-3: none; }
 .stage canvas { display: none; }

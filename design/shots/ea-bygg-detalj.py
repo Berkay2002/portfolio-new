@@ -1,4 +1,4 @@
-"""EA Bygg & Detalj, from the live site (https://www.eabyggdetalj.se). Everything here waits for the client's yes (needsPermission).
+"""EA Bygg & Detalj, from the live site (https://www.eabyggdetalj.se). The client has said yes to pictures, texts and logo; no customer names, faces or addresses.
 Only looks: the form is filled in the browser with a made-up job and never sent, and every request that isn't a GET is stopped.
 The largest start film is encoded once more with -maxrate 32M -bufsize 24M (10 MB in place of 21): only frames in the fastest movement are touched.
 Run: python design/shots/ea-bygg-detalj.py [name ...]"""

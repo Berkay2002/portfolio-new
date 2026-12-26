@@ -11,10 +11,12 @@ import "./upstage.css";
 // swells until one stands inside it, stops where days are missing, and at last runs out beside the five others there is room for.
 const DARK = "#3a0a18", PINK = "#f599b4";
 export const last = DARK;
+const ADELE = "https://open.spotify.com/artist/4dpARuHxo51G3z768sgnrY"; // the artist in the pictures
 
-const words: Record<"en" | "sv", FirstWords & { holes: string[] }> = {
+const words: Record<"en" | "sv", FirstWords & { holes: string[]; link: string }> = {
   en: {
     holes: ["Some days", "have no list,", "so the history has holes."],
+    link: "Adele on Spotify",
     you: "You",
     hint: "The dashed weeks were never saved. Press them, or put them all back, and see what was true.",
     full: "Now every week is saved. Take some away, and see when Upstage stops answering.",
@@ -23,16 +25,17 @@ const words: Record<"en" | "sv", FirstWords & { holes: string[] }> = {
     saved: "{who}, list saved {day}",
     anyway: "Comparing anyway",
     none: "Upstage says nothing.",
-    theirs: "Iris had Ferro Norte {n}before you",
-    yours: "You had Ferro Norte {n}before Iris",
-    both: "You both had Ferro Norte by {day}",
-    same: "You both got Ferro Norte the same week",
+    theirs: "Iris had Adele on the list {n}before you",
+    yours: "You had Adele on the list {n}before Iris",
+    both: "You both had Adele on the list by {day}",
+    same: "Adele came onto both lists the same week",
     week: "1\u00a0week ",
     weeks: "{n}\u00a0weeks ",
-    made: "Iris and Ferro Norte are made up. The rule is the app’s own.",
+    made: "Iris is made up. The rule is the app’s own.",
   },
   sv: {
     holes: ["Vissa dagar", "saknar lista,", "så historiken har luckor."],
+    link: "Adele på Spotify",
     you: "Du",
     hint: "De streckade veckorna sparades aldrig. Tryck på dem, eller lägg tillbaka alla, så ser du hur det egentligen var.",
     full: "Nu finns alla veckor. Ta bort några, så ser du när Upstage slutar svara.",
@@ -41,13 +44,13 @@ const words: Record<"en" | "sv", FirstWords & { holes: string[] }> = {
     saved: "{who}, lista sparad {day}",
     anyway: "Om man jämför ändå",
     none: "Upstage säger ingenting.",
-    theirs: "Iris hade Ferro Norte {n}före dig",
-    yours: "Du hade Ferro Norte {n}före Iris",
-    both: "Ni hade båda Ferro Norte senast {day}",
-    same: "Ni fick båda Ferro Norte samma vecka",
+    theirs: "Iris hade Adele på listan {n}före dig",
+    yours: "Du hade Adele på listan {n}före Iris",
+    both: "Ni hade båda Adele på listan senast {day}",
+    same: "Adele kom in på båda listorna samma vecka",
     week: "1\u00a0vecka ",
     weeks: "{n}\u00a0veckor ",
-    made: "Iris och Ferro Norte är påhittade. Regeln är appens egen.",
+    made: "Iris är påhittad. Regeln är appens egen.",
   },
 };
 
@@ -66,7 +69,7 @@ const sentences = (s: string) => s.split(/(?<=\.) /);
 const six = [[65, 130, PINK], [157, 38, "#eea137"], [203, 38, "#b48ad6"], [249, 38, "#f1dbe7"], [295, 38, "#ff5a36"], [341, 38, "#8d3b56"]] as const;
 
 export function Upstage({ t, lang, find }: { t: ReturnType<typeof texts>; lang: "en" | "sv"; find: Find }) {
-  const w = words[lang], p = statsforspotify, artist = find("artist");
+  const w = words[lang], p = statsforspotify;
   const why = sentences(p.why![lang]), told = sentences(p.result!.text[lang]), problem = sentences(p.decision!.problem[lang]);
   return (
     <div className="own ups">
@@ -80,8 +83,9 @@ export function Upstage({ t, lang, find }: { t: ReturnType<typeof texts>; lang: 
           <span aria-hidden="true" className="ups-n ups-one">1</span><span aria-hidden="true" className="ups-n ups-nine" />
         </div>
         <p className="ups-say ups-then">{why.slice(1).join(" ")}</p>
-        <Pic className={`melt if-wide ${artist && artist.height / artist.width < 0.7 ? "ups-short" : ""}`} lang={lang} m={artist} sizes="100vw" />
+        <Pic className="melt if-wide" lang={lang} m={find("artist")} sizes="100vw" />
         <Pic className="melt tall if-narrow" lang={lang} m={find("artist-phone")} sizes="100vw" />
+        <p className="ups-link"><a href={ADELE} rel="noopener noreferrer" target="_blank">{w.link}</a></p>
         <Shape box="0 0 1000 360" className="if-wide ups-swell" d="M1000 0C620 0 560 330 0 330V361H1000Z" />
         <Shape box="0 0 430 260" className="if-narrow ups-swell" d="M430 0C250 0 260 236 0 236V261H430Z" />
       </Band>
