@@ -49,7 +49,7 @@ assert.ok(excerpt("voxel-project", "What challenges did VoxelCraft face?").inclu
 assert.ok(excerpt("contact").includes("linkedin.com/in/"));
 assert.ok(!ids("Which projects use React?").includes("paper-when-agentic-workflows-help")); // "ReAct" is not React
 assert.equal(ids("Where can I download his CV?")[0], "contact");
-assert.deepEqual(ids("Which projects use React Query?").sort(), ["animatch", "statsforspotify"]); // a tech's name is one phrase, not every React project
+assert.deepEqual(ids("Which projects use React Query?").sort(), ["animatch"]); // a tech's name is one phrase, not every React project
 assert.equal(ids("Vad handlar hans exjobb om?")[0], "paper-when-agentic-workflows-help");
 assert.equal(ids("Var pluggade han?")[0], "experience");
 assert.ok(ids("What papers has he written?").includes("paper-when-agentic-workflows-help"));

@@ -386,10 +386,10 @@ export const stack = [
 
 // The projects built on each layer, as [name, project id]: a selection of the ones whose stack uses that layer's tools.
 export const shipped: [string, string][][] = [
-  [["Stats for Spotify", "statsforspotify"], ["Oversee", "oversee"], ["Alertz", "alertz"], ["LiTHePlan", "litheplan"], ["Fractured Crown", "fractured-crown"]],
+  [["Upstage", "statsforspotify"], ["Oversee", "oversee"], ["Alertz", "alertz"], ["LiTHePlan", "litheplan"], ["Fractured Crown", "fractured-crown"]],
   [["Municipality Chatbot", "municipality-chatbot"], ["SynGraph", "researcher"], ["FastTalk", "fasttalk"]],
   [["FastTalk", "fasttalk"]],
-  [["Stats for Spotify", "statsforspotify"], ["Alertz", "alertz"], ["Municipality Chatbot", "municipality-chatbot"], ["Clairvoyant", "clairvoyant"]],
+  [["Upstage", "statsforspotify"], ["Alertz", "alertz"], ["Municipality Chatbot", "municipality-chatbot"], ["Clairvoyant", "clairvoyant"]],
   [["FastTalk", "fasttalk"], ["Municipality Chatbot", "municipality-chatbot"]],
 ];
 

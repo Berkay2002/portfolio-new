@@ -2,11 +2,11 @@ import type { Project } from "@/types";
 
 export const statsforspotify: Project = {
   id: "statsforspotify",
-  title: "Stats for Spotify: Music Analytics Platform",
+  title: "Upstage: Your Spotify Top Lists Over Time",
   description:
-    "Full-stack web app that tracks your Spotify listening history, visualizes how your taste evolves over time, and lets you compare stats with friends. Includes in-browser playback, recap insights, and a PWA for mobile.",
+    "Web app that saves your Spotify top lists and shows who climbed, who fell and who came back. Every artist is a band that moves through time, and you can compare your lists with friends on any saved day. Formerly called Stats for Spotify.",
   descriptionSv:
-    "Full-stack webbapp som spårar din Spotify-lyssningshistorik, visualiserar hur din smak förändras över tid och låter dig jämföra statistik med vänner. Inkluderar uppspelning i webbläsaren, recap-insikter och en PWA för mobilen.",
+    "Webbapp som sparar dina topplistor från Spotify och visar vem som klättrade, vem som föll och vem som kom tillbaka. Varje artist är ett band som rör sig genom tiden, och du kan jämföra dina listor med vänners på vilken sparad dag som helst. Hette tidigare Stats for Spotify.",
   technologies: [
     "Next.js 16",
     "React 19",
@@ -14,125 +14,86 @@ export const statsforspotify: Project = {
     "Supabase",
     "PostgreSQL",
     "Spotify API",
-    "Spotify Web Playback SDK",
     "Tailwind CSS 4",
-    "shadcn/ui",
-    "Recharts",
-    "Framer Motion",
-    "TanStack React Query",
+    "Radix UI",
+    "SVG",
     "Vercel Analytics",
     "Row Level Security (RLS)",
     "OAuth 2.0",
     "Edge Functions",
     "PWA",
+    "Playwright",
     "Bun",
   ],
-  link: "https://statsforspotify-chi.vercel.app",
+  link: "https://upstage.berkay.se",
   githubLink: "https://github.com/Berkay2002/statsforspotify",
-  image: "/images/projects/statsforspotify-overview.png",
-  imageAlt:
-    "Stats for Spotify dashboard showing top artists, tracks, albums, and fun recaps",
-  imageAltSv: "Stats for Spotify-dashboarden med toppartister, låtar, album och roliga recaps",
+  image: "/images/projects/statsforspotify-overview.webp",
+  imageAlt: "Upstage's overview with made-up artists: bands show who climbed to today's top ten",
+  imageAltSv: "Upstages översikt med påhittade artister: band visar vilka som klättrade till dagens tio i topp",
   detailedDescription:
-    "Music analytics platform built with Next.js 16 and Supabase that goes well beyond what Spotify Wrapped gives you. Tracks your top 50 artists, tracks, and albums across three time ranges with up to one snapshot a day, then runs that data through Postgres RPCs to surface things like which album is dominating your listening, which artists have stayed on your charts the longest, and where the biggest rises and falls happened. A floating Spotify player lets you listen without leaving the app — it uses the Web Playback SDK on desktop and falls back to polling on mobile where the SDK is unreliable. The friend system is request-based with Discord-style usernames, privacy tiers, and the ability to browse each other's stats and overlay a friend's ranking history on your own. Installable as a PWA on both Android and iOS.",
+    "Spotify only has your top lists as they are now. Upstage saves them at most once a day, so that you can see them change. It keeps your top artists, songs and albums for about 4 weeks, 6 months and a year, and draws the movement between then and now as solid bands that climb, fall and cross each other. Press a band to follow that artist through every saved list. Friends who accept each other can put their lists side by side, on any day both have one, and see who had an artist first. You can also play songs on your own Spotify and control it from the app, which needs Spotify Premium. Sign-in is by invitation for now, because Spotify lets a personal app have five users besides its owner, but the code is open and you can run your own copy.",
   detailedDescriptionSv:
-    "Musikanalysplattform byggd med Next.js 16 och Supabase som går långt bortom vad Spotify Wrapped ger dig. Spårar dina topp 50 artister, låtar och album över tre tidsintervall med högst en ögonblicksbild per dag, och kör sedan datan genom Postgres RPC:er för att hitta saker som vilket album som dominerar ditt lyssnande, vilka artister som håller sig kvar längst och var de största rasen och klättringarna på listan skedde. En flytande Spotify-spelare låter dig lyssna utan att lämna appen — den använder Web Playback SDK på desktop och faller tillbaka till polling på mobilen där SDK:t är opålitligt. Vänsystemet bygger på vänförfrågningar, med användarnamn i Discord-stil, sekretessnivåer och möjlighet att bläddra i varandras statistik och lägga en väns ranghistorik ovanpå sin egen. Installerbar som PWA på både Android och iOS.",
+    "Spotify har bara dina topplistor som de är just nu. Upstage sparar dem högst en gång per dag, så att du kan se dem förändras. Appen håller dina toppartister, låtar och album för ungefär 4 veckor, 6 månader och ett år, och ritar rörelsen mellan då och nu som hela band som klättrar, faller och korsar varandra. Tryck på ett band för att följa artisten genom alla sparade listor. Vänner som har accepterat varandra kan lägga sina listor sida vid sida, på vilken dag som helst där båda har en, och se vem som hade en artist först. Du kan också spela låtar på din egen Spotify och styra den från appen, vilket kräver Spotify Premium. Inloggning sker än så länge på inbjudan, eftersom Spotify låter en personlig app ha fem användare utöver ägaren, men koden är öppen och du kan köra en egen kopia.",
   features: [
-    "Top 50 tracking for artists, tracks, and albums across 4-week, 6-month, and all-time ranges, saved as a snapshot at most once a day when you open the dashboard",
-    "Four recap cards — 3 Versions of You, Album Takeover, Hall of Fame, and Plot Twists — all computed server-side in Postgres RPCs so the frontend just renders the results",
-    "Floating Spotify player using the Web Playback SDK on desktop, with adaptive polling fallback on mobile, a retry loop for device registration timing issues, and a draggable or pop-out window mode",
-    "Historical trend charts with Recharts sparklines, line graphs, and color-coded rank badges (↑5, ↓3, NEW, —) that degrade gracefully when snapshot history is thin",
-    "Request-based friend system with Discord-style usernames, auto-accept for mutual requests, useOptimistic for instant UI feedback, three-tier privacy controls enforced by RLS, and friend ranking history you can compare against your own on detail pages",
-    "Genre analytics page that derives genre rankings from your top artists, pre-fetched across all time ranges for instant tab switching",
-    "Artist, track, and album detail pages with hero images, listening stats from Supabase, ranking history charts, follow/unfollow, and in-app playback",
-    "PWA installable on Android (via beforeinstallprompt) and iOS (manual instructions), with platform-aware playback preference between in-app SDK and native Spotify deep links",
-    "Data management with JSON/CSV export, profile customization, full data deletion, and account deletion for Spotify API compliance",
+    "Top artists, songs and albums for about 4 weeks, 6 months and a year, saved as a snapshot at most once a day when you open the app",
+    "The overview shows what moved, with the largest moves in colour and everything that stood still left quiet",
+    "One artist, song or album through time, over every list that was saved, also when it left the list and came back",
+    "Your number ones: who was at the top, and for how long",
+    "Friends by request, with both your lists on any saved day, who had something first, and all of you beside each other",
+    "Three privacy levels for your lists (everyone, friends only or nobody), enforced by row level security in the database",
+    "A player bar that shows and controls the Spotify you already have open on a phone, computer or speaker, and buttons to follow artists",
+    "Export as JSON or CSV, and separate choices to delete your lists, disconnect Spotify or delete the account",
+    "Made for the phone first, in dark and light, and it can be installed as an app",
   ],
   featuresSv: [
-    "Topp 50 för artister, låtar och album över de senaste 4 veckorna, 6 månaderna och all tid, sparat som en ögonblicksbild högst en gång per dag när du öppnar dashboarden",
-    "Fyra recap-kort — 3 Versions of You, Album Takeover, Hall of Fame och Plot Twists — som alla beräknas på servern i Postgres RPC:er, så att frontenden bara behöver visa resultaten",
-    "Flytande Spotify-spelare med Web Playback SDK på desktop, adaptiv polling som reserv på mobilen, en retry-loop för när enheten inte hunnit registreras och ett läge där spelaren kan dras runt eller brytas ut i ett eget fönster",
-    "Historiska trenddiagram med Recharts-sparklines, linjediagram och färgkodade rangmärken (↑5, ↓3, NEW, —) som fungerar även när det bara finns lite historik",
-    "Vänsystem med vänförfrågningar, användarnamn i Discord-stil, automatisk accept när båda skickat förfrågan, useOptimistic för omedelbar respons i gränssnittet, sekretess i tre nivåer som upprätthålls med RLS och en väns ranghistorik som du kan jämföra med din egen på detaljsidorna",
-    "Genre-analyssida som härleder genrerankningar från dina toppartister, förhämtade över alla tidsintervall för omedelbar flikväxling",
-    "Artist-, låt- och albumdetaljsidor med hero-bilder, lyssningsstatistik från Supabase, ranghistorikdiagram, följ/avfölj och uppspelning i appen",
-    "PWA installerbar på Android (via beforeinstallprompt) och iOS (manuella instruktioner), med plattformsmedveten uppspelningspreferens mellan in-app SDK och Spotify-djuplänkar",
-    "Datahantering med JSON/CSV-export, profilanpassning, fullständig dataradering och kontoradering för Spotify API-efterlevnad",
+    "Toppartister, låtar och album för ungefär 4 veckor, 6 månader och ett år, sparade som en ögonblicksbild högst en gång per dag när du öppnar appen",
+    "Översikten visar det som har rört sig, med de största förändringarna i färg och allt som stått still nedtonat",
+    "En artist, låt eller ett album genom tiden, över alla sparade listor, även när den lämnade listan och kom tillbaka",
+    "Dina ettor: vilka som låg överst, och hur länge",
+    "Vänner genom förfrågan, med bådas listor på vilken sparad dag som helst, vem som hade något först och alla bredvid varandra",
+    "Tre sekretessnivåer för dina listor (alla, bara vänner eller ingen), som upprätthålls med Row Level Security i databasen",
+    "En spelarrad som visar och styr den Spotify du redan har öppen på mobil, dator eller högtalare, och knappar för att följa artister",
+    "Export som JSON eller CSV, och separata val för att radera listorna, koppla bort Spotify eller radera kontot",
+    "Gjord för mobilen först, i mörkt och ljust, och kan installeras som en app",
   ],
   challenges: [
-    "The Spotify Web Playback SDK only works for Premium users and behaves differently across browsers — plus device registration is asynchronous and racy, so playback can fail if you try to play before Spotify acknowledges the new device",
-    "Recaps analytics involve substantial SQL: gaps-and-islands for streak detection, window functions for day-over-day deltas, and distinguishing 'new entry' from 'rank changed' across a user's snapshot history. The plot-twists function alone is ~390 lines of CTEs",
-    "Friendships are stored one row per request, so every query has to check both directions of the relationship, and two users who each send a request to the other would end up with two opposite rows without the auto-accept logic",
-    "Genres don't come from a Spotify endpoint — they're derived from artist metadata, which means counting and ranking them from your top artists for each time range",
+    "People don't open the app every day, so the history has holes, and a missing day must not look as if an artist left the list",
+    "Spotify can replace a refresh token when it is used. If two requests renew the key at once, or the new token isn't saved, the person has to connect again",
+    "A band that climbs many places gets steep, and a steep band drawn the simple way turns into a thin line just where the picture matters most",
+    "Spotify's Personal tier decides what can be built: few users, shared quotas and no genres",
   ],
   challengesSv: [
-    "Spotify Web Playback SDK fungerar bara för Premium-användare och beter sig olika i olika webbläsare — dessutom sker enhetsregistreringen asynkront och är känslig för timing, så uppspelning kan misslyckas om man försöker spela innan Spotify har registrerat enheten",
-    "Recaps-analysen kräver mycket SQL: gaps-and-islands för att hitta streaks, fönsterfunktioner för förändringar dag för dag och att skilja 'ny på listan' från 'ändrad placering' i en användares hela ögonblickshistorik. Bara plot-twists-funktionen är ~390 rader CTE:er",
-    "Vänskaper lagras som en rad per förfrågan, så varje databasfråga måste kontrollera relationen åt båda hållen, och två användare som skickar förfrågan till varandra skulle få två motsatta rader utan logiken för automatisk accept",
-    "Genrer kommer inte från någon Spotify-endpoint — de härleds från artistmetadata, så de måste räknas och rankas utifrån dina toppartister för varje tidsintervall",
+    "Alla öppnar inte appen varje dag, så historiken har luckor, och en dag som saknas får inte se ut som att en artist lämnade listan",
+    "Spotify kan byta ut en refresh token när den används. Om två förfrågningar förnyar nyckeln samtidigt, eller om den nya inte sparas, måste personen ansluta igen",
+    "Ett band som klättrar många platser blir brant, och ett brant band ritat på det enkla sättet blir en tunn linje just där bilden betyder som mest",
+    "Spotifys Personal-nivå avgör vad som går att bygga: få användare, delade kvoter och inga genrer",
   ],
   solution:
-    "The player uses a dual-mode architecture: Web Playback SDK on desktop with real-time state events, and adaptive polling (2s playing, 5s paused, 10s idle) on mobile where the SDK is unreliable. A retry loop handles the device registration race by catching 404s and re-transferring playback. All recap computations run as Postgres RPCs with security-definer functions that enforce privacy at the database level — the React components receive pre-shaped JSONB and just render it. The friend system stores relationships in its own table (not Spotify's follow API) with bidirectional .or() queries and an auto-accept path when both users have pending requests to each other. Genre rankings are computed server-side across all three time ranges in parallel via Promise.all, then passed to the client as a single payload for instant tab switching. Database types stay in sync through GitHub Actions running supabase gen types daily.",
+    "The snapshots are saved in Postgres, one per person, period and day, and one that fails halfway is removed as a whole. When a pause in the lists hides who had an artist first, the app says nothing instead of guessing. Every Spotify call goes through one helper: requests that need a new key share the same renewal, and a replaced token is only written where the old one is still stored. The bands are plain SVG paths from tested geometry, where the two edges of a steep band bend a little apart so that it stays broad. The privacy level is checked in the database for every row, so a friend's page can't show more than it should. For development there is a stand-in for Supabase and Spotify with made-up accounts and artists, so the whole app can be tested in a browser without touching real people's data.",
   solutionSv:
-    "Spelaren har två lägen: Web Playback SDK på desktop med state-händelser i realtid och adaptiv polling (2s vid uppspelning, 5s pausad, 10s inaktiv) på mobilen där SDK:t är opålitligt. En retry-loop hanterar kapplöpningen vid enhetsregistreringen genom att fånga 404:or och flytta över uppspelningen igen. Alla recap-beräkningar körs som Postgres RPC:er med security-definer-funktioner som upprätthåller sekretessen på databasnivå — React-komponenterna får färdigformad JSONB och behöver bara visa den. Vänsystemet lagrar relationer i en egen tabell (inte Spotifys följar-API) med dubbelriktade .or()-frågor och en auto-accept-väg när båda användarna har väntande förfrågningar till varandra. Genrerankningar beräknas server-side över alla tre tidsintervall parallellt via Promise.all och skickas till klienten som en enda payload för omedelbar flikväxling. Databastyper hålls synkade genom GitHub Actions som kör supabase gen types dagligen.",
+    "Ögonblicksbilderna sparas i Postgres, en per person, period och dag, och en som misslyckas halvvägs tas bort i sin helhet. När ett uppehåll i listorna döljer vem som hade en artist först säger appen inget i stället för att gissa. Alla Spotify-anrop går genom en hjälpfunktion: förfrågningar som behöver en ny nyckel delar på samma förnyelse, och en utbytt token skrivs bara där den gamla fortfarande är sparad. Banden är vanliga SVG-banor från testad geometri, där de två kanterna på ett brant band böjs lite isär så att det förblir brett. Sekretessnivån kontrolleras i databasen för varje rad, så en väns sida kan inte visa mer än den ska. För utvecklingen finns en ersättare för Supabase och Spotify med påhittade konton och artister, så hela appen kan testas i en webbläsare utan att röra riktiga personers data.",
   outcome:
-    "A deployed music analytics platform at statsforspotify-chi.vercel.app with in-browser Spotify playback, four recap insight cards backed by complex Postgres analytics, a request-based social system with privacy controls, genre breakdowns, and full artist/track/album detail pages with ranking history. Installable as a PWA on both mobile platforms. The whole thing runs on Supabase with RLS enforcing privacy at the database layer, auto-generated types keeping the frontend in sync, and Vercel Analytics for usage tracking.",
+    "Live at upstage.berkay.se, where the start page shows an example list to anyone. The code is open source under the MIT licence, with instructions for running your own copy on Supabase and Vercel. It is an independent project, not affiliated with Spotify.",
   outcomeSv:
-    "En driftsatt musikanalysplattform på statsforspotify-chi.vercel.app med Spotify-uppspelning i webbläsaren, fyra recap-kort som bygger på avancerad Postgres-analys, ett förfrågningsbaserat socialt system med sekretesskontroller, genreuppdelningar och fullständiga artist/låt/album-detaljsidor med ranghistorik. Installerbar som PWA på båda mobilplattformarna. Hela lösningen körs på Supabase, med RLS som upprätthåller sekretessen på databasnivå, autogenererade typer som håller frontenden i synk och Vercel Analytics för användningsstatistik.",
+    "Live på upstage.berkay.se, där startsidan visar en exempellista för alla. Koden är öppen under MIT-licensen, med instruktioner för att köra en egen kopia på Supabase och Vercel. Det är ett fristående projekt utan koppling till Spotify.",
   gallery: [
     {
-      image: "/images/projects/statsforspotify-overview.png",
-      alt: "Stats for Spotify dashboard overview",
-      caption:
-        "Dashboard overview with top artists, tracks, albums, and fun recaps",
-      captionSv:
-        "Dashboard-översikt med toppartister, låtar, album och roliga recaps",
+      image: "/images/projects/statsforspotify-start.webp",
+      alt: "Upstage start page with an example list as crossing bands",
+      caption: "The start page, with made-up artists: the number one was once number nine",
+      captionSv: "Startsidan, med påhittade artister: ettan var en gång nia",
     },
     {
-      image: "/images/projects/statsforspotify-top-artists.png",
-      alt: "Stats for Spotify top artists grid",
-      caption:
-        "Top Artists grid view with artist cards and Open in Spotify buttons",
-      captionSv:
-        "Toppartister i rutnätsvy med artistkort och Öppna i Spotify-knappar",
+      image: "/images/projects/statsforspotify-friends.webp",
+      alt: "Two people's top lists side by side, joined by bands",
+      caption: "Comparing with a friend: a band joins the same artist on both lists",
+      captionSv: "Jämförelse med en vän: ett band binder ihop samma artist på båda listorna",
     },
     {
-      image: "/images/projects/statsforspotify-top-tracks.png",
-      alt: "Stats for Spotify top tracks list",
-      caption: "Top Tracks list with sparkline toggle and rank indicators",
-      captionSv: "Topplåtar-lista med sparkline-toggle och rangindikatorer",
-    },
-    {
-      image: "/images/projects/statsforspotify-artist-detail.png",
-      alt: "Stats for Spotify artist detail page for Lana Del Rey",
-      caption:
-        "Artist detail page with hero image, follow button, and personal top tracks",
-      captionSv:
-        "Artistdetaljsida med hero-bild, följ-knapp och personliga topplåtar",
-    },
-    {
-      image: "/images/projects/statsforspotify-track-detail.png",
-      alt: "Stats for Spotify track detail page showing ranking history chart",
-      caption:
-        "Track detail page with ranking history chart, peak position, and days charted",
-      captionSv:
-        "Låtdetaljsida med ranghistorikdiagram, toppposition och dagar på listan",
-    },
-    {
-      image: "/images/projects/statsforspotify-recaps.png",
-      alt: "Stats for Spotify Fun Recaps showing 3 Versions of You",
-      caption:
-        "Fun Recaps page with 3 Versions of You comparing taste across time ranges",
-      captionSv:
-        "Fun Recaps-sida med 3 Versions of You som jämför smak över tidsintervall",
-    },
-    {
-      image: "/images/projects/statsforspotify-friend-profile.png",
-      alt: "Stats for Spotify friend profile page",
-      caption:
-        "Friend profile page showing their top artists with privacy-gated access",
-      captionSv:
-        "Väns profilsida som visar deras toppartister med sekretessstyrd åtkomst",
+      image: "/images/projects/statsforspotify-phone.webp",
+      alt: "The Upstage overview on a phone",
+      caption: "The overview on a phone",
+      captionSv: "Översikten på en mobil",
     },
   ],
 };

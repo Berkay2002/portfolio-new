@@ -27,10 +27,10 @@ export const flows: Record<string, Station[]> = {
     s("wave", "render passes", "shadows, SSAO, water", "skuggor, SSAO, vatten", "renderingspass"),
   ],
   statsforspotify: [
-    s("in", "Spotify", "what you listen to", "det du lyssnar på"),
-    s("graph", "Postgres", "history and friends", "historik och vänner"),
-    s("wave", "SQL recaps", "computed in the database", "räknas i databasen", "SQL-sammanfattningar"),
-    s("fan", "the app", "stats, player, friends", "statistik, spelare, vänner", "appen"),
+    s("in", "Spotify", "your top lists today", "dina topplistor i dag"),
+    s("graph", "Postgres", "one snapshot a day", "en ögonblicksbild per dag"),
+    s("wave", "comparison", "then against now", "då mot nu", "jämförelse"),
+    s("fan", "bands", "who climbed, who fell", "vem som klättrade och föll", "band"),
   ],
   "municipality-chatbot": [
     s("in", "municipal sites", "scraped pages and PDFs", "skrapade sidor och PDF:er", "kommunens sajter"),
@@ -82,7 +82,6 @@ export const flows: Record<string, Station[]> = {
   albyradet: [
     s("in", "forms", "membership and contact", "medlemskap och kontakt", "formulär"),
     s("wave", "API", "rate-limits and sanitizes", "begränsar och tvättar"),
-    s("graph", "MongoDB", "applications", "ansökningar"),
     s("fan", "email", "sent over SMTP", "skickas över SMTP", "mejl"),
   ],
   animatch: [
@@ -101,14 +100,14 @@ export const flows: Record<string, Station[]> = {
   kliv: [
     s("in", "Google Calendar", "the board adds events", "styrelsen lägger in event"),
     s("ticks", "webhook", "flags new events", "flaggar nya event"),
-    s("graph", "Redis", "pending queue", "väntande kö"),
-    s("fan", "approve", "emails every subscriber", "mejlar alla prenumeranter", "godkänn"),
+    s("graph", "Postgres", "pending queue", "väntande kö"),
+    s("fan", "approve", "then subscribers get a mail", "sedan får prenumeranterna mejl", "godkänn"),
   ],
   litheplan: [
-    s("graph", "courses", "339 courses, 15 programs", "339 kurser, 15 program", "kurser"),
+    s("graph", "courses", "from the university's pages", "från universitetets sidor", "kurser"),
     s("in", "your plan", "pick 90 credits", "välj 90 hp", "din plan"),
     s("wave", "checks", "overlaps and exclusions", "krockar och uteslutningar", "kontroller"),
-    s("fan", "share", "a profile for your advisor", "en profil till studievägledaren", "dela"),
+    s("fan", "share", "a link that holds the plan", "en länk som innehåller planen", "dela"),
   ],
   medieteknik: [
     s("graph", "JSON content", "values and carousel", "värderingar och karusell", "JSON-innehåll"),
