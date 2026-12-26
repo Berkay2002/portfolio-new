@@ -1,8 +1,9 @@
 import type { Locale, Project } from "@/types";
+import { Square } from "./albyradet";
 import { Site } from "./ea-bygg";
 import { Talk } from "./fasttalk";
 import { Engine } from "./engine";
-import { belt, brush, ribbons } from "./shapes";
+import { belt, ribbons } from "./shapes";
 import { Paper } from "./inkwell";
 import { Terms } from "./litheplan";
 import "./scenes.css";
@@ -33,16 +34,6 @@ const Kliv = () => (
     <Belt className="belt knot" of={belt.knot} />
   </Draw>
 );
-// What the association works against, in its new design: struck out with a brush.
-const Alby = () => (
-  <Draw from="xMidYMid" view="50 130 760 640" whole>
-    <g transform="translate(420 450) rotate(-5) scale(0.84) translate(-420 -450)">
-      {([["kriminalitet", 54, 200], ["mobbning", 70, 198], ["diskriminering", 50, 172]] as const).map(([w, wdth, size], i) => (
-        <g key={w}><text style={{ fontStretch: `${wdth}%`, fontSize: size }} x="16" y={300 + i * 222}>{w}</text><path className="pull" d={brush(-20, 300 + i * 222 - size * 0.15, 880, 21, 91 + i * 37)} style={n(i)} /></g>
-      ))}
-    </g>
-  </Draw>
-);
 const Reader = () => (
   // eslint-disable-next-line @next/next/no-img-element
   <img alt="" className="reader" decoding="async" height={1046} loading="lazy" sizes="(min-width: 760px) 66vw, 100vw" src="/images/own/reader.webp" srcSet="/images/own/reader-640.avif 640w, /images/own/reader-740.avif 740w, /images/own/reader-860.avif 860w, /images/own/reader-1147.avif 1147w" width={1147} />
@@ -59,6 +50,6 @@ const Upstage = () => (
   </Draw>
 );
 const scenes: Record<string, ((p: { lang: Locale }) => React.ReactNode) | undefined> = {
-  kliv: Kliv, "ea-bygg-detalj": Site, albyradet: Alby, genomlyst: Reader, statsforspotify: Upstage, litheplan: Terms, vokko: App, inkwell: Paper, "ignition-lab": Engine, thesis: Tests, fasttalk: Talk, "voxel-project": () => <VoxelWorld />,
+  kliv: Kliv, "ea-bygg-detalj": Site, albyradet: () => <Square />, genomlyst: Reader, statsforspotify: Upstage, litheplan: Terms, vokko: App, inkwell: Paper, "ignition-lab": Engine, thesis: Tests, fasttalk: Talk, "voxel-project": () => <VoxelWorld />,
 };
 export const sceneOf = (p: Project) => scenes[p.id];

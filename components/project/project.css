@@ -28,7 +28,7 @@
 @keyframes up { from { transform: translateY(var(--rise, 46%)); } }
 /* Where the sentence comes right after the name, the name only rises through the room between them. */
 :is([data-project="animatch"], [data-project="municipality-chatbot"], [data-project="litheplan"]) { --rise: 12px; }
-@media (max-width: 599px) { :is([data-project="albyradet"], [data-project="finly"], [data-project="stackkit"], [data-project="ea-bygg-detalj"]) { --rise: 12px; } }
+@media (max-width: 599px) { :is([data-project="finly"], [data-project="stackkit"], [data-project="ea-bygg-detalj"]) { --rise: 12px; } }
 @media (orientation: landscape) and (max-height: 520px) { .lead { --rise: 12px; } }
 @keyframes sink { to { transform: translateY(12vw); } }
 @keyframes leave { to { opacity: 0; } }
@@ -84,12 +84,11 @@
 
 /* Phones: no two first screens are put together alike. The sentence first and then the screen, cut by the next colour, or edge to edge under the word. */
 @media (max-width: 599px) {
-  :is([data-project="albyradet"], [data-project="finly"], [data-project="stackkit"], [data-project="ea-bygg-detalj"].screen) { display: flex; flex-direction: column; }
-  :is([data-project="albyradet"], [data-project="finly"], [data-project="stackkit"], [data-project="ea-bygg-detalj"].screen) .spoken { padding-block: 22px 26px; }
-  :is([data-project="albyradet"], [data-project="finly"], [data-project="stackkit"], [data-project="ea-bygg-detalj"].screen) .view.tall { order: 3; margin-top: 0; }
-  :is([data-project="albyradet"], [data-project="stackkit"], [data-project="statsforspotify"], [data-project="perfect-six"], [data-project="ea-bygg-detalj"]) .view.tall { width: 100%; }
-  :is([data-project="albyradet"], [data-project="stackkit"], [data-project="statsforspotify"], [data-project="perfect-six"], [data-project="ea-bygg-detalj"]) .view.tall :is(img, video) { border-radius: 0; }
-  [data-project="albyradet"] .view.tall :is(img, video) { height: 100vw; object-fit: cover; object-position: 0 0; }
+  :is([data-project="finly"], [data-project="stackkit"], [data-project="ea-bygg-detalj"].screen) { display: flex; flex-direction: column; }
+  :is([data-project="finly"], [data-project="stackkit"], [data-project="ea-bygg-detalj"].screen) .spoken { padding-block: 22px 26px; }
+  :is([data-project="finly"], [data-project="stackkit"], [data-project="ea-bygg-detalj"].screen) .view.tall { order: 3; margin-top: 0; }
+  :is([data-project="stackkit"], [data-project="statsforspotify"], [data-project="perfect-six"], [data-project="ea-bygg-detalj"]) .view.tall { width: 100%; }
+  :is([data-project="stackkit"], [data-project="statsforspotify"], [data-project="perfect-six"], [data-project="ea-bygg-detalj"]) .view.tall :is(img, video) { border-radius: 0; }
   [data-project="stackkit"] .view.tall img { height: 97vw; object-fit: cover; object-position: 0 0; }
   [data-project="ea-bygg-detalj"] .view.tall :is(img, video) { height: 130.2vw; object-fit: cover; object-position: 0 0; }
   [data-project="finly"] .view.tall { width: 88%; margin-inline: auto calc(-1 * var(--m)); }

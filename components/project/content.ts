@@ -36,6 +36,7 @@ export function stage(p: Project) {
   if (p.id === "ignition-lab") return { lead: "engine" as const, wide, rest: all.filter((m) => m.screen) };
   if (p.id === "genomlyst") return { lead: "figure" as const, rest: all }; // the reader from its own start page, cut out
   if (p.id === "voxel-project") return { lead: "world" as const, rest: all }; // drawn by the same script as in the list
+  if (p.id === "albyradet") return { lead: "square" as const, rest: all }; // the same square as in the list
   if (isDrawn(p.id)) return { lead: "bare" as const, rest: all }; // the drawing comes first
   if (!wide && !tall) return { lead: "bare" as const, rest };
   const r = wide && !wide.screen && !near ? wide.width / wide.height : 0;

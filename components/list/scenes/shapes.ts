@@ -1,21 +1,6 @@
 // Drawn once on the server. Everything is measured in the box 840 x 900 of a scene.
 const at = (...p: number[][]) => p.map(([x, y]) => `${x!.toFixed(0)} ${y!.toFixed(0)}`).join("L");
 
-// One pull with a dry brush: a ragged band that thins out at its end.
-export function brush(x: number, y: number, long: number, high: number, seed: number) {
-  let s = seed;
-  const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
-  const n = 26;
-  const top: string[] = [], low: string[] = [];
-  for (let i = 0; i <= n; i++) {
-    const t = i / n, thin = 0.5 * (1 - 0.35 * t) * Math.min(1, 0.55 + t * 9), bow = Math.sin(t * 2.6) * high * 0.22;
-    top.push(`${(x + long * t).toFixed(0)} ${(y - bow - high * (thin + rnd() * 0.09)).toFixed(1)}`);
-    low.unshift(`${(x + long * (t - 0.012 + rnd() * 0.02)).toFixed(0)} ${(y - bow + high * (thin * 0.9 + rnd() * 0.12)).toFixed(1)}`);
-  }
-  const hairs = Array.from({ length: 7 }, (_, i) => `M${(x + long * (0.93 + rnd() * 0.05)).toFixed(0)} ${(y - high * 0.42 + i * high * 0.13).toFixed(1)}l${(long * (0.05 + rnd() * 0.1)).toFixed(0)} ${(rnd() * 5 - 1).toFixed(1)}v${(3 + rnd() * 5).toFixed(1)}l-${(long * 0.1).toFixed(0)} 1Z`);
-  return `M${top.join("L")}L${low.join("L")}Z${hairs.join("")}`;
-}
-
 // Two weeks of a chart: from what place to what place. The first one climbs from nine to one.
 export const ribbons = ([[9, 1], [1, 3], [2, 5], [4, 2], [3, 7]] as const).map(([a, b]) => {
   const y = (p: number) => 40 + p * 94;

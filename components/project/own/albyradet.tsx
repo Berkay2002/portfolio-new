@@ -40,7 +40,7 @@ const down = [[80, 66], [93, 80], [100, 70], [86, 84], [72, 62], [82, 76], [96, 
 const pull = ([long, rest]: number[], i: number) => ({ "--i": i, "--long": long! / 100, "--rest": `${rest}%` });
 
 export function Albyradet({ t, lang, find }: { t: ReturnType<typeof texts>; lang: "en" | "sv"; find: Find }) {
-  const s = copy[lang], start = find("start"), phone = find("start-phone"), member = find("member");
+  const s = copy[lang], start = find("start", "film"), phone = find("start-phone"), member = find("member"), join = member ? undefined : find("join");
   return (
     <div className="own albp">
       <Band className="albp-wall" field={WHITE} ink="#111111">
@@ -53,9 +53,12 @@ export function Albyradet({ t, lang, find }: { t: ReturnType<typeof texts>; lang
         <Pic className={`albp-sheet ${phone ? "if-wide" : ""}`} lang={lang} m={start} sizes="100vw" />
         <Pic className="albp-sheet albp-near if-narrow" lang={lang} m={phone} sizes="100vw" />
         <p className="title albp-say">{s.shows}</p>
-        <Pic className="albp-sheet albp-words" lang={lang} m={find("words")} sizes="(max-width: 759px) 170vw, 100vw" />
+        <Pic className="albp-sheet if-wide" lang={lang} m={find("words", "film")} sizes="100vw" />
+        <Pic className="albp-sheet if-narrow" lang={lang} m={find("words-phone", "film")} sizes="100vw" />
         <p className="title albp-say albp-apply">{s.apply}</p>
         <Pic className="albp-sheet albp-group" lang={lang} m={member} sizes="(max-width: 759px) 130vw, 100vw" />
+        <Pic className="albp-sheet if-wide" lang={lang} m={join} sizes="100vw" />
+        <Pic className="albp-sheet albp-join if-narrow" lang={lang} m={join && find("join-phone")} sizes="100vw" />
         <div className="albp-why">{t.problem}</div>
         <div className="albp-kept">
           <ul>{s.asked.map((what, i) => <li key={what}><span>{what}</span><Stroke h={330} name={`black-${i}`} w={1700} /></li>)}</ul>
@@ -65,7 +68,7 @@ export function Albyradet({ t, lang, find }: { t: ReturnType<typeof texts>; lang
       <Band className="albp-coat last" field={last} ink="#111111">
         <div aria-hidden="true" className="albp-over">{[0, 1, 2, 3, 4].map((i) => <Paint h={330} key={i} name={`over-${i}`} w={1700} />)}</div>
         <section className="when">{t.now}</section>
-        <Pic className="albp-phone" lang={lang} m={find("words-phone")} sizes="(min-width: 760px) 26vw, 64vw" />
+        <Pic className="albp-phone if-wide" lang={lang} m={find("goals-phone")} sizes="28vw" />
         <div className="albp-mine">
           <h2 className="title">{s.mine[0]} <span className="albp-mark"><Stroke h={330} name="black-3" w={1700} />{s.mine[1]}</span></h2>
           {cloneElement(t.part, { role: undefined })}

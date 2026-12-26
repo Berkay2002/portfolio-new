@@ -1,3 +1,4 @@
+import { Square } from "@/components/list/scenes/albyradet";
 import { VoxelWorld } from "@/components/list/scenes/voxel-project";
 import { Word } from "@/components/site/word";
 import { look, nameOf, wordOf } from "@/lib/site/fields";
@@ -24,7 +25,7 @@ const genomlystSizes = { reader: [640, 740, 860, 1147].map((w) => `/images/own/r
 
 // Phones: the whole first screen, down to under the button, is never taller than what is seen when the visit begins. The picture takes
 // what the word and the text leave (.fit in project.css). This is the height it stops at, in hundredths of the width.
-const most: Record<string, number> = { atom: 194, "fractured-crown": 225, genomlyst: 185, "ignition-lab": 201, inkwell: 194, kliv: 212, medieteknik: 194, "perfect-six": 214, "primitive-ui": 190, "solar-system": 196, spotifast: 199, statsforspotify: 210, vokko: 176, "voxel-project": 193 };
+const most: Record<string, number> = { albyradet: 208, atom: 194, "fractured-crown": 225, genomlyst: 185, "ignition-lab": 201, inkwell: 194, kliv: 212, medieteknik: 194, "perfect-six": 214, "primitive-ui": 190, "solar-system": 196, spotifast: 199, statsforspotify: 210, vokko: 176, "voxel-project": 193 };
 
 // A short name would fill a wide screen by itself. These are lower there, so the drawing after them (story.tsx) is on the first screen too.
 const lower = new Set(["free-tv-addon", "researcher"]);
@@ -86,6 +87,15 @@ export function Lead({ project, lang, stage, children }: { project: Project; lan
         <section {...here} className={`${root} thing world`} style={room()}>
           {word(2, 5.4)}
           <div className="view"><VoxelWorld alt={words.world[lang]} eager pause={[words.pause[lang], words.play[lang]]} sizes="(max-width: 599px) 84vw, 80svh" /></div>
+          {say}
+        </section>
+      );
+    // Albyrådet: the square from the list, larger. The hoop stands up beside the word.
+    case "square":
+      return (
+        <section {...here} className={`${root} thing court`} style={room()}>
+          {word(2, 5.4)}
+          <div className="view"><Square alt={words.square[lang]} eager pause={[words.pause[lang], words.play[lang]]} sizes="(max-width: 599px) 92vw, min(56vw, 86svh)" /></div>
           {say}
         </section>
       );
