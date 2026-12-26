@@ -1,0 +1,50 @@
+/* Inkwell: one page, larger than its frame. */
+.scene.inkwell > .iw { left: 5cqw; top: calc(76px + 8.4cqw); width: max(102cqw, 80cqh); height: auto; rotate: -5deg; transform-origin: 0 0; }
+@media (orientation: portrait) { .scene.inkwell { transform-origin: 0 100%; } .scene.inkwell > .iw { left: 5cqw; top: calc(50px + 7.8cqw); width: min(88cqw, (47svh - 50px - 7.8cqw) / 0.7); height: auto; } }
+.iw .page { fill: #fff; }
+.iw text { fill: #14213f; font-stretch: 74%; } .iw .plan { font-size: 176px; } .iw .name { font-size: 66px; }
+.iw .was { opacity: 0; } .iw .caret { fill: #2f5bea; }
+.iw .words { fill: #c8d1ea; } .iw .lit { fill: none; stroke: #ffd83d; stroke-width: 46; stroke-linecap: butt; stroke-dasharray: 1 1.1; stroke-dashoffset: 1.05; }
+.iw .bubble { fill: #ffd83d; } .iw .note { fill: none; stroke: #14213f; stroke-width: 14; stroke-linecap: round; }
+.iw .gone { fill: #0b0c10; }
+.iw .rule { fill: none; stroke: #c8d1ea; stroke-width: 6; }
+.iw :is(.signed, .ink, .tick) { fill: none; stroke: #2f5bea; stroke-width: 13; stroke-linecap: round; stroke-linejoin: round; }
+.iw .box { fill: #fff; stroke: #14213f; stroke-width: 7; } .iw .tick { stroke-width: 15; stroke-dasharray: 1 1.1; stroke-dashoffset: 1.05; }
+.iw .scan text { font-size: 108px; } .iw .scan .old { opacity: 0; } .iw rect.old { fill: #d9d4c6; } .iw .scan text.old { fill: #8d877a; } .iw .beam { fill: #2f5bea; opacity: 0; }
+.iw .hand { offset-path: path("M96 498C102 420 128 370 146 368 166 366 136 490 147 510 160 528 200 374 224 366 246 360 208 502 229 510 253 518 259 444 282 444 301 446 277 506 296 508 318 510 320 444 341 446 358 448 336 508 358 508 389 506 402 370 426 360 446 354 408 502 429 510 458 518 472 446 494 448 510 450 483 506 510 502 533 498 547 470 571 462"); offset-rotate: 0deg; offset-distance: 100%; }
+
+/* What has been done to the page stays done. With a mouse the pen is in one's own hand (inkwell-live.tsx). */
+.iw :is([data-first], [data-lit] .lit, [data-lit] .tick) { stroke-dashoffset: 0; }
+.iw :is(.lit, .tick) { transition: stroke-dashoffset 260ms var(--ease-out); }
+.iw[data-held] .hand { offset-path: none; animation: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .iw :is(.said, .scan, .gone, .pen) { transform-box: fill-box; }
+  [data-on] .iw .was { animation: iw-was 480ms step-end backwards; }
+  [data-on] .iw .now { animation: iw-is 640ms step-end; }
+  [data-on] .iw .caret { animation: iw-caret 1.06s step-end 700ms infinite; }
+  [data-on] .iw .lit[data-first] { animation: iw-ink 420ms var(--ease-in-out) 520ms backwards; }
+  [data-on] .iw .said { transform-origin: 34% 100%; animation: iw-pop 320ms cubic-bezier(0.3, 1.5, 0.5, 1) 860ms backwards; }
+  [data-on] .iw .gone { transform-origin: 0 50%; animation: iw-over 300ms var(--ease-in-out) 1000ms backwards; }
+  [data-on] .iw .signed { stroke-dasharray: 1 1.1; animation: iw-ink 1000ms cubic-bezier(0.4, 0, 0.6, 1) 1150ms backwards; }
+  [data-on] .iw .hand { animation: iw-hand 1000ms cubic-bezier(0.4, 0, 0.6, 1) 1150ms backwards; }
+  [data-on] .iw .pen { transform-origin: 0 100%; animation: iw-comes 460ms var(--ease-out) 720ms backwards, iw-rest 2.8s ease-in-out 2300ms infinite alternate; }
+  [data-on] .iw .tick[data-first] { animation: iw-ink 220ms var(--ease-out) calc(1350ms + var(--n) * 240ms) backwards; }
+  [data-on] .iw .scan { transform-origin: 50% 50%; animation: iw-straight 520ms var(--ease-in-out) 1000ms backwards; }
+  [data-on] .iw .scan .old { animation: iw-grey 1960ms step-end; }
+  [data-on] .iw .scan .new { animation: iw-read 460ms linear 1500ms backwards; }
+  [data-on] .iw .beam { animation: iw-beam 460ms linear 1500ms; }
+}
+@keyframes iw-was { from { opacity: 1; } }
+@keyframes iw-is { from { opacity: 0; } }
+@keyframes iw-caret { 50% { opacity: 0; } }
+@keyframes iw-ink { from { stroke-dashoffset: 1.05; } }
+@keyframes iw-pop { from { transform: scale(0.4); opacity: 0; } }
+@keyframes iw-over { from { transform: scaleX(0); } }
+@keyframes iw-hand { from { offset-distance: 0%; } }
+@keyframes iw-comes { from { transform: translate(760px, -40px) rotate(20deg); } }
+@keyframes iw-rest { to { transform: rotate(-3deg); } }
+@keyframes iw-straight { from { transform: rotate(-15deg); } }
+@keyframes iw-grey { from { opacity: 1; } }
+@keyframes iw-read { from { clip-path: inset(-20% 100% -20% 0); } to { clip-path: inset(-20% 0 -20% 0); } }
+@keyframes iw-beam { 0%, 100% { opacity: 1; } from { transform: none; } to { transform: translateX(290px); } }

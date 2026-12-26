@@ -16,6 +16,7 @@ assert.deepEqual(ids("has he the and"), []);
 assert.ok(ids("trådsäker").includes("voxel-project")); // a word only in a project's Swedish challenges
 assert.ok(ids("renderingspass").includes("voxel-project")); // a station on the project's trace
 assert.equal(ids("Discord")[0], "vokko");
+assert.equal(ids("Acrobat")[0], "inkwell");
 assert.ok(ids("kanallistan").includes("vokko")); // a word only in a cover's caption
 assert.deepEqual(ids("Which projects use Java?"), []); // "java" is not "javascript"
 assert.ok(ids("berkayorhan@hotmail.se").includes("contact")); // the address itself finds the contact page

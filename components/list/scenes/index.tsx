@@ -1,5 +1,6 @@
 import type { Locale, Project } from "@/types";
 import { belt, brush, ribbons, steps } from "./shapes";
+import { Paper } from "./inkwell";
 import "./scenes.css";
 import { Tests } from "./thesis";
 import { App } from "./vokko";
@@ -91,16 +92,6 @@ const Plan = () => {
     </Draw>
   );
 };
-// A paper of his with its title marked in the app's own yellow.
-const Pages = () => (
-  <div className="pages">
-    {[2, 1].map((p) => (
-      // eslint-disable-next-line @next/next/no-img-element
-      <img alt="" decoding="async" height={983} key={p} loading="lazy" sizes="(min-width: 760px) 56vw, 112vw" src={`/images/list/page-${p}.webp`} srcSet={p === 1 ? "/images/list/page-1-md.webp 860w, /images/list/page-1.webp 1200w" : undefined} width={760} />
-    ))}
-    <svg viewBox="0 0 760 983"><path d="M66 106 690 103" pathLength="1" /></svg>
-  </div>
-);
 // It talks with you: a mouth.
 const Mouth = () => (
   <Draw from="xMidYMid" view="10 210 820 530" whole>
@@ -114,6 +105,6 @@ const Mouth = () => (
 );
 
 const scenes: Record<string, ((p: { lang: Locale }) => React.ReactNode) | undefined> = {
-  kliv: Kliv, "ea-bygg-detalj": Steps, albyradet: Alby, genomlyst: Reader, statsforspotify: Upstage, litheplan: Plan, vokko: App, inkwell: Pages, "ignition-lab": Engine, thesis: Tests, fasttalk: Mouth,
+  kliv: Kliv, "ea-bygg-detalj": Steps, albyradet: Alby, genomlyst: Reader, statsforspotify: Upstage, litheplan: Plan, vokko: App, inkwell: Paper, "ignition-lab": Engine, thesis: Tests, fasttalk: Mouth,
 };
 export const sceneOf = (p: Project) => scenes[p.id];

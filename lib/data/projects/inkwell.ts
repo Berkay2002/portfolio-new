@@ -9,8 +9,8 @@ export const inkwell: Project = {
   group: "challenge",
   entry: "page",
   summary: {
-    en: "A PDF app for Windows that your own ChatGPT or Claude can work in.",
-    sv: "En PDF-app för Windows som din egen ChatGPT eller Claude kan arbeta i.",
+    en: "My own answer to Acrobat Pro, built from scratch in Rust and React. Your own ChatGPT or Claude can work in it.",
+    sv: "Mitt eget svar på Acrobat Pro, byggt från grunden i Rust och React. Din egen ChatGPT eller Claude kan arbeta i den.",
   },
   color: "#2f5bea",
   colorInk: "#ffffff",
@@ -50,11 +50,11 @@ export const inkwell: Project = {
   media: [
     film("inkwell/assistant", { en: "Claude works inside the app: three marks lie over a name in a lease, a card asks before anything is deleted, and Apply turns them into black boxes", sv: "Claude arbetar inne i appen: tre markeringar ligger över ett namn i ett hyresavtal, ett kort frågar innan något raderas, och Apply gör dem till svarta rutor" }, { screen: "desktop", caption: madeUp }),
     film("inkwell/fill", { en: "Codex has read a form and shows what it wants to write in six fields. Apply fills them all in", sv: "Codex har läst ett formulär och visar vad den vill skriva i sex fält. Apply fyller i alla" }, { screen: "desktop" }),
-    image("inkwell/viewer", { en: "A page of my thesis with two diagrams, and its table of contents beside it", sv: "En sida ur mitt examensarbete med två diagram, och innehållsförteckningen bredvid" }, { screen: "desktop" }),
+    image("inkwell/tools", { en: "The app's list of all its tools, 32 in eleven groups, from measuring and links to redaction, signatures, print production and batch jobs", sv: "Appens lista över alla sina verktyg, 32 stycken i elva grupper, från mätning och länkar till maskning, signaturer, tryckproduktion och batchjobb" }),
     film("inkwell/assistant-close", { en: "Close up: two marked names in a lease, and below them the card with Apply and Reject", sv: "På nära håll: två markerade namn i ett hyresavtal, och under dem kortet med Apply och Reject" }, { caption: madeUp }),
     film("inkwell/fill-close", { en: "Close up: Codex shows what it wants to write in a form, and Apply fills it in", sv: "På nära håll: Codex visar vad den vill skriva i ett formulär, och Apply fyller i det" }),
   ],
-  title: "Inkwell: A Fast, Private PDF App for Windows",
+  title: "Inkwell: My Own Answer to Acrobat Pro",
   description:
     "Free, open-source PDF app for Windows that covers the tool areas of Acrobat Pro (editing, forms, signatures, redaction, OCR, compare, preflight and print production) with no account, no telemetry and no cloud. Built with Tauri, Rust and a patched MuPDF.",
   descriptionSv:
@@ -148,9 +148,9 @@ export const inkwell: Project = {
     "Att låta en AI-assistent ändra ett dokument utan att ge den nycklarna: den måste köra på användarens egen CLI-inloggning, aldrig se deras inloggningsuppgifter och aldrig agera utan godkännande",
   ],
   solution:
-    "Every change in what is wanted on screen bumps a per-stream epoch. The engine answers queued jobs older than the newest epoch with HTTP 410, and the client asks again only for the tiles that are still needed, one request per tile at a time. Render scale is quantised to quarter-octaves so tiles survive zoom steps, and zooming in restretches the old tiles until the settled scale arrives. The engine keeps a few read-only replicas of each file for viewing and runs every edit on one serial lane against a single authoritative document; each committed edit snapshots to memory and bumps a generation, replicas reopen from that snapshot, and a save writes a temp file, releases every replica and renames it over the original. Signed documents stay incremental and certified ones refuse the edit. The webview never gets a file path, only tokens that Rust issues and checks. A vendored copy of mupdf-sys makes JPEG 2000 decoding thread-parallel. The assistant is one shared tool registry that runs the Codex or Claude Code CLI as a child process, gives Claude an allowlisted environment, refuses to run Claude if an API key or token variable is set (the answer would not be billed to the user’s plan), never reads or stores the login, and gates every tool by class (read, edit, destructive, permanent) against the chosen permission mode.",
+    "Every change in what is wanted on screen bumps a per-stream epoch. The engine answers queued jobs older than the newest epoch with HTTP 410, and the client asks again only for the tiles that are still needed, one request per tile at a time. Render scale is quantised to quarter-octaves so tiles survive zoom steps, and zooming in restretches the old tiles until the settled scale arrives. The engine keeps a few read-only replicas of each file for viewing and runs every edit on one serial lane against a single authoritative document; each committed edit snapshots to memory and bumps a generation, replicas reopen from that snapshot, and a save writes a temp file, releases every replica and renames it over the original. Signed documents stay incremental and certified ones refuse the edit. The webview never gets a file path, only tokens that Rust issues and checks. A vendored copy of mupdf-sys makes JPEG 2000 decoding thread-parallel. The assistant is one shared tool registry that runs the Codex or Claude Code CLI as a child process, gives Claude an allowlisted environment, so that a stray API key never reaches it and the answer runs on the user’s own plan, never reads or stores the login, and gates every tool by class (read, edit, destructive, permanent) against the chosen permission mode.",
   solutionSv:
-    "Varje ändring i vad som efterfrågas på skärmen höjer en epok per ström. Motorn svarar på köade jobb som är äldre än den senaste epoken med HTTP 410, och klienten ber bara om de rutor som fortfarande behövs, en begäran per ruta åt gången. Renderingsskalan kvantiseras i kvartsoktaver så att rutor överlever zoomsteg, och vid inzoomning sträcks de gamla rutorna ut tills den nya skalan har satt sig. Motorn håller några skrivskyddade repliker av varje fil för visning och kör varje ändring på ett enda seriellt spår mot ett enda auktoritativt dokument; varje genomförd ändring tar en ögonblicksbild i minnet och höjer en generation, replikerna öppnas om från ögonblicksbilden, och en sparning skriver en temporärfil, släpper alla repliker och döper om den över originalet. Signerade dokument förblir inkrementella och certifierade dokument avvisar ändringen. Webbvyn får aldrig en filsökväg, bara token som Rust utfärdar och kontrollerar. En vendorad kopia av mupdf-sys gör JPEG 2000-avkodningen trådparallell. Assistenten är ett gemensamt verktygsregister som kör Codex- eller Claude Code-CLI:n som en barnprocess, ger Claude en tillåtelselista för miljövariabler, vägrar köra Claude om en API-nyckel eller token-variabel är satt (svaret skulle inte debiteras användarens abonnemang), aldrig läser eller sparar inloggningen och spärrar varje verktyg efter klass (läs, redigera, destruktiv, permanent) mot det valda behörighetsläget.",
+    "Varje ändring i vad som efterfrågas på skärmen höjer en epok per ström. Motorn svarar på köade jobb som är äldre än den senaste epoken med HTTP 410, och klienten ber bara om de rutor som fortfarande behövs, en begäran per ruta åt gången. Renderingsskalan kvantiseras i kvartsoktaver så att rutor överlever zoomsteg, och vid inzoomning sträcks de gamla rutorna ut tills den nya skalan har satt sig. Motorn håller några skrivskyddade repliker av varje fil för visning och kör varje ändring på ett enda seriellt spår mot ett enda auktoritativt dokument; varje genomförd ändring tar en ögonblicksbild i minnet och höjer en generation, replikerna öppnas om från ögonblicksbilden, och en sparning skriver en temporärfil, släpper alla repliker och döper om den över originalet. Signerade dokument förblir inkrementella och certifierade dokument avvisar ändringen. Webbvyn får aldrig en filsökväg, bara token som Rust utfärdar och kontrollerar. En vendorad kopia av mupdf-sys gör JPEG 2000-avkodningen trådparallell. Assistenten är ett gemensamt verktygsregister som kör Codex- eller Claude Code-CLI:n som en barnprocess, ger Claude en tillåtelselista för miljövariabler, så att en kvarglömd API-nyckel aldrig når den och svaret går på användarens eget abonnemang, aldrig läser eller sparar inloggningen och spärrar varje verktyg efter klass (läs, redigera, destruktiv, permanent) mot det valda behörighetsläget.",
   outcome:
     "A working Windows PDF app in early shape, open source under AGPL-3.0, with the tool areas of Acrobat Pro implemented and the remaining gaps documented area by area in the repo. The engine has Rust unit tests and the UI has Vitest tests, and the repo carries a benchmark for the engine and screenshot harnesses for the features. There are no releases yet, so for now you build it from source (Rust, Node, pnpm, LLVM and the VS Build Tools; the first build compiles MuPDF and takes several minutes) or build the unsigned MSI yourself. In the repo’s own note, the app idles around 550 MB in total with WebView2 in low-end-device mode.",
   outcomeSv:
@@ -167,12 +167,6 @@ export const inkwell: Project = {
       alt: "Inkwell with an empty form and the card Fill 6 fields, which lists each field and its value",
       caption: "The assistant shows every value it wants to write in a form before it fills it in",
       captionSv: "Assistenten visar varje värde den vill skriva i ett formulär innan den fyller i det",
-    },
-    {
-      image: "/images/projects/inkwell/viewer.avif",
-      alt: "Inkwell with a page of a thesis, two diagrams and the table of contents beside it",
-      caption: "The viewer with a long document and its table of contents",
-      captionSv: "Visaren med ett långt dokument och dess innehållsförteckning",
     },
   ],
 };
