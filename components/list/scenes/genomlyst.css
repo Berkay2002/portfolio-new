@@ -1,0 +1,38 @@
+/* Genomlyst's house. The inner box has the picture's own shape, as large as there is room for. --x, --y and --r are the light: its middle and how wide it is, in the box's own width. */
+.gnh { position: absolute; inset: 0; display: grid; place-items: center; container-type: size; --x: 0.38; --y: 0.74; --r: 0.215; }
+.scene .gnh { inset: 0 0 clamp(16px, 4vw, 30px); } /* above the wave under it */
+.gnh > div { position: relative; width: min(100cqw, 100cqh / 1.06); aspect-ratio: 1 / 1.06; container-type: size; }
+.gnh :is(img, canvas) { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+.gnh .gnh-in { mask: radial-gradient(circle calc(var(--r) * 100cqw) at calc(var(--x) * 100cqw) calc(var(--y) * 100cqh), #000 99%, transparent); }
+.gnh > div::after { content: ""; position: absolute; left: calc(var(--x) * 100cqw); top: calc(var(--y) * 100cqh); width: calc(var(--r) * 200cqw); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; border: max(2px, 0.5cqw) solid #d8f1ff; box-shadow: 0 0 5cqw #ffe2a8, 0 2cqw 5cqw rgb(40 10 0 / 0.5); }
+.gnh canvas { opacity: 0; touch-action: pan-y; }
+.gnh[data-live] canvas { opacity: 1; } .gnh[data-live] .gnh-in, .gnh[data-live] > div::after { visibility: hidden; }
+
+/* An index tab for each find, in the colours of the rules: weak, okay, good. */
+.gnh-tab { position: absolute; display: grid; font-size: max(0.875rem, 2.25cqw); font-weight: 650; line-height: 1.2; white-space: nowrap; }
+.gnh-tab p { grid-area: 1 / 1; justify-self: start; display: grid; margin: 0; padding: 0.55em 0.8em 0.65em; border-radius: 10px; background: #ec8f6d; color: #1c1a17; box-shadow: 0 0.35em 1em rgb(50 15 0 / 0.35); }
+.gnh-tab:is(.energy, .debt) p { justify-self: end; }
+/* When the light comes back to the same thing, the tab turns to the next figure that rests on it. */
+.gnh-tab p { transition: transform 260ms cubic-bezier(0.23, 1, 0.32, 1) 130ms, visibility 0s 130ms; } .gnh-tab p:not([data-up]) { visibility: hidden; transform: perspective(20em) rotateX(-90deg); transition: transform 130ms ease-in, visibility 0s 130ms; }
+.gnh-tab b { font: 900 2em/1.02 var(--font-display), "Arial Black", sans-serif; font-stretch: 78%; letter-spacing: -0.01em; }
+.gnh-tab p[data-level="1"] { background: #fbc45a; } .gnh-tab p[data-level="2"] { background: #9ccaa4; }
+.gnh-tab.cash { left: 0; top: 7%; } .gnh-tab.energy { right: 0; top: 18%; } .gnh-tab.debt { right: 1%; bottom: 5%; } .gnh-tab.saving { left: 0; bottom: 3%; } .gnh-tab.fees { left: 0; top: 44%; } .gnh[data-done] .gnh-tab.fees { display: none; }
+@container (max-width: 19em) { .gnh-tab { display: none; } .gnh-tab[data-now], .gnh:not([data-live]) .gnh-tab:is(.cash, .saving) { display: grid; } } /* a small house: one at a time, the last one found */
+@container (max-width: 11em) { .gnh-tab { display: none !important; } } /* text at twice the size on a phone: they would lie over the whole house */
+.gnh-stamp { position: absolute; left: 42%; top: 31%; display: grid; place-items: center; width: 34%; aspect-ratio: 1; border-radius: 50%; rotate: -11deg; background: #c8371f; color: #fff3df; mask: url(/images/own/stamp-ink.webp) 50% / 100% 100%; }
+.gnh-stamp::before { content: ""; position: absolute; inset: 7%; border: 0.7cqw solid; border-radius: 50%; } .gnh-stamp i { font: 900 23cqw/1 var(--font-display), "Arial Black", sans-serif; }
+
+/* Until the light has been there. Without a script, or with reduced motion, all is found. */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .gnh { --x: 0.52; --y: 0.5; }
+  .gnh:not([data-done]) .gnh-tab { opacity: 0; transform: scale(0.7); transition: transform 380ms cubic-bezier(0.3, 1.6, 0.5, 1), opacity 120ms ease; }
+  .gnh:not([data-done]) .gnh-tab[data-seen] { opacity: 1; transform: none; }
+  .gnh:not([data-done], [data-graded]) .gnh-stamp { visibility: hidden; }
+  .gnh[data-graded] .gnh-stamp { animation: gnh-lands 420ms both; }
+}
+@keyframes gnh-lands { from { opacity: 0; transform: scale(2.1); animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.5); } 48% { opacity: 1; transform: scale(0.95); animation-timing-function: ease-out; } to { transform: none; } }
+
+@media (orientation: landscape) { .scene .gnh { inset: 9svh 0.6cqw 2svh; } .gnh-tab.cash { left: 3%; } } /* clear of the title beside it */
+@media (orientation: portrait) { .scene .gnh > div { scale: 1.07; } .scene .gnh-tab.energy, .gnh-tab.fees { display: none; } .scene .gnh-tab { font-size: 0.875rem; } .scene .gnh-tab { --edge: calc(50% - 50vw / 1.07 + 10px); } /* outside the house, but never outside the screen */ .scene .gnh-tab.saving { left: max(-15%, var(--edge)); bottom: 29%; } .scene .gnh-tab.cash { left: max(-13%, var(--edge)); } .scene .gnh-tab.debt { right: max(-12%, var(--edge)); bottom: 29%; } }
+.gnh-pause { position: absolute; right: 0; bottom: 0; min-width: 48px; min-height: 48px; padding: 0 var(--m); font-size: 0.9375rem; font-weight: 700; visibility: hidden; }
+.gnh[data-live] .gnh-pause { visibility: visible; }

@@ -1,12 +1,14 @@
 import { Again, Back } from "./lazy";
+import { words as say } from "../copy";
 import type { texts } from "../story";
 import { Grades } from "./ends";
-import { example, grade, type Key, level, order } from "./genomlyst-rules";
+import { example, grade, type Key, level, order, show } from "./genomlyst-rules";
 import { Band, css, type Find, Near, Pic } from "./parts";
 import "./genomlyst.css";
 
 // Genomlyst: the page is a report one reads through. Its sheets pass, and each figure is caught in the field, in its zone, when its page goes by.
-// Scroll back, or press a figure, and it lies on its page again. Rows and figures are the site's own example report. The sheets are drawn.
+// Scroll back, or press a figure, and it lies on its page again. Rows and figures are the site's own example report. The sheets are drawn, and on each
+// sheet with a figure a round window shows what the light from the first screen found there (design/tools/genomlyst_house.py, finds).
 export const last = "#b4532a";
 const PAGES = 17, FIRST = example.lossPage;
 
@@ -57,12 +59,6 @@ const copy = {
   },
 };
 
-const kr = new Set<Key>(["saving", "debt", "flow", "energy"]), whole = new Set<Key>(["cash", "fees"]);
-const show = (key: Key, lang: "en" | "sv") => {
-  const f = new Intl.NumberFormat(lang === "sv" ? "sv-SE" : "en-GB", { minimumFractionDigits: kr.has(key) || whole.has(key) ? 0 : 1 }).format(example.figures[key]).replace("-", "−");
-  return kr.has(key) ? `${f}\u00a0kr` : lang === "sv" ? `${f}\u00a0%` : `${f}%`;
-};
-
 // What is printed on a sheet, as grey strokes: words of uneven length, and now and then a column of sums at the right.
 function strokes(seed: number, rows: number, table?: boolean) {
   let s = seed * 7919 + 13;
@@ -78,14 +74,14 @@ const Print = ({ seed, rows, table }: { seed: number; rows: number; table?: bool
   <svg aria-hidden="true" className="gnl-print" style={css({ "--rows": rows })} preserveAspectRatio="none" viewBox={`0 0 1000 ${rows * 15}`}><path d={strokes(seed, rows, table)} /></svg>
 );
 
-// The building on the cover, in the same thick line as the app's own drawing.
-const House = () => (
-  <svg aria-hidden="true" className="gnl-house" viewBox="0 0 640 330">
-    <path d="M6 322H634" /><path className="wall" d="M150 322V104L262 40L374 104V322Z" /><path className="roof" d="M374 322V120H548V322Z" />
-    {[0, 1, 2].map((y) => [0, 1, 2].map((x) => <path className="pane" d={`M${182 + x * 60} ${122 + y * 62}h34v38h-34z`} key={`${x}${y}`} />))}
-    {[0, 1, 2].map((y) => [0, 1].map((x) => <path className="pane" d={`M${402 + x * 74} ${144 + y * 56}h42v30h-42z`} key={`${x}${y}`} />))}
-    <path className="tree" d="M84 322V262M84 118L36 262H132Z" /><path className="tree" d="M594 322V282M594 176L562 282H626Z" />
-  </svg>
+// What the light found on a page, large, with its figure.
+const own = (name: string, w: number) => `/images/own/genomlyst-${name}-${w}.avif`;
+const Seen = ({ name, children }: { name: string; children: React.ReactNode }) => (
+  <div aria-hidden="true" className="gnl-seen">
+    {/* eslint-disable-next-line @next/next/no-img-element */}
+    <img alt="" decoding="async" height={900} loading="lazy" sizes="(min-width: 900px) 31vw, 70vw" src={own(name, 900)} srcSet={`${own(name, 480)} 480w, ${own(name, 900)} 900w`} width={900} />
+    <div>{children}</div>
+  </div>
 );
 
 export function Genomlyst({ t, lang, find }: { t: ReturnType<typeof texts>; lang: "en" | "sv"; find: Find }) {
@@ -125,14 +121,18 @@ export function Genomlyst({ t, lang, find }: { t: ReturnType<typeof texts>; lang
       <div className="gnl-pass" key={page}>
         <section aria-label={`${s.page} ${page}`} className={`gnl-sheet ${kind}`} id={`sid-${page}`} style={css({ "--p": page, "--slots": slots, "--stop": keys.length ? order.indexOf(keys[0]!) + 2 : 1, gridRow: page })} tabIndex={-1}>
           <span aria-hidden="true" className="gnl-tab" data-level={loss ? 0 : keys.length ? level(keys[0]!, example.figures[keys[0]!]) : undefined}>{s.p} {page}</span>
-          {page === 1 ? <><h2 className="title">{s.why}</h2><p className="gnl-made">{s.made}</p><House /></> : null}
+          {page === 1 ? <><h2 className="title">{s.why}</h2><p className="gnl-made">{s.made}</p>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img alt={say.reader[lang]} className="gnl-reader" decoding="async" height={1046} loading="lazy" sizes="(min-width: 900px) 36vw, 92vw" src="/images/own/reader.webp" srcSet={[640, 740, 860, 1147].map((w) => `/images/own/reader-${w}.avif ${w}w`).join(", ")} width={1147} />
+          </> : null}
           {words[page]}
           {slots ? <>
-            <Print rows={3} seed={page} table={page > 6} />
             <div aria-hidden="true" className="gnl-slots">{loss ? <b className="gnl-years">{s.lossVal}</b> : null}{keys.map((key) => <b data-level={level(key, example.figures[key])} key={key}>{show(key, lang)}</b>)}</div>
             <div className="gnl-sums">{loss ? <p>{s.lossSum}</p> : keys.map((key) => <p key={key}>{s.sums[key]}</p>)}</div>
+            <Seen name={loss ? "loss" : keys[0]!}>{loss ? <b data-level="0">{s.lossVal}</b> : keys.map((key) => <b data-level={level(key, example.figures[key])} key={key}>{show(key, lang)}</b>)}</Seen>
+            <Print rows={7} seed={page + 40} table={page > 6 && page % 3 !== 0} />
           </> : null}
-          {kind === "first" ? null : <Print rows={kind === "thin" || page === PAGES ? 4 : 7} seed={page + 40} table={page > 6 && page % 3 !== 0} />}
+          {page === PAGES ? <Print rows={4} seed={page + 40} /> : null}
         </section>
         {loss ? (
           <>

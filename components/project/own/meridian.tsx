@@ -122,7 +122,7 @@ export function Meridian({ lang, children }: { lang: Locale; children: React.Rea
         <div className="mfl-name"><Word lines={["The Meridian"]} tall={2.2} wide={5.6} /></div>
         <picture>
           <source media="(max-aspect-ratio: 4/5)" srcSet={`${PICTURES}front-t.webp`} />
-          <img alt="" className="mfl-front" decoding="sync" fetchPriority="high" height={720} src={`${PICTURES}front-w.webp`} width={1280} />
+          <img alt="" className="mfl-front" decoding="sync" fetchPriority="high" height={720} sizes="max(100vw, 177.8vh)" src={`${PICTURES}front-w.webp`} srcSet={`${PICTURES}front-w.webp 1600w, ${PICTURES}front-w-2560.webp 2560w`} width={1280} />
         </picture>
         <canvas aria-hidden="true" className="mfl-before" />
         <div className="mfl-dusk" />

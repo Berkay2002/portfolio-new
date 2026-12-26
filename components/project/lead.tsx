@@ -1,4 +1,5 @@
 import { Square } from "@/components/list/scenes/albyradet";
+import { House } from "@/components/list/scenes/genomlyst";
 import { VoxelWorld } from "@/components/list/scenes/voxel-project";
 import { Word } from "@/components/site/word";
 import { look, nameOf, wordOf } from "@/lib/site/fields";
@@ -17,11 +18,6 @@ const engine = {
   wide: { film: "/videos/ignition-lab/v8-open.mp4", front: `${still}-front-1200.avif 1200w, ${still}-front.avif 2400w`, sizes: "(max-width: 1023px) 93vw, 68vw", width: 2400, height: 2400 },
   tall: { film: "/videos/ignition-lab/v8-open-phone.mp4", front: `${still}-phone-front-860.avif 860w, ${still}-phone-front.avif 1440w`, sizes: "117vw", width: 1440, height: 1440 },
 };
-
-// Genomlyst: the woman who reads the report, from its own start page (design/tools/own_shapes.py), or the report itself (design/tools/genomlyst_report.mjs).
-// Which of them stands on its first screen is chosen here, and nothing else on the page depends on it.
-const GENOMLYST: "reader" | "genomlyst-report" = "reader";
-const genomlystSizes = { reader: [640, 740, 860, 1147].map((w) => `/images/own/reader-${w}.avif ${w}w`).join(", "), "genomlyst-report": "/images/own/genomlyst-report-sm.webp 640w, /images/own/genomlyst-report-md.webp 860w, /images/own/genomlyst-report.webp 1147w" };
 
 // Phones: the whole first screen, down to under the button, is never taller than what is seen when the visit begins. The picture takes
 // what the word and the text leave (.fit in project.css). This is the height it stops at, in hundredths of the width.
@@ -63,12 +59,12 @@ export function Lead({ project, lang, stage, children }: { project: Project; lan
           {say}
         </section>
       );
-    case "figure":
+    // Genomlyst: the house from the list, larger, with the light that sees through it.
+    case "house":
       return (
-        <section {...here} className={`${root} thing figure`} style={room()}>
+        <section {...here} className={`${root} thing house`} style={room()}>
           {word(2, 5.4)}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <div className="view"><img alt={words[GENOMLYST][lang]} fetchPriority="high" height={1046} sizes="(min-width: 900px) 62vw, 100vw" src={`/images/own/${GENOMLYST}.webp`} srcSet={genomlystSizes[GENOMLYST]} width={1147} /></div>
+          <div className="view"><House alt={words.house[lang]} eager lang={lang} pause={[words.pause[lang], words.play[lang]]} sizes="(max-width: 599px) 92vw, min(56vw, 86svh)" /></div>
           {say}
         </section>
       );

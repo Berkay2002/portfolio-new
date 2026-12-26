@@ -1,6 +1,6 @@
 /* Genomlyst: a report whose figures are caught, page by page, in one field. Everything lies on the same desk, from the first screen to the last. */
 .gnl-desk.band { --paper: #f4efe5; --under: #e9e1d1; --dark: #1c1a17; --weak: #ec8f6d; --okay: #fbc45a; --good: #9ccaa4; --gap: 10px;
-  --row: max(2.1rem, 4.1svh); --cols: minmax(0, 1fr) repeat(3, 17%); --line: 0.82rem; --home: calc(2px + 1.4rem + 3 * var(--line) + 1.3rem); padding: 0; }
+  --row: max(2.1rem, 4.1svh); --cols: minmax(0, 1fr) repeat(3, 17%); --line: 0.82rem; --home: calc(2px + 3rem); padding: 0; }
 .gnl-desk.band > * { margin: 0; }
 .gnl .title { max-width: none; font-size: min(10.4vw, 3.4rem); line-height: 1.02; }
 
@@ -9,20 +9,24 @@
 .gnl-sheet { grid-column: 1; position: relative; display: flex; flex-direction: column; padding: 1.4rem 16px 2.2rem; background: var(--paper); border-top: 2px solid #b9ac93; rotate: calc((mod(var(--p), 3) - 1) * 0.22deg); outline: none; scroll-margin-top: calc(var(--top) + (var(--stop) + var(--slots)) * var(--row)); --top: 0px; }
 .gnl-sheet:nth-child(1) { min-width: 0; } .gnl-pass:nth-child(even) .gnl-sheet { background: var(--under); }
 .gnl-sheet > * + * { margin-top: 1.2rem; }
-.gnl-sheet.first { padding-top: 2.6rem; } .gnl-sheet.first { padding-bottom: 0; } .gnl-sheet.thin { padding-bottom: 1rem; } .gnl-sheet.field { min-height: calc(11 * var(--row) + 2.4rem); }
-.gnl-sheet.said { padding-block: 3.4rem 2.6rem; }
+.gnl-sheet.first { padding-top: 2.6rem; } .gnl-sheet.first { padding-bottom: 0; } .gnl-sheet.thin { padding: 0; height: 2.9rem; } .gnl-sheet.found { padding: 3rem 0 1.6rem; overflow-x: clip; } .gnl-sheet.field { min-height: calc(11 * var(--row) + 2.4rem); }
+.gnl-sheet.said { padding-block: 3.4rem 3rem; }
 .gnl-sheet .large { font-size: 1.75rem; line-height: 1.16; }
 .gnl-made { max-width: 34em; font-weight: 600; }
-.gnl-house { display: block; width: 100%; fill: none; stroke: var(--dark); stroke-width: 7; stroke-linejoin: round; stroke-linecap: round; } .gnl-house .wall { fill: var(--okay); } .gnl-house .roof { fill: #b4532a; } .gnl-house .pane { fill: var(--paper); stroke-width: 5; } .gnl-house .tree { fill: var(--dark); }
-.gnl-tab { position: absolute; z-index: 1; top: 0.55rem; right: 0; margin: 0; min-width: 4.4rem; padding: 0.24em 0.7em 0.3em; font-size: 0.9375rem; font-weight: 700; line-height: 1.3; color: #5f574b; text-align: right; }
+.gnl-reader { display: block; width: calc(100% + 24px); max-width: none; height: auto; margin-inline: -12px; }
+/* What the light found: a round window that opens as it comes, and the figure on it like a tab. */
+.gnl-seen { position: relative; width: 74vw; align-self: end; margin-right: -9vw; } .gnl-seen img { display: block; width: 100%; height: auto; border-radius: 50%; }
+.gnl-seen::after { content: ""; position: absolute; inset: 0; border: 4px solid #d8f1ff; border-radius: 50%; box-shadow: 0 0 34px #ffcf7d; }
+.gnl-seen > div { position: absolute; z-index: 1; left: -13vw; bottom: 4vw; display: grid; justify-items: start; gap: 6px; } .gnl-seen b { padding: 0.12em 0.32em 0.17em; border-radius: 0.16em; background: var(--weak); font: 900 13vw/1 var(--font-display), "Arial Black", sans-serif; font-stretch: 78%; letter-spacing: -0.01em; white-space: nowrap; } .gnl-seen b[data-level="1"] { background: var(--okay); } .gnl-seen b[data-level="2"] { background: var(--good); } .gnl-seen b + b { font-size: 8vw; }
+.gnl-tab { position: absolute; z-index: 1; top: 0.55rem; right: 0; margin: 0; min-width: 4.4rem; padding: 0.24em 0.7em 0.3em; font-size: 0.9375rem; font-weight: 700; line-height: 1.3; color: #5f574b; text-align: right; white-space: nowrap; }
 .gnl-tab[data-level] { color: var(--dark); background: var(--weak); } .gnl-tab[data-level="1"] { background: var(--okay); } .gnl-tab[data-level="2"] { background: var(--good); }
 .gnl-print { display: block; width: 100%; height: calc(var(--rows) * var(--line)); fill: none; stroke: #1c1a17; stroke-opacity: 0.17; stroke-width: 5; }
-.gnl-sheet > .gnl-print:nth-child(2) { width: 74%; margin: 0; }
-.gnl-sheet .gnl-slots { display: grid; grid-auto-rows: var(--row); height: calc(var(--slots) * var(--row)); margin: 1.3rem -16px 0; }
+.gnl-sheet.found > .gnl-print { position: absolute; z-index: -1; display: none; }
+.gnl-sheet .gnl-slots { display: grid; grid-auto-rows: var(--row); height: calc(var(--slots) * var(--row)); margin: 0; }
 /* What is left on the page when the figure has gone up into the field: its place. */
 .gnl-slots b { display: grid; font-size: 1rem; line-height: 1; letter-spacing: -0.02em; white-space: nowrap; font-variant-numeric: tabular-nums; } /* the letters of the row that lies over it */
 .gnl-slots b { box-shadow: inset 0 0 0 1.5px rgb(28 26 23 / 0.22); place-items: center; grid-template-columns: none; width: 17%; margin-left: 49%; } .gnl-slots b[data-level="1"] { margin-left: 66%; } .gnl-slots b[data-level="2"] { margin-left: 83%; } .gnl-slots .gnl-years { grid-row: 2; width: 51%; }
-.gnl-sums.gnl-sums { margin-top: 0.7rem; font-weight: 650; line-height: 1.3; } .gnl-sums p + p { margin-top: 0.2em; }
+.gnl-sums.gnl-sums { margin: 0.7rem 0 0; padding-inline: 16px; font-weight: 650; line-height: 1.3; } .gnl-sums p + p { margin-top: 0.2em; }
 
 /* A row. On its page it is a stroke of marker pen; in the field it gets its three zones. */
 .gnl-rail { grid-column: 1; align-self: end; margin-bottom: calc(var(--left) * var(--row)); pointer-events: none; z-index: 2; }
@@ -62,13 +66,16 @@
 a.gnl-row:focus-visible { z-index: 3; outline: 3px solid var(--dark); outline-offset: -3px; }
 
 @media (min-width: 900px) {
-  .gnl-desk.band { --gap: 7vw; --row: max(2.1rem, 4.4svh); --cols: minmax(0, 1fr) repeat(3, 17%); --line: 1.25rem; --home: calc(2px + 2.6rem + 3 * var(--line) + 1.8rem); --in: 3vw; }
+  .gnl-desk.band { --gap: 7vw; --row: max(2.1rem, 4.4svh); --cols: minmax(0, 1fr) repeat(3, 17%); --line: 1.25rem; --home: calc(2px + 2rem); --in: 3vw; }
   .gnl .title { font-size: clamp(3rem, 5.6vw, 9rem); }
   .gnl-report { padding-top: 0; }
-  .gnl-sheet { padding: 2.6rem var(--in) 3.4rem; } .gnl-sheet > * + * { margin-top: 1.8rem; } .gnl-sheet .gnl-slots { margin: 1.8rem calc(-1 * var(--in)) 0; }
+  .gnl-sheet { padding: 2.6rem var(--in) 3.4rem; } .gnl-sheet > * + * { margin-top: 1.8rem; } .gnl-sheet.thin { height: 3.4rem; }
+  .gnl-sheet.found { display: grid; grid-template-columns: minmax(0, 1fr) 31vw; grid-template-rows: auto auto 1fr; padding: 2rem 0 2.6rem; } .gnl-sheet .gnl-slots { grid-column: 1 / -1; margin: 0; } .gnl-sums.gnl-sums { grid-column: 1; margin-top: 1.6rem; padding-inline: var(--in); }
+  .gnl-sheet.found > .gnl-print { position: static; display: block; grid-column: 1; align-self: start; width: 62%; margin: 1.6rem 0 0 var(--in); }
+  .gnl-seen { grid-area: 2 / 2 / 4; width: 100%; margin: 2rem 0 0; translate: -3vw; } .gnl-seen > div { left: -9vw; bottom: 3vw; gap: 10px; } .gnl-seen b { font-size: 6.6vw; } .gnl-seen b + b { font-size: 4vw; }
   .gnl-sheet.first { padding-top: 6vw; } .gnl-sheet.said { padding-block: 6vw 4vw; } .gnl-sheet .large { font-size: clamp(1.8rem, 2.9vw, 4rem); max-width: 22em; } .gnl-made { font-size: 1.125rem; }
   .gnl-tab { top: 2rem; right: calc(-1 * var(--gap) + 1.6vw); min-width: 0; width: calc(var(--gap) - 1.6vw); font-size: clamp(1rem, 1.15vw, 1.6rem); text-align: left; color: #fff; }
-  .gnl-sheet.first { display: grid; grid-template-columns: 1fr 27vw; column-gap: 4vw; grid-template-rows: auto 1fr; } .gnl-sheet.first > * { grid-column: 1; } .gnl-sheet .gnl-house { grid-area: 1 / 2 / 3; align-self: end; margin: 0; } .gnl-sheet.first { padding-bottom: 0; }
+  .gnl-sheet.first { display: grid; grid-template-columns: 1fr 36vw; column-gap: 3vw; grid-template-rows: auto 1fr; } .gnl-sheet.first > * { grid-column: 1; } .gnl-sheet .gnl-reader { grid-area: 1 / 2 / 3; align-self: end; width: 100%; margin: 0; } .gnl-sheet.first { padding-bottom: 0; }
   .gnl-row { font-size: clamp(1.0625rem, 1.25vw, 1.9rem); } .gnl-name { padding-left: var(--in); } .gnl-name small { font-size: 0.9em; margin-left: 0.5em; }
   .gnl-scale::after { left: 49%; } .gnl-sums { font-size: clamp(1.0625rem, 1.25vw, 1.9rem); }
   .gnl-long { padding-bottom: 6vw; } .gnl-long > * { padding-inline: var(--in); }
@@ -89,11 +96,15 @@ a.gnl-row:focus-visible { z-index: 3; outline: 3px solid var(--dark); outline-of
     .gnl-row > i, a.gnl-row::before, .gnl-tally { animation: gnl-caught linear both; animation-timeline: --gnl-page; animation-range: exit-crossing calc(0% - 5 * var(--row)) exit-crossing 0%; }
     .gnl-tally { animation-range: exit-crossing calc(0% - 6px) exit-crossing 0%; position: absolute; left: 0; bottom: calc(100% + (var(--i) - 1) * var(--row)); width: 49%; height: var(--row); display: grid; align-items: center; padding-left: 12px; background: var(--dark); color: #fff; font-weight: 700; font-variant-numeric: tabular-nums; }
     .gnl-scale .gnl-all { display: none; } .gnl-scale .gnl-none { display: inline; }
+    .gnl-seen { view-timeline: --seen; } .gnl-seen img, .gnl-seen::after { animation: gnl-opens linear both; animation-timeline: --seen; animation-range: entry 25% cover 38%; }
+    .gnl-seen > div { animation: gnl-found linear both; animation-timeline: --seen; animation-range: cover 24% cover 40%; }
     .gnl-falls { animation: gnl-fall linear both; animation-timeline: view(); animation-range: entry 45% entry 85%; }
   }
   @media (min-width: 900px) { .gnl-tally { width: 49%; padding-left: var(--in); } }
 }
 @keyframes gnl-caught { from { opacity: 0; } }
+@keyframes gnl-opens { from { clip-path: circle(4% at 50% 50%); transform: translateX(-34%); } to { clip-path: circle(110% at 50% 50%); transform: none; } }
+@keyframes gnl-found { from { visibility: hidden; transform: scale(0.6); } 1% { visibility: visible; } }
 @keyframes gnl-fall { from { opacity: 0; transform: scale(1.7); } 60% { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .gnl-pad .gnl-stamp:not([data-first]) { animation-name: gnl-caught; } }
 @media (max-width: 379px) { .gnl-row .gnl-value, .gnl-slots b { font-size: 0.9375rem; letter-spacing: -0.03em; } .gnl-row, .gnl-row small { letter-spacing: -0.025em; } .gnl-name { padding-left: 8px; } }
@@ -109,4 +120,20 @@ a.gnl-row:focus-visible { z-index: 3; outline: 3px solid var(--dark); outline-of
 /* One flick of the thumb brings one new thing */
 @media (max-width: 759px) {
   .gnl-long .gnl-same { padding-top: 210px; }
+}
+
+/* The first screen (lead.tsx): on a wide screen the word ends where the house begins. */
+.house .view { height: 106vw; }
+.house.thing .view { width: 100%; margin: -5vw 0 0; }
+.house .stand, .house .spoken { z-index: 1; }
+.house.thing .spoken { margin-top: 0; }
+@media (max-width: 599px) and (orientation: portrait) { .house.fit.thing .view { height: auto; margin: -3vw 0 0; } .house.fit .gnh { inset: -4vw 0 -4vw; } .house.fit .gnh-tab:is(.debt, .saving) { bottom: 29%; } }
+@media (max-width: 899px) { .house .gnh-tab.debt { bottom: 48px; } } /* over the pause button */
+@media (min-width: 600px) and (max-width: 899px) and (orientation: portrait) { .house.thing .view { height: 66svh; } }
+@media (min-width: 900px), (min-width: 600px) and (orientation: landscape) {
+  .house.thing { --wide: min(53vw, (100svh - var(--bar) - 16px) / 1.06); }
+  .lead.house.thing .stand { grid-row: 1; grid-column: 1 / -1; width: calc(100% - var(--wide) * 0.93); }
+  .lead.house.thing { grid-template-columns: minmax(0, 1fr) var(--wide); }
+  .lead.house .gnh-tab.cash { top: 19%; }
+  .lead.house.thing .view { grid-row: 1 / 3; width: calc(100% - var(--m) * 0.5); height: calc(var(--wide) * 1.06); margin: 6px 0 0; }
 }

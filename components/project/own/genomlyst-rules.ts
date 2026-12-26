@@ -32,3 +32,10 @@ export function grade({ figures, lossYears }: Report) {
   const by = ([["A", 85], ["B", 70], ["C", 55], ["D", 40]] as const).find(([, min]) => points * 100 >= min * most)?.[0] ?? "E";
   return { points, most, by, letter: lossYears >= 3 && by < "D" ? ("D" as const) : by }; // three years of negative saving: never better than D
 }
+
+// A figure of the example report as it is written.
+const kr = new Set<Key>(["saving", "debt", "flow", "energy"]), whole = new Set<Key>(["cash", "fees"]);
+export const show = (key: Key, lang: "en" | "sv") => {
+  const f = new Intl.NumberFormat(lang === "sv" ? "sv-SE" : "en-GB", { minimumFractionDigits: kr.has(key) || whole.has(key) ? 0 : 1 }).format(example.figures[key]).replace("-", "−");
+  return kr.has(key) ? `${f}\u00a0kr` : lang === "sv" ? `${f}\u00a0%` : `${f}%`;
+};

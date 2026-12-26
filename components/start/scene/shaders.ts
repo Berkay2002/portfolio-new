@@ -38,8 +38,8 @@ vec2 fuv(vec2 px){ vec2 u=(px-fbox.xy)/fbox.zw; u.x=abs(mod(u.x+1.,2.)-1.); retu
 // and both frames, and the sharp one, are looked up where the thing is in them. slide: the gap's first map on the sheet, the longest way, the sharp frame's place.
 vec2 ua,ub,us; float share;
 void place(vec2 px){ vec2 u=fuv(px), v=vec2(0); if(slide.y>0.){ vec2 n=vec2(textureSize(drift,0)), t=n/16., m=clamp(u*t,vec2(.5),t-.5), c=t*vec2(mod(slide.x,16.),floor(slide.x/16.));
-    v=(vec2(texture(drift,(m+c)/n).r,texture(drift,(m+c+vec2(t.x,0))/n).r)*255.-128.)/127.*slide.y*vec2(1,16./9.); }
-  ua=u-ft*v; ub=u+(1.-ft)*v; us=(px-sbox.xy)/sbox.zw+slide.z*v; share=ub.x<0.||ub.x>1.?0.:ua.x<0.||ua.x>1.?1.:ft; } // what comes in at the side is only in one of them
+    v=(vec2(texture(drift,(m+c)/n).r,texture(drift,(m+c+vec2(t.x,0))/n).r)*255.-128.)/127.*slide.y*vec2(1,fbox.z/fbox.w); }
+  ua=u-ft*v; ub=u+(1.-ft)*v; us=(px-sbox.xy+slide.z*v*fbox.zw)/sbox.zw; share=ub.x<0.||ub.x>1.?0.:ua.x<0.||ua.x>1.?1.:ft; } // what comes in at the side is only in one of them
 vec3 airAt(){ vec2 k=vec2(1.)/max(crisp,1.); if(there>=1.) return pic(sharp,us,k/sbox.zw);
   vec3 c=pic(fa,ua,k/fbox.zw); if(ft>0.) c=mix(c,pic(fb,ub,k/fbox.zw),share); return there>0.?mix(c,pic(sharp,us,k/sbox.zw),there):c; }
 float inFront(){ float m=mix(mat(fa,ua),mat(fb,ub),share); return there>0.?mix(m,mat(sharp,us),there):m; }

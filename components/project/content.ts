@@ -34,7 +34,7 @@ export function stage(p: Project) {
   if (p.id === "the-meridian" && wide) return { lead: "film" as const, wide, rest };
   // The engine on the first screen is made from the same model as the two renders.
   if (p.id === "ignition-lab") return { lead: "engine" as const, wide, rest: all.filter((m) => m.screen) };
-  if (p.id === "genomlyst") return { lead: "figure" as const, rest: all }; // the reader from its own start page, cut out
+  if (p.id === "genomlyst") return { lead: "house" as const, rest: all }; // the same house as in the list
   if (p.id === "voxel-project") return { lead: "world" as const, rest: all }; // drawn by the same script as in the list
   if (p.id === "albyradet") return { lead: "square" as const, rest: all }; // the same square as in the list
   if (drawn) return { lead: "bare" as const, rest: all }; // the drawing comes first
