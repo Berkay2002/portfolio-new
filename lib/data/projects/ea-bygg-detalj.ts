@@ -7,19 +7,7 @@ export const eaByggDetalj: Project = {
     "Client website in Swedish, built with Next.js. Its centre is an enquiry form with photos that is made to survive a weak phone connection, around pages that are prepared in advance and can be opened again offline.",
   descriptionSv:
     "Kundwebbplats på svenska, byggd med Next.js. I centrum står ett förfrågningsformulär med bilder som är gjort för att klara en svag mobiluppkoppling, omgivet av sidor som är färdigbyggda i förväg och kan öppnas igen utan internet.",
-  technologies: [
-    "Next.js 16",
-    "React 19",
-    "TypeScript",
-    "Tailwind CSS 4",
-    "Radix UI",
-    "Resend",
-    "sharp",
-    "Service Worker",
-    "Playwright",
-    "Vercel",
-    "Bun",
-  ],
+  technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Resend", "Playwright"],
   projectInfo: [
     {
       label: "Type",
