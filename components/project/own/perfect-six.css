@@ -71,3 +71,8 @@
 @keyframes pfs-in { from { transform: translateY(-101%); } }
 @keyframes pfs-out { to { transform: translateY(101%); } }
 @keyframes pfs-grow { from { transform: scale(0.5); } }
+
+/* One flick of the thumb brings one new thing */
+@media (max-width: 759px) {
+  .own.pfs .pfs-have .pfs-say { padding-top: 170px; }
+}

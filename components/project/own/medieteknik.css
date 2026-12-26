@@ -66,3 +66,9 @@
 @keyframes mtk-along { 0%, 100% { transform: translate(50%, 0); opacity: 0; } 2%, 98% { opacity: 1; } 12.5% { transform: translate(100%, 0); } 37.5% { transform: translate(100%, 100%); } 62.5% { transform: translate(0, 100%); } 87.5% { transform: translate(0, 0); } }
 @keyframes mtk-circle { from { transform: rotate(0deg) translate(50%, 0); } to { transform: rotate(360deg) translate(50%, 0); } }
 @keyframes mtk-held { 0%, 100% { opacity: 0; } 4%, 94% { opacity: 1; } }
+
+/* One flick of the thumb brings one new thing */
+@media (max-width: 759px) {
+  .own.mtk .mtk-sew { padding-top: 110px; }
+  .own.mtk .mtk-from { padding-bottom: 84px; }
+}

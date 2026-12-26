@@ -96,3 +96,8 @@
 @keyframes ups-seen { from { opacity: 0; } }
 @keyframes ups-drift { from { transform: translateX(-120px); } to { transform: translateX(120px); } }
 @keyframes ups-drift-back { from { transform: translateX(120px); } to { transform: translateX(-120px); } }
+
+/* One flick of the thumb brings one new thing */
+@media (max-width: 759px) {
+  .own.ups .ups-beside { padding-top: 240px; }
+}

@@ -143,9 +143,12 @@ export function Pouring({ children, ...rest }: React.ComponentProps<"div">) {
     };
     // A press on the picture is a press on its name, at the same place, so the next page floods from there.
     const open = (e: MouseEvent) => names[now]?.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, clientX: e.clientX, clientY: e.clientY, detail: 1, ctrlKey: e.ctrlKey, metaKey: e.metaKey, shiftKey: e.shiftKey }));
-    el.dataset.live = "";
-    el.dataset.fresh = "";
-    look();
+    // With the next frame, not inside React's own work: the page is laid out once then, for both.
+    const first = requestAnimationFrame(() => {
+      el.dataset.live = "";
+      el.dataset.fresh = "";
+      look();
+    });
     const settled = setTimeout(() => delete el.dataset.fresh, 600);
     const size = new ResizeObserver(onScroll);
     size.observe(el);
@@ -158,6 +161,7 @@ export function Pouring({ children, ...rest }: React.ComponentProps<"div">) {
     return () => {
       clearTimeout(later);
       clearTimeout(settled);
+      cancelAnimationFrame(first);
       size.disconnect();
       removeEventListener("scroll", onScroll);
       removeEventListener("resize", onScroll);

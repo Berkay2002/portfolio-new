@@ -68,3 +68,7 @@
   .fnl-left { height: calc(0.3632 * var(--level) + 0.087 * var(--bar) + var(--sum)); }
   .fnl-month.live .fnl-left > .fnl-sum { visibility: hidden; }
 }
+/* A flick of the thumb brings one new thing. */
+@media (max-width: 759px) {
+  .fnl-now { padding-bottom: min(18svh, 150px); }
+}

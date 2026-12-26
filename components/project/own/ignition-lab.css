@@ -62,7 +62,7 @@
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) and (min-height: 38em) { /* in em: with doubled text there is no room to stand still */
     /* The stage stands still while the eight fall into one line; then their waves are one. */
-    .iglb-stage { height: 215svh; view-timeline: --iglb block; }
+    .iglb-stage { height: 280svh; view-timeline: --iglb block; }
     .iglb-pin { position: sticky; top: 0; height: 100svh; min-height: 0; grid-template-rows: auto minmax(0, 1fr) auto; gap: 16px; padding: calc(var(--bar) + 4px) 0 18px; }
     .iglb-said > div { display: grid; } .iglb-said > div > p { grid-area: 1 / 1; margin-top: 0.5em; }
     .iglb-play ol { height: 100%; } .iglb-play li { height: 12.5%; }

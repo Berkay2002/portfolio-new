@@ -13,7 +13,7 @@ export function Next({ project, before, lang }: { project: Project; before: stri
   const colours = look(project.id);
   return (
     <Pour as="footer" before={before} className="foot next" id="foot" look={colours} seed={project.id}>
-      <Link data-flood={colours.field} href={to(lang, `/projects/${project.id}`)} prefetch={false}>
+      <Link className="round-word" data-flood={colours.field} href={to(lang, `/projects/${project.id}`)} prefetch={false}>
         <Word as="p" lines={wordOf(project, lang)} tall={2.2} wide={5.4} />
         <span className="link">{words.next[lang]}</span>
       </Link>

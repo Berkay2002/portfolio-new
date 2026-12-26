@@ -57,7 +57,7 @@ export async function start(el: HTMLElement, lang: Locale) {
     const cuts = data.cuts as Record<string, Omit<Cut, "dir">>, all = (what: string) => ["av1", "hevc"].flatMap((c) => (cuts[`${what}${c}-${k}`] ? [{ ...cuts[`${what}${c}-${k}`]!, dir: `${FILES}${what}${c}-${k}/` }] : []));
     const [cut, matte] = await Promise.all([readable(all("")), readable(all("matte-"))]);
     if (dead || k !== kind()) return;
-    if (!cut) { stills = true; return again(); }
+    if (!cut) { stills = true; return layout(); }
     film = openFilm(cut, RING, again);
     if (matte && (before ??= front(beforeCanvas))) mattes = openFilm(matte, RING, again, (p) => p < EDGE[0] || p >= EDGE[1]);
   }
@@ -104,7 +104,7 @@ export async function start(el: HTMLElement, lang: Locale) {
   const said = lines.map((l) => {
     const p = Object.assign(document.createElement("p"), { className: `mfl-line ${l.size ?? ""} ${l.ink ?? ""}`, textContent: l.text[lang] });
     air.append(p);
-    return { l, p, at: placeOf(l.at, l.at < 143), from: placeOf(l.from, l.from < 143), to: placeOf(l.to, l.to < 143), stood: undefined as Stood | undefined, x: 0, y: 0, w: 0, h: 0, o: 0 };
+    return { l, p, at: placeOf(l.at, l.at < 143), from: placeOf(l.from, l.from < 143), to: placeOf(l.to, l.to < 143), stood: undefined as Stood | undefined, pace: 0.5, x: 0, y: 0, w: 0, h: 0, o: 0 };
   });
   let title: Stood | undefined, room = { x: 0, y: 0, w: 0, h: 0 }, placed = false;
   function place() { // first all that is written, then all that is measured: the page is laid out once
@@ -114,19 +114,25 @@ export async function start(el: HTMLElement, lang: Locale) {
       const [x, y] = spot(s);
       Object.assign(s, { x: x * W, y: Math.max(y * V, 70), w: s.p.offsetWidth, h: s.p.offsetHeight });
       s.stood = stand(s.at, s.x, s.y, s.l.far);
+      // The quickest pace at which it is whole on the screen for as long as it is there: on a phone the camera would soon have flown past it.
+      s.pace = [0.5, 0.4, 0.3, 0.2, 0.12, 0.06].find((pace) => { for (let k = s.from + 12; k <= s.to - 12; k += 6) if (clear(s, k, pace).o < 0.99) return false; return true; }) ?? 0;
     }
     room = { x: name.offsetLeft, y: name.offsetTop, w: name.offsetWidth, h: name.offsetHeight };
     title = stand(0, room.x, room.y, 3300);
     placed = true;
   }
   const flat = () => calm || stills;
+  // The line lies in the film's space, but its own time goes at `pace`, so one has time to read it. `o`: 1 when it is clear of every edge.
+  function clear(s: (typeof said)[number], k: number, pace: number) {
+    const p = s.stood && pose(s.at + (k - s.at) * pace), m = p && seen(s.stood!, p, s.w, s.h);
+    return { m, o: m ? step(-4, 10, m.left) * step(-4, 10, W - m.right) * step(44, 62, m.top) * step(-10, 20, V - m.bottom) : 0 };
+  }
   function speak(k: number) {
     for (const s of said) {
       let o = k > s.from && k < s.to ? step(s.from, s.from + 14, k) * (1 - step(s.to - 14, s.to, k)) : 0;
       if (o && !flat() && s.stood) {
-        // The line lies in the film's space, but its own time goes at half speed, so one has time to read it.
-        const m = seen(s.stood, pose(s.at + (k - s.at) * 0.5)!, s.w, s.h);
-        o *= m ? step(-4, 10, m.left) * step(-4, 10, W - m.right) * step(44, 62, m.top) * step(-10, 20, V - m.bottom) : 0;
+        const { m, o: free } = clear(s, k, s.pace);
+        o *= free;
         if (m) s.p.style.transform = m.css;
       } else if (o) s.p.style.transform = `translate(${s.x}px,${s.y}px)`;
       if (o !== s.o) { s.p.style.opacity = `${(s.o = o)}`; s.p.style.visibility = o ? "visible" : ""; }
@@ -150,11 +156,14 @@ export async function start(el: HTMLElement, lang: Locale) {
     const i = kept.get(n)!;
     return i.complete && i.naturalWidth ? i : undefined;
   }
-  const rests = [...data.rests, RING].map((k) => ({ k, u: screenAt(k) }));
+  let hung: ImageBitmap | undefined; // the picture that hangs on the canvas: at rest the place moves sixty times a second, the picture about six
+  const fading = (k: number) => said.some((s) => (k > s.from && k < s.from + 14) || (k > s.to - 14 && k < s.to)); // no rest where a line is half there
+  const rests = [...data.rests.filter((k) => !fading(k)), RING].map((k) => ({ k, u: screenAt(k) }));
   function paint(k: number, u: number) {
     const r = clamp(Math.round(k), 0, RING - 1), q = canvas.width / W;
     const put = (p: CanvasImageSource, grow = 1) => { const w = box.w * q * grow, h = box.h * q * grow; ctx.drawImage(p, box.x * q - (w - box.w * q) / 2, box.y * q - (h - box.h * q) / 2, w, h); };
     const small = () => {
+      hung = undefined;
       if (!sheet || (u < 0.1 && !el.classList.contains("on"))) return false; // the first picture of the page is sharper
       const i = Math.round(r / 24), sw = sheet.width / 17, sh = sheet.height / 10;
       ctx.drawImage(sheet, (i % 17) * sw + 1, Math.floor(i / 17) * sh + 1, sw - 2, sh - 2, box.x * q, box.y * q, box.w * q, box.h * q);
@@ -172,9 +181,10 @@ export async function start(el: HTMLElement, lang: Locale) {
     }
     const p = film?.get(r) ?? film?.near(r)?.[1];
     const edge = r < EDGE[0] || r >= EDGE[1];
+    if (p && p === hung && (!edge || el.classList.contains("stood"))) return true;
     const cut = edge && p && before && mattes?.has(r) && film?.get(r) ? before.draw(p, mattes, r, box, W, H) : (before?.clear(), false);
     el.classList.toggle("stood", cut);
-    if (p) { put(p); return true; }
+    if (p) { put(p); hung = p; return true; }
     return small();
   }
 
@@ -203,8 +213,11 @@ export async function start(el: HTMLElement, lang: Locale) {
     const was = tall;
     tall = W / H < 0.8;
     unit = H;
-    const d = Math.min(devicePixelRatio || 1, tall ? 2 : 1.5), r = tall ? 640 / 1120 : 16 / 9, h = Math.max(H, W / r);
+    const r = tall ? 640 / 1120 : 16 / 9, h = Math.max(H, W / r);
     box = { x: (W - h * r) / 2, y: (H - h) / 2, w: h * r, h };
+    // Not finer than the film itself, unless it is the sharp pictures that are drawn.
+    const d = Math.min(devicePixelRatio || 1, tall ? 2 : 1.5, stills ? 9 : (tall ? 1120 : 900) / h);
+    hung = undefined;
     for (const c of [canvas, beforeCanvas]) { c.width = Math.round(W * d); c.height = Math.round(H * d); }
     dirty = true;
     if (placed) place();
@@ -483,7 +496,7 @@ export async function start(el: HTMLElement, lang: Locale) {
   if (!dead) place();
   again();
   run(!document.hidden && near);
-  Object.assign(globalThis, { meridian: { at: () => ({ y, k: drawn, second: secondOf(drawn), film: film?.loaded(), stills }) } });
+  Object.assign(globalThis, { meridian: { at: () => ({ y, k: drawn, second: secondOf(drawn), film: film?.loaded(), stills, pace: said.map((s) => s.pace) }) } });
   return () => {
     flying?.stop();
     heard?.stop();

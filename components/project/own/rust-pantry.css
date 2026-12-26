@@ -70,3 +70,9 @@
 }
 @keyframes pan-same { from { transform: translateX(0); } to { transform: translateX(-26vw); } }
 @keyframes pan-same-back { from { transform: translateX(-26vw); } to { transform: none; } }
+
+/* One flick of the thumb brings one new thing */
+@media (max-width: 759px) {
+  .pan-again > .large { padding-block: 88px; }
+  .pan-store .pan-end { padding-top: 170px; }
+}

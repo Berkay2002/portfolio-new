@@ -130,3 +130,12 @@
 @keyframes klv-under { from { --klv-in: -40px; } to { --klv-in: 100%; } }
 @keyframes klv-hangs { from { transform: translateY(-101%); } }
 @keyframes klv-long { from { clip-path: polygon(0 0, 100% var(--slope), 100% 50%, 0 calc(50% - var(--slope))); } }
+
+/* One flick of the thumb brings one new thing */
+@media (max-width: 759px) {
+  .own .klv-only { padding-top: 110px; }
+  .klv-places section, .klv-letter { display: grid; align-content: center; min-height: 66svh; }
+  .klv-letter { min-height: 58svh; }
+  .own .klv-places .klv-big, .own .klv-letter .klv-big { font-size: min(3.4rem, 12.6vw); }
+  .own .klv-date { font-size: min(4rem, 14vw); }
+}

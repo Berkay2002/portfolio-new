@@ -9,6 +9,8 @@
 .lead:not(.through) .stand { padding-top: max(0px, 1.3vw - 12px); }
 .lead .stand.ringed { padding-top: max(0px, 2vw - 12px); }
 .lead .view { position: relative; }
+/* On a slow line the first screen arrives in pieces, and the text and the picture share the room. They come when the last piece is here, so neither pushes the other. */
+.lead:not(:has(+ *)) > :is(.view, .spoken) { visibility: hidden; }
 .lead .view img { width: 100%; }
 .spoken { position: relative; padding: clamp(20px, 2.4vw, 44px) var(--m) clamp(34px, 5vw, 90px); }
 .sum { max-width: 30em; font-weight: 600; font-size: clamp(1.1875rem, 1.02rem + 0.55vw, 1.85rem); line-height: 1.36; }

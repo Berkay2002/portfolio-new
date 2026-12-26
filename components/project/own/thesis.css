@@ -59,3 +59,10 @@
 @keyframes ths-down { from { transform: translateY(-170%) scale(0.5); } }
 @keyframes ths-empty { from { opacity: 1; transform: translateY(-170%) scale(0.5); } 80% { opacity: 1; transform: translateY(-20%) scale(0.5); } to { opacity: 0; transform: translateY(0) scale(0.5); } }
 @keyframes ths-handed { from { offset-distance: 16%; opacity: 0; } 22% { opacity: 1; } 78% { opacity: 1; } to { offset-distance: 41%; opacity: 0; } }
+/* A flick of the thumb brings one new thing. */
+@media (max-width: 759px) {
+  .own .ths-ask { margin-top: min(18svh, 150px); }
+  .own .ths-found { margin-bottom: min(16svh, 140px); }
+  .ths-end > .now { margin-bottom: min(14svh, 120px); }
+  .own .ths-best { margin-bottom: min(12svh, 100px); }
+}

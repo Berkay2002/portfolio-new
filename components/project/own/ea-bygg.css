@@ -79,3 +79,10 @@
 }
 @media (prefers-reduced-motion: reduce) { .eabb-goes, .eabb-boards i, .eabb-mail svg + svg { transition-property: opacity; } }
 @keyframes eabb-small { from { transform: none; } }
+
+/* One flick of the thumb brings one new thing */
+@media (max-width: 759px) {
+  .eabb-end.band > :first-child { padding-bottom: 170px; }
+  .eabb-end.band > :nth-child(2) { padding-bottom: 150px; }
+  .own .eabb-end .when .now { font-size: 1.75rem; }
+}

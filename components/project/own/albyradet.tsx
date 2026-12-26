@@ -33,7 +33,7 @@ const Paint = ({ name, w, h, style }: { name: string; w: number; h: number; styl
   <img alt="" crossOrigin="anonymous" decoding="async" height={h} loading="lazy" src={`/images/own/paint/${name}.webp`} style={style} width={w} />
 );
 // A stroke that is drawn where it lies: the ragged front moves over it, and the stroke itself stands still.
-const Stroke = ({ name, w = 1100, h = 230 }: { name: string; w?: number; h?: number }) => <span aria-hidden="true" className="albp-go"><span><Paint h={h} name={name} w={w} /></span></span>;
+const Stroke = ({ name, w = 1100, h = 230 }: { name: string; w?: number; h?: number }) => <span aria-hidden="true" className="albp-go"><span><Paint h={h} name={name} style={css({ "--shape": w / h })} w={w} /></span></span>;
 
 // How long each pull of the brush is, in hundredths of the longest, and when in the scroll it comes to rest.
 const down = [[80, 66], [93, 80], [100, 70], [86, 84], [72, 62], [82, 76], [96, 86], [88, 68], [76, 78]];

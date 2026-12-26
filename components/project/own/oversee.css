@@ -69,3 +69,8 @@
 @keyframes ovs-lane { from { transform: translateY(var(--far)); } }
 @keyframes ovs-rolls { from { transform: translateX(-70vw); } to { transform: translateX(70vw); } }
 @keyframes ovs-turns { from { transform: rotate(-480deg); } to { transform: rotate(480deg); } }
+
+/* One flick of the thumb brings one new thing */
+@media (max-width: 759px) {
+  .ovs-shop .ovs-end { padding-top: 230px; }
+}

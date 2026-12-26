@@ -33,3 +33,7 @@
 }
 @media (hover: hover) and (pointer: fine) { .frm-drive button:hover { background: #ffd9d4; } }
 @media (prefers-reduced-motion: reduce) { .frm-drive button { display: none; } }
+/* A flick of the thumb brings one new thing. */
+@media (max-width: 759px) {
+  .own .frm-end .frm-drive { margin-bottom: min(16svh, 140px); }
+}

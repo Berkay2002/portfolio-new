@@ -75,3 +75,9 @@
 .opens[data-project="alertz"] .view svg { overflow: visible; }
 .opens[data-project="alertz"] .stand { z-index: 1; }
 @media (orientation: landscape) { .opens[data-project="alertz"] .view { clip-path: inset(-16vw 0 0); } } /* there it hangs from the r, and stays out of the menu */
+
+/* One flick of the thumb brings one new thing */
+@media (max-width: 759px) {
+  .alrt .alrt-told { padding-top: 96px; }
+  .alrt .alrt-post { padding-top: 220px; }
+}

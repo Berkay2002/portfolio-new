@@ -74,3 +74,8 @@
 @keyframes ftv-off { from { opacity: 1; } }
 @keyframes ftv-comes { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
 @keyframes ftv-in { from { transform: translateX(calc(24% + var(--n) * 6%)); } }
+
+/* One flick of the thumb brings one new thing */
+@media (max-width: 759px) {
+  .ftv .ftv-check { padding-bottom: 210px; }
+}
