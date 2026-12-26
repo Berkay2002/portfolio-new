@@ -1,7 +1,7 @@
-// The film as pictures one can ask for by their place in the ring, in any order. The files hold two seconds each (design/tools/meridian_page.py);
-// they are fetched around the place one is at, and unpacked half a second to a second at a time by the browser's own video decoder.
+// The Meridian as pictures one can ask for by their place in the film, in any order: its own page (own/meridian-stage.ts, a ring) and the start page
+// (start/scene/scene.ts). A file holds `piece` pictures (design/tools/meridian_page.py, film4k.py); the files are fetched around the place one is at,
+// and unpacked a group of `key` pictures at a time by the browser's own video decoder. Two groups are kept: a picture of 2560 takes 15 to 22 MB.
 export type Cut = { dir: string; codec: string; w: number; h: number; desc?: string };
-const PIECE = 48, KEY = 24;
 type Packet = { at: number; key: boolean; data: Uint8Array<ArrayBuffer> };
 
 export async function readable(cuts: Cut[]) {
@@ -16,16 +16,17 @@ export async function readable(cuts: Cut[]) {
 const config = (c: Cut): VideoDecoderConfig => ({ codec: c.codec, codedWidth: c.w, codedHeight: c.h, optimizeForLatency: true, ...(c.desc ? { description: Uint8Array.from(atob(c.desc), (x) => x.charCodeAt(0)) } : {}) });
 
 // `only`: the film has pictures for these places and no others.
-export function openFilm(cut: Cut, total: number, changed: () => void, only: (k: number) => boolean = () => true) {
+export function openFilm(cut: Cut, total: number, changed: () => void, only: (k: number) => boolean = () => true, { piece: PIECE, key: KEY } = { piece: 48, key: 24 }) {
   const packets = new Map<number, Packet[]>(); // by piece
   const asked = new Set<number>();
   const pictures = new Map<number, ImageBitmap>(); // by place in the ring
   const count = Math.ceil(total / KEY);
-  let wanted: number[] = [], busy = false, dead = false, loading = 0, decoder: VideoDecoder | undefined, now = 0;
+  let wanted: number[] = [], busy = false, dead = false, loading = 0, decoder: VideoDecoder | undefined, now = 0, misses = 0;
   const done = new Set<number>(); // groups that are whole in `pictures`
 
   const drop = () => {
-    for (const [k, p] of pictures) if (!wanted.includes(Math.floor(k / KEY))) { p.close(); pictures.delete(k); }
+    // The first picture of the group one has just left backwards stays: the last of this group flows into it.
+    for (const [k, p] of pictures) if (!wanted.includes(Math.floor(k / KEY)) && k !== (wanted[0] ?? -2) * KEY + KEY) { p.close(); pictures.delete(k); }
     for (const g of done) if (!wanted.includes(g)) done.delete(g);
   };
   function make() {
@@ -75,7 +76,9 @@ export function openFilm(cut: Cut, total: number, changed: () => void, only: (k:
       for (const p of mine) d.decode(new EncodedVideoChunk({ type: p.key ? "key" : "delta", timestamp: p.at * 1000, data: p.data }));
       await d.flush();
       done.add(g);
+      misses = 0;
     } catch {
+      misses++;
       decoder = undefined; // the decoder was taken away, on a phone that slept for example. A new one is made for the next group.
       await new Promise((r) => setTimeout(r, 200));
     }
@@ -95,7 +98,7 @@ export function openFilm(cut: Cut, total: number, changed: () => void, only: (k:
     // `k`: the place, `way`: 1 onwards or -1 back, `ahead`: how many pieces to fetch in front
     want(k: number, way: number, ahead: number) {
       now = k;
-      const g = Math.floor(k / KEY), near = [g, mod(g + way)];
+      const g = Math.floor(k / KEY), near = [g, mod(only(mod(g + way) * KEY) ? g + way : g - way)];
       if (near.some((x, i) => x !== wanted[i])) {
         wanted = near;
         drop();
@@ -112,9 +115,15 @@ export function openFilm(cut: Cut, total: number, changed: () => void, only: (k:
       for (const [at, p] of pictures) if (Math.abs(at - k) <= reach && (!best || Math.abs(at - k) < Math.abs(best[0] - k))) best = [at, p];
       return best;
     },
+    // Lets go of the pictures, a few hundred MB, until one asks again. What was fetched is kept.
+    sleep() {
+      wanted = [];
+      drop();
+    },
     get: (k: number) => pictures.get(k),
     has: (k: number) => done.has(Math.floor(k / KEY)),
     loaded: () => packets.size,
+    broken: () => misses > 3,
     stop() {
       dead = true;
       for (const p of pictures.values()) p.close();
