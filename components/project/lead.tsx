@@ -1,6 +1,7 @@
 import { Word } from "@/components/site/word";
 import { look, nameOf, wordOf } from "@/lib/site/fields";
 import { fit } from "@/lib/site/type";
+import { film } from "@/lib/data/media";
 import type { Locale, Project } from "@/types";
 import type { Stage } from "./content";
 import { words } from "./copy";
@@ -10,8 +11,15 @@ import { Shot } from "./picture";
 import { opens } from "./sketch";
 
 // Ignition Lab: his own Blender model, without its studio, opening in front of the word. Made by design/tools/engine_open.py.
-const opening = (phone: string, size: number) => ({ film: `/videos/ignition-lab/engine-open${phone}.mp4`, front: `/images/projects/ignition-lab/engine-open${phone}-front.webp`, width: size, height: size });
-const engine = { wide: opening("", 1800), tall: opening("-phone", 1440) };
+const still = "/images/projects/ignition-lab/engine-open";
+const engine = {
+  wide: { film: "/videos/ignition-lab/engine-open.mp4", front: `${still}-front.webp`, width: 1800, height: 1800 },
+  tall: { film: "/videos/ignition-lab/engine-open-phone.mp4", front: `${still}-phone-front-860.avif 860w, ${still}-phone-front.avif 1440w`, sizes: "117vw", width: 1440, height: 1440 },
+};
+
+// VoxelCraft: a phone held upright sees only the middle of its wide film, so it gets the middle alone, at the same sharpness (design/tools/phone_crop.sh).
+const middle: Record<string, string | undefined> = { "voxel-project": "voxel-project/hills-phone" };
+const UPRIGHT = "(max-width: 599px) and (orientation: portrait)";
 
 // Genomlyst: the woman who reads the report, from its own start page (design/tools/own_shapes.py), or the report itself (design/tools/genomlyst_report.mjs).
 // Which of them stands on its first screen is chosen here, and nothing else on the page depends on it.
@@ -68,14 +76,17 @@ export function Lead({ project, lang, stage, children }: { project: Project; lan
         </section>
       );
     // Edge to edge, and its upper edge melts over the foot of the word.
-    case "scene":
+    case "scene": {
+      const near = middle[project.id];
       return (
         <section {...here} className={`${root} vista`} style={room(lap(2, 5.4))}>
           {word(2, 5.4)}
-          <div className="view"><Shot eager lang={lang} m={stage.wide} sizes="(max-width: 899px) 210vw, 100vw" /></div>
+          <div className={near ? "view whole" : "view"}><Shot eager hidden={near && UPRIGHT} lang={lang} m={stage.wide} sizes="(max-width: 899px) 210vw, 100vw" /></div>
+          {near ? <div className="view middle"><Shot eager hidden="(min-width: 600px), (orientation: landscape)" lang={lang} m={film(near, stage.wide.alt)} sizes="118vw" /></div> : null}
           {say}
         </section>
       );
+    }
     // A square film is a round window under the word.
     case "disc":
       return (

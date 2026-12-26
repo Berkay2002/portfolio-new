@@ -50,16 +50,16 @@ export function Walk({ title, problem, choice, one, more, from, slow }: Props) {
 
   useEffect(() => {
     const el = land.current!, g = el.getContext("2d")!, still = matchMedia("(prefers-reduced-motion: reduce)");
-    let W = 0, H = 0, a = 0, v = 0, far = 0, walked = 0, steps = 0, next = 0, frame = 0, seen = false, stuck = 0, dirty = true;
+    let W = 0, H = 0, a = 0, v = 0, far = 0, walked = 0, steps = 0, next = 0, frame = 0, wait = 0, seen = false, whole = false, stuck = 0, dirty = true;
     const pieces = new Map<string, Piece>(), tops = new Map<number, number>();
     const size = () => {
       const dpr = Math.min(2, devicePixelRatio || 1), box = el.getBoundingClientRect(), w = Math.round(el.clientWidth * dpr), h = Math.round(el.clientHeight * dpr);
       if (!box.width || (w === W && h === H)) return;
       const wide = w !== W;
       el.width = W = w; el.height = H = h; dirty = true;
-      if (wide) { a = 2 * Math.round((Math.max(5.2, Math.min(8, el.clientWidth / 190)) * dpr) / 2); v = Math.round(a * 1.1); pieces.clear(); tops.clear(); }
+      if (wide) { a = 2 * Math.round((Math.max(5.2, Math.min(8, el.clientWidth / 190)) * dpr) / 2); v = Math.round(a * 1.1); pieces.clear(); tops.clear(); whole = false; }
       far = Math.round(parseFloat(getComputedStyle(el).getPropertyValue("--far")) * dpr);
-      draw(performance.now());
+      if (seen) draw(performance.now());
     };
     const row = () => N * (a / 2); // a row of pieces is this far from the next, in dots
     // Rows count down as one walks: the row at the far edge of the land right now.
@@ -79,7 +79,8 @@ export function Walk({ title, problem, choice, one, more, from, slow }: Props) {
     const put = ([x, z]: [number, number], at: number) => { pieces.set(`${x},${z}`, { at, ...build(x, z, a, v) }); dirty = true; };
     const draw = (now: number) => {
       const list = wanted();
-      if (still.matches || !pieces.size) for (const p of list) put(p, -1e9); // what is there when one arrives
+      if (still.matches || !whole) for (const p of list) put(p, -1e9); // what is there when one arrives
+      whole = true;
       g.clearRect(0, 0, W, H);
       const near = edge() + Math.ceil((H - far) / row()) + 9, up = y0();
       const all = [...pieces.entries()].map(([k, p]) => { const [x, z] = k.split(",").map(Number); return { k, p, r: x! + z! }; }).sort((m, n) => m.r - n.r);
@@ -117,9 +118,16 @@ export function Walk({ title, problem, choice, one, more, from, slow }: Props) {
     };
     // With one thread one moves freely until a new row comes into sight, and has to wait there.
     const stepped = (from: number, to: number) => (to > from ? Math.min(to, Math.floor(from) + 1.001) : to);
-    const io = new IntersectionObserver(([x]) => { seen = x!.isIntersecting; if (seen && !frame) frame = requestAnimationFrame(tick); }), ro = new ResizeObserver(size);
-    ro.observe(el); io.observe(el); size();
-    return () => { io.disconnect(); ro.disconnect(); cancelAnimationFrame(frame); };
+    // The first land is some hundred pieces. It is built while one is still a screen away, one piece at a time, so the page never waits for it.
+    const ahead = () => {
+      wait = 0;
+      const piece = seen || !W ? undefined : wanted()[0];
+      if (piece) { put(piece, -1e9); wait = window.setTimeout(ahead, 8); }
+    };
+    const near = new IntersectionObserver(([x]) => { if (x!.isIntersecting && !wait) ahead(); }, { rootMargin: "100% 0px" });
+    const io = new IntersectionObserver(([x]) => { seen = x!.isIntersecting; if (seen && !frame) { size(); draw(performance.now()); frame = requestAnimationFrame(tick); } }), ro = new ResizeObserver(size);
+    ro.observe(el); io.observe(el); near.observe(el);
+    return () => { io.disconnect(); near.disconnect(); ro.disconnect(); cancelAnimationFrame(frame); clearTimeout(wait); };
   }, []);
 
   const pick = (w: "one" | "more") => { setWay(w); hand.current.go = 5; };

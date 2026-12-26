@@ -669,10 +669,15 @@
   "height": 1800,
   "bytes": 138846
  },
- "/images/projects/ignition-lab/engine-open-phone-front.webp": {
+ "/images/projects/ignition-lab/engine-open-phone-front-860.avif": {
+  "width": 860,
+  "height": 860,
+  "bytes": 53588
+ },
+ "/images/projects/ignition-lab/engine-open-phone-front.avif": {
   "width": 1440,
   "height": 1440,
-  "bytes": 124590
+  "bytes": 79730
  },
  "/images/projects/ignition-lab/exploded-sm.webp": {
   "width": 800,
@@ -2869,6 +2874,21 @@
   "height": 1600,
   "bytes": 73125
  },
+ "/images/projects/voxel-project/hills-phone-poster-1290.avif": {
+  "width": 1290,
+  "height": 1290,
+  "bytes": 87051
+ },
+ "/images/projects/voxel-project/hills-phone-poster-860.avif": {
+  "width": 860,
+  "height": 860,
+  "bytes": 39955
+ },
+ "/images/projects/voxel-project/hills-phone-poster.avif": {
+  "width": 1600,
+  "height": 1600,
+  "bytes": 134547
+ },
  "/images/projects/voxel-project/hills-poster-1290.avif": {
   "width": 1290,
   "height": 806,
@@ -3625,6 +3645,24 @@
   "width": 860,
   "height": 538,
   "bytes": 548330,
+  "seconds": 10.6
+ },
+ "/videos/voxel-project/hills-phone-1290.mp4": {
+  "width": 1290,
+  "height": 1290,
+  "bytes": 1932131,
+  "seconds": 10.6
+ },
+ "/videos/voxel-project/hills-phone-860.mp4": {
+  "width": 860,
+  "height": 860,
+  "bytes": 1013799,
+  "seconds": 10.6
+ },
+ "/videos/voxel-project/hills-phone.mp4": {
+  "width": 1600,
+  "height": 1600,
+  "bytes": 2943670,
   "seconds": 10.6
  },
  "/videos/voxel-project/hills.mp4": {

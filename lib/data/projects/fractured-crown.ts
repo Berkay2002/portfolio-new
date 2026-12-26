@@ -21,7 +21,7 @@ export const fracturedCrown: Project = {
   role: { en: "The idea and the design. Most of the code was written with Lovable, a tool that builds apps with AI. The rules follow the board game Secret Hitler.", sv: "Idén och utformningen. Det mesta av koden skrevs med Lovable, ett verktyg som bygger appar med AI. Reglerna följer brädspelet Secret Hitler." },
   stack: ["React", "TypeScript", "Supabase"],
   links: [
-    { kind: "live", label: { en: "Open the game", sv: "Öppna spelet" }, href: "https://fractured-crown.lovable.app/" },
+    { kind: "live", label: { en: "Try the demo", sv: "Prova en demo" }, href: "https://fractured-crown.lovable.app/demo" },
     { kind: "source", label: { en: "Source code", sv: "Källkod" }, href: "https://github.com/Berkay2002/fractured-crown" },
   ],
   repos: ["Berkay2002/fractured-crown"],
@@ -47,7 +47,7 @@ export const fracturedCrown: Project = {
     "Web Audio API",
     "PWA",
   ],
-  link: "https://fractured-crown.lovable.app/",
+  link: "https://fractured-crown.lovable.app/demo",
   githubLink: "https://github.com/Berkay2002/fractured-crown",
   image: "/images/projects/fractured-crown/council.avif",
   imageAlt: "The council in Fractured Crown, where a player chooses between three edicts",
