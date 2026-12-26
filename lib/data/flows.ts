@@ -8,12 +8,6 @@ export type Station = { glyph: Glyph; name: string; nameSv?: string; what: strin
 const s = (glyph: Glyph, name: string, what: string, whatSv: string, nameSv?: string): Station => ({ glyph, name, nameSv, what, whatSv });
 
 export const flows: Record<string, Station[]> = {
-  "agent-tooling": [
-    s("in", "raw sources", "notes, PDFs, links", "anteckningar, PDF:er, länkar", "råkällor"),
-    s("wave", "ingestion", "Claude Code or Codex", "Claude Code eller Codex", "inläsning"),
-    s("graph", "compiled wiki", "one concept per page", "ett begrepp per sida", "kompilerad wiki"),
-    s("fan", "query", "reads the wiki first", "läser wikin först", "fråga"),
-  ],
   "fractured-crown": [
     s("in", "players", "5 to 10 in a lobby", "5 till 10 i en lobby", "spelare"),
     s("wave", "edge functions", "the server decides every move", "servern avgör varje drag"),
@@ -74,18 +68,6 @@ export const flows: Record<string, Station[]> = {
     s("graph", "Supabase", "scoped per org and role", "per organisation och roll"),
     s("fan", "dashboards", "analytics in Swedish", "analys på svenska", "dashboards"),
   ],
-  "primitive-ui": [
-    s("in", "CustomPainter", "draws every pixel", "ritar varje pixel"),
-    s("ticks", "RenderBox", "its own layout", "egen layout"),
-    s("wave", "animation", "redraws every frame", "ritar om varje bildruta", "animation"),
-    s("fan", "docs", "live demos in Nextra", "livedemos i Nextra", "dokumentation"),
-  ],
-  snapgredient: [
-    s("in", "photo", "your ingredients", "dina ingredienser", "foto"),
-    s("wave", "Gemini", "finds what’s there", "hittar vad som finns"),
-    s("fan", "recipes", "fit your profile", "anpassade efter din profil", "recept"),
-    s("graph", "Firebase", "saved history", "sparad historik"),
-  ],
   retrofy: [
     s("in", "image + prompt", "resized in the browser", "skalas om i webbläsaren", "bild + prompt"),
     s("wave", "Gemini", "edits the image", "redigerar bilden"),
@@ -101,13 +83,6 @@ export const flows: Record<string, Station[]> = {
     s("ticks", "queue", "daily embedding job", "dagligt embeddingjobb", "kö"),
     s("graph", "pgvector", "five embeddings per title", "fem embeddings per titel"),
     s("fan", "recommendations", "on the server or in your browser", "på servern eller i webbläsaren", "rekommendationer"),
-  ],
-  clairvoyant: [
-    s("in", "prompt", "chat or research", "chatt eller research"),
-    s("wave", "Gemini", "2.5 Pro or Flash", "2.5 Pro eller Flash"),
-    s("fan", "tools", "Exa, scraper, MCP", "Exa, skrapa, MCP", "verktyg"),
-    s("graph", "Qdrant + Neo4j", "sources and links", "källor och kopplingar"),
-    s("ticks", "generative UI", "streams components", "strömmar komponenter", "generativt UI"),
   ],
   kliv: [
     s("in", "Google Calendar", "the board adds events", "styrelsen lägger in event"),

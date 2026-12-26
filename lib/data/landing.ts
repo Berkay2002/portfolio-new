@@ -389,7 +389,7 @@ export const shipped: [string, string][][] = [
   [["Upstage", "statsforspotify"], ["Oversee", "oversee"], ["Alertz", "alertz"], ["LiTHePlan", "litheplan"], ["Fractured Crown", "fractured-crown"]],
   [["Municipality Chatbot", "municipality-chatbot"], ["SynGraph", "researcher"], ["FastTalk", "fasttalk"]],
   [["FastTalk", "fasttalk"]],
-  [["Upstage", "statsforspotify"], ["Alertz", "alertz"], ["Municipality Chatbot", "municipality-chatbot"], ["Clairvoyant", "clairvoyant"]],
+  [["Upstage", "statsforspotify"], ["Alertz", "alertz"], ["Municipality Chatbot", "municipality-chatbot"]],
   [["FastTalk", "fasttalk"], ["Municipality Chatbot", "municipality-chatbot"]],
 ];
 

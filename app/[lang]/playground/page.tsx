@@ -64,42 +64,40 @@ export default async function Playground({ params }: PageProps<"/[lang]/playgrou
           <Hold t={{ hold: copy.hold[lang], let: copy.let[lang], pick: copy.pick[lang] }} ways={[{ ms: Math.round(median), name: copy.usual[lang] }, { ms: Math.round(slowest), name: copy.slowest[lang] }]} />
         </div>
       </section>
-      {["ignition-lab", "atom"].map((id, i) => {
+      {["ignition-lab"].map((id) => {
         const { project, open, film } = lab(id);
         return (
-          <Pour before={i ? look("ignition-lab").field : playLook.field} className="pl" key={id} look={i ? look(id) : { ...look(id), word: playLook.deep }} seed={id}>
+          <Pour before={playLook.field} className="pl" key={id} look={{ ...look(id), word: playLook.deep }} seed={id}>
             <Word as="h2" lines={[nameOf(project, lang)]} tall={3.6} wide={6.4} />
             <div className={film.width === film.height ? "pl-lab pl-square" : "pl-lab"}>
-              <Film eager={!i} height={film.height} label={film.alt[lang]} pause={site.pause[lang]} play={site.play[lang]} poster={film.poster} posterSet={set(film)} sizes={film.width === film.height ? "(min-width: 760px) 40vw, 100vw" : "(min-width: 760px) 60vw, 100vw"} sources={film.sizes} width={film.width} />
+              <Film eager height={film.height} label={film.alt[lang]} pause={site.pause[lang]} play={site.play[lang]} poster={film.poster} posterSet={set(film)} sizes={film.width === film.height ? "(min-width: 760px) 40vw, 100vw" : "(min-width: 760px) 60vw, 100vw"} sources={film.sizes} width={film.width} />
               <div>
                 <p>{project.summary[lang]}</p>
                 <p className="pl-links">
-                  <a className={i ? "link" : "go"} href={open.href} rel="noopener noreferrer" target="_blank">{open.label[lang]}</a>
+                  <a className="go" href={open.href} rel="noopener noreferrer" target="_blank">{open.label[lang]}</a>
                   <Link className="link" href={to(lang, `/projects/${id}`)} prefetch={false}>{copy.about[lang]}</Link>
                 </p>
               </div>
             </div>
-            {i ? (
-              <div className="pl-more">
-                <h2 className="title">{copy.more[lang]}</h2>
-                <p>{copy.free[lang]}</p>
-                <ul>
-                  {["litheplan", "perfect-six", "stackkit"].map((id) => {
-                    const { project, open } = lab(id);
-                    return (
-                      <li key={id}>
-                        <a className="title" href={open.href} rel="noopener noreferrer" target="_blank">{nameOf(project, lang)}</a>
-                        <p>{project.summary[lang]}</p>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </div>
-            ) : null}
+            <div className="pl-more">
+              <h2 className="title">{copy.more[lang]}</h2>
+              <p>{copy.free[lang]}</p>
+              <ul>
+                {["litheplan", "stackkit", "fractured-crown"].map((id) => {
+                  const { project, open } = lab(id);
+                  return (
+                    <li key={id}>
+                      <a className="title" href={open.href} rel="noopener noreferrer" target="_blank">{nameOf(project, lang)}</a>
+                      <p>{project.summary[lang]}</p>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
           </Pour>
         );
       })}
-      <Foot before={look("atom").field} lang={lang} />
+      <Foot before={look("ignition-lab").field} lang={lang} />
     </main>
   );
 }
