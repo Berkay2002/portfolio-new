@@ -118,8 +118,9 @@ export function Pouring({ children, ...rest }: React.ComponentProps<"div">) {
           if (d < near) [best, near] = [i, d];
         });
       } else {
-        // The first one that has not yet gone past the middle. The one that shows may go a little further, and one that comes back must come a little further.
-        const limit = high * 0.49 + GAP;
+        // The first one that has not yet gone past the limit. The one that shows may go a little further, and one that comes back must come a little further.
+        // With room between the names each stays until the next one's picture is all there (names.css, .roomy).
+        const limit = high * (el.classList.contains("roomy") ? 0.3 : 0.49) + GAP;
         best = rows.findIndex((row, i) => row.getBoundingClientRect().top >= limit + (i < now ? 14 : -14));
         if (best < 0) best = names.length - 1;
         covers.forEach((c, i) => c.hasAttribute("data-on") && lift(i));
