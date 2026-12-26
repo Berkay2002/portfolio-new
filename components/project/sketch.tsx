@@ -239,6 +239,7 @@ const drawings: Record<string, { draw: Draw; first?: boolean; floor?: (c: Colour
 export const opens: Record<string, Draw | undefined> = { "agent-tooling": Knife, "municipality-chatbot": Hall, animatch: Alike, oversee: Board, alertz: Bell, thesis: Index, fasttalk: Line, litheplan: Plan };
 // What the reader should know about such a drawing.
 export const notes: Record<string, Record<Locale, string> | undefined> = {
+  albyradet: { en: "The games are from Botkyrka Chill, free activities that Albyrådet's young people plan and lead. The page is the new design, not live yet.", sv: "Spelen är från Botkyrka Chill, kostnadsfria aktiviteter som Albyrådets unga planerar och leder. Sidan är den nya designen, inte publicerad än." },
   fasttalk: { en: "A made-up conversation. The wait is 0.49 seconds, and both voices come from a speech model that is part of FastTalk.", sv: "Ett påhittat samtal. Väntan är 0,49 sekunder, och båda rösterna kommer från en talmodell som ingår i FastTalk." },
   litheplan: { en: "The example plan on LiTHePlan’s start page. Press a term to move Software Testing there.", sv: "Exempelplanen på LiTHePlans startsida. Tryck på en termin för att flytta Programvarutestning dit." },
 };
