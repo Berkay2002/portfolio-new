@@ -4,8 +4,6 @@ import "../quiet.css";
 import "./playground.css";
 
 import { set } from "@/components/project/picture";
-import { models } from "@/components/playground/data";
-import { Hold } from "@/components/playground/hold";
 import { Colours } from "@/components/site/colours";
 import { Film } from "@/components/site/film";
 import { Foot } from "@/components/site/foot";
@@ -22,17 +20,6 @@ import type { Locale } from "@/types";
 const copy = {
   title: { en: "Playground", sv: "Prova själv" },
   description: { en: "Things by Berkay Orhan that you can try in the browser.", sv: "Saker av Berkay Orhan som du kan prova i webbläsaren." },
-  wait: { en: "How fast is a fast answer?", sv: "Hur snabbt är ett snabbt svar?" },
-  how: {
-    en: "Hold the button as if you were talking to a computer, then let go. The number appears after exactly as long as FastTalk, my voice assistant, needed to start answering in a test.",
-    sv: "Håll in knappen som om du pratade med en dator, och släpp sedan. Siffran kommer efter precis så lång tid som FastTalk, min röstassistent, behövde för att börja svara i ett test.",
-  },
-  hold: { en: "Hold", sv: "Håll in" },
-  let: { en: "Let go", sv: "Släpp" },
-  pick: { en: "Which answer", sv: "Vilket svar" },
-  usual: { en: "A usual answer", sv: "Ett vanligt svar" },
-  slowest: { en: "The slowest of thirty", sv: "Det långsammaste av trettio" },
-  test: { en: "See the whole test", sv: "Se hela testet" },
   more: { en: "More to try", sv: "Mer att prova" },
   free: { en: "None of them needs an account.", sv: "Ingen av dem kräver ett konto." },
   about: { en: "About the project", sv: "Om projektet" },
@@ -49,20 +36,11 @@ export default async function Playground({ params }: PageProps<"/[lang]/playgrou
     const project = projects.find((p) => p.id === id)!;
     return { project, open: project.links!.find((l) => l.kind === "live")!, film: project.media!.find((m) => m.kind === "film")! };
   };
-  const { median, slowest } = models[0]!;
   return (
     <main id="main">
       <Colours look={playLook} />
       <section className="pl">
         <Word lines={[copy.title[lang]]} tall={3.6} wide={6.2} />
-        <div className="pl-wait">
-          <div>
-            <h2 className="title">{copy.wait[lang]}</h2>
-            <p>{copy.how[lang]}</p>
-            <Link className="link" href={to(lang, "/playground/tdde19")} prefetch={false}>{copy.test[lang]}</Link>
-          </div>
-          <Hold t={{ hold: copy.hold[lang], let: copy.let[lang], pick: copy.pick[lang] }} ways={[{ ms: Math.round(median), name: copy.usual[lang] }, { ms: Math.round(slowest), name: copy.slowest[lang] }]} />
-        </div>
       </section>
       {["ignition-lab"].map((id) => {
         const { project, open, film } = lab(id);
