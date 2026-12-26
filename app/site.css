@@ -1,0 +1,197 @@
+/* Full colour. The rules are in design/README.md. One hue at a time, a word that wears the colour before it, nothing in boxes. */
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --m: clamp(18px, 2.7vw, 60px); /* the margin of every page */
+  --bar: calc(68px + env(safe-area-inset-top, 0px));
+  --ripple: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1000V45C920 45 860 95 760 95S600 30 500 30 370 90 250 90 90 40 0 40Z'/%3E%3C/svg%3E"); /* a low edge of liquid, filled above it */
+  --soft: 0.42em; /* the corner of the lettering, used on buttons and pictures too */
+}
+*, ::before, ::after { box-sizing: border-box; margin: 0; padding: 0; }
+html {
+  background: var(--field); /* Safari on the iPhone paints its own bars in this one, so shell.tsx lets it follow the ground */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  scrollbar-color: var(--word) var(--field);
+}
+body {
+  font: 450 clamp(1.0625rem, 0.95rem + 0.3vw, 1.5rem) / 1.5 var(--font-text), system-ui, sans-serif;
+  color: var(--ink);
+  background: linear-gradient(var(--field) 0 0); /* the ground one sees. A colour here would be the one Safari takes. */
+  isolation: isolate;
+  min-height: 100svh;
+  overflow-x: clip;
+  overflow-wrap: break-word; /* a word longer than the page, when the text is doubled */
+  -webkit-font-smoothing: antialiased;
+}
+/* Loaded again half-way down: the colour one stood in, until the page is back in its place (shell.tsx) or the script never comes. */
+[data-was] { background: var(--was); }
+[data-was] body::after { content: ""; position: fixed; inset: 0; z-index: 100; background: var(--was); pointer-events: none; animation: was-gone 1ms 1.6s forwards; }
+@keyframes was-gone { to { visibility: hidden; } }
+main { display: block; }
+img, video, svg, canvas { display: block; max-width: 100%; }
+img, video { height: auto; }
+ul, ol { list-style: none; }
+button, input, textarea { font: inherit; color: inherit; background: none; border: 0; border-radius: 0; }
+button { cursor: pointer; }
+a, button { color: inherit; touch-action: manipulation; }
+button, [role="button"], summary { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+p { text-wrap: pretty; }
+h1, h2, h3 { font-weight: 700; text-wrap: balance; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 5px; border-radius: 4px; }
+::selection { background: var(--word); color: var(--field); }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: fixed; z-index: 60; left: var(--m); top: 0; padding: 0.7em 1em; background: var(--ink); color: var(--field); transform: translateY(-120%); }
+.skip:focus { transform: none; }
+
+/* The huge word. lib/site/type.ts gives each line its stretch and size, one pair for the phone and one for wide screens. It fills its
+   line exactly; when the reader's own setting makes the text larger, it breaks instead of leaving the page. */
+/* Stands in, small, until the display face is here: a wide one would break the lines and move the page when the face arrives. */
+@font-face { font-family: "Word waits"; src: local("Arial"), local("Roboto"), local("Liberation Sans"); size-adjust: 40%; }
+.word { display: block; container-type: inline-size; color: var(--word); font-family: var(--font-display), "Word waits", "Arial Black", sans-serif; font-weight: 900; letter-spacing: 0; }
+.word > span { display: block; margin-right: -0.02em; overflow-wrap: anywhere; hyphens: auto; font-size: calc(var(--ts) * 1cqw); font-stretch: calc(var(--tw) * 1%); line-height: 0.92; }
+.word > .deep { margin-bottom: 0.17em; } /* a tail (g, p, y) must not grow into the line under it */
+@media (min-width: 760px) {
+  .word > span { font-size: calc(var(--ws) * 1cqw); font-stretch: calc(var(--ww) * 1%); }
+}
+.title { font-family: var(--font-display), "Arial Black", sans-serif; font-weight: 900; font-stretch: 78%; line-height: 0.98; letter-spacing: -0.01em; text-wrap: balance; }
+
+.tint { position: fixed; z-index: 21; inset: 0 0 auto; height: 4px; } /* shell.tsx, on iPhones only */
+
+/* Links and the one main button */
+.link { display: inline-block; padding: 0.55em 0; font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.24em; transition: text-underline-offset 160ms var(--ease-out); }
+.go { display: inline-block; max-width: 100%; padding: 0.72em 1.05em 0.78em; border-radius: var(--soft); background: var(--ink); color: var(--field); font-weight: 750; line-height: 1.2; text-decoration: none; transition: transform 160ms var(--ease-out), background-color 160ms ease; }
+.go:active, .link:active { transform: scale(0.97); }
+@media (hover: hover) and (pointer: fine) {
+  .link:hover { text-underline-offset: 0.36em; }
+  .go:hover { transform: translateY(-2px); }
+  .go:active { transform: scale(0.97); }
+}
+
+/* "Copy" and "Copied" lie on each other. */
+.copy { display: inline-grid; justify-items: start; }
+.copy > span { grid-area: 1 / 1; }
+.copy > span + span:not(.vh), .copy[data-copied] > span:first-child { visibility: hidden; }
+.copy[data-copied] > span + span { visibility: visible; }
+.mail { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.1em; font-size: 1.18em; font-weight: 700; }
+.mail a { display: inline-flex; align-items: center; min-height: 48px; min-width: 0; overflow-wrap: anywhere; text-decoration: none; }
+.mail .copy { align-items: center; min-height: 48px; font-size: 0.86em; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.24em; }
+
+/* The bar: a name and a menu. It leaves when you read on and comes back when you turn. */
+.bar { position: absolute; z-index: 20; inset: 0 0 auto; min-height: var(--bar); padding: env(safe-area-inset-top, 0px) max(var(--m), env(safe-area-inset-right, 0px)) 0 max(var(--m), env(safe-area-inset-left, 0px)); display: flex; align-items: center; justify-content: space-between; gap: 1em; color: var(--ink); font-size: min(1.0625rem, (100vw - 2 * var(--m)) / var(--fit)); --fit: 11.6; font-weight: 700; } /* --fit: its words in one line, so larger text stops there */
+.bar:has(#sound > *) { --fit: 17; }
+.bar a { text-decoration: none; }
+.bar > nav { display: none; gap: 1.7em; }
+#sound { margin-left: auto; }
+.bar, .bar .tap { white-space: nowrap; }
+.bar .tap { display: inline-flex; align-items: center; min-height: 44px; }
+.bar.live { position: fixed; transition: transform 260ms var(--ease-out); }
+/* The ground behind it ends in a low ripple, close under the words: a line of text is there or not, and a picture is not cut by a ruler. */
+.bar.live::before {
+  content: ""; position: absolute; z-index: -1; inset: 0 0 -2px; pointer-events: none; opacity: 0; transition: opacity 160ms ease; --u: var(--under, var(--field)); background: var(--u);
+  mask: linear-gradient(#000 0 0) 0 0 / 100% calc(100% - 15.5px) no-repeat, var(--ripple) 0 100% / 100% 16px no-repeat;
+}
+.bar.live.solid:is(:not(.away), :focus-within)::before { opacity: 1; }
+/* Over the start page's sky and sun a thin veil of the sky's own violet is enough for its white words. */
+body:has(.stage[data-ink="#ffffff"]) > .bar.live:not(.solid)::before { opacity: 0.6; }
+body:has(.stage[data-ink]) > .bar.live:not(.solid)::before { transition-duration: 300ms; bottom: -170px; mask: linear-gradient(#000 16%, rgb(0 0 0 / 0.84) 30%, rgb(0 0 0 / 0.56) 46%, rgb(0 0 0 / 0.29) 62%, rgb(0 0 0 / 0.11) 78%, rgb(0 0 0 / 0.02) 92%, transparent); }
+.bar.live.away { transform: translateY(calc(-100% - 4px)); }
+.bar.live:focus-within { transform: none; }
+/* Opened half-way down the start page, its words fit the colour that stands there (components/start/stage.css) until the scene says which. */
+@supports (animation-timeline: scroll()) {
+  body:has(.stage.live:not([data-ink])) > .bar:not([style*="color"]) { animation: ground-ink step-end both; animation-timeline: scroll(root); animation-range: 0 calc(820lvh * var(--long, 1)); }
+}
+[data-scene] body:has(.stage.live:not([data-ink])) > .bar:not([style*="color"]) { animation: none; color: #fbe4da; }
+[data-scene="1"] body:has(.stage.live:not([data-ink])) > .bar:not([style*="color"]) { color: #ffffff; }
+[data-scene="2"] body:has(.stage.live:not([data-ink])) > .bar:not([style*="color"]) { color: #2a1a52; }
+[data-scene="3"] body:has(.stage.live:not([data-ink])) > .bar:not([style*="color"]) { color: #330a1e; }
+@keyframes ground-ink { 0% { color: #fbe4da; } 11% { color: #ffffff; } 49% { color: #2a1a52; } 87% { color: #330a1e; } 100% { color: #330a1e; opacity: 0; } } /* further down it waits for the list to say its colour */
+@media (prefers-reduced-motion: reduce) { :root { --long: 0.5; } } /* without the movement between them, four pictures are half as long to scroll */
+@media (min-width: 980px) {
+  .bar, .bar:has(#sound > *) { font-size: min(1.125rem, (100vw - 2 * var(--m)) / var(--fit)); --fit: 58; gap: 1.7em; }
+  .bar > nav { display: flex; }
+  .bar .opener { display: none; }
+  .bar nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.35em; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .bar nav a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.35em; }
+}
+
+/* A phone on its side: very large text in the bar stops before it reaches the word below. */
+@media (orientation: landscape) and (max-height: 520px) { .bar, .bar:has(#sound > *) { font-size: min(1.0625rem, 5.2svh); } }
+
+.menu { position: fixed; inset: 0; width: 100%; height: 100dvh; max-width: none; max-height: none; border: 0; padding: var(--bar) var(--m) max(22px, env(safe-area-inset-bottom)); background: var(--word); color: var(--field); overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; clip-path: circle(150% at calc(100% - 46px) 34px); transition: clip-path 420ms var(--ease-drawer), overlay 420ms allow-discrete, display 420ms allow-discrete; }
+.menu:not([open]) { display: none; clip-path: circle(0 at calc(100% - 46px) 34px); } /* only this: the layout stays as it is until the circle has closed */
+@starting-style { .menu[open] { clip-path: circle(0 at calc(100% - 46px) 34px); } }
+.menu::backdrop { background: none; }
+.menu.still { transition: none; }
+.menu .shut { position: absolute; top: calc(env(safe-area-inset-top, 0px) + 12px); right: var(--m); min-height: 44px; font-size: 1.0625rem; font-weight: 700; }
+.menu .rooms a { display: block; white-space: normal; overflow-wrap: anywhere; padding: 0.06em 0; font-family: var(--font-display), sans-serif; font-weight: 900; font-stretch: 64%; font-size: min((100vw - 2 * var(--m)) / var(--longest), 13.5dvh, 9rem); line-height: 0.98; text-decoration: none; }
+/* A phone on its side: two columns, read downwards. */
+@media (max-height: 520px) and (min-aspect-ratio: 1) {
+  .menu { gap: 8px; }
+  .menu .rooms { display: grid; grid-template-rows: repeat(3, auto); grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0 var(--m); }
+  .menu .rooms a { font-size: min((50vw - 1.5 * var(--m)) / var(--longest), 19dvh); }
+}
+.menu .rooms a[aria-current] { text-decoration: underline; text-decoration-thickness: 0.07em; text-underline-offset: 0.1em; text-decoration-skip-ink: none; }
+.menu .rooms a:active { transform: scale(0.985); transform-origin: left; }
+.menu .small > .mail { flex: 1 0 100%; }
+.menu .small { display: flex; flex-wrap: wrap; gap: 0 1.6em; font-weight: 700; }
+.menu .small a { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* A press on a link pours the next page's colour over this one before the page changes. */
+.flood { position: fixed; inset: 0; z-index: 50; width: auto; height: auto; border: 0; pointer-events: none; visibility: hidden; overflow: clip; }
+.flood.full { pointer-events: auto; } /* what lies under it can't be seen, so it can't be pressed */
+/* On a slow line the liquid goes on rising until the page is here. */
+.flood.full::after { content: ""; position: absolute; inset: 0 -12vw; border-radius: 50% 50% 0 0 / 9vw 9vw 0 0; background: rgb(0 0 0 / 0.18); animation: fill 14s 160ms cubic-bezier(0.2, 0.6, 0.4, 1) both; }
+@keyframes fill { from { transform: translateY(100%); } to { transform: translateY(12%); } }
+@keyframes dim { from { opacity: 0; } }
+
+/* 1 when a pour's colour is behind its text. The step comes with the scroll, the fade it starts takes its own short time, so text never stands
+   half there however slowly you scroll. */
+@property --here { syntax: "<number>"; inherits: true; initial-value: 1; }
+/* The pour: the next colour rises behind a word that is still wearing the colour before it. */
+.pour { position: relative; isolation: isolate; overflow: clip; background: linear-gradient(var(--before) 0 0); color: var(--ink); } /* as an image: checkers don't see the liquid over it, and would hold the text against the colour before */
+.pour > .liquid { position: absolute; z-index: -1; inset: calc(var(--shore) * 0.96) 0 -1px; background: var(--field); --shore: clamp(56px, 13vw, 230px); }
+.pour > .liquid svg { position: absolute; left: 0; bottom: calc(100% - 3px); width: 100%; height: var(--shore); max-width: none; fill: var(--field); }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .pour { view-timeline: --pour block; animation: here step-end both; animation-timeline: --pour; animation-range: entry 0% entry 81%; }
+    .names + .pour { animation-range: entry 0% entry 54%; } /* its colour is up at 56 % (components/list/names.css) */
+    .pour > .liquid { animation: rise linear both; animation-timeline: --pour; animation-range: entry 0% entry 84%; }
+    .pour > .liquid svg { transform-origin: 50% 100%; animation: settle linear both; animation-timeline: --pour; animation-range: inherit; } /* the swells are down when the liquid is up, or their tops would be cut */
+    /* The word is read on both colours, small text only on its own: it comes when the liquid is behind it. */
+    .pour > :not(.liquid, .word, :has(.word)), .pour > :has(.word) > :not(.word, :has(.word)), .late .word { opacity: var(--here); transition: opacity 180ms ease; }
+  }
+}
+@keyframes rise { from { transform: translateY(min(62svh, 88%)); } }
+@keyframes here { from { --here: 0; } to { --here: 1; } }
+@keyframes settle { from { transform: scaleY(1.55) translateX(-6%) scaleX(1.12); } to { transform: scaleY(0.8) translateX(0) scaleX(1); } }
+
+/* Pictures and silent films */
+.film { position: relative; }
+.film video { width: 100%; }
+.film button { position: absolute; right: 0; bottom: 0; min-width: 48px; min-height: 48px; padding: 0 0.7em; font-size: 0.9375rem; font-weight: 700; color: #fff; background: linear-gradient(#111 0 0) 50% / 100% 30px no-repeat; } /* readable on any film */
+
+@media (prefers-reduced-motion: reduce) {
+  .menu { transition: opacity 160ms ease, overlay 160ms allow-discrete, display 160ms allow-discrete; clip-path: none; }
+  .menu:not([open]) { clip-path: none; opacity: 0; }
+  .flood.full::after { inset: 0; border-radius: 0; animation-name: dim; }
+  @starting-style { .menu[open] { clip-path: none; opacity: 0; } }
+  .bar.live { transition: none; }
+}
+@media print { .bar, .flood { display: none; } }
+.film video { position: absolute; inset: 0; height: 100%; object-fit: cover; opacity: 0; transition: opacity 200ms ease; }
+.film video[style] { opacity: 1; }
+.film img { width: 100%; }
+.film.bare button { visibility: hidden; }
+
+/* The foot of a page */
+.foot { padding: clamp(110px, 24vw, 420px) var(--m) max(24px, env(safe-area-inset-bottom)); }
+.foot-links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.6em 3em; margin-top: clamp(28px, 4vw, 72px); font-weight: 700; }
+.foot-links > .mail { flex: 1 0 100%; gap: 0 1.1em; }
+.foot-links > * { min-width: 0; display: flex; flex-wrap: wrap; gap: 0 1.5em; }
+.foot-links a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+@media (hover: hover) and (pointer: fine) { .foot-links a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.3em; } }

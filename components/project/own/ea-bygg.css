@@ -1,0 +1,81 @@
+/* EA Bygg & Detalj: a photo that shrinks to scale, a bridge of boards, and three steps down to the end. */
+.eabb-first.band { padding: clamp(36px, 4vw, 90px) 0 clamp(72px, 10vw, 200px); }
+.own .eabb-who.title { max-width: 21em; padding: 0 var(--m); font-size: clamp(1.75rem, 4.3vw, 6rem); line-height: 1.08; text-wrap: pretty; }
+
+/* The frame is the photo as the phone took it. The photo leaves it, down to 1600 of its 4032 pixels, and uncovers what is written there. */
+.eabb-far.eabb-far { margin-top: clamp(28px, 4vw, 80px); }
+.eabb-frame { position: relative; width: calc(100vw - 2 * var(--m)); aspect-ratio: 3 / 4; max-height: 82svh; margin: 0 auto; box-shadow: inset 0 0 0 3px #f6c3b3; }
+.eabb-photo { position: absolute; inset: 0; transform-origin: 0 100%; transform: scale(calc(1600 / 4032)); }
+.eabb-photo svg, .eabb-goes svg { display: block; width: 100%; height: 100%; }
+.own .eabb-frame .title { position: absolute; inset: 7vw 6vw auto; font-size: 11vw; line-height: 1; } .eabb-frame .title span { display: block; } .eabb-frame .title span + span { margin-top: 0.35em; color: #ffc25c; }
+/* shortcut: the note grows with the reader's text size only until it would reach the heading; move it below the frame if it ever gets longer. */
+.eabb-note { position: absolute; right: 6vw; bottom: 5vw; left: calc(39.7% + 5vw); font-size: min(1.0625rem, 5vw); font-weight: 600; line-height: 1.35; }
+
+.eabb-over { display: grid; gap: clamp(20px, 3vw, 60px); padding: 0 var(--m); }
+.own .eabb-over .title { font-size: 12.4vw; } .eabb-over p + p { margin-top: 1em; } .eabb-over p { max-width: 34em; }
+
+/* The bridge lies across the way on a phone, and along it on a wide screen. */
+.eabb-play.eabb-play { display: grid; margin-top: clamp(40px, 5vw, 90px); }
+@media (max-width: 759px) { .eabb-say { order: -1; padding: 0 var(--m) 22px; } }
+.eabb-lane { --board: 9.6vw; --across: 58vw; position: relative; width: 100%; height: calc(var(--board) * 9 + 40vw); --x: 0; --y: 1; }
+.eabb-boards { position: absolute; inset: 0 calc((100% - var(--across)) / 2) auto; display: flex; flex-direction: column; }
+.eabb-boards i { flex: 0 0 calc(var(--board) - 5px); margin-bottom: 5px; background: linear-gradient(#ffc25c 0 0) 0 0 / 100% 5px no-repeat, radial-gradient(circle, #7a4c06 2.5px, transparent 3px) 0 50% / 12% 100%, linear-gradient(#d98a12 0 0); background-repeat: no-repeat, no-repeat, no-repeat; transition: transform 460ms cubic-bezier(0.5, 0, 0.8, 0.4), opacity 460ms ease; }
+.eabb-boards i:nth-child(even) { background-color: #e59614; }
+.eabb-boards i:nth-child(5) { transform: rotate(3deg); } .eabb-boards i:nth-child(6) { transform: rotate(-4deg); }
+.eabb-play[data-state="broke"] .eabb-boards i:nth-child(5) { transform: translateY(26vw) rotate(38deg) scale(0.7); opacity: 0; }
+.eabb-play[data-state="broke"] .eabb-boards i:nth-child(6) { transform: translateY(32vw) rotate(-52deg) scale(0.6); opacity: 0; transition-delay: 70ms; }
+.eabb-play:is([data-state="came"], [data-state="same"]) .eabb-boards i { transform: none; }
+.eabb-beam { position: absolute; top: 0; left: calc((100% - var(--across)) / 2 + 9%); width: 14px; height: calc(var(--board) * 9); background: #7a4c06; } .eabb-beam + .eabb-beam { left: auto; right: calc((100% - var(--across)) / 2 + 9%); }
+.eabb-goes { position: absolute; top: calc(var(--board) * 0.5); left: calc(50% - 15vw); width: 30vw; aspect-ratio: 4 / 3; box-shadow: 0 0 0 5px #fff; transform: translate(calc(var(--x) * var(--at) * var(--board)), calc(var(--y) * var(--at) * var(--board))); transition: transform calc(420ms + 130ms * var(--at)) var(--ease-in-out); }
+.eabb-play[data-state="broke"] .eabb-goes { rotate: -7deg; }
+.eabb-goes { transition: transform calc(420ms + 130ms * var(--at)) var(--ease-in-out), rotate 300ms var(--ease-out), opacity 200ms ease; }
+.eabb-play:is([data-state="came"], [data-state="same"]) .eabb-goes { opacity: 0; transition-delay: 0ms, 0ms, 120ms; }
+.eabb-mail { position: absolute; top: calc(var(--board) * 9 + 3vw); left: calc(50% - 22vw); width: 44vw; } .eabb-mail svg { display: block; width: 100%; } .eabb-mail path:not([fill]) { fill: none; stroke: #f6c3b3; stroke-width: 1.6; stroke-dasharray: 5 4; }
+.eabb-mail svg + svg { position: absolute; inset: 0; transform: scale(0.9); opacity: 0; transition: transform 420ms var(--ease-out), opacity 200ms ease; }
+.eabb-play[data-mails="1"] .eabb-mail svg + svg { transform: none; opacity: 1; }
+.eabb-say { display: grid; gap: 18px; justify-items: start; align-content: start; padding: clamp(20px, 2.4vw, 48px) var(--m) 0; }
+.eabb-say p { min-height: 5.4em; font-size: 1.1875rem; font-weight: 600; line-height: 1.35; } .eabb-say strong { display: block; font: 900 1.9em/1.1 var(--font-display), "Arial Black", sans-serif; font-stretch: 78%; color: #ffc25c; }
+
+/* The client's own form, when it may be shown: a picture beside the way, not a wall across it. */
+.eabb-first > .shot { width: 84vw; margin-left: auto; }
+
+/* The three last steps. */
+.eabb-end.band { padding-top: 0; }
+.eabb-end.band > * { margin-top: 0; padding: clamp(28px, 3vw, 60px) var(--m) clamp(32px, 4vw, 80px); background: #f0a020; }
+.own .eabb-end .title { font-size: clamp(1.5rem, 2.1vw, 2.8rem); line-height: 1.1; } .eabb-end .facts { margin-top: 1.2em; } .eabb-end .more { padding: 0; } .eabb-end .more > div { columns: 1; }
+.eabb-end .now { font-size: clamp(1.5rem, 2.3vw, 3rem); }
+
+@media (min-width: 760px) {
+  .eabb-frame { aspect-ratio: 16 / 9; max-height: 84svh; }
+  .own .eabb-frame .title { inset: 5% 4% auto; font-size: min(7.2vw, 11.5svh); }
+  .eabb-note { right: 4%; bottom: 5%; left: 44%; font-size: min(1.1875rem, 2.6vw); }
+  .eabb-over { grid-template-columns: 6fr 5fr; column-gap: 6vw; align-items: end; } .own .eabb-over .title { font-size: 7.4vw; }
+  .eabb-lane { --board: 8.6vw; --across: 21vw; --x: 1; --y: 0; height: var(--across); }
+  .eabb-boards { inset: 0 auto 0 0; flex-direction: row; }
+  .eabb-boards i { margin: 0 5px 0 0; background: linear-gradient(#ffc25c 0 0) 0 0 / 6px 100% no-repeat, linear-gradient(#d98a12 0 0); }
+  .eabb-play[data-state="broke"] .eabb-boards i:nth-child(5) { transform: translateY(13vw) rotate(24deg) scale(0.8); } .eabb-play[data-state="broke"] .eabb-boards i:nth-child(6) { transform: translateY(16vw) rotate(-33deg) scale(0.75); }
+  .eabb-beam { top: 14%; left: 0; width: calc(var(--board) * 9); height: 14px; } .eabb-beam + .eabb-beam { top: auto; bottom: 14%; left: 0; right: auto; }
+  .eabb-goes { top: calc(50% - 5.6vw); left: 2vw; width: 15vw; }
+  .eabb-mail { top: calc(50% - 6.6vw); left: auto; right: 2vw; width: 18.6vw; }
+  .eabb-say { grid-template-columns: auto 1fr; column-gap: 3vw; align-items: start; } .eabb-say p { min-height: 4.4em; }
+  .eabb-end.band { display: grid; grid-template-columns: 5fr 4fr 4fr; }
+  .eabb-end.band > * { padding-inline: 2.6vw; padding-bottom: calc(var(--sink) + 28px); } .eabb-end.band > :first-child { padding-left: var(--m); }
+  .eabb-end.band > :nth-child(2) { margin-top: 8vw; background: #e59614; } .eabb-end.band > :nth-child(3) { margin-top: 16vw; background: #d98a12; }
+}
+/* A tablet held upright: the frame stands too, or half the screen is empty under it. */
+@media (min-width: 760px) and (max-aspect-ratio: 1/1) { .eabb-frame { aspect-ratio: 4 / 5; } .own .eabb-frame .title { font-size: 9.6vw; } }
+@media (max-width: 759px) {
+  .eabb-end.band > * + * { margin-top: -1px; } /* no hairline of the ground between two steps */
+  .eabb-end.band > :nth-child(2) { margin-left: 14vw; background: #e59614; box-shadow: -14vw 0 #f0a020; } .eabb-end.band > :nth-child(3) { margin-left: 28vw; background: #d98a12; box-shadow: -14vw 0 #e59614, -28vw 0 #f0a020; padding-bottom: calc(var(--sink) + 20px); }
+  .eabb-end.band > :first-child { padding-top: calc(28px + 14vw); clip-path: polygon(0 0, 64% 0, 64% 12vw, 100% 12vw, 100% 100%, 0 100%); }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .eabb-far { height: 210svh; view-timeline: --eabb block; }
+    .eabb-frame { position: sticky; top: max(8svh, 60px); }
+    .eabb-photo { animation-name: eabb-small; animation-duration: auto; animation-timing-function: var(--ease-in-out); animation-fill-mode: both; animation-timeline: --eabb; animation-range: contain 4% contain 78%; }
+  }
+}
+@media (prefers-reduced-motion: reduce) { .eabb-goes, .eabb-boards i, .eabb-mail svg + svg { transition-property: opacity; } }
+@keyframes eabb-small { from { transform: none; } }

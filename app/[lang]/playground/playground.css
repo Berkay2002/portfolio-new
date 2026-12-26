@@ -1,0 +1,42 @@
+/* Things to try. */
+.pl { padding: calc(var(--bar) + clamp(8px, 1.6vw, 36px)) var(--m) var(--end); }
+.pl-wait { display: grid; gap: clamp(26px, 4vw, 80px); margin-top: clamp(28px, 3.4vw, 70px); }
+.pl-wait .title { font-size: clamp(2.1rem, 1.5rem + 2.6vw, 4.6rem); }
+.pl-wait p, .pl-lab p { max-width: 27em; font-size: clamp(1.125rem, 1rem + 0.5vw, 1.5rem); line-height: 1.42; }
+.pl-wait .title + p { margin: 0.9em 0 0.5em; }
+
+/* The key is one large surface: green, dark while you hold it, light when the answer is there. */
+.hold { position: relative; container-type: inline-size; }
+.hold-key { display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; width: 100%; height: clamp(230px, 46cqw, 460px); border-radius: clamp(20px, 5cqw, 48px); background: var(--word); color: var(--field); touch-action: manipulation; transition: transform 160ms var(--ease-out); }
+.hold-key > span, .hold-answer { grid-area: 1 / 1; font-family: var(--font-display), "Arial Black", sans-serif; font-weight: 900; font-stretch: 100%; font-size: 19cqw; line-height: 1; letter-spacing: -0.012em; }
+.hold-let { opacity: 0; }
+.hold-key:is(:active, .held) { transform: scale(0.98); background: var(--deep); }
+.hold-key:is(:active, .held) .hold-say, .hold-key:is(.wait, .answer) .hold-say { opacity: 0; }
+.hold-key:is(:active, .held) .hold-let { opacity: 1; }
+.hold-key.wait { background: var(--deep); }
+.hold-key.answer:not(:active) { background: var(--pale); }
+.pl-wait .hold-answer { position: absolute; inset: 0 0 auto; display: grid; place-items: center; height: clamp(230px, 46cqw, 460px); max-width: none; margin: 0; font-size: 19cqw; line-height: 1; color: var(--word); pointer-events: none; }
+.hold:has(.hold-key:is(:active, .held)) .hold-answer { visibility: hidden; }
+.hold fieldset { display: flex; flex-wrap: wrap; gap: 0 1.6em; margin: 0.7em 0 0; padding: 0; border: 0; }
+.hold label { position: relative; display: inline-flex; align-items: center; min-height: 48px; font-weight: 700; cursor: pointer; }
+.hold input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.hold input:checked + span { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.35em; }
+.hold input:focus-visible + span { outline: 3px solid currentColor; outline-offset: 5px; border-radius: 4px; }
+@media (scripting: none) { .hold { display: none; } }
+
+.pl-lab { display: grid; gap: clamp(22px, 3vw, 60px); margin-top: clamp(20px, 2.4vw, 50px); }
+.pl-lab .film { overflow: clip; border-radius: var(--soft); }
+.pl-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5em 1.6em; margin-top: 1.2em; }
+.pl-more { margin-top: clamp(64px, 8vw, 150px); }
+.pl-more .title { font-size: clamp(2.1rem, 1.5rem + 2.6vw, 4.6rem); }
+.pl-more > p { margin-top: 0.6em; }
+.pl-more ul { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(26px, 3vw, 60px); margin-top: clamp(28px, 3.4vw, 64px); padding: 0; list-style: none; }
+.pl-more li .title { display: inline-block; padding: 0.15em 0; font-size: clamp(1.7rem, 1.3rem + 1.4vw, 2.9rem); text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.16em; }
+.pl-more li p { max-width: 24em; overflow-wrap: break-word; hyphens: auto; margin-top: 0.3em; }
+@media (min-width: 900px) {
+  .pl-more ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pl-wait { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
+  .pl-lab { grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr); align-items: end; }
+  .pl-square { grid-template-columns: minmax(0, min(56%, 80svh)) minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { .hold-key { transition: none; } .hold-key:is(:active, .held) { transform: none; } }

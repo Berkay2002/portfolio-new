@@ -1,0 +1,77 @@
+/* Alertz: a week of prices with three levels (alertz-levels.tsx), and the letter it ends in. */
+.alrt .alrt-week { padding: 0; }
+.alrt-told { padding: 0 var(--m); }
+.alrt-told > p:last-child { margin-top: 1em; }
+.band > .alz { margin-top: clamp(20px, 2vw, 40px); }
+.alz-chart { position: relative; height: clamp(360px, 60svh, 720px); }
+.alz-price { position: absolute; inset: 0; width: 100%; height: calc(100% + 1px); }
+.alz-price path { fill: #16a34a; }
+.alz-level { position: absolute; left: 0; right: 0; height: 0; }
+.alz-level > i { position: absolute; inset: -2px 0 auto; height: 4px; background: #e7f8e9; transform-origin: 0 50%; }
+.alz-level.on { z-index: 1; }
+.alz-level.on > i { background: #ffd23e; }
+.alz-level label { position: absolute; top: -26px; left: 0; display: flex; align-items: center; height: 52px; padding: 0 14px 0 var(--m); touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.alz-level label:active { cursor: grabbing; }
+.alz-level input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.alz-knob { display: flex; align-items: center; gap: 0.36em; height: 40px; padding: 0 0.55em 0 0.6em; border-radius: 9px; background: #e7f8e9; color: #282876; font: 900 22px/1 var(--font-display), "Arial Black", sans-serif; font-stretch: 78%; transition: transform 160ms var(--ease-out); }
+.alz-knob svg { width: 10px; fill: currentColor; }
+.alz-level.on .alz-knob { background: #ffd23e; }
+.alz-level label:active .alz-knob { transform: scale(1.08); }
+.alz-level label:has(input:focus-visible) .alz-knob { outline: 3px solid #e7f8e9; outline-offset: 3px; }
+/* The email stands on the line where the price meets it. */
+.alz-mail { --w: clamp(34px, 3.4vw, 60px); position: absolute; bottom: 7px; display: flex; width: max-content; align-items: center; gap: 0.5em; white-space: nowrap; pointer-events: none; }
+.alz-mail svg { flex: none; width: var(--w); margin-left: calc(var(--w) / -2); }
+.alz-mail b { font-size: clamp(15px, 1.2vw, 22px); font-weight: 700; }
+/* At the end of the week there is no room to the right, but left of the letter and under the line there is always green. */
+.alz-mail.late b { position: absolute; right: calc(100% + var(--w) / 2 + 4px); top: calc(100% + 11px); color: #012c0e; }
+/* The email that failed drops off the line. */
+.alz-mail.lost svg { transform: translateY(calc(100% + 26px)) rotate(-24deg); transition: transform 420ms var(--ease-out); }
+.alz-mail.lost rect { fill: #e7f8e9; }
+@starting-style { .alz-mail.lost svg { transform: none; } }
+.alz:has(.link:focus-visible) .lost svg { transition: none; }
+.alz-days { position: absolute; z-index: 1; inset: calc(100% + 12px) 0 auto; display: grid; grid-template-columns: repeat(5, 1fr); color: #012c0e; font-weight: 700; font-size: 15px; }
+.alz-days span { padding-left: 0.6em; }
+.alz-days span:first-child { padding-left: var(--m); }
+/* What happens, on the ground of the price. */
+.alz-foot { position: relative; padding: calc(clamp(20px, 2.4vw, 48px) + 38px) var(--m) 0; background: #16a34a; color: #012c0e; }
+.own .alz-says { max-width: 24em; min-height: 3.6em; font-size: clamp(1.4375rem, 1rem + 1.9vw, 3rem); font-weight: 650; line-height: 1.2; letter-spacing: -0.01em; }
+.alz-foot .link { margin-top: 0.4em; }
+@media (min-width: 900px) {
+  /* The words stand to the right, above the falling price. */
+  .alrt-told { position: absolute; z-index: 2; top: 0; right: 0; width: 56vw; pointer-events: none; }
+  .alrt-told .large { font-size: clamp(1.6rem, 2.9vw, 3.6rem); }
+  .band > .alz { margin-top: 0; }
+  .alz-chart { height: clamp(520px, 84svh, 980px); }
+  .own .alz-says { min-height: 2.4em; }
+}
+@media (hover: hover) and (pointer: fine) { .alz-level label:hover .alz-knob { transform: scale(1.05); } }
+
+/* The letter: what came of it is written on the sheet, and the sheet stands in the envelope. */
+.alrt .alrt-post { padding-top: clamp(56px, 7vw, 140px); }
+.alrt-post::after { content: ""; position: absolute; z-index: -2; inset: auto 0 0; height: calc(var(--sink) + 32vw); background: #cf9d17; }
+.alrt .alrt-post { isolation: isolate; }
+.alrt-letter { position: relative; z-index: -1; display: grid; gap: 1.6em; width: min(88vw, 60rem); margin: 0 auto calc(-1 * clamp(76px, 14vw, 270px)); padding: clamp(28px, 4vw, 80px) clamp(22px, 4.4vw, 90px) clamp(96px, 13vw, 250px); background: #f4fcf5; color: #012c0e; }
+.alrt-letter > .more { padding: 0; }
+.alrt-letter > .more > div { columns: 1; }
+.alrt-letter .facts .title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.alrt-letter .facts > div { margin: 0; }
+.alrt-letter .facts p { font-size: 1em; }
+.band > .alrt-envelope { height: calc(var(--sink) + clamp(110px, 20vw, 390px)); margin-top: 0; }
+.alrt-envelope path { fill: #f4c430; }
+@media (prefers-reduced-motion: reduce) { .alz-mail.lost svg { transition: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    /* The week goes by with the scroll, hour by hour. */
+    .alz-chart { view-timeline: --alz block; }
+    .alz-chart::after { content: ""; position: absolute; z-index: 1; inset: 0 0 0 -1px; background: #282876; transform-origin: 100% 50%; pointer-events: none; animation: alz-goes steps(45) both; animation-timeline: --alz; animation-range: entry 22% cover 48%; }
+    .alrt-letter { animation: alrt-out linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+  }
+}
+@keyframes alz-goes { from { transform: none; } to { transform: scaleX(0); } }
+@keyframes alrt-out { from { transform: translateY(16vw); } }
+
+/* The first screen: the bell's rope goes up behind the name. */
+.opens[data-project="alertz"] .view { overflow: visible; }
+.opens[data-project="alertz"] .view svg { overflow: visible; }
+.opens[data-project="alertz"] .stand { z-index: 1; }
+@media (orientation: landscape) { .opens[data-project="alertz"] .view { clip-path: inset(-16vw 0 0); } } /* there it hangs from the r, and stays out of the menu */

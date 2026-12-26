@@ -15,6 +15,19 @@ import { unified } from "unified";
 export function preprocessLatex(latexContent: string): string {
   let content = latexContent;
 
+  // Equations and tables are set aside while the text is converted, because the rules for text would break them.
+  const kept: string[] = [];
+  const keep = (block: string) => `\n\n@@${kept.push(block) - 1}@@\n\n`;
+  content = content.replace(/\\begin\{equation\}([\s\S]*?)\\end\{equation\}/g, (_, math: string) => keep(`$$\n${math.trim()}\n$$`));
+  content = content.replace(/\\begin\{tabular\}\{[^}]+\}([\s\S]*?)\\end\{tabular\}/g, (_, table: string) => {
+    const rows = table.replace(/\\hline/g, "").split("\\\\").filter((row) => row.trim());
+    const html = rows.map((row, i) => {
+      const cells = row.split("&").map((cell) => cell.trim().replace(/\\textbf\{([^}]+)\}/g, "$1"));
+      return `<tr>${cells.map((cell) => (i ? `<td>${cell}</td>` : `<th scope="col">${cell}</th>`)).join("")}</tr>`;
+    });
+    return keep(`<table>${html.join("")}</table>`);
+  });
+
   // Handle LaTeX newlines and paragraphs
   content = content.replace(/\\\\/g, "<br/>");
   content = content.replace(/\\par/g, "\n\n");
@@ -32,7 +45,7 @@ export function preprocessLatex(latexContent: string): string {
       "\n" +
       items
         .split("\\item")
-        .filter(Boolean)
+        .filter((item: string) => item.trim())
         .map((item: string) => `* ${item.trim()}`)
         .join("\n") +
       "\n"
@@ -47,7 +60,7 @@ export function preprocessLatex(latexContent: string): string {
         "\n" +
         items
           .split("\\item")
-          .filter(Boolean)
+          .filter((item: string) => item.trim())
           .map((item: string) => `${i++}. ${item.trim()}`)
           .join("\n") +
         "\n"
@@ -63,13 +76,6 @@ export function preprocessLatex(latexContent: string): string {
 
   // Convert \vec{x} to $\vec{x}$ (vector notation)
   content = content.replace(/([^$])\\vec\{([^}]+)\}/g, "$1$\\vec{$2}$");
-
-  // Leave equation environments as is for KaTeX processing
-  // But ensure they have proper spacing and create proper markdown math blocks
-  content = content.replace(
-    /\\begin\{equation\}([\s\S]*?)\\end\{equation\}/g,
-    "\n\n$$\n$1\n$$\n\n"
-  );
 
   // Handle inline math by ensuring proper spacing
   // But don't double-convert already converted math
@@ -97,35 +103,13 @@ export function preprocessLatex(latexContent: string): string {
         .join("\n")
   );
 
-  // Convert LaTeX tabular environment to HTML tables
-  content = content.replace(
-    /\\begin\{tabular\}\{([^}]+)\}([\s\S]*?)\\end\{tabular\}/g,
-    (_, __, tableContent) => {
-      const rows = tableContent
-        .split("\\\\")
-        .filter((row: string) => row.trim());
-      let tableHtml = "<table>\n";
-      rows.forEach((row: string, index: number) => {
-        const cells = row.split("&").map((cell: string) => cell.trim());
-        tableHtml += "  <tr>\n";
-        for (const cell of cells) {
-          const tag = index === 0 ? "th" : "td";
-          tableHtml += `    <${tag}>${cell}</${tag}>\n`;
-        }
-        tableHtml += "  </tr>\n";
-      });
-      tableHtml += "</table>";
-      return tableHtml;
-    }
-  );
-
   // Add a newline before each paragraph if not already there
   content = content.replace(/([^\n])\n([^\n])/g, "$1\n\n$2");
 
   // Remove double spaces
   content = content.replace(/ {2,}/g, " ");
 
-  return content;
+  return content.replace(/ *@@(\d+)@@/g, (_, i) => kept[Number(i)]!);
 }
 
 // Paper text (LaTeX-flavoured markdown) to HTML with KaTeX math. Runs on the server when a paper page is

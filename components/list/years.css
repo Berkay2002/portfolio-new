@@ -1,0 +1,44 @@
+/* All projects by year, on the site's green. One row at a time wears its project's own colours, from edge to edge. */
+@property --on { syntax: "<number>"; inherits: true; initial-value: 0; }
+.years { --paper: var(--ink); padding: clamp(90px, 15vw, 250px) var(--m) clamp(40px, 7vw, 110px); }
+.years-top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 0.6em 3em; margin-bottom: clamp(30px, 4vw, 70px); }
+.years :is(.title, b) { overflow-wrap: anywhere; hyphens: auto; }
+.years .title { color: var(--word); font-size: clamp(3.1rem, 9vw, 9rem); }
+.years input { flex: 0 1 17em; min-width: 0; width: 100%; min-height: 52px; padding: 0 0 0.1em; border-bottom: 3px solid currentColor; font-size: clamp(1.25rem, 1.7vw, 1.75rem); font-weight: 650; appearance: none; }
+.years input:focus-visible { outline: 0; border-radius: 0; box-shadow: 0 4px currentColor; } /* its line gets thick: a frame would stand outside the text's margin */
+.years input::placeholder { color: var(--ink); opacity: 1; }
+.years input::-webkit-search-cancel-button { margin-left: 0.6em; filter: brightness(0) invert(1); }
+.years section { margin-bottom: clamp(30px, 4vw, 70px); }
+.years h3 { margin-bottom: 0.12em; color: var(--word); font-family: var(--font-display), sans-serif; font-weight: 900; font-stretch: 78%; font-size: clamp(3.1rem, 6.4vw, 7rem); line-height: 1; }
+
+.years li a { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.15em; margin: 0 calc(var(--m) * -1); padding: 0.5em var(--m) 0.6em; color: color-mix(in srgb, var(--ink) calc(var(--on) * 100%), var(--paper)); text-decoration: none; outline-offset: -7px; }
+.years li a::before { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--field); opacity: var(--on); }
+.years b { color: color-mix(in srgb, var(--word) calc(var(--on) * 100%), var(--paper)); font-family: var(--font-display), "Arial Black", sans-serif; font-weight: 900; font-stretch: 72%; font-size: min(max(3.1rem, 7.6vw), (100vw - 2 * var(--m)) / var(--em) * 0.99); line-height: 1; }
+.years li span { font-size: clamp(1.0625rem, 1.35vw, 1.5rem); font-weight: 550; line-height: 1.35; text-wrap: balance; }
+/* The colour waits a moment before it comes, so rows that only pass by never light up. */
+.years li a, .years li a::before, .years b { transition: opacity 240ms ease, color 240ms ease; transition-delay: calc(var(--on) * 90ms); }
+.years li a:active { opacity: 0.8; }
+
+/* Which row: the one you are at (find.tsx), unless the pointer or the keyboard is in the list. Without the script it is the one in the middle. */
+.years [data-live] li { animation: none !important; }
+.years li[data-at] { --on: 1; }
+@supports (animation-timeline: view()) { .years li { animation: at-middle linear; animation-timeline: view(block 50% 50%); animation-range: cover 0% cover 99%; } } /* a change of colour, no movement: also with reduced motion */
+@keyframes at-middle { from, to { --on: 1; } }
+@media (hover: hover) and (pointer: fine) {
+  .years:has(li a:hover) li { --on: 0; animation: none; }
+  .years:has(li a:hover) li:has(a:hover) { --on: 1; }
+}
+.years:has(li a:focus-visible) li { --on: 0; animation: none; }
+.years li:has(a:focus-visible) { --on: 1 !important; }
+.years:has(li a:focus-visible) li :is(a, b), .years:has(li a:focus-visible) li a::before { transition: none; }
+
+.years [hidden] { display: none; }
+.years .none { max-width: 24em; font-size: 1.25em; font-weight: 600; }
+@media (min-width: 1000px) {
+  .years li a { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: var(--m); align-items: center; padding-block: 0.78em; }
+  .years b { font-size: min(5.2vw, 7rem, (54vw - 2 * var(--m)) / var(--em)); }
+}
+/* With few hits the green still reaches the bottom of the screen, and the links stand on it. */
+.pour:has(> .years) { display: flex; flex-direction: column; min-height: 100svh; }
+.pour > .years { flex: 1; }
+.years + .foot-links { margin: 0; padding: 0 var(--m) max(24px, env(safe-area-inset-bottom)); }

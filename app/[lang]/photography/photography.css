@@ -1,0 +1,50 @@
+/* The photos, whole, in rows where each keeps its own shape. */
+.ph { --gap: clamp(8px, 1.1vw, 22px); padding: calc(var(--bar) + clamp(8px, 1.6vw, 36px)) var(--m) var(--end); }
+.ph h2 { margin: clamp(26px, 3.4vw, 70px) 0 clamp(14px, 1.5vw, 30px); font-size: clamp(2.3rem, 1.6rem + 3.2vw, 5.6rem); }
+.ph-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.8em; font-size: clamp(2.3rem, 1.6rem + 3.2vw, 5.6rem); }
+.ph-head a { font-size: 0.6em; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.18em; }
+#portugal { scroll-margin-top: calc(var(--bar) + 12px); }
+.ph-day h2 { margin-top: 0; color: #d95a2c; } /* the sunset in the first photo; it can be read before and after the light has risen */
+/* On a phone each from edge to edge, one after the other. Some upright ones stand two and two (rows.ts). */
+.ph-rows { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 calc(var(--m) * -1); }
+.ph-row { display: contents; }
+.ph-row a { flex: none; width: 100%; aspect-ratio: var(--r); overflow: clip; outline-offset: -6px; background: color-mix(in srgb, var(--word) 14%, transparent); transition: transform 160ms var(--ease-out); }
+.ph-row .twin { width: calc(50% - 3px); }
+.ph-row img { width: 100%; height: 100%; }
+.ph-row a:active { transform: scale(0.985); }
+@media (min-width: 760px) {
+  .ph-rows { display: block; margin: 0; }
+  .ph-row { display: flex; gap: var(--gap); }
+  .ph-row + .ph-row { margin-top: var(--gap); }
+  .ph-row a, .ph-row .twin { flex: var(--r) 1 0; width: auto; min-width: 0; border-radius: 6px; outline-offset: 5px; }
+}
+
+/* One photo at a time. The row scrolls by itself, so a swipe follows the finger and has the phone's own momentum. */
+.photo-view { --bar: 64px; position: fixed; inset: 0; width: 100%; height: 100dvh; max-width: none; max-height: none; border: 0; background: var(--deep); color: var(--pale); overflow: hidden; }
+.photo-view::backdrop { background: none; }
+.photo-view ul { display: flex; height: calc(100% - var(--bar) - env(safe-area-inset-bottom, 0px)); overflow: auto hidden; overscroll-behavior: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.photo-view ul::-webkit-scrollbar { display: none; }
+.photo-view ul:focus { outline: none; } /* only a tap puts the focus here; the keys work in the whole view */
+.photo-view li { flex: none; display: grid; place-items: center; width: 100%; height: 100%; padding: max(12px, env(safe-area-inset-top)) clamp(0px, 2vw, 40px) 0; scroll-snap-align: center; scroll-snap-stop: always; }
+.photo-view img { width: min(100%, calc((100dvh - 12px - var(--bar) - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)) * var(--r))); height: auto; background-size: 100% 100%; touch-action: pan-x pinch-zoom; }
+.view-bar { display: flex; align-items: center; gap: 0 1.5em; height: var(--bar); padding: 0 max(var(--m), env(safe-area-inset-right)) 0 max(var(--m), env(safe-area-inset-left)); font-weight: 700; }
+.view-bar p { flex: 1; min-width: 0; font-weight: 500; line-height: 1.25; text-wrap: balance; }
+.view-bar button { min-width: 44px; min-height: 48px; font-size: 1.0625rem; }
+.view-bar button:disabled { opacity: 0.45; cursor: default; }
+.view-n { font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (max-width: 640px) {
+  /* The longest captions take two or three lines, so on a phone they get a line of their own above the buttons. */
+  .photo-view { --bar: 132px; }
+  .view-bar { flex-wrap: wrap; align-content: center; row-gap: 8px; }
+  .view-bar p { flex: 1 0 100%; }
+  .view-n { margin-right: auto; }
+}
+@media (hover: none) {
+  .view-step { display: none; }
+  /* The edges of the photos before and after show that one can swipe. */
+  .photo-view ul { gap: 8px; padding: 0 20px; }
+  .photo-view li { padding-inline: 0; }
+}
+@media (hover: hover) and (pointer: fine) { .view-bar button:enabled:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.3em; } }
+html:has(.photo-view[open]) { overflow: hidden; }
+::view-transition-group(photo) { animation-duration: 380ms; animation-timing-function: var(--ease-drawer); }

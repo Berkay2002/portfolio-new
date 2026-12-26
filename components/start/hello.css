@@ -1,0 +1,47 @@
+/* Who he is, in the sky over Mount Fuji. --w is the width the photo is shown in; its summit lies 49 % down and 49 % in. */
+.sky { display: flex; flex-direction: column; min-height: calc(100svh + 4vw); padding-top: clamp(96px, 15vw, 260px); }
+.about { flex: none; box-sizing: border-box; width: 100%; overflow-wrap: break-word; padding: 0 var(--m); max-width: calc(33em + 2 * var(--m)); font-size: clamp(1.375rem, 1rem + 1.5vw, 3rem); font-weight: 600; line-height: 1.32; padding-bottom: clamp(20px, 3.4vw, 64px); }
+.about p { text-wrap: balance; }
+.about p + p { margin-top: 0.7em; }
+.about .link { margin: 0.5em 1.4em 0 0; font-size: 0.72em; }
+.fuji { --w: 172vw; --cut: 0px; position: relative; height: calc(var(--w) * 0.66); margin-top: auto; overflow-x: clip; }
+.fuji img { position: absolute; left: 50%; bottom: 0; width: var(--w); max-width: none; height: auto; margin-left: calc(var(--w) * -0.489); filter: saturate(1.6); }
+.fuji .far { filter: saturate(2); bottom: calc(var(--w) * -0.03 - var(--cut)); mask-image: linear-gradient(transparent 25%, #000 48%); }
+.fuji .near { bottom: calc(var(--w) * -0.03 - var(--cut)); }
+.fuji .word { position: absolute; inset: auto var(--m) calc(var(--w) * 0.376 - var(--cut)); }
+.reach { position: relative; z-index: 4; padding: 0 var(--m) max(24px, env(safe-area-inset-bottom)); background: var(--field); color: var(--ink); }
+/* The green comes in under the mountain, with the same edge as every other colour here. */
+.tide { position: absolute; left: 0; bottom: calc(100% - 2px); width: 100%; height: clamp(44px, 9vw, 160px); fill: var(--field); }
+.reach-mail { display: block; container-type: inline-size; padding: 0.02em 0; color: var(--word); text-decoration: none; transition: color 160ms ease, transform 160ms var(--ease-out); }
+.reach-mail > span { display: block; margin-right: -0.02em; font-family: var(--font-display), "Word waits", "Arial Black", sans-serif; font-weight: 900; font-size: calc(var(--ts) * 1cqw); font-stretch: calc(var(--tw) * 1%); line-height: 0.92; overflow-wrap: anywhere; }
+.reach-mail > span:first-child { margin-bottom: 0.12em; } /* the tail of the y */
+.reach-mail:active { transform: scale(0.985); transform-origin: left; }
+.reach-ways { display: flex; flex-wrap: wrap; align-items: center; gap: 0.2em 1.5em; margin-top: 1.1em; font-weight: 700; }
+.reach-ways .go { margin-right: 0.2em; }
+.reach .foot-links { margin-top: clamp(14px, 2.4vw, 44px); }
+.reach-ways a { display: inline-flex; align-items: center; min-height: 48px; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.24em; }
+@media (max-width: 759px) { .reach { margin-top: -12vw; } .reach-mail { padding-top: 3vw; } .reach-ways .go { margin-right: 50%; } .reach .foot-links > * { display: contents; } .reach .foot-links { justify-content: flex-start; gap: 0 1.5em; } }
+@media (min-width: 760px) {
+  .fuji { --w: 104vw; --cut: clamp(3vw, 70vw - 100svh, 14vw); height: calc(58vw - var(--cut)); }
+  /* The greeting, the mountain and the ways to reach him are one last screen. */
+  .reach { margin-top: -14.5vw; }
+  .reach-mail { padding-top: 1vw; white-space: nowrap; }
+  .reach-mail > span { display: inline; margin: 0; font-size: calc(var(--ws) * 1cqw); font-stretch: calc(var(--ww) * 1%); }
+}
+/* An upright tablet: the mountain follows on the text and stands as large as on a phone. Together with the green below it fills the screen, or the list shows under the page. */
+@media (min-width: 760px) and (orientation: portrait) { .sky { min-height: calc(100svh + 8vw - 7rem); } .fuji { --w: 150vw; --cut: 0px; height: calc(var(--w) * 0.52); } }
+/* The whole greeting is seen under the bar when one comes here through Contact: in a low window it is smaller. What is taken away is the bar, the green up to the
+   summit, and the word's own distance to it; its letters are 0.97 em high with their dots. A phone on its side has no room for it. */
+@media (min-width: 760px) and (min-height: 560px) and (orientation: landscape) {
+  .fuji .word { text-align: center; }
+  .fuji .word > span { font-size: min(var(--ws) * 1cqw, (100svh - 226px - 38vw + var(--cut)) / 0.97); }
+}
+@media (hover: hover) and (pointer: fine) { .reach-mail:hover { color: var(--ink); } }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .fuji { view-timeline: --fuji block; }
+    .fuji .word { animation: stand linear both; animation-timeline: --fuji; animation-range: entry 30% exit 10%; }
+  }
+}
+/* It comes down onto the summit, so the tail of the y is never behind the mountain. */
+@keyframes stand { from { transform: translateY(-7%); } to { transform: none; } }

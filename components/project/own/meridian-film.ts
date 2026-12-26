@@ -1,0 +1,126 @@
+// The film as pictures one can ask for by their place in the ring, in any order. The files hold two seconds each (design/tools/meridian_page.py);
+// they are fetched around the place one is at, and unpacked half a second to a second at a time by the browser's own video decoder.
+export type Cut = { dir: string; codec: string; w: number; h: number; desc?: string };
+const PIECE = 48, KEY = 24;
+type Packet = { at: number; key: boolean; data: Uint8Array<ArrayBuffer> };
+
+export async function readable(cuts: Cut[]) {
+  if (!("VideoDecoder" in globalThis)) return undefined;
+  for (const c of cuts) {
+    try {
+      if ((await VideoDecoder.isConfigSupported(config(c))).supported) return c;
+    } catch {}
+  }
+  return undefined;
+}
+const config = (c: Cut): VideoDecoderConfig => ({ codec: c.codec, codedWidth: c.w, codedHeight: c.h, optimizeForLatency: true, ...(c.desc ? { description: Uint8Array.from(atob(c.desc), (x) => x.charCodeAt(0)) } : {}) });
+
+// `only`: the film has pictures for these places and no others.
+export function openFilm(cut: Cut, total: number, changed: () => void, only: (k: number) => boolean = () => true) {
+  const packets = new Map<number, Packet[]>(); // by piece
+  const asked = new Set<number>();
+  const pictures = new Map<number, ImageBitmap>(); // by place in the ring
+  const count = Math.ceil(total / KEY);
+  let wanted: number[] = [], busy = false, dead = false, loading = 0, decoder: VideoDecoder | undefined, now = 0;
+  const done = new Set<number>(); // groups that are whole in `pictures`
+
+  const drop = () => {
+    for (const [k, p] of pictures) if (!wanted.includes(Math.floor(k / KEY))) { p.close(); pictures.delete(k); }
+    for (const g of done) if (!wanted.includes(g)) done.delete(g);
+  };
+  function make() {
+    decoder = new VideoDecoder({
+      output: (frame) => {
+        const k = Math.round(frame.timestamp / 1000), g = Math.floor(k / KEY);
+        if (dead || !wanted.includes(g) || pictures.has(k)) return frame.close();
+        createImageBitmap(frame).then((p) => {
+          frame.close();
+          if (dead || !wanted.includes(g) || pictures.has(k)) return p.close();
+          pictures.set(k, p);
+          if (Math.abs(k - now) < KEY) changed();
+        }, () => frame.close());
+      },
+      error: () => (decoder = undefined),
+    });
+    decoder.configure(config(cut));
+    return decoder;
+  }
+  async function load(n: number) {
+    asked.add(n);
+    loading++;
+    try {
+      const r = await fetch(`${cut.dir}${String(n).padStart(2, "0")}.bin`);
+      if (!r.ok) throw new Error(`${r.status}`);
+      const b = await r.arrayBuffer(), v = new DataView(b), many = v.getUint32(0, true), out: Packet[] = [];
+      for (let i = 0, at = 4 + many * 8; i < many; i++) {
+        const size = v.getUint32(4 + i * 8, true);
+        out.push({ at: n * PIECE + v.getUint16(8 + i * 8, true), key: v.getUint16(10 + i * 8, true) === 1, data: new Uint8Array(b, at, size) });
+        at += size;
+      }
+      packets.set(n, out);
+    } catch {
+      setTimeout(() => asked.delete(n), 3000); // the net was away: ask again
+    }
+    loading--;
+    next();
+  }
+  async function unpack() {
+    if (busy || dead) return;
+    const g = wanted.find((x) => !done.has(x) && packets.has(Math.floor((x * KEY) / PIECE)));
+    if (g === undefined) return;
+    busy = true;
+    try {
+      const d = decoder?.state === "configured" ? decoder : make();
+      const mine = packets.get(Math.floor((g * KEY) / PIECE))!.filter((p) => Math.floor(p.at / KEY) === g);
+      for (const p of mine) d.decode(new EncodedVideoChunk({ type: p.key ? "key" : "delta", timestamp: p.at * 1000, data: p.data }));
+      await d.flush();
+      done.add(g);
+    } catch {
+      decoder = undefined; // the decoder was taken away, on a phone that slept for example. A new one is made for the next group.
+      await new Promise((r) => setTimeout(r, 200));
+    }
+    busy = false;
+    unpack();
+  }
+  const mod = (g: number) => ((g % count) + count) % count;
+  let line: number[] = []; // pieces in the order they are needed
+  const next = () => {
+    for (const n of line) {
+      if (loading > 2) break;
+      if (!asked.has(n) && only(n * PIECE)) load(n);
+    }
+    unpack();
+  };
+  return {
+    // `k`: the place, `way`: 1 onwards or -1 back, `ahead`: how many pieces to fetch in front
+    want(k: number, way: number, ahead: number) {
+      now = k;
+      const g = Math.floor(k / KEY), near = [g, mod(g + way)];
+      if (near.some((x, i) => x !== wanted[i])) {
+        wanted = near;
+        drop();
+      }
+      const p = Math.floor(k / PIECE), pieces = Math.ceil(total / PIECE), all = [p];
+      for (let i = 1; i <= ahead; i++) all.push((p + i * way + pieces) % pieces);
+      all.push((p - way + pieces) % pieces);
+      line = all;
+      next();
+    },
+    // The nearest picture there is, not further away than `reach`.
+    near(k: number, reach = 6): [number, ImageBitmap] | undefined {
+      let best: [number, ImageBitmap] | undefined;
+      for (const [at, p] of pictures) if (Math.abs(at - k) <= reach && (!best || Math.abs(at - k) < Math.abs(best[0] - k))) best = [at, p];
+      return best;
+    },
+    get: (k: number) => pictures.get(k),
+    has: (k: number) => done.has(Math.floor(k / KEY)),
+    loaded: () => packets.size,
+    stop() {
+      dead = true;
+      for (const p of pictures.values()) p.close();
+      pictures.clear();
+      if (decoder?.state !== "closed") decoder?.close();
+    },
+  };
+}
+export type Film = ReturnType<typeof openFilm>;

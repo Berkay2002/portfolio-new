@@ -3,9 +3,12 @@
 import type {
   PersonalInfo,
   Project,
+  ProjectGroup,
   SocialLinks,
+  Text,
 } from "@/types";
 import { agentTooling } from "./projects/agent-tooling";
+import { eaByggDetalj } from "./projects/ea-bygg-detalj";
 import { finly } from "./projects/finly";
 import { formulaRacing } from "./projects/formula-racing";
 import { genomlyst } from "./projects/genomlyst";
@@ -32,48 +35,81 @@ import { researcher } from "./projects/researcher";
 import { snapgredient } from "./projects/snapgredient";
 import { solarSystem } from "./projects/solar-system";
 import { statsforspotify } from "./projects/statsforspotify";
+import { thesis } from "./projects/thesis";
+import { atom } from "./projects/atom";
+import { perfectSix } from "./projects/perfect-six";
+import { freeTvAddon } from "./projects/free-tv-addon";
+import { theMeridian } from "./projects/the-meridian";
 import { voxelProject } from "./projects/voxel-project";
 
 export const personalInfo: PersonalInfo = {
   name: "Berkay Orhan",
   title: "Software Developer",
-  bio: "Berkay is a software developer at Ericsson in Linköping, building AI systems: agentic retrieval, voice pipelines and the web apps around them.",
+  bio: "Berkay Orhan is a software developer at Ericsson in Linköping. Here are a film, a V8 engine in the browser, apps and research that he has made.",
 };
 
+// A plain sentence about him, for a design that wants one.
+export const about: Text = {
+  en: "Software developer at Ericsson in Linköping. I studied media technology and machine learning at Linköping University. In my spare time I have made a film, a chat app and a V8 engine, among other things.",
+  sv: "Mjukvaruutvecklare på Ericsson i Linköping. Jag läste medieteknik och maskininlärning vid Linköpings universitet. På fritiden har jag bland annat gjort en film, en chattapp och en V8-motor.",
+};
+
+// The groups in the order they are shown.
+export const projectGroups: { id: ProjectGroup; title: Text }[] = [
+  { id: "film", title: { en: "Film", sv: "Film" } },
+  { id: "client", title: { en: "Client work", sv: "Uppdrag" } },
+  { id: "product", title: { en: "My own products", sv: "Egna produkter" } },
+  { id: "challenge", title: { en: "Things I wanted to build myself", sv: "Sådant jag ville bygga själv" } },
+  { id: "research", title: { en: "Research", sv: "Forskning" } },
+  { id: "other", title: { en: "More projects", sv: "Fler projekt" } },
+];
+
+// In the order they are shown: by group, the full pages first.
 export const projects: Project[] = [
-  agentTooling,
+  theMeridian,
+  kliv,
+  eaByggDetalj,
+  albyradet,
+  genomlyst,
+  statsforspotify,
+  litheplan,
   vokko,
   inkwell,
-  spotifast,
-  genomlyst,
-  formulaRacing,
   ignitionLab,
-  stackkit,
+  voxelProject,
+  thesis,
+  fasttalk,
+  atom,
+  formulaRacing,
   finly,
+  stackkit,
+  spotifast,
+  perfectSix,
+  freeTvAddon,
+  agentTooling,
   rustPantry,
   fracturedCrown,
-  voxelProject,
-  statsforspotify,
   chatbot,
-  alertz,
-  fasttalk,
   researcher,
-  oversee,
-  primitiveUi,
-  snapgredient,
-  retrofy,
-  albyradet,
-  animatch,
   clairvoyant,
-  kliv,
-  litheplan,
-  medieteknik,
+  animatch,
+  oversee,
+  alertz,
+  retrofy,
+  snapgredient,
+  primitiveUi,
   solarSystem,
+  medieteknik,
 ];
 
 // The year each project started (its repository's creation date) and its groups on /projects.
 export type ProjectTag = "ai" | "web" | "graphics" | "mobile";
 export const projectMeta: Record<string, { year: number; tags: ProjectTag[] }> = {
+  "the-meridian": { year: 2026, tags: ["graphics"] },
+  thesis: { year: 2026, tags: ["ai"] },
+  atom: { year: 2026, tags: ["graphics", "web"] },
+  "perfect-six": { year: 2026, tags: ["web"] },
+  "free-tv-addon": { year: 2026, tags: ["web"] },
   "agent-tooling": { year: 2026, tags: ["ai"] },
   vokko: { year: 2026, tags: ["web"] },
   inkwell: { year: 2026, tags: ["graphics"] },
@@ -82,6 +118,7 @@ export const projectMeta: Record<string, { year: number; tags: ProjectTag[] }> =
   "formula-racing": { year: 2026, tags: ["graphics"] },
   "ignition-lab": { year: 2026, tags: ["web", "graphics"] },
   stackkit: { year: 2026, tags: ["web"] },
+  "ea-bygg-detalj": { year: 2026, tags: ["web"] },
   finly: { year: 2026, tags: ["web"] },
   "rust-pantry": { year: 2026, tags: ["ai"] },
   "fractured-crown": { year: 2026, tags: ["web"] },
@@ -91,7 +128,7 @@ export const projectMeta: Record<string, { year: number; tags: ProjectTag[] }> =
   alertz: { year: 2026, tags: ["web"] },
   fasttalk: { year: 2025, tags: ["ai"] },
   researcher: { year: 2025, tags: ["ai"] },
-  oversee: { year: 2025, tags: ["web", "ai"] },
+  oversee: { year: 2025, tags: ["web"] },
   "primitive-ui": { year: 2025, tags: ["mobile", "graphics"] },
   snapgredient: { year: 2025, tags: ["mobile", "ai"] },
   retrofy: { year: 2025, tags: ["ai", "web"] },
@@ -103,6 +140,9 @@ export const projectMeta: Record<string, { year: number; tags: ProjectTag[] }> =
   medieteknik: { year: 2022, tags: ["web"] },
   "solar-system": { year: 2024, tags: ["graphics"] },
 };
+
+// The address he has made public himself, on the site.
+export const email = "berkayorhan@hotmail.se";
 
 export const socialLinks: SocialLinks = {
   github: "https://github.com/Berkay2002",

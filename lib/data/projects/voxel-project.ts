@@ -1,12 +1,60 @@
 import type { Project } from "@/types";
+import { film } from "../media";
 
 export const voxelProject: Project = {
   id: "voxel-project",
+  name: "VoxelCraft",
+  group: "challenge",
+  entry: "page",
+  summary: {
+    en: "An endless block world, in an engine written from scratch.",
+    sv: "En oändlig blockvärld i en motor skriven från grunden.",
+  },
+  color: "#5a8f3c",
+  colorInk: "#111111",
+  why: {
+    en: "I wanted to build the engine itself: the land, the light, the water and the sky, without a ready-made game engine.",
+    sv: "Jag ville bygga själva motorn: marken, ljuset, vattnet och himlen, utan en färdig spelmotor.",
+  },
+  decision: {
+    problem: {
+      en: "New land has to be made while you walk. Only one part of the program may talk to the graphics card, and if that part also builds the land, the picture stutters.",
+      sv: "Ny mark måste skapas medan du går. Bara en del av programmet får prata med grafikkortet, och om den delen också bygger marken hackar bilden.",
+    },
+    choice: {
+      en: "Other threads build the shape of the land. The main thread only sends finished pieces to the graphics card, at most four per frame.",
+      sv: "Andra trådar bygger markens form. Huvudtråden skickar bara färdiga bitar till grafikkortet, högst fyra per bildruta.",
+    },
+  },
+  result: {
+    date: "2026-01-06",
+    text: {
+      en: "Walk in any direction and the world keeps going, with caves, ore and rivers, weather, and day and night.",
+      sv: "Gå åt vilket håll som helst så fortsätter världen, med grottor, malm och floder, väder, dag och natt.",
+    },
+  },
+  role: {
+    en: "My own project: the engine and the game.",
+    sv: "Mitt eget projekt: motorn och spelet.",
+  },
+  stack: ["C++20", "OpenGL", "GLSL", "CMake"],
+  milestones: [
+    { date: "2026-01-03", title: { en: "The first hills", sv: "De första kullarna" }, text: { en: "Land, caves and different landscapes.", sv: "Mark, grottor och olika landskap." } },
+    { date: "2026-01-04", title: { en: "Sky and light", sv: "Himmel och ljus" }, text: { en: "Sun, clouds and shadows.", sv: "Sol, moln och skuggor." } },
+    { date: "2026-01-06", title: { en: "Tests on every change", sv: "Tester vid varje ändring" } },
+  ],
+  links: [{ kind: "source", label: { en: "Source code", sv: "Källkod" }, href: "https://github.com/Berkay2002/voxel-project" }],
+  repos: ["Berkay2002/voxel-project"],
+  media: [
+    film("voxel-project/hills", { en: "Flying over green block hills in warm morning light, with long shadows", sv: "Flygtur över gröna blockkullar i varmt morgonljus, med långa skuggor" }),
+    film("voxel-project/night", { en: "The sun goes down behind the block hills and it gets dark", sv: "Solen går ner bakom blockkullarna och det blir mörkt" }),
+    film("voxel-project/caves", { en: "Block after block is dug away in a dark tunnel, until it opens on a green valley", sv: "Block efter block grävs bort i en mörk tunnel, tills den öppnar sig mot en grön dal" }, { caption: { en: "I dug the way out myself.", sv: "Jag grävde vägen ut själv." } }),
+  ],
   title: "VoxelCraft: C++20 Voxel Game Engine",
   description:
-    "From-scratch Minecraft-inspired voxel engine with infinite procedural terrain, cave systems, a multi-pass rendering pipeline, and multithreaded chunk generation — all in C++20 and OpenGL 4.6.",
+    "A block world inspired by Minecraft, in an engine written from scratch in C++20 and OpenGL. The land has no end and is built by several threads while you walk.",
   descriptionSv:
-    "Egenutvecklad Minecraft-inspirerad voxelmotor med oändlig procedurell terräng, grottsystem, en flerpass-renderingspipeline och flertrådig chunk-generering — allt i C++20 och OpenGL 4.6.",
+    "En blockvärld inspirerad av Minecraft, i en motor skriven från grunden i C++20 och OpenGL. Marken tar aldrig slut och byggs av flera trådar medan man går.",
   technologies: [
     "C++20",
     "OpenGL 4.6",
@@ -22,78 +70,74 @@ export const voxelProject: Project = {
   ],
   link: "https://github.com/Berkay2002/voxel-project",
   githubLink: "https://github.com/Berkay2002/voxel-project",
-  video: "/videos/voxel-project/demo.mp4",
-  image: "/images/projects/voxel-project/poster.jpg",
-  imageAlt: "Voxel Engine surface exploration with procedural terrain",
-  imageAltSv: "Voxelmotorn med procedurell terräng, sedd från ytan",
+  image: "/images/projects/voxel-project/hills-poster.avif",
+  imageAlt: "Block hills in VoxelCraft, seen from the ground",
+  imageAltSv: "Blockkullar i VoxelCraft, sedda från marken",
   detailedDescription:
-    "A voxel game engine built from scratch in C++20, inspired by Minecraft. The core architecture splits engine subsystems (graphics, rendering, scene, atmosphere, settings) from game logic, with a state machine driving the full lifecycle: title screen, settings, world loading, and gameplay. The world generates infinite terrain from Perlin-noise heightmaps with smoothstep biome blending (Plains, Mountains), carves spaghetti cave networks with 3D noise, distributes ores at depth-appropriate strata, and cuts rivers using cellular noise. Rendering runs a multi-pass OpenGL 4.6 pipeline: shadow map depth pass with texel-boundary stabilization, half-resolution SSAO with a 64-sample hemisphere kernel and box blur, the main forward-lit pass with per-vertex AO and biome tinting, transparent water, volumetric clouds (2D and 3D modes), and weather particles. Chunk generation and meshing happen on a thread pool, with GPU uploads capped at 4 per frame on the main thread. Blocks and textures are data-driven via a JSON-backed registry.",
+    "The engine and the game are kept apart in the code, and the program moves between a title screen, settings, loading and play. The land comes from Perlin noise, a kind of even randomness that gives hills instead of chaos. Plains and mountains blend into each other, caves are carved with noise in three dimensions, ore lies at different depths and rivers cut through the land. The world is divided into square pieces called chunks. Several threads build the pieces, and the main thread sends at most four of them to the graphics card per frame. The picture is made in several rounds: first the shadows, then the darker corners where little light gets in (SSAO), the land itself, the water, the clouds and the weather. The kinds of blocks are described in a JSON file instead of in the code.",
   detailedDescriptionSv:
-    "En voxelmotor byggd från grunden i C++20, inspirerad av Minecraft. Kärnarkitekturen separerar motorsystem (grafik, rendering, scen, atmosfär, inställningar) från spellogik, med en tillståndsmaskin som driver hela livscykeln: titelskärm, inställningar, världsladdning och spelande. Världen genererar oändlig terräng från höjdkartor med Perlin-brus och smoothstep-övergångar mellan biom (Slätt, Berg), skär ut spaghetti-grottnätverk med 3D-brus, distribuerar malmer på djupanpassade lager och skär floder med cellbrus. Rendering körs som en flerpass-OpenGL 4.6-pipeline: shadow map-djuppass med texelgränsstabilisering, SSAO i halv upplösning med 64-sampels hemisfärkärna och box-blur, huvudpasset med per-vertex AO och biomfärgning, transparent vatten, volymetriska moln (2D- och 3D-lägen) samt väderpartiklar. Chunk-generering och meshing sker på en trådpool, med GPU-uppladdningar begränsade till 4 per frame på huvudtråden. Block och texturer är datadrivna via ett JSON-baserat register.",
+    "Motorn och spelet hålls isär i koden, och programmet går mellan titelskärm, inställningar, laddning och spel. Marken kommer från Perlin-brus, en sorts jämn slump som ger kullar i stället för kaos. Slätter och berg går över i varandra, grottor skärs ut med brus i tre dimensioner, malm ligger på olika djup och floder skär genom marken. Världen är uppdelad i kvadratiska bitar som kallas chunkar. Flera trådar bygger bitarna, och huvudtråden skickar högst fyra av dem till grafikkortet per bildruta. Bilden görs i flera omgångar: först skuggorna, sedan de mörkare hörnen dit lite ljus når (SSAO), själva marken, vattnet, molnen och vädret. Blocksorterna beskrivs i en JSON-fil i stället för i koden.",
   features: [
-    "Infinite procedural terrain from Perlin-noise heightmaps, biome blending, 3D-noise spaghetti caves, ore veins, and cellular-noise rivers",
-    "Multi-pass rendering pipeline: shadow maps (with texel stabilization to prevent swimming), half-res SSAO, forward-lit pass, transparent water, volumetric clouds, and weather particles",
-    "Multithreaded chunk generation on BS::thread_pool with an atomic chunk-state lifecycle (unloaded, generating, meshing, mesh pending, ready) — mesh data is computed off-thread and GPU uploads are rate-limited to 4 per frame",
-    "Per-vertex ambient occlusion computed during mesh building by sampling 3 neighbors per vertex, plus a sky-light attribute so caves keep a fixed ambient independent of the day/night cycle",
-    "Data-driven block registry loaded from JSON, with all block properties (solid, opaque, transparent, tinted) queryable at runtime",
-    "Full game UI rendered in OpenGL: title screen, settings with live-adjustable graphics options, and a loading screen with progress bar — all using pre-rendered PNG text to avoid font library dependencies",
-    "Google Test suite running in CI via GitHub Actions, covering ray math, chunk storage, heightmaps, block registry, and DDA voxel raycasting",
+    "Land without end, with plains, mountains, winding caves, ore and rivers",
+    "The picture is drawn in several rounds: shadows, darker corners, the land, clear water, clouds with volume, and rain or snow",
+    "Several threads build the land. Each piece keeps track of how far it has come, and at most four are sent to the graphics card per frame",
+    "Every corner of a block gets darker when other blocks are close to it, and caves stay equally dark by day and by night",
+    "The kinds of blocks are read from a JSON file, with what they let through and whether they take the colour of the landscape",
+    "A title screen, settings that take effect at once and a loading screen with a progress bar. The text is ready-made pictures, so no library for fonts is needed",
+    "Tests that run on GitHub at every change, for rays, storage, the shape of the land, the blocks and finding the block you point at",
   ],
   featuresSv: [
-    "Oändlig procedurell terräng från höjdkartor med Perlin-brus, biomövergångar, spaghetti-grottor med 3D-brus, malmådror och floder med cellbrus",
-    "Flerpass-renderingspipeline: shadow maps (med texelstabilisering mot flimmer), SSAO i halv upplösning, framåtbelyst pass, transparent vatten, volymetriska moln och väderpartiklar",
-    "Flertrådig chunk-generering på BS::thread_pool med en atomär livscykel för chunk-tillstånd (ej laddad, genereras, meshas, väntar på uppladdning, klar) — mesh-data beräknas utanför huvudtråden och GPU-uppladdningar begränsas till 4 per frame",
-    "Ambient occlusion per vertex beräknad under mesh-byggande genom sampling av 3 grannar per vertex, plus ett sky-light-attribut så att grottor behåller fast ambient oavsett dag/natt-cykel",
-    "Datadriven blockregistrering laddad från JSON, med alla blockegenskaper (solid, opak, transparent, tonad) frågbara vid körning",
-    "Komplett spel-UI renderat i OpenGL: titelskärm, inställningar med direktjusterbara grafikalternativ och en laddningsskärm med förloppsindikator — allt med förrenderade PNG-texter för att undvika fontbiblioteksberoenden",
-    "Google Test-svit som körs i CI via GitHub Actions och täcker strålmatematik, chunk-lagring, höjdkartor, blockregister och DDA-voxel-raycasting",
+    "Mark utan slut, med slätter, berg, slingrande grottor, malm och floder",
+    "Bilden ritas i flera omgångar: skuggor, mörkare hörn, marken, genomskinligt vatten, moln med volym och regn eller snö",
+    "Flera trådar bygger marken. Varje bit håller reda på hur långt den har kommit, och högst fyra skickas till grafikkortet per bildruta",
+    "Varje hörn på ett block blir mörkare när andra block ligger nära, och grottor är lika mörka på dagen som på natten",
+    "Blocksorterna läses från en JSON-fil, med vad de släpper igenom och om de tar färg av landskapet",
+    "En titelskärm, inställningar som gäller direkt och en laddningsskärm med förloppsmätare. Texten är färdiga bilder, så det behövs inget bibliotek för typsnitt",
+    "Tester som körs på GitHub vid varje ändring, för strålar, lagring, markens form, blocken och att hitta blocket man pekar på",
   ],
   challenges: [
-    "OpenGL is single-threaded, so chunk generation had to be split into a thread-safe compute phase and a main-thread-only GPU upload phase with a mutex-guarded queue between them — getting the atomic chunk-state lifecycle right without races or stalls took some iteration",
-    "Shadow maps swim when the camera moves unless you snap the light-space frustum center to texel boundaries, which requires careful math in the projection setup",
-    "Transparent water needs depth-write off and backface culling disabled, rendered strictly after opaques — and chunk boundaries need special handling to suppress water faces at seams between neighboring chunks",
-    "The SSAO implementation required depth reconstruction from the depth buffer via inverse projection, a Gram-Schmidt TBN for hemisphere orientation, and range-checking to prevent distant surfaces from causing false darkening",
+    "Only one thread may talk to the graphics card. The work had to be divided into a thread-safe part that calculates and a part that sends, with a protected queue between them. It took a few attempts before each piece went through its steps without collisions or stops.",
+    "Shadows shimmer when the camera moves. They stay still if the light’s view only moves in whole steps of the shadow picture’s pixels, which has to be calculated exactly.",
+    "Water has to be drawn after everything that is solid, and must not hide what is behind it. Where two pieces of land meet, the water would otherwise get a wall in the middle.",
+    "To know which corners should be darker, the engine has to work out where in the world each pixel is, from depth alone. It also has to leave out things far away, or they cast a darkness that shouldn’t be there.",
   ],
   challengesSv: [
-    "OpenGL är entrådat, så chunk-generering behövde delas i en trådsäker beräkningsfas och en GPU-uppladdningsfas som bara kör på huvudtråden med en mutex-skyddad kö emellan — att få den atomära livscykeln för chunk-tillstånd rätt utan race conditions eller låsningar krävde en del iteration",
-    "Shadow maps flimrar när kameran rör sig om man inte snappar ljusrymd-frustumets centrum till texelgränser, vilket kräver noggrann matematik i projektionsuppsättningen",
-    "Transparent vatten kräver avstängd djupskrivning och inaktiverad backface-culling, renderat strikt efter opaka objekt — och chunk-gränser behöver specialhantering för att undertrycka vattenytor vid skarvar mellan grannchunks",
-    "SSAO-implementationen krävde djuprekonstruktion från djupbufferten via inverterad projektion, Gram-Schmidt TBN för hemisfärorientering och avståndscheck för att förhindra att avlägsna ytor skapar falsk mörkning",
+    "Bara en tråd får prata med grafikkortet. Arbetet fick delas i en trådsäker del som räknar och en del som skickar, med en skyddad kö emellan. Det tog några försök innan varje bit gick genom sina steg utan krockar eller stopp.",
+    "Skuggor flimrar när kameran rör sig. De ligger still om ljusets vy bara flyttas i hela steg av skuggbildens pixlar, vilket måste räknas ut exakt.",
+    "Vatten måste ritas efter allt som är fast, och får inte dölja det som finns bakom. Där två bitar av marken möts skulle vattnet annars få en vägg i mitten.",
+    "För att veta vilka hörn som ska vara mörkare måste motorn räkna ut var i världen varje pixel finns, bara utifrån djupet. Den måste också hoppa över sådant som är långt bort, annars ger det ett mörker som inte ska finnas.",
   ],
   solution:
-    "The threading problem drove the biggest architectural decision: mesh generation is split so ChunkMeshBuilder does all geometry work (iterating 65k blocks, checking 6 faces each, computing per-vertex AO) on worker threads, then hands off the vertex data via std::move to a queue. The main thread picks up finished meshes in ProcessPendingMeshes, capped at 4 GPU uploads per frame to avoid stalls. The render pipeline runs passes in a fixed order — shadow depth, SSAO at half-res, sky (depth-write off), opaque geometry, block selection wireframe, transparent water, then weather particles — with each pass managing its own FBO, blend state, and cull-face toggling. Shadow stabilization snaps the orthographic projection to texel boundaries. The cave carver uses an ICaveCarver interface so the strategy is pluggable, and the current SpaghettiCaveCarver applies altitude-based fade-out with surface protection to avoid breaking terrain above.",
+    "The threads do all the work on the shape: they read about 65,000 blocks per piece, check six sides of each and calculate how dark every corner is. The finished shape is put in a queue, and the main thread collects at most four per frame. The picture is always drawn in the same order: shadows, darker corners at half resolution, sky, solid blocks, the frame around the chosen block, water and last the weather. The caves are carved less near the surface, so they don’t break the land above. That part of the code can be exchanged for another way of making caves.",
   solutionSv:
-    "Trådningsproblemet drev det största arkitekturbeslutet: mesh-generering delas så att ChunkMeshBuilder gör allt geometriarbete (itererar 65k block, kontrollerar 6 ytor var, beräknar AO per vertex) på arbetartrådar och lämnar sedan över vertexdata via std::move till en kö. Huvudtråden hämtar färdiga meshes i ProcessPendingMeshes, begränsat till 4 GPU-uppladdningar per frame för att undvika hakningar. Renderingspipelinen kör pass i fast ordning — shadow-djup, SSAO i halv upplösning, himmel (djupskrivning av), opak geometri, blockvalswireframe, transparent vatten, sedan väderpartiklar — där varje pass hanterar sin egen FBO, blend-state och cull-face. Shadow-stabilisering snappar den ortografiska projektionen till texelgränser. Grottskäraren använder ett ICaveCarver-gränssnitt så strategin är utbytbar, och den nuvarande SpaghettiCaveCarver tillämpar höjdbaserad utsläckning med ytskydd för att undvika att bryta terrängen ovanför.",
+    "Trådarna gör allt arbete med formen: de går igenom ungefär 65\u00a0000 block per bit, kontrollerar sex sidor på varje och räknar ut hur mörkt varje hörn är. Den färdiga formen läggs i en kö, och huvudtråden hämtar högst fyra per bildruta. Bilden ritas alltid i samma ordning: skuggor, mörkare hörn i halv upplösning, himmel, fasta block, ramen runt det valda blocket, vatten och sist vädret. Grottorna skärs ut mindre nära ytan, så att de inte förstör marken ovanför. Den delen av koden går att byta mot ett annat sätt att göra grottor.",
   outcome:
-    "At the default 20-chunk render distance, the rate-limited async pipeline streams infinite terrain, caves, ores, and rivers in around the player. The multi-pass renderer produces pretty convincing lighting — shadow maps, SSAO, and per-vertex AO combine well, and the day/night cycle with 8 lunar phases and volumetric clouds adds a lot of atmosphere. The modular architecture kept things maintainable as the codebase grew to ~10k lines of C++ and ~800 lines of GLSL. The test suite runs automatically on every push via GitHub Actions, covering the non-GPU subsystems.",
+    "As standard you see 20 pieces of land in every direction, and new land is added around you while you walk. The day has a sunrise and a night with eight phases of the moon, and the clouds have volume. The code is about 10,000 lines of C++ and 800 lines of GLSL, the language of the graphics card. The tests run at every change and cover the parts that don’t need a graphics card.",
   outcomeSv:
-    "Med standardavståndet på 20 chunks strömmar den hastighetsbegränsade asynkrona pipelinen in oändlig terräng, grottor, malmer och floder runt spelaren. Flerpass-renderaren producerar ganska övertygande belysning — shadow maps, SSAO och AO per vertex kombineras väl, och dag/natt-cykeln med 8 månfaser och volymetriska moln ger mycket atmosfär. Den modulära arkitekturen höll saker underhållbara allteftersom kodbasen växte till ~10k rader C++ och ~800 rader GLSL. Testsviten körs automatiskt vid varje push via GitHub Actions och täcker de icke-GPU-beroende delsystemen.",
+    "Som standard ser man 20 bitar av marken åt varje håll, och ny mark läggs till runt en medan man går. Dagen har en soluppgång och en natt med åtta månfaser, och molnen har volym. Koden är ungefär 10\u00a0000 rader C++ och 800 rader GLSL, grafikkortets språk. Testerna körs vid varje ändring och täcker de delar som inte behöver ett grafikkort.",
   gallery: [
     {
-      image: "/images/projects/voxel-project/poster.jpg",
-      alt: "Voxel Engine surface exploration showing procedural terrain with biomes",
-      video: "/videos/voxel-project/demo_surface.mp4",
+      image: "/images/projects/voxel-project/night-poster.avif",
+      alt: "Block hills in VoxelCraft, seen from the ground",
       caption:
-        "Surface exploration with procedural terrain generation and biome transitions",
+        "A walk on the surface, from one landscape to another",
       captionSv:
-        "Ytutforskning med procedurell terränggenerering och biomövergångar",
+        "En promenad på ytan, från ett landskap till ett annat",
     },
     {
-      image: "/images/projects/voxel-project/poster.jpg",
-      alt: "Voxel Engine spaghetti cave systems",
-      video: "/videos/voxel-project/demo_caves.mp4",
-      caption: "Spaghetti cave systems with natural hillside entrances",
+      image: "/images/projects/voxel-project/caves-poster.avif",
+      alt: "Caves in VoxelCraft",
+      caption: "Winding caves with openings in the hillsides",
       captionSv:
-        "Spaghetti-grottsystem med naturliga ingångar i sluttningarna",
+        "Slingrande grottor med öppningar i sluttningarna",
     },
     {
-      image: "/images/projects/voxel-project/poster.jpg",
-      alt: "Voxel Engine general gameplay demonstration",
-      video: "/videos/voxel-project/demo_gameplay.mp4",
+      image: "/images/projects/voxel-project/hills-poster.avif",
+      alt: "VoxelCraft being played",
       caption:
-        "General gameplay showcasing terrain, lighting, and block interactions",
+        "Playing: the land, the light, and placing and removing blocks",
       captionSv:
-        "Allmänt spelande som visar terräng, belysning och blockinteraktioner",
+        "Spelet: marken, ljuset och att sätta och ta bort block",
     },
   ],
 };

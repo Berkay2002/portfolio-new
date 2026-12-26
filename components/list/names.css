@@ -1,0 +1,86 @@
+/* Huge names beside one picture that stays. The grounds and the pictures are layers that flow out over each other. */
+.names { position: relative; isolation: isolate; background: var(--field); color: var(--ink); }
+.grounds, .covers { position: sticky; top: 0; height: 100lvh; margin-bottom: -100lvh; overflow: clip; }
+.grounds { z-index: -2; }
+.grounds > *, .covers > * { position: absolute; inset: 0; visibility: hidden; }
+.names:not(:has(.covers > [data-on])) :is(.grounds, .covers) > :first-child, .grounds > [data-on], .covers > [data-on] { visibility: visible; }
+
+/* Opened half-way down (a reload, or back), the list stands in its plain colour until the right project is chosen, so no wrong picture comes first. */
+@supports (animation-timeline: view()) { @media (scripting: enabled) {
+  .names { view-timeline: --list block; }
+  .names:not([data-live]) .covers { animation: unseen step-end both; animation-timeline: --list; animation-range: exit-crossing 1% exit-crossing 1.1%; }
+} }
+@keyframes unseen { to { visibility: hidden; opacity: 0; } }
+.names:has(a:focus-visible) :is(p, h2),
+.names[data-fresh] :is(a, p, li, h2) { transition: none !important; }
+/* Without a script the picture belongs to the first name and leaves with it. */
+@media (scripting: none) { .covers { position: relative; } }
+@media (scripting: none) and (orientation: landscape) { .covers { mask-image: linear-gradient(#000 70%, transparent); } }
+
+.names .hang { position: absolute; z-index: 3; top: -1px; width: 100%; max-width: none; height: clamp(40px, 9vw, 150px); pointer-events: none; }
+.groups > .link { margin-top: clamp(26px, 6svh, 60px); font-size: 1.25em; }
+
+.covers { z-index: 2; height: 100svh; margin-bottom: -100svh; pointer-events: none; }
+/* Upright the picture is a sheet that ends in the same liquid edge as every colour here, close above the chosen name. It goes up with the name (pouring.tsx), and what lies above that edge is behind it. */
+.covers .sheet { position: absolute; inset: 0; background: var(--field); overflow: clip; }
+@media (orientation: portrait) { .covers .sheet { transform: translateY(-51svh); pointer-events: auto; cursor: pointer; } .covers [data-on] .sheet { will-change: transform; } }
+.covers .lap { position: absolute; left: 0; bottom: -1px; width: 100%; height: clamp(34px, 9vw, 76px); max-width: none; fill: var(--field); }
+.covers figure { color: var(--ink); }
+.covers picture { position: absolute; inset: 0; }
+/* A name that has just come stands low: a picture that ends at the top of the screen goes on that far, and a thing that stands free grows a little into the room (pouring.tsx). */
+@media (orientation: portrait) { .covers :is(.scene, picture) { top: auto; bottom: 3px; clip-path: inset(-100svh -100vw 0); height: 49svh; transform-origin: 50% 100%; } .covers :is(.thesis, picture) { height: 84svh; } .covers .low { height: 53svh; } .covers :is(.litheplan, .statsforspotify) { transform-origin: 100% 100%; } }
+.covers img { max-width: none; }
+.covers picture img { width: 100%; height: 100%; object-fit: cover; }
+
+.groups { padding: 53svh var(--m) 106svh; }
+.groups section + section { margin-top: clamp(30px, 7svh, 76px); }
+.groups h2 { font-size: 1.0625rem; margin-bottom: 0.25em; }
+.groups ul { container-type: inline-size; }
+/* The words change colour when the next ground has got as far as to them, not before. */
+.names h2 { transition: color 60ms linear 60ms; }
+.names a { transition: color 60ms linear 60ms, scale 260ms var(--ease-out); }
+.names a[data-now] { transition-delay: 30ms, 0ms; }
+.names a[data-late], .names section:has(li:first-child [data-late]) h2 { transition-delay: 230ms, 0ms; }
+.groups ul a { display: block; width: fit-content; scroll-margin: 56svh 0 26svh; padding: 0.075em 0; font-family: var(--font-display), "Arial Black", sans-serif; font-weight: 900; font-size: calc(var(--fit) * min(19.5cqw, 7.4rem)); font-stretch: 72%; line-height: 1; letter-spacing: 0.012em; white-space: nowrap; text-decoration: none; }
+.names .groups ul a { color: var(--rest); }
+.names .groups ul a[data-now] { color: var(--word); }
+/* The one you have come to is the large one. The others are smaller, but in ink that is easy to read. */
+.names .groups ul a { transform-origin: 0 60%; }
+@media (scripting: enabled) { .names .groups ul a:not([data-now]) { scale: 0.8; } }
+.names:has(a:focus-visible) a { transition: none; }
+/* The sentence belongs to the name you have come to. Its place is always kept, so nothing moves when it comes. */
+.groups li p { max-width: 24em; min-height: 2.7em; font-weight: 600; line-height: 1.35; margin: 0.3em 0 0.9em; }
+@media (scripting: enabled) { .names li p { opacity: 0; transition: opacity 50ms linear 40ms, color 60ms linear 60ms; } .names li:has([data-now]) p { opacity: 1; transition: opacity 160ms ease 60ms; } }
+@media (prefers-reduced-motion: reduce) { .names :is(h2, a, p) { transition: none !important; } } /* the ground is there at once, so the words are too */
+.groups ul a:focus-visible { outline-offset: 0; }
+.groups ul a:active { transform: scale(0.985); transform-origin: left; }
+
+/* A screen that is wider than it is high has the picture beside the names. */
+@media (orientation: landscape) {
+  .covers { z-index: -1; }
+  .covers .lap { display: none; }
+  .covers picture { left: 36%; }
+  .covers picture img { mask-image: linear-gradient(90deg, transparent, #000 34%); }
+  .groups { padding: 24svh var(--m) 108svh; }
+  .groups > section { width: 46%; }
+  .groups li p { max-width: 30em; margin-bottom: 1.5em; } /* two lines at most, so the names stand equally far apart */
+  .groups ul a { font-size: calc(var(--fit-wide) * min(12.7cqw, 14svh)); }
+}
+@media (hover: hover) and (pointer: fine) { .names .groups ul a:hover { color: var(--word); } }
+/* The list stays where it is while the next colour rises over it, the picture too. */
+.names + .pour { margin-top: -100svh; z-index: 3; background: none; }
+/* That colour comes close behind its edge, with its words, so no screen stands half empty. */
+@supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) { .names + .pour > .liquid { animation-range: entry 0% entry 56%; } } }
+/* Upright the picture fills the upper half, so there the next colour is up, with its words, before the lower half is empty. */
+@media (orientation: portrait) { .groups { padding-bottom: 102svh; } .groups > .link { margin-top: 4px; } }
+@supports (animation-timeline: view()) { @media (orientation: portrait) and (prefers-reduced-motion: no-preference) {
+  .names + .pour { animation-range: entry 0% entry 28%; }
+  .names + .pour > .liquid { animation-name: near; animation-range: entry 0% entry 34%; }
+} }
+@keyframes near { from { transform: translateY(26svh); } }
+/* Before the script is here the names go up behind the picture; each is gone before it gets there, at one point, so none rests half faded. */
+@media (orientation: portrait) and (scripting: enabled) { @supports (animation-timeline: view()) { .names:not([data-live]) .groups :is(li, h2, .link) { animation: gone linear both; animation-timeline: view(block 49svh 0px); animation-range: exit -24px exit 0px; } } }
+@keyframes gone { to { opacity: 0; } }
+@media (orientation: portrait) and (max-width: 599px) { .groups li p { min-height: 0; margin-bottom: 0.5em; } }
+/* A phone on its side */
+@media (orientation: landscape) and (max-height: 520px) { .groups li p { max-width: 17em; font-size: 1rem; } }

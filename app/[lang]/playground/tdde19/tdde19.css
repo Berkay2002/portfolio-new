@@ -1,0 +1,81 @@
+/* Three models in a voice loop. The drawing is one second wide. */
+.ft { padding: calc(var(--bar) + clamp(8px, 1.6vw, 36px)) var(--m) var(--end); }
+.ft-lead { max-width: 21em; margin-top: clamp(22px, 2.6vw, 54px); font-size: clamp(1.5rem, 1.15rem + 1.35vw, 2.9rem); font-weight: 600; line-height: 1.22; letter-spacing: -0.012em; text-wrap: balance; }
+.ft-how { max-width: 34em; margin-top: 0.9em; text-wrap: pretty; }
+.ft-read { margin: clamp(44px, 5.4vw, 110px) 0 1.4em; max-width: 34em; }
+.ft-lanes { position: relative; display: grid; gap: clamp(26px, 3vw, 56px); padding-top: 4px; background: linear-gradient(var(--ink), var(--ink)) 50% 0 / 1px 100% no-repeat; }
+.ft-lane { position: relative; container-type: inline-size; }
+.ft-lane h2 { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 0.6em; font-size: 1.0625rem; background: var(--field); }
+.ft-lane h2 b { font-family: var(--font-display), sans-serif; font-weight: 900; font-stretch: 78%; font-size: 2rem; line-height: 1; color: var(--word); }
+.ft-lane svg { width: 100%; height: auto; margin-top: 8px; fill: var(--ink); }
+.ft-ring { fill: none; stroke: var(--ink); stroke-width: 2px; vector-effect: non-scaling-stroke; }
+.ft-slowest { position: absolute; bottom: calc(11px + 1cqw); left: calc(var(--x) + 1.6cqw); transform: translateY(50%); font-size: 0.9375rem; font-weight: 700; line-height: 1; background: var(--field); }
+.ft-late { left: auto; right: calc(100% - var(--x) + 1.6cqw); }
+.ft-line { position: relative; height: 8px; margin-top: 3px; background: color-mix(in srgb, var(--ink) 26%, transparent); }
+.ft-line i { position: absolute; inset: 0 auto 0 0; background: var(--word); transform-origin: 0 50%; }
+.ft-race[data-show="usual"] .ft-slow, .ft-race[data-show="slow"] .ft-usual { visibility: hidden; }
+.ft-axis { display: grid; grid-template-columns: 1fr 1fr 1fr; font-size: 0.9375rem; font-weight: 700; line-height: 1.2; }
+.ft-axis span { overflow-wrap: anywhere; hyphens: auto; }
+.ft-axis span:nth-child(2) { text-align: center; background: var(--field); }
+.ft-axis span:nth-child(3) { text-align: right; }
+.ft-play { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4em 1.6em; margin-top: clamp(26px, 3vw, 50px); }
+@media (scripting: none) { .ft-play { display: none; } }
+
+.ft-day > .title { font-size: min(clamp(2.3rem, 1.6rem + 3.2vw, 5.6rem), 13vw); }
+.ft-ask { display: grid; gap: 1.2em; margin-top: clamp(36px, 4vw, 76px); }
+.ft-ask h3 { font-size: clamp(1.25rem, 1.05rem + 0.8vw, 2rem); line-height: 1.2; }
+.ft-ask h3 + p { margin-top: 0.4em; font-weight: 700; }
+.ft-ask p + p { max-width: 26em; margin-top: 0.5em; }
+.ft-ask ul { display: grid; gap: 0.5em; padding: 0; list-style: none; }
+.ft-ask li { display: grid; grid-template-columns: 7.6em minmax(0, 1fr); align-items: center; min-height: 2.1em; line-height: 1.25; }
+.ft-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6em; }
+.ft-bar i { flex: none; width: calc((100% - 6.6em) * var(--v) / 100); height: 2.1em; border-radius: 0 6px 6px 0; background: var(--word); }
+.ft-bar b { white-space: nowrap; }
+
+.ft-day > .ft-which { margin-top: clamp(90px, 10vw, 200px); }
+.ft-pick { display: grid; gap: 0.7em; margin-top: clamp(40px, 4.4vw, 84px); }
+.ft-pick h3 { font-size: clamp(1.9rem, 1.4rem + 2vw, 3.6rem); color: var(--word); }
+.ft-pick > p { max-width: 26em; font-size: clamp(1.125rem, 1rem + 0.5vw, 1.5rem); line-height: 1.42; }
+.ft-thirty { display: grid; grid-template-columns: repeat(15, 1fr); gap: 5px; max-width: 420px; margin-bottom: 0.5em; }
+.ft-thirty i { aspect-ratio: 1; border-radius: 50%; background: var(--ink); }
+.ft-thirty .no { background: none; box-shadow: inset 0 0 0 3px var(--ink); }
+.ft-when { max-width: 38em; margin-top: clamp(60px, 7vw, 130px); }
+
+.ft-all { margin-top: 0.8em; }
+.ft-all summary { display: inline-flex; align-items: center; min-height: 48px; font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.24em; cursor: pointer; list-style: none; }
+.ft-all summary::-webkit-details-marker { display: none; }
+.ft-scroll { overflow-x: auto; overscroll-behavior-x: contain; margin: 0.4em calc(var(--m) * -1) 1.4em; padding: 0 var(--m); }
+.ft-all table { min-width: 620px; width: 100%; max-width: 1100px; border-collapse: collapse; font-size: max(15px, 0.94em); font-variant-numeric: tabular-nums; }
+.ft-all :is(th, td) { padding: 0.45em 0; text-align: right; white-space: nowrap; }
+.ft-all tr > :first-child { padding-right: 1em; text-align: left; white-space: normal; }
+.ft-all th[scope="row"] { font-weight: 400; }
+.ft-all tbody tr:first-child th { padding-top: 1.5em; font-size: 1.15em; }
+/* On a phone every row is a name with its three numbers under it, so nothing lies outside the screen. In em: with very large text it scrolls sideways instead. */
+@media (min-width: 20em) and (max-width: 759px) {
+  .ft-scroll { overflow: visible; }
+  .ft-all table { display: block; min-width: 0; }
+  .ft-all :is(thead, tbody) { display: block; }
+  .ft-all tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 0.6em; }
+  .ft-all thead { position: sticky; z-index: 1; top: 0; padding: 0.4em 0; background: var(--field); }
+  .ft-all thead td { display: none; }
+  .ft-all :is(th, td) { text-align: left; }
+  .ft-all tr > :first-child { grid-column: 1 / -1; padding: 0.7em 0 0; }
+  .ft-all thead tr > th { grid-column: auto; padding: 0.3em 0; font-size: min(0.94em, 3.6vw); }
+  .ft-all td { padding-top: 0; font-size: min(1em, 4vw); font-weight: 700; }
+}
+@media (min-width: 900px) {
+  .ft-ring { stroke-width: 4px; }
+  .ft-slowest { font-size: 1.125rem; }
+  .ft-lane h2 { position: absolute; left: 0; bottom: 17px; display: block; font-size: clamp(1.0625rem, 1.5vw, 1.7rem); }
+  .ft-lane h2 b { display: block; font-size: clamp(2.6rem, 4.6vw, 5.4rem); }
+  .ft-ask { grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); column-gap: clamp(40px, 7vw, 160px); }
+  .ft-pick { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.5fr) minmax(0, 1fr); column-gap: clamp(30px, 5vw, 110px); }
+}
+/* Beside its ring a number would reach the half-second line here, so it stands under it. */
+@media (max-width: 899px) { .ft-lanes { padding-top: 0; } } /* the line begins under the first name */
+@media (max-width: 479px) {
+  .ft-lanes { gap: 44px; }
+  .ft-slowest { bottom: auto; top: calc(100% + 6px); left: clamp(0px, calc(var(--x) - 1.7em), calc(100% - 3.6em)); right: auto; transform: none; }
+  .ft-late { left: auto; right: 0; }
+}
+@media (max-width: 479px) { .ft-ask li { grid-template-columns: 1fr; } .ft-ask ul { gap: 0.8em; } .ft-bar i { height: 1.6em; } }

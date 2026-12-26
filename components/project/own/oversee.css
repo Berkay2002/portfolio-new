@@ -1,0 +1,71 @@
+/* Oversee: the workshop's floor, five lanes from the first screen to the last car that rolls out. */
+.ovs .ovs-shop { padding: 0; isolation: isolate; }
+.ovs-shop > * + * { margin-top: 0 !important; }
+.ovs-lanes { position: absolute; z-index: -1; inset: 0; display: grid; grid-template-columns: repeat(5, 1fr); }
+.ovs-lanes i { margin-right: -1px; background: #1a45c2; }
+.ovs-lanes i:nth-child(even) { background: #2f62ec; }
+.ovs-why { padding: clamp(96px, 11vw, 220px) var(--m) clamp(40px, 5vw, 100px); }
+.own .ovs-why .large { max-width: 11em; font: 900 clamp(2.5rem, 7.4vw, 9.4rem)/0.95 var(--font-display), "Arial Black", sans-serif; font-stretch: 78%; letter-spacing: -0.01em; text-wrap: balance; }
+.ovs-steps, .ovs-counts { display: grid; grid-template-columns: repeat(5, 1fr); text-align: center; }
+.ovs-steps b { font-size: clamp(15px, 0.7vw + 11px, 28px); font-stretch: 78%; font-weight: 750; }
+.ovs-rows { padding: clamp(10px, 1vw, 20px) 0; }
+.ovs-row { position: relative; height: clamp(84px, 13.4vw, 280px); }
+/* A car is wider than its lane on a phone, so it can be taken hold of. In the outer lanes it stands against the wall. */
+.ovs-car { position: absolute; bottom: 0; display: block; width: max(30vw, 104px); padding: 8px 0 0; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; will-change: transform; }
+.ovs-car svg { display: block; width: 100%; overflow: visible; transform-origin: 30% 90%; transition: transform 200ms var(--ease-out); }
+.ovs-car.held { z-index: 2; cursor: grabbing; }
+.ovs-car.held svg { transform: rotate(-5deg) translateY(-6%); }
+.ovs-car input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.ovs-car:has(input:focus-visible) { outline: 3px solid #edc05b; outline-offset: 4px; border-radius: var(--soft); }
+@media (max-width: 379px) { .ovs-steps b { letter-spacing: -0.035em; } }
+/* How many cars stand in each lane, painted on the floor. */
+.ovs-counts { font: 900 clamp(3.6rem, 13vw, 16rem)/1 var(--font-display), "Arial Black", sans-serif; font-stretch: 78%; color: #8fb0ff; }
+.ovs-counts span { display: block; }
+.own .ovs-says { min-height: 2.3em; padding: 0.7em var(--m) 0; font-size: clamp(1.6rem, 1.1rem + 2.2vw, 3.6rem); font-weight: 650; line-height: 1.15; letter-spacing: -0.015em; color: #ffd98a; }
+.ovs-rule { padding: clamp(24px, 2.6vw, 50px) var(--m) 0; }
+.ovs-rule p { max-width: 30em; }
+.ovs-rule p + p { margin-top: 0.7em; }
+.ovs-end { padding: clamp(72px, 9vw, 180px) var(--m) 0; }
+.ovs-end :is(.facts > div, .more) { margin: 0; padding: 0; }
+.ovs-end > * + * { margin-top: 1.4em; }
+:is(.ovs-rule, .ovs-end) .title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.ovs-end .facts { display: block; }
+.ovs-end .facts p { font-size: 1em; }
+/* The yellow car rolls out of the workshop. */
+.ovs-out { padding: clamp(48px, 5vw, 100px) 0 calc(var(--sink) + 4vw); background: linear-gradient(#0c1f4d 0 0) 0 100% / 100% calc(var(--sink) + 6.2vw) no-repeat; overflow: clip; }
+.ovs-out > div { width: 86vw; margin-left: 7vw; }
+.ovs-out svg { display: block; width: 100%; overflow: visible; }
+@media (min-width: 900px) {
+  .ovs-car { width: 15.4vw; }
+  .ovs-row { height: 8.3vw; }
+  .ovs-rows { padding-bottom: 1.6vw; }
+  .ovs-counts { font-size: 8vw; }
+  .ovs-told { display: grid; grid-template-columns: 3fr 2fr; padding-top: 1vw; }
+  .own .ovs-says { padding-top: 0; }
+  .own .ovs-rule { padding: 0.4em var(--m) 0 1.5vw; }
+  .ovs-end { display: grid; grid-template-columns: 3fr 2fr; padding-right: 0; }
+  .ovs-end > * { margin: 0; }
+  .ovs-end .when { grid-row: 1 / 3; padding-right: 4vw; }
+  .ovs-end > :is(.facts, .more) { margin: 0 0 1em; padding-left: 1.5vw; }
+  .ovs-out > div { width: 54vw; margin-left: 23vw; }
+}
+@media (hover: hover) and (pointer: fine) { .ovs-car:not(.held):hover svg { transform: translateY(-2%); } }
+@media (prefers-reduced-motion: reduce) { .ovs-car svg { transition: none; } .ovs-car.held svg { transform: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .ovs-counts span { animation: ovs-count 240ms var(--ease-out); }
+  .ovs-floor:has(input:focus-visible) .ovs-counts span { animation: none; }
+  @supports (animation-timeline: view()) {
+    /* The lanes run out from under the first screen, one after another. */
+    .ovs-why { view-timeline: --ovs-why block; }
+    .ovs-shop { timeline-scope: --ovs-why; }
+    .ovs-lanes i { animation: ovs-lane linear both; animation-timeline: --ovs-why; animation-range: entry 0% cover 46%; }
+    .ovs-lanes i:nth-child(1) { --far: 8vw; } .ovs-lanes i:nth-child(2) { --far: 26vw; } .ovs-lanes i:nth-child(3) { --far: 14vw; } .ovs-lanes i:nth-child(4) { --far: 40vw; } .ovs-lanes i:nth-child(5) { --far: 22vw; }
+    .ovs-out { view-timeline: --ovs-out block; }
+    .ovs-out > div { animation: ovs-rolls linear both; animation-timeline: --ovs-out; animation-range: entry 10% exit 60%; }
+    .ovs-out .ovs-wheel { animation: ovs-turns linear both; animation-timeline: --ovs-out; animation-range: entry 10% exit 60%; }
+  }
+}
+@keyframes ovs-count { from { opacity: 0; transform: translateY(18%); } }
+@keyframes ovs-lane { from { transform: translateY(var(--far)); } }
+@keyframes ovs-rolls { from { transform: translateX(-70vw); } to { transform: translateX(70vw); } }
+@keyframes ovs-turns { from { transform: rotate(-480deg); } to { transform: rotate(480deg); } }

@@ -1,0 +1,113 @@
+// The people, channels and conversations in Vokko's pictures. Everything here is made up. It takes the place of the app's own demo data
+// (apps/desktop/src/api/mock/seed.ts) in a copy of the repository, so the interface and the way it behaves are the app's own.
+import { ChannelType, RelationshipType, type Attachment } from "../types";
+import { db, nextId, type MockChannel } from "./db";
+import { addChannel, addMessage, createAccount, createGuildRecord, openDM, openGroupDM } from "./ops";
+import { setRelationship } from "./views";
+import { seedVoiceState } from "./voice";
+
+const MIN = 60_000, HOUR = 60 * MIN, DAY = 24 * HOUR;
+// name: [shown, the colour behind the avatar in a call, status, presence, which of the app's six avatar colours]. Nobody has a picture: the app draws its own.
+const people = {
+  elin: ["Elin", "#ff8fc0", "Rain on the roof", "online", 4],
+  maya: ["Maya", "#ff6b57", "Bringing the big table", "online", 5],
+  jonas: ["Jonas", "#ffc53d", "In the workshop", "online", 3],
+  priya: ["Priya", "#8ea2ff", null, "online", 0],
+  theo: ["Theo", "#5fd69a", "Tea first", "online", 2],
+  omar: ["Omar", "#4fd0e6", "Side B", "online", 1],
+} as const;
+type Who = keyof typeof people;
+
+const id = (name: Who) => {
+  const key = `vokko.mock.userId.${name}`, old = sessionStorage.getItem(key);
+  const first = BigInt(nextId(Date.now() - 300 * DAY + Object.keys(people).indexOf(name) * HOUR)), made = old ?? String(first - (first % 6n) + BigInt(people[name][4])); // the app picks the colour by id
+  if (!old) sessionStorage.setItem(key, made);
+  return made;
+};
+const picture = (file: string, width = 1672, height = 941): Attachment => ({ id: nextId(), filename: file, content_type: "image/png", size: 2_100_000, url: `/demo/${file}`, width, height });
+
+export function seed(): void {
+  if (db.accounts.size) return;
+  const u = {} as Record<Who, string>, account = {} as Record<Who, ReturnType<typeof createAccount>>;
+  for (const [name, [shown, color, status, presence]] of Object.entries(people) as [Who, (typeof people)[Who]][]) {
+    const a = createAccount({ id: id(name), username: name, global_name: shown, status: presence, custom_status: status, banner_color: color });
+    u[name] = a.user.id;
+    account[name] = a;
+  }
+  (window as unknown as { __demo: object }).__demo = { ...(window as unknown as { __demo?: object }).__demo, users: Object.fromEntries(Object.entries(u).map(([k, v]) => [v, k])) };
+  for (const other of ["maya", "jonas", "priya", "theo", "omar"] as const) setRelationship(u.elin, u[other], RelationshipType.Friend, RelationshipType.Friend);
+
+  const home = createGuildRecord(u.maya, "The Long Table", "/demo/server-table.svg");
+  const guild = db.guilds.get(home)!;
+  const host = nextId(), cook = nextId(), regular = nextId();
+  guild.guild.roles.push(
+    { id: host, name: "Hosts", color: 0xffc83d, hoist: true, position: 3, permissions: "8", mentionable: true },
+    { id: cook, name: "Tonight's cook", color: 0xff8a7a, hoist: true, position: 2, permissions: "0", mentionable: true },
+    { id: regular, name: "Regulars", color: 0x8ab4ff, hoist: true, position: 1, permissions: "0", mentionable: false },
+  );
+  const joined = new Date(Date.now() - 200 * DAY).toISOString();
+  const role: Record<Who, string> = { maya: host, jonas: host, theo: cook, elin: regular, priya: regular, omar: regular };
+  for (const w of Object.keys(people) as Who[]) guild.members.set(u[w], { nick: null, roles: [role[w]], joined_at: joined });
+
+  const all = [...db.channels.values()].filter((c) => c.guild_id === home);
+  const find = (name: string, type: ChannelType) => all.find((c) => c.name === name && c.type === type)!;
+  const text = find("Text Channels", ChannelType.GuildCategory), voice = find("Voice Channels", ChannelType.GuildCategory);
+  text.name = "The table";
+  voice.name = "Calls";
+  const general = find("general", ChannelType.GuildText), living = find("General", ChannelType.GuildVoice);
+  general.name = "game-night";
+  general.topic = "Thursdays at seven. Bring a chair if you can.";
+  living.name = "Game night";
+  const add = (name: string, topic: string | null, parent = text.id, type = ChannelType.GuildText) => addChannel(home, { name, type, parent_id: parent, topic });
+  const kitchen = add("recipes", "What we ate, and how."), cabin = add("cabin-weekend", "28 to 30 August"), pics = add("photos", null), market = add("borrow-and-lend", null);
+  add("Kitchen", null, voice.id, ChannelType.GuildVoice);
+  add("Quiet corner", null, voice.id, ChannelType.GuildVoice);
+
+  // Today, so that the times read as one evening. `at` is minutes before now.
+  const say = (channel: MockChannel, who: Who, content: string, at: number, more: { reply?: string; pic?: Attachment; react?: [string, Who[]][] } = {}) => {
+    const m = addMessage({ channel, author_id: u[who], content, timestamp: Date.now() - at * MIN, reference_id: more.reply ?? null, attachments: more.pic ? [more.pic] : [], silent: true });
+    for (const [emoji, from] of more.react ?? []) m.reactions.push({ emoji: { id: null, name: emoji }, user_ids: from.map((w) => u[w]) });
+    return m;
+  };
+  say(general, "maya", "Table is booked, seven as usual. Who's in on Thursday?", 172, { react: [["🙋", ["elin", "jonas", "theo", "omar", "priya"]]] });
+  const soup = say(general, "theo", "I'm cooking. Soup for eight, and this is how it went last time.", 164, { pic: picture("soup-wide.png", 1672, 720), react: [["🍲", ["maya", "elin", "priya"]], ["😍", ["jonas", "omar"]]] });
+  say(general, "priya", "Theo, you are the reason I moved to this town", 161, { reply: soup.id, react: [["😂", ["theo", "maya", "jonas"]]] });
+  say(general, "elin", "A round of Sketch first? I still want revenge for the penguin.", 12);
+  say(general, "maya", "That was clearly a penguin 🐧", 11, { react: [["🐧", ["elin", "omar", "theo", "priya"]]] });
+
+  say(cabin, "maya", "Who has room for one more in the car?", 60 * 52 + 7);
+  say(cabin, "priya", "I do, if nobody minds my singing.", 60 * 51 + 21, { react: [["🎤", ["maya", "omar"]]] });
+  say(cabin, "omar", "Put me down for breakfast on Sunday.", 60 * 50 + 3);
+  say(cabin, "maya", "Then it only needs a roof.", 60 * 48 + 52);
+  say(cabin, "jonas", "The cabin is ours, Friday to Sunday. Eight beds, one sauna, zero reception.", 60 * 26 + 13, { pic: picture("cabin.png"), react: [["🌲", ["maya", "elin", "omar"]], ["🔥", ["theo", "priya"]]] });
+  say(cabin, "elin", "I'll take the train up and cycle the last part.", 60 * 25 + 34, { pic: picture("bike.png") });
+  say(kitchen, "theo", "The bread everyone asked for: 500 g flour, 350 g water, a night in the fridge.", 60 * 40);
+  say(pics, "omar", "From last week", 60 * 50);
+  say(market, "priya", "Does anyone have a drill I can borrow on Saturday?", 60 * 30);
+
+  // What is said beside the call, while they play.
+  say(living, "priya", "Can everyone hear the rain? That's my roof.", 14, { react: [["🌧️", ["elin", "omar"]]] });
+  say(living, "elin", "Sounds cosy. Who won last time?", 12);
+  say(living, "omar", "We don't talk about last time.", 11, { react: [["😂", ["maya", "theo", "priya", "elin"]]] });
+  say(living, "theo", "Bread is out of the oven, soup in ten minutes", 9, { react: [["🍞", ["maya", "elin", "omar"]]] });
+  say(living, "jonas", "One more round then. Maya draws.", 8);
+  say(living, "maya", "Nobody will get this one 😈", 6, { react: [["👀", ["priya", "elin", "jonas"]]] });
+  say(living, "omar", "Is it a spider wearing a helmet?", 3);
+  say(living, "priya", "I count eight of something", 2.6);
+  say(living, "jonas", "Maya, say yes if it lives in the sea", 2, { react: [["😂", ["elin", "priya", "omar"]]] });
+  say(living, "maya", "I can't hear you, I'm drawing", 1, { react: [["😂", ["theo", "jonas"]], ["🎨", ["elin"]]] });
+
+  for (const [name, icon] of [["Riverside Climbing", "climb"], ["Film Club 35", "film"], ["Allotment 14", "leaf"]] as const) {
+    const g = createGuildRecord(u.jonas, name, `/demo/server-${icon}.svg`);
+    db.guilds.get(g)!.members.set(u.elin, { nick: null, roles: [], joined_at: joined });
+  }
+  for (const w of ["maya", "jonas", "priya", "theo", "omar"] as const) seedVoiceState(u[w], living.id, 24);
+
+  const dm = openDM(u.elin, u.maya);
+  say(dm, "maya", "Can you bring the blue dice?", 90);
+  say(dm, "elin", "Already in my bag", 88);
+  const group = openGroupDM(u.elin, [u.jonas, u.omar]);
+  say(group, "omar", "Surprise for Theo's birthday: who can bake?", 300);
+  say(group, "elin", "Not me, but I can carry a cake very carefully", 297);
+  for (const c of db.channels.values()) if (c.last_message_id) account.elin.readStates.set(c.id, { channel_id: c.id, last_message_id: c.last_message_id, mention_count: 0 });
+}

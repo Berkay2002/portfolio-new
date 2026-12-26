@@ -1,0 +1,12 @@
+/* Shared by the papers, Ask, the photos and the playground. Scoped to them, because a stylesheet stays when you go to another page. */
+main:has(:is(.pp, .pa-head, .as, .ph, .pl, .ft)) { overflow-wrap: break-word; }
+main:has(:is(.pp, .pa-head, .as, .ph, .pl, .ft)) .pour > .liquid svg { bottom: calc(100% - 3px); } /* 1px left a hairline between the wave and its colour at some heights */
+/* One measure for every change of colour here: a low wave close under the last line, and close above what comes. It starts above the
+   word and only ever moves over the colour before, so everything stands on its own colour from the first moment and nothing has to wait. */
+main:has(:is(.pp, .pa-head, .as, .ph, .pl, .ft)) { --end: clamp(20px, 2vw, 40px); } /* from the last line to the wave's box */
+main:has(:is(.pp, .pa-head, .as, .ph, .pl, .ft)) .pour, main:has(:is(.pp, .pa-head, .as, .ph, .pl, .ft)) .pour > .liquid { --shore: clamp(48px, 7.2vw, 130px); }
+main:has(:is(.pp, .pa-head, .as, .ph, .pl, .ft)) .pour { padding-top: calc(var(--shore) * 1.5 + clamp(14px, 1.6vw, 30px)); animation-name: none; }
+@media (prefers-reduced-motion: no-preference) {
+  main:has(:is(.pp, .pa-head, .as, .ph, .pl, .ft)) .pour > .liquid { animation-name: over; }
+}
+@keyframes over { from { transform: translateY(calc(var(--shore) * 0.5 + 4px)); } }

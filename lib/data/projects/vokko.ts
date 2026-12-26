@@ -1,7 +1,62 @@
 import type { Project } from "@/types";
+import { image } from "../media";
+
+const demo = { en: "The people and messages are demo data.", sv: "Personerna och meddelandena är demodata." };
 
 export const vokko: Project = {
   id: "vokko",
+  name: "Vokko",
+  group: "challenge",
+  entry: "page",
+  summary: {
+    en: "A chat app for communities that you can run on your own server.",
+    sv: "En chattapp för grupper och föreningar, som du kan köra på en egen server.",
+  },
+  color: "#5b5bd6",
+  colorInk: "#ffffff",
+  why: {
+    en: "On Discord some features cost extra, and the server is never yours. I wanted a chat app where everything is included and anyone can run their own.",
+    sv: "På Discord kostar vissa funktioner extra, och servern är aldrig din. Jag ville ha en chattapp där allt ingår och där vem som helst kan köra sin egen.",
+  },
+  decision: {
+    problem: {
+      en: "On a test server with 5,000 members it took 1.8 seconds to change channel, because the app drew every member in the list.",
+      sv: "På en testserver med 5\u00a0000\u00a0medlemmar tog det 1,8\u00a0sekunder att byta kanal, eftersom appen ritade varje medlem i listan.",
+    },
+    choice: {
+      en: "The app draws only the rows you can see, 27 instead of 5,000. The same change takes 0.12 seconds.",
+      sv: "Appen ritar bara raderna som syns, 27 i stället för 5\u00a0000. Samma byte tar 0,12\u00a0sekunder.",
+    },
+  },
+  result: {
+    date: "2026-10-19",
+    text: {
+      en: "Write, talk, share video and play chess in the middle of a call, in the browser or as a desktop app. The server can be yours.",
+      sv: "Skriv, prata, dela video och spela schack mitt i ett samtal, i webbläsaren eller som skrivbordsapp. Servern kan vara din egen.",
+    },
+  },
+  role: {
+    en: "My own project: the direction, the design decisions, the app, and keeping it running.",
+    sv: "Mitt eget projekt: riktningen, besluten om designen, appen och driften.",
+  },
+  stack: ["Rust", "React", "PostgreSQL", "Tauri", "LiveKit"],
+  milestones: [
+    { date: "2026-10-11", title: { en: "Work starts", sv: "Arbetet börjar" }, text: { en: "A server in Rust and a client that also runs on the desktop.", sv: "En server i Rust och en klient som också körs på skrivbordet." } },
+    { date: "2026-10-17", title: { en: "Games in calls", sv: "Spel i samtal" }, text: { en: "Chess, Codewords and others run inside the call.", sv: "Schack, Codewords och andra körs inne i samtalet." } },
+    { date: "2026-10-18", title: { en: "Open source", sv: "Öppen källkod" }, text: { en: "Published under the AGPL licence.", sv: "Publicerad under AGPL-licensen." }, href: "https://github.com/Berkay2002/vokko" },
+  ],
+  links: [{ kind: "source", label: { en: "Source code", sv: "Källkod" }, href: "https://github.com/Berkay2002/vokko" }],
+  repos: ["Berkay2002/vokko"],
+  media: [
+    image("vokko/call", { en: "Six friends in a call play Sketch: Maya draws an octopus in a party hat, and the others guess spider and angry carrot", sv: "Sex vänner spelar Sketch i ett samtal: Maya ritar en bläckfisk i partyhatt, och de andra gissar spindel och arg morot" }, { screen: "desktop", caption: demo }),
+    image("vokko/call-phone", { en: "A game of Sketch in a call on a phone: Maya’s octopus, the scores and the guesses", sv: "Ett parti Sketch i ett samtal på en mobil: Mayas bläckfisk, poängen och gissningarna" }, { screen: "phone", caption: demo }),
+    image("vokko/chat", { en: "A group plans its evening in a channel: a picture of the soup, answers and reactions", sv: "En grupp planerar kvällen i en kanal: en bild på soppan, svar och reaktioner" }, { screen: "desktop" }),
+    image("vokko/chat-close", { en: "A group plans its evening in a channel: a picture of the soup, answers and reactions", sv: "En grupp planerar kvällen i en kanal: en bild på soppan, svar och reaktioner" }),
+    image("vokko/chess", { en: "A game of chess in a call. White has picked up a rook, and the squares it can go to are marked", sv: "Ett parti schack i ett samtal. Vit har lyft ett torn, och rutorna det kan gå till är markerade" }, { screen: "desktop" }),
+    image("vokko/chess-phone", { en: "A game of chess in a call on a phone. White has picked up a rook, and the squares it can go to are marked", sv: "Ett parti schack i ett samtal på en mobil. Vit har lyft ett torn, och rutorna det kan gå till är markerade" }, { screen: "phone" }),
+    image("vokko/four", { en: "Four in a row on a phone, won by red", sv: "Fyra i rad på en mobil, vunnet av röd" }, { screen: "phone" }),
+    image("vokko/phone", { en: "A channel on a phone, about a weekend in a cabin", sv: "En kanal på en mobil, om en helg i en stuga" }, { screen: "phone" }),
+  ],
   title: "Vokko: Open Source Community Chat",
   description:
     "Open source, self-hostable community chat app aiming for Discord parity, with no paid tiers. A Rust server and a React client that runs in the browser or in a Tauri desktop shell, with voice, video and built-in games.",
@@ -58,18 +113,18 @@ export const vokko: Project = {
     },
   ],
   githubLink: "https://github.com/Berkay2002/vokko",
-  image: "/images/projects/vokko/chat.webp",
+  image: "/images/projects/vokko/call.avif",
   imageAlt:
-    "Vokko web client showing a server with channels, a channel conversation with a Rust code block and the member list",
-  imageAltSv: "Vokkos webbklient: en server med kanaler, en konversation med ett kodblock i Rust och medlemslistan",
+    "A call in Vokko where six friends play Sketch, a game where one draws and the others guess",
+  imageAltSv: "Ett samtal i Vokko där sex vänner spelar Sketch, ett spel där en ritar och de andra gissar",
   detailedDescription:
-    "Vokko is an open source community chat app with feature and layout parity with Discord as the target, and no paid tiers: every perk Discord sells is a normal feature here, and only the paid machinery (billing, shop, boosts, quests, badges) is out of scope. The backend is a self-hostable Rust server built on Axum, Tokio and PostgreSQL that serves a REST API and a WebSocket gateway. The client is React 19 and TypeScript, and it runs either in the browser or inside a Tauri 2 desktop shell. Servers, channels, threads, DMs and group DMs, roles and permissions, invites, replies, reactions, polls, stickers, custom emoji, attachments, link previews, friends and presence all exist, together with voice and video through LiveKit, bots with slash commands, a soundboard, moderation tools and an audit log. Calls can also host Activities, web games that run on the call grid: Sketch (draw and guess), chess, four in a row, Codewords, Werewolf and more, plus Spotify and Stremio activities driven by bots. The project is pre-1.0 and says so: a parity inventory tracks every row of the target feature list, with how it looks and how it works judged separately and honestly.",
+    "Vokko is an open source community chat app with feature and layout parity with Discord as the target, and no paid tiers: every perk Discord sells is a normal feature here, and only the paid machinery (billing, shop, boosts, quests, badges) is out of scope. The backend is a self-hostable Rust server built on Axum, Tokio and PostgreSQL that serves a REST API and a WebSocket gateway. The client is React 19 and TypeScript, and it runs either in the browser or inside a Tauri 2 desktop shell. Servers, channels, threads, DMs and group DMs, roles and permissions, invites, replies, reactions, polls, stickers, custom emoji, attachments, link previews, friends and presence all exist, together with voice and video through LiveKit, bots with slash commands, a soundboard, moderation tools and an audit log. Calls can also host Activities, web games that run on the call grid: Sketch (draw and guess), chess, four in a row, Codewords, Werewolf and more, plus Spotify and Stremio activities driven by bots. The project has not reached version 1.0. A list shows, for every planned feature, how far its look and its function have come.",
   detailedDescriptionSv:
-    "Vokko är en chattapp för communities med öppen källkod som siktar på samma funktioner och layout som Discord, utan betalnivåer: varje förmån som Discord säljer är en vanlig funktion här, och bara själva betalmaskineriet (fakturering, butik, boosts, quests, märken) ligger utanför. Backenden är en Rust-server byggd på Axum, Tokio och PostgreSQL, som du kan driva själv och som har ett REST-API och en WebSocket-gateway. Klienten är React 19 och TypeScript och körs antingen i webbläsaren eller i ett Tauri 2-skrivbordsskal. Servrar, kanaler, trådar, DM och grupp-DM, roller och behörigheter, inbjudningar, svar, reaktioner, omröstningar, klistermärken, egna emojis, bilagor, länkförhandsvisningar, vänner och närvaro finns, tillsammans med röst och video via LiveKit, botar med slash-kommandon, en soundboard, modereringsverktyg och en granskningslogg. Samtal kan dessutom vara värd för Activities, webbspel som körs i samtalsrutnätet: Sketch (rita och gissa), schack, fyra i rad, Codewords, Werewolf och fler, plus Spotify- och Stremio-aktiviteter som drivs av botar. Projektet är före 1.0 och säger det öppet: en paritetsinventering följer varje rad i målfunktionslistan, där utseende och beteende bedöms var för sig och ärligt.",
+    "Vokko är en chattapp för communities med öppen källkod som siktar på samma funktioner och layout som Discord, utan betalnivåer: varje förmån som Discord säljer är en vanlig funktion här, och bara själva betalmaskineriet (fakturering, butik, boosts, quests, märken) ligger utanför. Backenden är en Rust-server byggd på Axum, Tokio och PostgreSQL, som du kan driva själv och som har ett REST-API och en WebSocket-gateway. Klienten är React 19 och TypeScript och körs antingen i webbläsaren eller i ett Tauri 2-skrivbordsskal. Servrar, kanaler, trådar, DM och grupp-DM, roller och behörigheter, inbjudningar, svar, reaktioner, omröstningar, klistermärken, egna emojis, bilagor, länkförhandsvisningar, vänner och närvaro finns, tillsammans med röst och video via LiveKit, botar med slash-kommandon, en soundboard, modereringsverktyg och en granskningslogg. I ett samtal kan man dessutom starta Activities, webbspel som körs bland deltagarnas rutor: Sketch (rita och gissa), schack, fyra i rad, Codewords, Werewolf och fler, plus Spotify- och Stremio-aktiviteter som drivs av botar. Projektet har inte nått version 1.0. En lista visar för varje planerad funktion hur långt utseendet och funktionen har kommit.",
   features: [
     "Servers, channels, threads, DMs and group DMs, roles and permissions, invites, replies, reactions, polls, stickers, custom emoji, attachments and link previews, friends and presence",
     "Voice and video calls through LiveKit, with a call grid, screen sharing and a soundboard",
-    "Activities: sandboxed web games that run on the call grid, including Sketch, chess, four in a row, Codewords, Werewolf, trivia and Who's the Spy, plus a documented games SDK so anyone can add their own",
+    "Activities: sandboxed web games that run on the call grid, including Sketch, chess, four in a row, Codewords, Werewolf, trivia and Who’s the Spy, plus a documented games SDK so anyone can add their own",
     "Bots and slash commands over the public API, with a small echo-bot example, plus Spotify and Stremio bots and an AI bridge",
     "Moderation tools and an audit log, with permissions checked by the server rather than the client",
     "One client for browser and desktop: the same React app runs on the web and inside a Tauri 2 shell, and on phones it becomes a list page, a chat page and a details page with bottom sheets",
@@ -79,7 +134,7 @@ export const vokko: Project = {
   featuresSv: [
     "Servrar, kanaler, trådar, DM och grupp-DM, roller och behörigheter, inbjudningar, svar, reaktioner, omröstningar, klistermärken, egna emojis, bilagor och länkförhandsvisningar, vänner och närvaro",
     "Röst- och videosamtal via LiveKit, med samtalsrutnät, skärmdelning och en soundboard",
-    "Activities: webbspel i sandlåda som körs i samtalsrutnätet, bland annat Sketch, schack, fyra i rad, Codewords, Werewolf, frågesport och Who's the Spy, plus ett dokumenterat spel-SDK så att vem som helst kan lägga till egna",
+    "Activities: webbspel i sandlåda som körs i samtalsrutnätet, bland annat Sketch, schack, fyra i rad, Codewords, Werewolf, frågesport och Who’s the Spy, plus ett dokumenterat spel-SDK så att vem som helst kan lägga till egna",
     "Botar och slash-kommandon över det publika API:et, med ett litet echo-bot-exempel, plus Spotify- och Stremio-botar och en AI-brygga",
     "Modereringsverktyg och en granskningslogg, där behörigheterna kontrolleras av servern och inte av klienten",
     "En klient för webb och skrivbord: samma React-app körs på webben och i ett Tauri 2-skal, och på mobilen blir den en listsida, en chattsida och en detaljsida med bottenpaneler",
@@ -108,32 +163,32 @@ export const vokko: Project = {
     "En fungerande chattplattform med öppen källkod som du kan köra själv: en Rust-server, en webb- och skrivbordsklient, röst och video, botar och ett spel-SDK, släppt under AGPL-3.0. Den är före 1.0 och har skavanker, och repot säger det rakt ut, med färdplanen som ärlig redovisning av vad som är klart och vad som är delvis klart.",
   gallery: [
     {
-      image: "/images/projects/vokko/chat.webp",
-      alt: "Vokko web client with the server rail, channel list, a dev-talk channel with a Rust code block and the member list",
+      image: "/images/projects/vokko/chat.avif",
+      alt: "Vokko web client with the server rail, the channel list, a channel where a group plans its game night, and the member list",
       caption:
-        "A server in the web client: channel list, threads, a code block in the conversation and the member list",
+        "A server in the web client: the channel list, a conversation with pictures, answers and reactions, and the member list",
       captionSv:
-        "En server i webbklienten: kanallista, trådar, ett kodblock i konversationen och medlemslistan",
+        "En server i webbklienten: kanallistan, en konversation med bilder, svar och reaktioner, och medlemslistan",
     },
     {
-      image: "/images/projects/vokko/activities.webp",
-      alt: "Vokko Activities picker in a voice call listing Watch Together, Stremio, Spotify and Sketch",
+      image: "/images/projects/vokko/chess.avif",
+      alt: "Vokko voice call with a game of chess in the middle, the channel list beside it and the people in the call below",
       caption:
-        "The Activities picker in a voice call, listing shared activities and games",
+        "Chess in a voice call: one of the built-in games, with the people in the call below the board",
       captionSv:
-        "Activities-väljaren i ett röstsamtal med delade aktiviteter och spel",
+        "Schack i ett röstsamtal: ett av de inbyggda spelen, med de som är med i samtalet under brädet",
     },
     {
-      image: "/images/projects/vokko/sketch.webp",
-      alt: "Sketch, a draw-and-guess game, running on the Vokko call grid with a drawing of a mountain",
+      image: "/images/projects/vokko/call.avif",
+      alt: "Sketch, a draw-and-guess game, running in a call with a drawing of an octopus",
       caption:
         "Sketch running on the call grid: draw the word, everyone else guesses",
       captionSv:
         "Sketch i samtalsrutnätet: rita ordet, alla andra gissar",
     },
     {
-      image: "/images/projects/vokko/phone.webp",
-      alt: "Vokko on a phone: a dev-talk channel with a code block",
+      image: "/images/projects/vokko/phone.avif",
+      alt: "Vokko on a phone: a channel about a weekend in a cabin",
       caption: "The same client at phone width, with its own chat page",
       captionSv: "Samma klient i mobilbredd, med en egen chattsida",
     },
