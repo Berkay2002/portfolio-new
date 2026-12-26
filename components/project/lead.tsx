@@ -1,7 +1,7 @@
+import { VoxelWorld } from "@/components/list/scenes/voxel-project";
 import { Word } from "@/components/site/word";
 import { look, nameOf, wordOf } from "@/lib/site/fields";
 import { fit } from "@/lib/site/type";
-import { film } from "@/lib/data/media";
 import type { Locale, Project } from "@/types";
 import type { Stage } from "./content";
 import { words } from "./copy";
@@ -16,10 +16,6 @@ const engine = {
   wide: { film: "/videos/ignition-lab/engine-open.mp4", front: `${still}-front.webp`, width: 1800, height: 1800 },
   tall: { film: "/videos/ignition-lab/engine-open-phone.mp4", front: `${still}-phone-front-860.avif 860w, ${still}-phone-front.avif 1440w`, sizes: "117vw", width: 1440, height: 1440 },
 };
-
-// VoxelCraft: a phone held upright sees only the middle of its wide film, so it gets the middle alone, at the same sharpness (design/tools/phone_crop.sh).
-const middle: Record<string, string | undefined> = { "voxel-project": "voxel-project/hills-phone" };
-const UPRIGHT = "(max-width: 599px) and (orientation: portrait)";
 
 // Genomlyst: the woman who reads the report, from its own start page (design/tools/own_shapes.py), or the report itself (design/tools/genomlyst_report.mjs).
 // Which of them stands on its first screen is chosen here, and nothing else on the page depends on it.
@@ -76,17 +72,23 @@ export function Lead({ project, lang, stage, children }: { project: Project; lan
         </section>
       );
     // Edge to edge, and its upper edge melts over the foot of the word.
-    case "scene": {
-      const near = middle[project.id];
+    case "scene":
       return (
         <section {...here} className={`${root} vista`} style={room(lap(2, 5.4))}>
           {word(2, 5.4)}
-          <div className={near ? "view whole" : "view"}><Shot eager hidden={near && UPRIGHT} lang={lang} m={stage.wide} sizes="(max-width: 899px) 210vw, 100vw" /></div>
-          {near ? <div className="view middle"><Shot eager hidden="(min-width: 600px), (orientation: landscape)" lang={lang} m={film(near, stage.wide.alt)} sizes="118vw" /></div> : null}
+          <div className="view"><Shot eager lang={lang} m={stage.wide} sizes="(max-width: 899px) 210vw, 100vw" /></div>
           {say}
         </section>
       );
-    }
+    // VoxelCraft: the piece of its world from the list, larger. The word stands in the same sky, in front of the clouds.
+    case "world":
+      return (
+        <section {...here} className={`${root} thing world`} style={room()}>
+          {word(2, 5.4)}
+          <div className="view"><VoxelWorld alt={words.world[lang]} eager pause={[words.pause[lang], words.play[lang]]} sizes="(max-width: 599px) 84vw, 80svh" /></div>
+          {say}
+        </section>
+      );
     // A square film is a round window under the word.
     case "disc":
       return (

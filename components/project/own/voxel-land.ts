@@ -1,5 +1,5 @@
 // The shape of VoxelCraft's land, as the game calculates it: world/TerrainGenerator.cpp with the numbers in world/WorldConfig.h, and the Perlin noise of FastNoiseLite 1.1.1
-// (MIT, Jordan Peck) that it stands on. Endless in every direction, the same each time. Without the rivers, which are cut in afterwards.
+// (MIT, Jordan Peck) that it stands on. Endless in every direction, the same each time. Without the rivers, which lie under the grass.
 const SEED = 12345, turn = (d: number) => [Math.cos((d * Math.PI) / 180), Math.sin((d * Math.PI) / 180)] as const;
 const ways = Array.from({ length: 128 }, (_, i) => turn(i < 120 ? 82.5 - 15 * (i % 24) : 67.5 - 45 * (i - 120)));
 const X = 501125321, Y = 1136930381;

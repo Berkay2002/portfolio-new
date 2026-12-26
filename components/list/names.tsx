@@ -20,9 +20,6 @@ function cover(p: Project): Media | undefined {
   return [all.wide, ...all.rest, all.tall].find((m) => m && allowed(m));
 }
 
-// Upright a picture can be higher than wide: a cut of its own, so that it is sharp there.
-const upright: Record<string, string | undefined> = { "voxel-project": "/images/list/hills-tall.webp" };
-
 // The projects as huge names beside one picture. The name you have come to pours its colour over the whole page from the
 // picture. `after` is the colour of the part above, which hangs down over the first one; there (the start page) a phone gives each project room of its own. Without a script it is a list of links, with the first one's colour and picture.
 export function Names({ lang, projects, before, after, more }: { lang: Locale; projects: Project[]; before: string; after?: string; more?: string }) {
@@ -49,7 +46,6 @@ export function Names({ lang, projects, before, after, more }: { lang: Locale; p
                 {Scene ? <div className={`scene ${p.id}`}><Scene lang={lang} /></div> : null}
                 {src ? (
                   <picture className={top ? "low" : undefined}>
-                    {upright[p.id] ? <source media="(max-width: 759px)" srcSet={upright[p.id]} /> : null}
                     <img alt="" decoding="async" fetchPriority={top ? "high" : undefined} height={m!.height} loading={top ? "eager" : "lazy"} sizes="(orientation: portrait) 170vw, 100vw" src={src} srcSet={set(m!)} width={m!.width} />
                   </picture>
                 ) : null}

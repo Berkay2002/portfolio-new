@@ -2,14 +2,9 @@
 .vxlc { --n: 32; --b: calc(100vw / var(--n)); --cut: url("data:image/png;base64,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"); }
 @supports (width: round(up, 1px, 1px)) { .vxlc { --b: round(up, 100vw / var(--n), 1px); } } /* whole pixels: Safari draws the cut askew otherwise */
 .vxlc .band { padding: 0; } .vxlc .band > * { margin-top: 0; }
-/* The first screen: the middle of the film for a phone held upright (lead.tsx). */
-.vista .view.middle { display: none; }
-@media (max-width: 599px) and (orientation: portrait) { .vista .view.whole { display: none; } .vista .view.middle { display: block; } }
 
 .vxlc-steps { display: block; width: 100%; height: calc(4 * var(--b)); } .vxlc-steps.up { transform: scaleY(-1); }
 
-/* The meadow of the first screen ends in the air, as the land does in the game where it is not built yet. */
-.vxlc-sky > .vxlc-steps { height: calc(5 * var(--b)); } .vxlc-sky > .vxlc-steps + .vxlc-steps { position: absolute; top: 0; left: 0; height: calc(3 * var(--b)); }
 .vxlc-sky.band { overflow: visible; }
 .vxlc-why { padding: max(11svh, 5vw) var(--m) max(14svh, 6vw); }
 
@@ -69,6 +64,16 @@
 @keyframes vxlc-gone { 99% { visibility: visible; } to { opacity: 0; visibility: hidden; } }
 @keyframes vxlc-rise { from { transform: translateY(calc(9 * var(--b))); } } /* in whole blocks, as everything here moves */
 
-/* The first screen's film (lead.tsx): Pause stands on the page's own green, right above the words. */
-[data-project="voxel-project"].lead .film button { bottom: 0; right: calc(var(--m) - 0.7em); background: linear-gradient(var(--field) 0 0) 50% / 100% 34px no-repeat; color: var(--ink); }
-@media (min-width: 760px) { [data-project="voxel-project"].lead .film button { bottom: calc(9vw + 6px); } [data-project="voxel-project"].lead .view::after { background: linear-gradient(in oklab, transparent, var(--field) 60%); } }
+/* The first screen (lead.tsx): the piece of the world stands to the right, and its clouds behind the word. */
+.world .stand, .world .spoken { z-index: 1; }
+.world.thing .view { height: 118vw; width: 100%; margin: -16vw 0 0; }
+.world .vxl canvas { --fade: 0 36 0 36; left: 0; width: 100%; }
+.world.thing .spoken { margin-top: 0; }
+@media (max-width: 599px) and (orientation: portrait) { .world.fit.thing .view { height: auto; margin: 0; } .world.fit .vxl { inset: -19vw 0 -6vw; } .world.fit .vxl img { object-fit: contain; } }
+@media (min-width: 600px) and (max-width: 899px) and (orientation: portrait) { .world.thing .view { height: 66svh; } }
+@media (min-width: 900px), (min-width: 600px) and (orientation: landscape) {
+  .world.thing { --wide: min(47vw, 76svh); }
+  .world.thing .view { height: calc(var(--wide) * 1.143); margin-top: calc(-0.27 * var(--wide)); }
+  .world .vxl canvas { --fade: 20 20 0 16; left: -8vw; width: calc(100% + 8vw); }
+}
+@media (min-width: 600px) and (max-height: 520px) and (orientation: landscape) { .world.thing { --wide: min(47vw, 90svh); } .world .vxl canvas { --fade: 18 6 0 8; } }

@@ -12,6 +12,7 @@ const fields: Record<string, string> = {
   statsforspotify: "#ffc8d2", // Upstage's own page
   "fractured-crown": "#dcb04a", // the gold of its own title and button
   "free-tv-addon": "#7453ee",
+  "voxel-project": "#86d2f7", // the sky its piece of the world floats in
   fasttalk: "#0a7f7e", // its teal, a little deeper so that light words can be read on it
 };
 // Kliv IF is red, white and black, and nothing else.

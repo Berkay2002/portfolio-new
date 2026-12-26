@@ -23,6 +23,7 @@ export const words = {
   outside: { en: "Open on its own", sv: "Öppna för sig" },
   play: { en: "Play", sv: "Spela" },
   pause: { en: "Pause", sv: "Pausa" },
+  world: { en: "A piece of the game's world, cut out and floating in the sky: green hills on top, a river under the grass, and a cave and ore in the cut side", sv: "Ett utskuret stycke av spelets värld som svävar i himlen: gröna kullar överst, en flod under gräset, och en grotta och malm i snittet" },
   reader: { en: "A drawing of a woman who looks up from the annual report of a housing association", sv: "En tecknad kvinna som tittar upp från en bostadsrättsförenings årsredovisning" },
   "genomlyst-report": { en: "A drawn annual report with an index tab for every page a figure came from, the grade D stamped on its cover, and a ruler that says weak, okay and good", sv: "En ritad årsredovisning med en flik för varje sida som en siffra kom från, betyget D stämplat på omslaget och en linjal där det står svag, okej och bra" },
   close: { en: "Close", sv: "Stäng" },

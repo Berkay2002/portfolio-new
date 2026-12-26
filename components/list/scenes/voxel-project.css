@@ -1,0 +1,13 @@
+/* VoxelCraft's piece of the world. The box holds the piece; the canvas is larger, so that the sky has room to get dark. */
+.vxl { position: absolute; inset: 0; }
+.scene .vxl { inset: -5svh 2cqw 0; }
+.vxl img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.vxl canvas { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; opacity: 0; touch-action: pan-y; }
+.vxl[data-live] canvas { opacity: 1; }
+.vxl[data-live] img { visibility: hidden; }
+/* Upright: up to the top of the screen, and out to its edges. */
+.scene .vxl canvas { --fade: 0 0 0 0; inset: -35svh -2cqw -3px; width: calc(100% + 4cqw); height: calc(100% + 35svh + 3px); }
+/* Beside the names: the night begins where the words have ended. */
+@media (orientation: landscape) { .scene .vxl { inset: 9svh 2cqw 3svh; } .scene .vxl canvas { --fade: 34 0 0 0; inset: -9svh -2cqw -3svh -12cqw; width: calc(100% + 14cqw); height: calc(100% + 12svh); } }
+.vxl-pause { position: absolute; right: 0; bottom: 0; min-width: 48px; min-height: 48px; padding: 0 var(--m); font-size: 0.9375rem; font-weight: 700; visibility: hidden; }
+.vxl[data-live] .vxl-pause { visibility: visible; }

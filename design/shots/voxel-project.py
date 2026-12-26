@@ -1,7 +1,7 @@
 """VoxelCraft, the real engine: voxel-project@ecfbbe4 with design/shots/voxel-project/film.patch. The patch draws to a hidden picture of any size,
 moves the camera by numbers instead of by a hand, waits for all land before each picture, and lets a Mac (OpenGL 4.1) run it.
 Build: clone the repo to .shots/src-voxel-project, git apply the patch, cmake -G Ninja -DCMAKE_BUILD_TYPE=Release -B ../voxel-build, ninja.
-Run: ../bin/heavy python3 design/shots/voxel-project.py hills|night|caves     drawn at twice the size and scaled down, which smooths the edges
+Run: ../bin/heavy python3 design/shots/voxel-project.py night|caves     drawn at twice the size and scaled down, which smooths the edges
      python3 design/shots/voxel-project.py look 'x y z yaw pitch fov time' ...   one sheet of small pictures, .shots/raw/voxel-project/look.png"""
 import math, os, pathlib, subprocess, sys, threading
 
@@ -65,11 +65,6 @@ def caves(px=2, look=False):
         t = ease((k + 1) / n); a = ease(min(1, k / 70)); lines.append(line([p + (q - p) * t for p, q in zip(eye, out)], at[0] + (180 - at[0]) * a, at[1] + (-3 - at[1]) * a, 1 if k < 20 else 0, 0))
     lines += [lines[-1]] * 45
     film_of('caves', lines, skip, px, look)
-
-def hills(px=2, look=False):
-    """A slow swing over the slope in daylight. It ends where it began."""
-    n = 660; w = [2 * math.pi * k / (n - 24) for k in range(-4, n)]
-    film_of('hills', [(80 + 5 * math.cos(a), 79 + 1.2 * math.sin(a), -6 + 11 * math.sin(a), 4 - 7 * math.sin(a), -8.0, 70.0, .53, 1 / 60, 0, 0, 0) for a in w], 4, px, look)
 
 def night(px=2, look=False):
     """The sun goes down behind the hills."""

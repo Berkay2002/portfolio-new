@@ -9,7 +9,7 @@ const copy = {
   en: { one: "One thread does everything", more: "Other threads build", from: "The land is calculated with the game's own formula.", slow: "It is slowed down here, so that you can see each piece arrive.", ores: ["Copper", "Coal", "Iron", "Gold", "Diamond"] },
   sv: { one: "En tråd gör allt", more: "Andra trådar bygger", from: "Marken räknas fram med spelets egen formel.", slow: "Här går det långsammare, så att du ser varje bit komma.", ores: ["Koppar", "Kol", "Järn", "Guld", "Diamant"] },
 };
-const SKY = "#82aefb", NIGHT = "#0b0c0e";
+const SKY = "#86d2f7", NIGHT = "#0b0c0e";
 export const last = NIGHT;
 const ores = [[46, 51, "left"], [55, 52, ""], [37, 70, "left"], [43, 71, ""], [62, 77, "left"]] as const; // blocks from the left and from the top of the cut
 
@@ -41,7 +41,6 @@ export function Voxel({ t, lang, find }: { t: ReturnType<typeof texts>; lang: "e
   return (
     <div className="own vxlc">
       <Band className="vxlc-sky" field={SKY} ink="#07004f">
-        <Steps fill="#6d4a2c" seed={7} /><Steps fill="#5a8f3c" seed={11} />
         <div className="vxlc-why">{t.why}</div>
         <Walk choice={t.choice} more={c.more} one={c.one} problem={t.problem} from={c.from} slow={c.slow} title={t.title} />
       </Band>
