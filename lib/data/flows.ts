@@ -32,6 +32,12 @@ export const flows: Record<string, Station[]> = {
     s("wave", "SQL recaps", "computed in the database", "räknas i databasen", "SQL-sammanfattningar"),
     s("fan", "the app", "stats, player, friends", "statistik, spelare, vänner", "appen"),
   ],
+  "ea-bygg-detalj": [
+    s("in", "enquiry", "text and up to five photos", "text och upp till fem bilder", "förfrågan"),
+    s("wave", "browser", "makes the photos smaller", "gör bilderna mindre", "webbläsare"),
+    s("wave", "server", "checks and re-encodes", "kontrollerar och kodar om", "server"),
+    s("fan", "email", "enquiry and receipt", "förfrågan och kvitto", "mejl"),
+  ],
   "municipality-chatbot": [
     s("in", "municipal sites", "scraped pages and PDFs", "skrapade sidor och PDF:er", "kommunens sajter"),
     s("graph", "pgvector + Neo4j", "chunks and relations", "textbitar och relationer"),

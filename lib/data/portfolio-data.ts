@@ -6,6 +6,7 @@ import type {
   SocialLinks,
 } from "@/types";
 import { agentTooling } from "./projects/agent-tooling";
+import { eaByggDetalj } from "./projects/ea-bygg-detalj";
 import { finly } from "./projects/finly";
 import { formulaRacing } from "./projects/formula-racing";
 import { genomlyst } from "./projects/genomlyst";
@@ -49,6 +50,7 @@ export const projects: Project[] = [
   formulaRacing,
   ignitionLab,
   stackkit,
+  eaByggDetalj,
   finly,
   rustPantry,
   fracturedCrown,
@@ -82,6 +84,7 @@ export const projectMeta: Record<string, { year: number; tags: ProjectTag[] }> =
   "formula-racing": { year: 2026, tags: ["graphics"] },
   "ignition-lab": { year: 2026, tags: ["web", "graphics"] },
   stackkit: { year: 2026, tags: ["web"] },
+  "ea-bygg-detalj": { year: 2026, tags: ["web"] },
   finly: { year: 2026, tags: ["web"] },
   "rust-pantry": { year: 2026, tags: ["ai"] },
   "fractured-crown": { year: 2026, tags: ["web"] },
