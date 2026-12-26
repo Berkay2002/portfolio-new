@@ -162,8 +162,9 @@ body:has(.stage[data-ink]) > .bar.live:not(.solid)::before { transition-duration
     .names + .pour { animation-range: entry 0% entry 54%; } /* its colour is up at 56 % (components/list/names.css) */
     .pour > .liquid { animation: rise linear both; animation-timeline: --pour; animation-range: entry 0% entry 84%; }
     .pour > .liquid svg { transform-origin: 50% 100%; animation: settle linear both; animation-timeline: --pour; animation-range: inherit; } /* the swells are down when the liquid is up, or their tops would be cut */
-    /* The word is read on both colours, small text only on its own: it comes when the liquid is behind it. */
-    .pour > :not(.liquid, .word, :has(.word)), .pour > :has(.word) > :not(.word, :has(.word)), .late .word { opacity: var(--here); transition: opacity 180ms ease; }
+    /* The word is read on both colours, small text only on its own: it comes when the liquid is behind it. What lies around the word is marked .round-word:
+       asked with :has() instead, the whole page is worked out again for every change anywhere in it. */
+    .pour > :not(.liquid, .word, .round-word), .pour > .round-word > :not(.word), .late .word { opacity: var(--here); transition: opacity 180ms ease; }
   }
 }
 @keyframes rise { from { transform: translateY(min(62svh, 88%)); } }

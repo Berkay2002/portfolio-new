@@ -1,0 +1,84 @@
+/* Primitive UI: a card, a switch and a ring drawn on the blue, step by step */
+.own.pmu .band { padding-top: clamp(8px, 1.4vw, 28px); }
+.own.pmu .band > * { margin: 0; }
+.own .pmu-say { max-width: 17em; margin: 0; font-size: min(clamp(1.75rem, 1rem + 2.9vw, 4.9rem), 8.8vw); font-weight: 650; line-height: 1.1; letter-spacing: -0.02em; text-wrap: balance; }
+.own.pmu .band > .pmu-say { padding: 0 var(--m); }
+
+.own.pmu .band > .pmu-scene { --soft: rgba(255, 255, 255, 0.55); margin: clamp(28px, 3.6vw, 72px) var(--m) 0; container-type: inline-size; }
+.pmu-board { position: relative; height: 98cqw; }
+.pmu-board span { display: block; }
+.pmu-board > .pmu-plan, .pmu-shadow, .pmu-card { position: absolute; inset: 0; border-radius: clamp(20px, 3cqw, 48px); }
+.pmu-plan { position: absolute; inset: 0; border: 2px dashed var(--soft); border-radius: inherit; }
+.pmu-shadow { box-shadow: 0 1.6cqw 5cqw rgba(0, 20, 60, 0.5), 0 0.4cqw 1.4cqw rgba(0, 20, 60, 0.35); }
+.pmu-card { background: #fff; }
+.pmu-switch, .pmu-ring { --soft: #8fb6e6; position: absolute; }
+
+/* Its measures are the project's: 50 by 30, a handle of 0.4 of the height */
+.pmu-switch { left: 6cqw; top: 6cqw; width: 78cqw; aspect-ratio: 50 / 30; padding: 0; border: 0; border-radius: 40cqw; background: none; container-type: size; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.pmu-switch:disabled { cursor: default; }
+.pmu-switch:focus-visible { outline: 4px solid #0b3a78; outline-offset: 4px; }
+.pmu-track { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; background: #cecece; }
+.pmu-track i { position: absolute; inset: 0; background: #43a047; transition: opacity 200ms ease-in-out; }
+[data-off] .pmu-track i { opacity: 0; }
+.pmu-moves { position: absolute; top: 10cqh; left: 10cqh; width: calc(100cqw - 20cqh); height: 80cqh; transition: transform 200ms ease-in-out; transform: translateX(calc(100cqw - 100cqh)); }
+[data-off] .pmu-moves { transform: none; }
+.pmu-thumb { position: relative; width: 80cqh; height: 80cqh; }
+.pmu-thumb i { position: absolute; inset: 0; border-radius: 50%; background: #fff; }
+.pmu-thumb .pmu-shade { top: 2.7cqh; bottom: -2.7cqh; background: rgba(0, 0, 0, 0.25); filter: blur(3cqh); }
+.pmu-ghosts i { position: absolute; top: 10cqh; left: 10cqh; width: 80cqh; height: 80cqh; border: max(1.5px, 0.8cqh) solid #fff; border-radius: 50%; transform: translateX(calc(var(--x) * (100cqw - 100cqh))); }
+
+.pmu-ring { right: 6cqw; bottom: 6cqw; width: 37cqw; aspect-ratio: 1; }
+.pmu-ring > .pmu-plan { inset: 0.3cqw; border-radius: 50%; }
+.pmu-ring svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* The point the canvas is drawn from: it goes from the corner to the middle and turns, so that its long arm shows where the arc begins */
+.pmu-cross { position: absolute; inset: 0; transform: translate(50%, 50%) rotate(-90deg); transform-origin: 0 0; opacity: 0; }
+.pmu-cross i { position: absolute; left: 0; top: 0; width: 42%; height: max(4px, 0.6cqw); margin-top: calc(max(4px, 0.6cqw) / -2); border-radius: 4px; background: #0b3a78; }
+.pmu-cross i:nth-child(2) { width: 14%; transform: rotate(90deg); transform-origin: 0 50%; }
+
+/* The project's slider: a line, a shorter line on top of it, a circle */
+.pmu-pull { --thumb: 56px; position: relative; height: 72px; margin-top: 22px; }
+.pmu-line { position: absolute; left: calc(var(--thumb) / 2); right: calc(var(--thumb) / 2); top: calc(50% - var(--thumb) / 10); height: calc(var(--thumb) / 5); border-radius: 99px; background: #0a4d9e; }
+.pmu-pulled { background: #ffd97a; }
+.pmu-grip { position: absolute; left: 0; right: var(--thumb); top: calc(50% - var(--thumb) / 2); transform: translateX(100%); pointer-events: none; }
+.pmu-grip i { display: block; width: var(--thumb); height: var(--thumb); border-radius: 50%; background: #ffd97a; box-shadow: 0 3px 8px rgba(0, 20, 60, 0.45); transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1); }
+.pmu-pull:active i { transform: scale(1.08); }
+.pmu-pull input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: grab; touch-action: pan-y; }
+.pmu-pull input:active { cursor: grabbing; }
+.pmu-pull input::-webkit-slider-thumb { -webkit-appearance: none; width: var(--thumb); height: 72px; }
+.pmu-pull input::-moz-range-thumb { width: var(--thumb); height: 72px; border: 0; }
+.pmu-pull:has(input:focus-visible) .pmu-grip i { outline: 4px solid #fff; outline-offset: 4px; }
+
+.pmu-steps { display: grid; margin: 14px 0 0; padding: 0; list-style: none; }
+.pmu-steps li { grid-area: 1 / 1; opacity: 0; }
+.pmu-steps li[data-now] { opacity: 1; }
+.pmu-steps b { display: block; max-width: 22em; font-size: clamp(1.375rem, 1rem + 1.3vw, 2.6rem); font-weight: 650; line-height: 1.2; letter-spacing: -0.01em; text-wrap: balance; }
+.pmu-steps code { display: block; margin-top: 0.5em; color: #fff6dc; font: 500 clamp(1rem, 0.9rem + 0.45vw, 1.5rem)/1.3 ui-monospace, "SF Mono", Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+.own .pmu-note { max-width: 34em; margin: 16px 0 0; }
+
+.pmu-docs { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(28px, 4vw, 80px); padding: clamp(80px, 10vw, 220px) var(--m) clamp(64px, 8vw, 170px); }
+.own .pmu-docs .shot { width: 100%; margin: 0; }
+.own .pmu-docs .shot :is(a, img) { display: block; width: 100%; height: auto; border-radius: clamp(16px, 1.6vw, 36px); }
+
+@media (min-width: 760px) {
+  .pmu-board { height: 36cqw; }
+  .pmu-switch { left: 4cqw; top: 4cqw; width: 46.67cqw; }
+  .pmu-ring { right: 6cqw; bottom: 4cqw; width: 28cqw; }
+  .pmu-pull { --thumb: clamp(60px, 5.4cqw, 120px); height: calc(var(--thumb) * 1.25); margin-top: 2.2cqw; }
+  .pmu-pull input::-webkit-slider-thumb { height: calc(var(--thumb) * 1.25); }
+  .pmu-steps, .own .pmu-note { width: 60%; }
+  .pmu-scene { display: grid; grid-template-columns: 3fr 2fr; column-gap: 5vw; }
+  .pmu-board, .pmu-pull { grid-column: 1 / -1; }
+  .own .pmu-steps, .own .pmu-note { width: auto; margin-top: 1cqw; }
+  .own .pmu-docs { grid-template-columns: minmax(0, 1fr) 54vw; align-items: center; padding-bottom: 12vw; }
+  .own .pmu-docs .pmu-say { font-size: clamp(1.75rem, 1rem + 2.1vw, 4rem); }
+  .own.pmu .band { padding-top: 5vw; }
+  .own.pmu .band > .pmu-dial { width: 46vw; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pmu-ghosts i { animation: pmu-ghost 1ms linear calc((var(--n) + 1) * 16.7ms) backwards; }
+  .pmu-steps li { transition: opacity 120ms; }
+  @supports (animation-timeline: view()) { .pmu-turns { transform-origin: 500px 500px; animation: pmu-turn linear both; animation-timeline: --tail; } }
+}
+@media (prefers-reduced-motion: reduce) { .pmu-moves, .pmu-track i, .pmu-grip i { transition: none; } }
+@keyframes pmu-ghost { from { opacity: 0; } }
+@keyframes pmu-turn { from { transform: rotate(-200deg); } to { transform: rotate(120deg); } }

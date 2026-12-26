@@ -3,6 +3,7 @@ import { Animatch, last as anim } from "./animatch";
 import { Albyradet, last as alby } from "./albyradet";
 import { Alertz, last as alrt } from "./alertz";
 import { Clairvoyant, last as clai } from "./clairvoyant";
+import { Crown, last as crwn } from "./crown";
 import * as drawn from "./drawn";
 import { Eabygg, last as eab } from "./ea-bygg";
 import { Fasttalk, last as ftlk } from "./fasttalk";
@@ -20,6 +21,7 @@ import { Chatbot, last as kom } from "./municipality-chatbot";
 import { last as ovs, Oversee } from "./oversee";
 import type { Find } from "./parts";
 import { last as pfs, PerfectSix } from "./perfect-six";
+import { last as pmu, Primitive } from "./primitive-ui";
 import { last as pan, Pantry } from "./rust-pantry";
 import { last as snp, Snapgredient } from "./snapgredient";
 import { last as spf, Spotifast } from "./spotifast";
@@ -29,6 +31,7 @@ import { last as thes, Thesis } from "./thesis";
 import { last as knif, Tooling } from "./tooling";
 import { last as ups, Upstage } from "./upstage";
 import { last as vok, Vokko } from "./vokko";
+import { last as vxlc, Voxel } from "./voxel-project";
 
 type Said = Parameters<typeof texts>[0];
 type Own = { page: (said: Said, find: Find) => React.ReactNode; last: string };
@@ -51,11 +54,11 @@ export const owns: Record<string, Own | undefined> = {
   "perfect-six": own(PerfectSix, pfs),
   fasttalk: own(Fasttalk, ftlk),
   "formula-racing": own(Formula, frm),
-  "fractured-crown": own(drawn.Crown, "#0e0d09"),
-  "primitive-ui": own(drawn.Primitive, "#111111"),
+  "fractured-crown": own(Crown, crwn),
+  "primitive-ui": own(Primitive, pmu),
   medieteknik: own(Medieteknik, mtk),
   snapgredient: own(Snapgredient, snp),
-  "voxel-project": own(drawn.Voxel, "#0b0c0e"),
+  "voxel-project": own(Voxel, vxlc),
   atom: own(drawn.Atom, "#f5c53b"),
   "solar-system": own(drawn.Solar, "#ffc94a"),
   "ignition-lab": own(Ignition, iglb),

@@ -32,10 +32,12 @@ export const Flight = part(() => import("./meridian-flight").then((m) => m.Fligh
 export const Floor = part(() => import("./oversee-floor").then((m) => m.Floor));
 export const Pick = part(() => import("./pantry-pick").then((m) => m.Pick));
 export const Build = part(() => import("./perfect-six-build").then((m) => m.Build));
+export const Draw = part(() => import("./primitive-ui-draw").then((m) => m.Draw));
 export const Snap = part(() => import("./snapgredient-snap").then((m) => m.Snap));
 export const Mix = part(() => import("./spotifast-mix").then((m) => m.Mix));
 export const Tower = part(() => import("./stackkit-tower").then((m) => m.Tower));
 export const First = part(() => import("./upstage-first").then((m) => m.First));
 export const Change = part(() => import("./vokko-change").then((m) => m.Change));
+export const Walk = part(() => import("./voxel-walk").then((m) => m.Walk));
 export const Cut = part(() => import("../cut").then((m) => m.Cut));
 export const SayNo = part(() => import("./thesis-no").then((m) => m.SayNo));

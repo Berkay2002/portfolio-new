@@ -63,7 +63,7 @@ const Upstage = () => (
 );
 const Engine = () => (
   // eslint-disable-next-line @next/next/no-img-element
-  <img alt="" className="engine" decoding="async" height={1800} loading="lazy" src="/images/own/engine-open.webp" width={1800} />
+  <img alt="" className="engine" decoding="async" height={1800} loading="lazy" sizes="(min-width: 760px) 53vw, 105vw" src="/images/own/engine-open.webp" srcSet="/images/own/engine-open-md.webp 860w, /images/own/engine-open.webp 1800w" width={1800} />
 );
 // The black course blocks of the plan, climbing away term by term. One of them is still free, and tries its place.
 const Plan = () => {
@@ -111,7 +111,7 @@ const Pages = () => (
   <div className="pages">
     {[2, 1].map((p) => (
       // eslint-disable-next-line @next/next/no-img-element
-      <img alt="" decoding="async" height={983} key={p} loading="lazy" src={`/images/list/page-${p}.webp`} width={760} />
+      <img alt="" decoding="async" height={983} key={p} loading="lazy" sizes="(min-width: 760px) 56vw, 112vw" src={`/images/list/page-${p}.webp`} srcSet={p === 1 ? "/images/list/page-1-md.webp 860w, /images/list/page-1.webp 1200w" : undefined} width={760} />
     ))}
     <svg viewBox="0 0 760 983"><path d="M66 106 690 103" pathLength="1" /></svg>
   </div>

@@ -3,7 +3,7 @@
 .grounds, .covers { position: sticky; top: 0; height: 100lvh; margin-bottom: -100lvh; overflow: clip; }
 .grounds { z-index: -2; }
 .grounds > *, .covers > * { position: absolute; inset: 0; visibility: hidden; }
-.names:not(:has(.covers > [data-on])) :is(.grounds, .covers) > :first-child, .grounds > [data-on], .covers > [data-on] { visibility: visible; }
+.names:not([data-live]) :is([data-ground], [data-cover]):first-child, .grounds > [data-on], .covers > [data-on] { visibility: visible; }
 
 /* Opened half-way down (a reload, or back), the list stands in its plain colour until the right project is chosen, so no wrong picture comes first. */
 @supports (animation-timeline: view()) { @media (scripting: enabled) {

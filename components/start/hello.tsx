@@ -43,7 +43,7 @@ export function Hello({ lang, before }: { lang: Locale; before: string }) {
           <Link className="link" href={to(lang, "/papers/when-agentic-workflows-help")} prefetch={false}>{words.thesis[lang]}</Link>
           <Link className="link" href={to(lang, "/photography")} prefetch={false}>{words.photos[lang]}</Link>
         </div>
-        <div className="fuji">
+        <div className="fuji round-word">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img alt={words.fuji[lang]} className="far" height={1350} loading="lazy" sizes="(max-width: 759px) 170vw, 100vw" src="/images/photography/japan-1766.webp" srcSet="/images/photography/japan-1766-sm.webp 900w, /images/photography/japan-1766.webp 1800w" width={1800} />
           <Word as="h2" lines={[words.hi[lang]]} tall={3} wide={9.2} />

@@ -80,3 +80,8 @@
 /* The first screen: air between the words and the roof on an upright screen, and no line where the drawing meets the page. */
 @media (orientation: portrait) { .opens.opens[data-project="municipality-chatbot"] .spoken { padding-bottom: 4.5vw; } }
 .kom .kom-wall { margin-top: -2px; }
+
+/* One flick of the thumb brings one new thing */
+@media (max-width: 759px) {
+  .kom .kom-wall { padding-bottom: 150px; }
+}

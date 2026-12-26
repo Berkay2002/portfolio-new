@@ -74,3 +74,8 @@
 @keyframes vkk-draws { from { clip-path: inset(0 0 100%); } to { clip-path: inset(0); } }
 @keyframes vkk-joins { from { transform: scale(0.72); } }
 @keyframes vkk-falls { from { transform: translateY(-1100px); } }
+
+/* One flick of the thumb brings one new thing */
+@media (max-width: 759px) {
+  .vkk-tiles span { min-height: 64svh; }
+}
