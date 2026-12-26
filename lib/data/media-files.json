@@ -759,30 +759,15 @@
   "height": 1173,
   "bytes": 46776
  },
- "/images/projects/inkwell/viewer-1290.avif": {
-  "width": 1290,
-  "height": 806,
-  "bytes": 54874
- },
- "/images/projects/inkwell/viewer-1720.avif": {
-  "width": 1720,
-  "height": 1075,
-  "bytes": 78831
- },
- "/images/projects/inkwell/viewer-2560.avif": {
-  "width": 2560,
-  "height": 1600,
-  "bytes": 122660
- },
- "/images/projects/inkwell/viewer-860.avif": {
+ "/images/projects/inkwell/tools-860.avif": {
   "width": 860,
-  "height": 537,
-  "bytes": 30334
+  "height": 6981,
+  "bytes": 169984
  },
- "/images/projects/inkwell/viewer.avif": {
-  "width": 3024,
-  "height": 1890,
-  "bytes": 132056
+ "/images/projects/inkwell/tools.avif": {
+  "width": 1290,
+  "height": 10472,
+  "bytes": 199586
  },
  "/images/projects/kliv.webp": {
   "width": 2000,

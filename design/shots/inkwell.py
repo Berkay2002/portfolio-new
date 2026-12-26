@@ -149,6 +149,13 @@ def viewer(look):
         pg.evaluate("__inkwell.useStore.getState().setSidebar('outline')"); pg.wait_for_timeout(500)
         pg.evaluate('__inkwell.useStore.getState().goTo(__inkwell.useStore.getState().active, 26)'); pg.wait_for_timeout(500); settled(pg); still(pg, 'inkwell/viewer')
 
+def tools(look):
+    """The panel with all the tools, as long as the list is."""
+    with app([PDF / 'Rowing club.pdf'], 8646, '', 1200, 2700, 1200 * 1290 / 298) as pg:
+        pg.get_by_role('button', name='Tools', exact=True).first.click(); pg.mouse.move(700, 900); pg.wait_for_timeout(700); pg.evaluate('document.activeElement.blur()'); settled(pg)
+        end = pg.evaluate("Math.max(...[...document.querySelectorAll('.sidebar *, aside *, [class*=tools] *')].filter(e => e.children.length === 0 && e.getBoundingClientRect().right < 300).map(e => e.getBoundingClientRect().bottom).filter(y => y < 2690))"); print(end)
+        still(pg, 'inkwell/tools', (0, 84, 298, round(end) + 14 - 84))
+
 if __name__ == '__main__':
     names = [a for a in sys.argv[1:] if a != 'look'] or ['assistant', 'assistant_close', 'fill', 'viewer']
     for n in names: globals()[n]('look' in sys.argv)

@@ -1,5 +1,5 @@
 /* Inkwell: the ink runs from the first screen down one page of paper and fills the pool at its end. */
-.inkp-paper.band { --blue: #2f5bea; --at: calc(100vw - var(--m) - 22px); --free: calc(var(--m) + 58px); padding: 0; }
+.inkp-paper.band { --blue: #2f5bea; --at: calc(100vw - var(--m) - 22px); --free: calc(var(--m) + 58px); padding: 0 0 40vw; }
 .band:where(.inkp-paper) > * { position: relative; }
 .inkp-paper .title, .inkp-paper .large { text-wrap: balance; }
 
@@ -14,12 +14,23 @@
 /* The drop at its end, as wide as the thread at the top. */
 .inkp-thread i::after { content: ""; position: absolute; inset: auto 0 0; height: 74px; background: var(--blue); clip-path: path("M17 0H27C27 22 38 34 38 54A16 16 0 0 1 6 54C6 34 17 22 17 0Z"); }
 
-.own .inkp-want.title, .own .inkp-without.title, .own .inkp-pay.title { padding: 0 var(--free) 0 var(--m); font-size: 10.4vw; line-height: 1.04; }
+.own .inkp-want.title, .own .inkp-pay.title { padding: 0 var(--free) 0 var(--m); font-size: 10.4vw; line-height: 1.04; }
 .inkp-paper .inkp-film { margin: 9vw 0 0; } .inkp-paper :is(.inkp-film, .near) { margin-top: 9vw; } .inkp-paper .near :is(img, video) { -webkit-mask-image: linear-gradient(transparent, #000 9%, #000 91%, transparent); mask-image: linear-gradient(transparent, #000 9%, #000 91%, transparent); } /* pages roll by, without an edge */
-.inkp-paper .inkp-film .film button { right: auto; left: 0; } /* the drop comes down on the right */
+.inkp-paper :is(.inkp-film, .near) .film button { right: auto; left: 0; } /* the drop comes down on the right */
 .inkp-paper .inkp-film a, .inkp-paper .inkp-film img, .inkp-paper .inkp-film video { display: block; }
-.inkp-without.title { margin-top: 11vw; } .inkp-pay.title { margin-top: 26vw; }
-.inkp-how.inkp-how { margin-top: 7vw; padding: 0 var(--free) 0 var(--m); }
+.inkp-pay.title { margin-top: 26vw; }
+
+/* What one does to a page: the ink runs out of the thread and does it to the word. Then all the tools, one long real picture that goes by in its frame. */
+.inkp-tools.inkp-tools { --a: calc((var(--at) - var(--m)) / 4.87); display: grid; gap: 24vw; margin-top: 24vw; padding: 0 0 0 var(--m); }
+.inkp-tools ul { display: grid; gap: 32vw; margin: 0; padding: 0; list-style: none; font-size: var(--a); }
+.inkp-tools li { position: relative; width: 4.87em; height: 2em; }
+.own .inkp-tools .title { display: block; font-size: 1em; line-height: 1; white-space: nowrap; }
+.inkp-tools svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke: var(--ink); stroke-width: 8; }
+.inkp-dry text { fill: var(--ink); stroke: none; font: 900 62px var(--font-display), "Arial Black", sans-serif; font-stretch: 78%; }
+.inkp-tools .inkp-wet { stroke: var(--blue); stroke-linecap: round; stroke-linejoin: round; } .inkp-wet rect { fill: var(--blue); stroke: none; } .inkp-wet .fat { stroke-width: 13; }
+.inkp-all { padding-right: var(--free); } .inkp-all .link { margin-top: 0.4em; }
+.inkp-tools .inkp-panel { width: calc(var(--at) - var(--m) - 24px); height: 78svh; margin: -12vw 0 0; overflow: clip; -webkit-mask-image: linear-gradient(transparent, #000 9%, #000 91%, transparent); mask-image: linear-gradient(transparent, #000 9%, #000 91%, transparent); }
+.inkp-tools .inkp-panel :is(a, img) { display: block; width: 100%; height: auto; }
 
 /* A page of the thesis, and the talk about it. */
 .inkp-ask.inkp-ask { display: grid; gap: 18px; margin-top: 24vw; padding: 0 var(--m); }
@@ -53,37 +64,38 @@
 .inkp-why { padding: 0 var(--free) 0 var(--m); font-size: 1.5rem; font-weight: 650; line-height: 1.2; letter-spacing: -0.01em; }
 .inkp-pages { display: grid; gap: 14px; width: 88vw; margin: 9vw 0 0 var(--m); }
 .inkp-page { position: relative; aspect-ratio: 1240 / 1754; background: #fff; } .inkp-page img { display: block; width: 100%; height: 100%; }
-.inkp-page:nth-child(n + 5) { display: none; }
+.inkp-page:nth-child(n + 4) { display: none; }
 .inkp-page > div { position: absolute; inset: 0; display: none; grid-template: repeat(6, 1fr) / repeat(4, 1fr); }
 [data-live] .inkp-page > div { display: grid; }
 .inkp-tile { margin: 0 -0.5px -0.5px 0; background-size: 400% 600%; } .inkp-tile[data-drawn] { opacity: 0; transition: opacity 200ms ease; }
 .inkp-how2 { padding: 9vw var(--free) 0 var(--m); }
 .inkp-count { min-height: 4em; margin-top: 1.1em; font-size: 1.25rem; font-weight: 700; line-height: 1.25; font-variant-numeric: tabular-nums; }
 
-/* His part: the app sinks into the pool the ink has filled. */
-.inkp-shows.inkp-shows { margin-top: 18vw; } .inkp-shows .if-narrow img { -webkit-mask-image: linear-gradient(transparent, #000 14%); mask-image: linear-gradient(transparent, #000 14%); } .inkp-paper .inkp-shows img { display: block; width: 100%; } .inkp-shows .inkp-near { width: 150vw; margin-left: -36vw; }
+/* His part, in the pool the ink has filled. */
+
 .inkp-paper.band > .inkp-level { position: absolute; bottom: -1px; left: 0; width: 100%; height: 34vw; fill: var(--blue); }
 .inkp-pool.band.last { padding: 9vw var(--m) calc(var(--sink) + 12px); }
-.own .inkp-build.title { font-size: 10.4vw; line-height: 1.04; } .inkp-pool.band > div { margin-top: 9vw; } .inkp-pool .more { padding: 0; margin-top: 1.4em; } .inkp-pool .facts { margin: 0; } .inkp-pool .facts .title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .inkp-pool .facts > div { margin: 0; } .inkp-pool .facts p:first-child { font-size: 1.5rem; font-weight: 650; line-height: 1.22; }
+.own .inkp-build.title { font-size: 10.4vw; line-height: 1.04; } .inkp-build + p { max-width: 34em; margin-top: 1.2em; font-size: 1.1875rem; font-weight: 600; line-height: 1.4; } .inkp-pool.band > div { margin-top: 9vw; } .inkp-pool .more { padding: 0; margin-top: 1.4em; } .inkp-pool .facts { margin: 0; } .inkp-pool .facts .title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .inkp-pool .facts > div { margin: 0; } .inkp-pool .facts p:first-child { font-size: 1.5rem; font-weight: 650; line-height: 1.22; }
 
 @media (hover: hover) and (pointer: fine) { .inkp-asks button:hover, .inkp-card button:hover { transform: translateY(-2px); } .inkp-talk button:active { transform: scale(0.98); } }
 
 @media (min-width: 760px) {
-  .inkp-paper.band { --at: 57.3vw; --free: 45vw; }
+  .inkp-paper.band { --at: 57.3vw; --free: 45vw; padding-bottom: 18vw; }
   .inkp-drops.inkp-drops { height: 42vw; } .inkp-drops svg { left: calc(var(--x) * 1vw); width: calc(var(--w) * 1vw); } .inkp-drops svg:nth-child(n + 5) { display: block; }
-  .own .inkp-want.title, .own .inkp-without.title, .own .inkp-pay.title, .own .inkp-runs .title { font-size: 5.3vw; }
+  .own .inkp-want.title, .own .inkp-pay.title, .own .inkp-runs .title { font-size: 5.3vw; }
   .inkp-paper .inkp-film { width: 80vw; margin: 4vw 0 0 auto; }
-  .inkp-without.title { margin-top: 5vw; } .inkp-pay.title { margin-top: 13vw; }
-  .inkp-how.inkp-how { width: calc(100vw - var(--at) - 6vw); margin: -14vw 0 0 calc(var(--at) + 4vw); min-height: 14vw; padding: 0; } /* on the other side of the thread */
-  .own .inkp-how.inkp-how, .own .inkp-runs .large { font-size: min(clamp(1.375rem, 2.7vw, 4rem), 3.6vw); } .inkp-talk, .inkp-top p { font-size: clamp(1.0625rem, 1.2vw, 1.8rem); }
+  .inkp-pay.title { margin-top: 10vw; }
+  .inkp-tools.inkp-tools { grid-template: auto 1fr / calc(var(--at) - var(--m)) 1fr; gap: 6vw 0; margin-top: 9vw; } .inkp-tools ul { gap: 2.4vw; }
+  .inkp-all { padding-right: 8vw; }
+  .inkp-tools .inkp-panel { position: sticky; top: 13svh; grid-area: 1 / 2 / span 2; justify-self: end; width: 29vw; height: 80svh; margin: 0 6vw 0 0; }
+  .own .inkp-all .large, .own .inkp-runs .large { font-size: min(clamp(1.375rem, 2.7vw, 4rem), 3.6vw); } .inkp-talk, .inkp-top p { font-size: clamp(1.0625rem, 1.2vw, 1.8rem); }
   .inkp-ask.inkp-ask { grid-template-columns: 58fr 42fr; gap: 3vw 4vw; margin-top: 12vw; } .inkp-top { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: end; padding: 0; } .inkp-top p { margin: 0; }
   .inkp-sheet { align-self: start; padding: 4.4vw 4.6vw 2.6vw; font-size: clamp(1.0625rem, 1.5vw, 2.2rem); }
   .inkp-talk { min-height: 21rem; }
   .inkp-runs.inkp-runs { grid-template-columns: calc(var(--at) - var(--m) - 4vw) 1fr; gap: 8vw; margin-top: 11vw; padding-right: var(--m); } .inkp-runs > :last-child { padding-top: 9vw; }
   .inkp-tiles.inkp-tiles { margin-top: 13vw; } .inkp-why { font-size: 2.4vw; }
-  .inkp-pages { grid-template-columns: repeat(3, 1fr); gap: 1.6vw; width: auto; margin: 5vw var(--m) 0; } .inkp-page:nth-child(n + 5) { display: block; }
+  .inkp-pages { grid-template-columns: repeat(4, 1fr); gap: 1.6vw; width: auto; margin: 5vw var(--m) 0; } .inkp-page:nth-child(n + 4) { display: block; }
   .inkp-how2 { display: grid; grid-template-columns: 48vw 1fr; gap: 10vw; padding: 4vw var(--m) 0; } .inkp-count { margin: 0; font-size: 1.9vw; }
-  .inkp-shows.inkp-shows { width: 74vw; margin: 9vw auto 0; }
   .inkp-paper.band > .inkp-level { height: 15vw; }
   .inkp-pool.band.last { display: grid; grid-template-columns: 6fr 5fr; gap: 5vw; padding-top: 4vw; } .own .inkp-build.title { font-size: 5.3vw; } .inkp-pool.band > div { margin: 0; }
 }
@@ -91,9 +103,13 @@
 @keyframes inkp-say { from { opacity: 0; transform: translateY(8px); } }
 @keyframes inkp-block { from { transform: scaleX(0); } }
 @keyframes inkp-grow { from { transform: scaleY(0.14); } }
+@keyframes inkp-run { from { clip-path: inset(-60% -4% -60% 104%); } to { clip-path: inset(-60% -4%); } }
+@keyframes inkp-by { to { transform: translateY(calc(78svh - 100%)); } }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .inkp-drops svg { animation-name: inkp-grow; animation-duration: auto; animation-timing-function: var(--ease-drawer); animation-fill-mode: both; animation-timeline: view(); animation-range: entry 0% cover calc(48% + var(--n) * 9%); }
+    .inkp-wet { animation: inkp-run linear both; animation-timeline: view(); animation-range: cover 27% cover 56%; }
+    .inkp-panel { view-timeline: --panel; } .inkp-panel img { animation: inkp-by linear both; animation-timeline: --panel; animation-range: cover 30% cover 100%; }
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -102,9 +118,13 @@
 }
 @keyframes inkp-fade { from { opacity: 0; } }
 
+@media (min-width: 760px) {
+  @supports (animation-timeline: view()) { .inkp-tools { view-timeline: --tools; } .inkp-panel img { animation-timeline: --tools; animation-range: cover 24% cover 84%; } }
+}
+
 /* One flick of the thumb brings one new thing */
 @media (max-width: 759px) {
-  .own .inkp-pay.title { margin-top: 270px; }
+  .own .inkp-pay.title { margin-top: 150px; }
   .inkp-paper .inkp-tiles.inkp-tiles { margin-top: 270px; }
 }
 @media (max-width: 379px) { .inkp-count { min-height: 5.1em; } } /* the longest sentence takes four lines */
