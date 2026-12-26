@@ -103,3 +103,12 @@
 
 /* The first screen's picture has painted edges too. */
 @media (max-width: 899px) { .lead[data-project="albyradet"] .view { overflow: clip; } .lead[data-project="albyradet"] .view.tall :is(img, video) { width: 108%; max-width: none; margin-left: -3%; border-radius: 0; height: 113vw; } } /* it ends between two lines */
+
+/* One flick of the thumb brings one new thing */
+@media (max-width: 759px) {
+  .own .albp-wall > .albp-apply { margin-top: 270px; }
+  .albp-wall > .albp-why { margin-top: 190px !important; }
+  .albp-wall .albp-kept ul { min-height: 156vw; }
+  .albp-kept > div { align-self: end; padding: 0 20vw 14vw var(--m); } /* read for longer, and clear of the bristles */
+  .albp-coat > .albp-mine { margin-top: 170px; }
+}

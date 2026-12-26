@@ -107,3 +107,10 @@
 @keyframes ltp-across { from { transform: scaleX(0); } }
 @keyframes ltp-in { from { transform: translateX(calc((var(--side, 0) * 2 - 1) * 70%)); } }
 @keyframes ltp-halt { from { opacity: 0; transform: translateX(30%); } }
+
+/* One flick of the thumb brings one new thing */
+@media (max-width: 759px) {
+  .ltp-ground > .ltp-same { margin-top: 270px; }
+  .ltp-ground > .ltp-all { padding-top: 250px !important; }
+  .ltp-ground > .ltp-now { padding-top: 250px; }
+}

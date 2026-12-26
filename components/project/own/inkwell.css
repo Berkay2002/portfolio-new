@@ -101,3 +101,10 @@
   .inkp-sheet, .inkp-word::before { transition-duration: 0ms; } .inkp-sheet[data-asks] { transform: none; } .inkp-you, .inkp-you + p, .inkp-card, .inkp-gone i { animation-name: inkp-fade; }
 }
 @keyframes inkp-fade { from { opacity: 0; } }
+
+/* One flick of the thumb brings one new thing */
+@media (max-width: 759px) {
+  .own .inkp-pay.title { margin-top: 270px; }
+  .inkp-paper .inkp-tiles.inkp-tiles { margin-top: 270px; }
+}
+@media (max-width: 379px) { .inkp-count { min-height: 5.1em; } } /* the longest sentence takes four lines */

@@ -68,3 +68,8 @@
 @keyframes syng-arm { from { transform: rotate(var(--lean, 0deg)) scaleY(0); } }
 @keyframes syng-found { from { transform: translate(calc(cos(var(--at)) * 26vw), calc(sin(var(--at)) * 26vw)); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .syng-lead > i { transition: none; } }
+
+/* One flick of the thumb brings one new thing */
+@media (max-width: 759px) {
+  .syng-now .when + * { margin-top: 110px; }
+}
