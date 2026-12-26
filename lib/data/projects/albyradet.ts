@@ -4,26 +4,18 @@ export const albyradet: Project = {
   id: "albyradet",
   title: "Albyrådet",
   description:
-    "Website for Albyrådet, a youth organization in Alby, Botkyrka. A Next.js 15 site whose API routes send membership applications and contact messages by email through Strato SMTP.",
+    "Website for Albyrådet, a youth organization in Alby, Botkyrka. A Next.js site whose API routes send membership applications and contact messages by email through Strato SMTP.",
   descriptionSv:
-    "Webbplats för Albyrådet, en ungdomsorganisation i Alby, Botkyrka. En Next.js 15-sajt vars API-routes skickar medlemsansökningar och kontaktmeddelanden som mejl via Strato SMTP.",
-  technologies: [
-    "TypeScript",
-    "Next.js 15",
-    "React 18",
-    "Nodemailer",
-    "Tailwind CSS",
-    "shadcn/ui",
-    "Framer Motion",
-  ],
+    "Webbplats för Albyrådet, en ungdomsorganisation i Alby, Botkyrka. En Next.js-sajt vars API-routes skickar medlemsansökningar och kontaktmeddelanden som mejl via Strato SMTP.",
+  technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion", "Nodemailer"],
   link: "https://www.albyradet.se",
   image: "/images/projects/albyradet.png",
   imageAlt: "Albyrådet youth organization platform homepage",
   imageAltSv: "Startsidan på ungdomsorganisationen Albyrådets webbplats",
   detailedDescription:
-    "Full-stack site for a Swedish youth organization focused on community safety and youth engagement in Alby, Botkyrka. The frontend is a Next.js 15 App Router app with ten routes — landing page with a full-screen video hero, a projects page covering BotkyrkaChill and UIA, sponsor listings, contact form, membership info, a membership application form, and the usual legal/privacy stuff. The live forms post to Next.js API routes that validate and sanitize input, apply rate limiting and send the email through Nodemailer.",
+    "Full-stack site for a Swedish youth organization focused on community safety and youth engagement in Alby, Botkyrka. The frontend is a Next.js App Router app with a full-screen video hero on the landing page, a projects page covering BotkyrkaChill and UIA, sponsor listings, contact form, membership info, a membership application form, and the usual legal/privacy stuff. The live forms post to Next.js API routes that validate and sanitize input, apply rate limiting and send the email through Nodemailer.",
   detailedDescriptionSv:
-    "Fullstack-sajt för en svensk ungdomsorganisation med fokus på trygghet och ungdomsengagemang i Alby, Botkyrka. Frontenden är en Next.js 15 App Router-app med tio rutter — landningssida med fullskärmsvideo, en projektsida om BotkyrkaChill och UIA, sponsorlistning, kontaktformulär, medlemsinfo, ett medlemsansökningsformulär och de vanliga juridik-/integritetssidorna. De skarpa formulären postar till Next.js API-routes som validerar och sanerar indata, har rate limiting och skickar mejlet via Nodemailer.",
+    "Fullstack-sajt för en svensk ungdomsorganisation med fokus på trygghet och ungdomsengagemang i Alby, Botkyrka. Frontenden är en Next.js App Router-app med landningssida med fullskärmsvideo, en projektsida om BotkyrkaChill och UIA, sponsorlistning, kontaktformulär, medlemsinfo, ett medlemsansökningsformulär och de vanliga juridik-/integritetssidorna. De skarpa formulären postar till Next.js API-routes som validerar och sanerar indata, har rate limiting och skickar mejlet via Nodemailer.",
   features: [
     "Hand-built project carousel with Framer Motion spring animations, swipe gestures, auto-rotation, and separate media sets for mobile vs desktop — ended up being way more involved than a typical slider",
     "Membership application that collects personal number, address, occupation, and more, then emails the organization. Name, email and personal number format are validated server-side",
