@@ -35,6 +35,7 @@ export function stage(p: Project) {
   // The engine on the first screen is made from the same model as the two renders.
   if (p.id === "ignition-lab") return { lead: "engine" as const, wide, rest: all.filter((m) => m.screen) };
   if (p.id === "genomlyst") return { lead: "figure" as const, rest: all }; // the reader from its own start page, cut out
+  if (p.id === "voxel-project") return { lead: "world" as const, rest: all }; // drawn by the same script as in the list
   if (isDrawn(p.id)) return { lead: "bare" as const, rest: all }; // the drawing comes first
   if (!wide && !tall) return { lead: "bare" as const, rest };
   const r = wide && !wide.screen && !near ? wide.width / wide.height : 0;

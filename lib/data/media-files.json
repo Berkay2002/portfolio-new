@@ -2879,41 +2879,6 @@
   "height": 1600,
   "bytes": 73125
  },
- "/images/projects/voxel-project/hills-phone-poster-1290.avif": {
-  "width": 1290,
-  "height": 1290,
-  "bytes": 87051
- },
- "/images/projects/voxel-project/hills-phone-poster-860.avif": {
-  "width": 860,
-  "height": 860,
-  "bytes": 39955
- },
- "/images/projects/voxel-project/hills-phone-poster.avif": {
-  "width": 1600,
-  "height": 1600,
-  "bytes": 134547
- },
- "/images/projects/voxel-project/hills-poster-1290.avif": {
-  "width": 1290,
-  "height": 806,
-  "bytes": 82259
- },
- "/images/projects/voxel-project/hills-poster-1720.avif": {
-  "width": 1720,
-  "height": 1075,
-  "bytes": 142942
- },
- "/images/projects/voxel-project/hills-poster-860.avif": {
-  "width": 860,
-  "height": 538,
-  "bytes": 37944
- },
- "/images/projects/voxel-project/hills-poster.avif": {
-  "width": 2560,
-  "height": 1600,
-  "bytes": 310048
- },
  "/images/projects/voxel-project/night-poster-1290.avif": {
   "width": 1290,
   "height": 806,
@@ -3633,48 +3598,6 @@
   "height": 1600,
   "bytes": 8671990,
   "seconds": 8.7
- },
- "/videos/voxel-project/hills-1290.mp4": {
-  "width": 1290,
-  "height": 806,
-  "bytes": 1907280,
-  "seconds": 10.6
- },
- "/videos/voxel-project/hills-1720.mp4": {
-  "width": 1720,
-  "height": 1076,
-  "bytes": 3119193,
-  "seconds": 10.6
- },
- "/videos/voxel-project/hills-860.mp4": {
-  "width": 860,
-  "height": 538,
-  "bytes": 548330,
-  "seconds": 10.6
- },
- "/videos/voxel-project/hills-phone-1290.mp4": {
-  "width": 1290,
-  "height": 1290,
-  "bytes": 1932131,
-  "seconds": 10.6
- },
- "/videos/voxel-project/hills-phone-860.mp4": {
-  "width": 860,
-  "height": 860,
-  "bytes": 1013799,
-  "seconds": 10.6
- },
- "/videos/voxel-project/hills-phone.mp4": {
-  "width": 1600,
-  "height": 1600,
-  "bytes": 2943670,
-  "seconds": 10.6
- },
- "/videos/voxel-project/hills.mp4": {
-  "width": 2560,
-  "height": 1600,
-  "bytes": 6193716,
-  "seconds": 10.6
  },
  "/videos/voxel-project/night-1290.mp4": {
   "width": 1290,

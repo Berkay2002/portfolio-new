@@ -5,6 +5,7 @@ import { Paper } from "./inkwell";
 import "./scenes.css";
 import { Tests } from "./thesis";
 import { App } from "./vokko";
+import { VoxelWorld } from "./voxel-project";
 
 // One large thing for each project, taken from its own work, standing free in the project's colour. Pictures for the eye only: the
 // name and the sentence beside it say what it is. Each has one small movement of its own that goes on while it is the chosen one.
@@ -95,6 +96,6 @@ const Plan = () => {
 };
 
 const scenes: Record<string, ((p: { lang: Locale }) => React.ReactNode) | undefined> = {
-  kliv: Kliv, "ea-bygg-detalj": Steps, albyradet: Alby, genomlyst: Reader, statsforspotify: Upstage, litheplan: Plan, vokko: App, inkwell: Paper, "ignition-lab": Engine, thesis: Tests, fasttalk: Talk,
+  kliv: Kliv, "ea-bygg-detalj": Steps, albyradet: Alby, genomlyst: Reader, statsforspotify: Upstage, litheplan: Plan, vokko: App, inkwell: Paper, "ignition-lab": Engine, thesis: Tests, fasttalk: Talk, "voxel-project": () => <VoxelWorld />,
 };
 export const sceneOf = (p: Project) => scenes[p.id];

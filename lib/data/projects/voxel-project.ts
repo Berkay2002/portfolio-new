@@ -29,8 +29,8 @@ export const voxelProject: Project = {
   result: {
     date: "2026-01-06",
     text: {
-      en: "Walk in any direction and the world keeps going, with caves, ore and rivers, weather, and day and night.",
-      sv: "Gå åt vilket håll som helst så fortsätter världen, med grottor, malm och floder, väder, dag och natt.",
+      en: "Walk in any direction and the world keeps going, with caves, ore and underground rivers, weather, and day and night.",
+      sv: "Gå åt vilket håll som helst så fortsätter världen, med grottor, malm och underjordiska floder, väder, dag och natt.",
     },
   },
   role: {
@@ -46,9 +46,8 @@ export const voxelProject: Project = {
   links: [{ kind: "source", label: { en: "Source code", sv: "Källkod" }, href: "https://github.com/Berkay2002/voxel-project" }],
   repos: ["Berkay2002/voxel-project"],
   media: [
-    film("voxel-project/hills", { en: "Flying over green block hills in warm morning light, with long shadows", sv: "Flygtur över gröna blockkullar i varmt morgonljus, med långa skuggor" }),
     film("voxel-project/night", { en: "The sun goes down behind the block hills and it gets dark", sv: "Solen går ner bakom blockkullarna och det blir mörkt" }),
-    film("voxel-project/caves", { en: "Block after block is dug away in a dark tunnel, until it opens on a green valley", sv: "Block efter block grävs bort i en mörk tunnel, tills den öppnar sig mot en grön dal" }, { caption: { en: "I dug the way out myself.", sv: "Jag grävde vägen ut själv." } }),
+    film("voxel-project/caves", { en: "Block after block is dug away in a dark tunnel, until it opens on a green valley", sv: "Block efter block grävs bort i en mörk tunnel, tills den öppnar sig mot en grön dal" }, { caption: { en: "Blocks can be dug away and put back.", sv: "Block går att gräva bort och sätta tillbaka." } }),
   ],
   title: "VoxelCraft: C++20 Voxel Game Engine",
   description:
@@ -70,15 +69,15 @@ export const voxelProject: Project = {
   ],
   link: "https://github.com/Berkay2002/voxel-project",
   githubLink: "https://github.com/Berkay2002/voxel-project",
-  image: "/images/projects/voxel-project/hills-poster.avif",
-  imageAlt: "Block hills in VoxelCraft, seen from the ground",
-  imageAltSv: "Blockkullar i VoxelCraft, sedda från marken",
+  image: "/images/projects/voxel-project/night-poster.avif",
+  imageAlt: "The sun going down behind block hills in VoxelCraft",
+  imageAltSv: "Solen på väg ner bakom blockkullar i VoxelCraft",
   detailedDescription:
-    "The engine and the game are kept apart in the code, and the program moves between a title screen, settings, loading and play. The land comes from Perlin noise, a kind of even randomness that gives hills instead of chaos. Plains and mountains blend into each other, caves are carved with noise in three dimensions, ore lies at different depths and rivers cut through the land. The world is divided into square pieces called chunks. Several threads build the pieces, and the main thread sends at most four of them to the graphics card per frame. The picture is made in several rounds: first the shadows, then the darker corners where little light gets in (SSAO), the land itself, the water, the clouds and the weather. The kinds of blocks are described in a JSON file instead of in the code.",
+    "The engine and the game are kept apart in the code, and the program moves between a title screen, settings, loading and play. The land comes from Perlin noise, a kind of even randomness that gives hills instead of chaos. Plains and mountains blend into each other, caves are carved with noise in three dimensions, ore lies at different depths and rivers lie under the grass. The world is divided into square pieces called chunks. Several threads build the pieces, and the main thread sends at most four of them to the graphics card per frame. The picture is made in several rounds: first the shadows, then the darker corners where little light gets in (SSAO), the land itself, the water, the clouds and the weather. The kinds of blocks are described in a JSON file instead of in the code.",
   detailedDescriptionSv:
-    "Motorn och spelet hålls isär i koden, och programmet går mellan titelskärm, inställningar, laddning och spel. Marken kommer från Perlin-brus, en sorts jämn slump som ger kullar i stället för kaos. Slätter och berg går över i varandra, grottor skärs ut med brus i tre dimensioner, malm ligger på olika djup och floder skär genom marken. Världen är uppdelad i kvadratiska bitar som kallas chunkar. Flera trådar bygger bitarna, och huvudtråden skickar högst fyra av dem till grafikkortet per bildruta. Bilden görs i flera omgångar: först skuggorna, sedan de mörkare hörnen dit lite ljus når (SSAO), själva marken, vattnet, molnen och vädret. Blocksorterna beskrivs i en JSON-fil i stället för i koden.",
+    "Motorn och spelet hålls isär i koden, och programmet går mellan titelskärm, inställningar, laddning och spel. Marken kommer från Perlin-brus, en sorts jämn slump som ger kullar i stället för kaos. Slätter och berg går över i varandra, grottor skärs ut med brus i tre dimensioner, malm ligger på olika djup och floder ligger under gräset. Världen är uppdelad i kvadratiska bitar som kallas chunkar. Flera trådar bygger bitarna, och huvudtråden skickar högst fyra av dem till grafikkortet per bildruta. Bilden görs i flera omgångar: först skuggorna, sedan de mörkare hörnen dit lite ljus når (SSAO), själva marken, vattnet, molnen och vädret. Blocksorterna beskrivs i en JSON-fil i stället för i koden.",
   features: [
-    "Land without end, with plains, mountains, winding caves, ore and rivers",
+    "Land without end, with plains, mountains, winding caves, ore and underground rivers",
     "The picture is drawn in several rounds: shadows, darker corners, the land, clear water, clouds with volume, and rain or snow",
     "Several threads build the land. Each piece keeps track of how far it has come, and at most four are sent to the graphics card per frame",
     "Every corner of a block gets darker when other blocks are close to it, and caves stay equally dark by day and by night",
@@ -87,7 +86,7 @@ export const voxelProject: Project = {
     "Tests that run on GitHub at every change, for rays, storage, the shape of the land, the blocks and finding the block you point at",
   ],
   featuresSv: [
-    "Mark utan slut, med slätter, berg, slingrande grottor, malm och floder",
+    "Mark utan slut, med slätter, berg, slingrande grottor, malm och underjordiska floder",
     "Bilden ritas i flera omgångar: skuggor, mörkare hörn, marken, genomskinligt vatten, moln med volym och regn eller snö",
     "Flera trådar bygger marken. Varje bit håller reda på hur långt den har kommit, och högst fyra skickas till grafikkortet per bildruta",
     "Varje hörn på ett block blir mörkare när andra block ligger nära, och grottor är lika mörka på dagen som på natten",
@@ -118,11 +117,11 @@ export const voxelProject: Project = {
   gallery: [
     {
       image: "/images/projects/voxel-project/night-poster.avif",
-      alt: "Block hills in VoxelCraft, seen from the ground",
+      alt: "The sun going down behind block hills in VoxelCraft",
       caption:
-        "A walk on the surface, from one landscape to another",
+        "The sun goes down and it gets dark",
       captionSv:
-        "En promenad på ytan, från ett landskap till ett annat",
+        "Solen går ner och det blir mörkt",
     },
     {
       image: "/images/projects/voxel-project/caves-poster.avif",
@@ -132,7 +131,7 @@ export const voxelProject: Project = {
         "Slingrande grottor med öppningar i sluttningarna",
     },
     {
-      image: "/images/projects/voxel-project/hills-poster.avif",
+      image: "/images/projects/voxel-project/caves-poster.avif",
       alt: "VoxelCraft being played",
       caption:
         "Playing: the land, the light, and placing and removing blocks",
