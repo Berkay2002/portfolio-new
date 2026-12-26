@@ -43,4 +43,9 @@ const moves = sheets.flatMap((f) => [...readFileSync(f, "utf8").matchAll(/@keyfr
 const twice = moves.filter((m, i) => moves.indexOf(m) !== i);
 bad += twice.length;
 console.log(twice.length ? "BAD" : "ok ", "names of animations".padEnd(22), twice.length ? `twice: ${twice.join(" ")}` : `${moves.length}, all different`);
+// A property with @property keeps its type when the visitor goes on by a click, so its name belongs to one sheet, or another sheet's value turns invalid.
+const typed = sheets.flatMap((f) => [...readFileSync(f, "utf8").matchAll(/@property (--[\w-]+)/g)].map((m) => [m[1]!, f] as const));
+const mixed = typed.flatMap(([name, f]) => sheets.filter((g) => g !== f && new RegExp(`${name}\\s*:`).test(readFileSync(g, "utf8"))).map((g) => `${name} of ${f.slice(root.length)} is set in ${g.slice(root.length)}`));
+bad += mixed.length;
+console.log(mixed.length ? "BAD" : "ok ", "typed properties".padEnd(22), mixed.length ? mixed.join("; ") : `${typed.length}, each in its own sheet`);
 if (bad) process.exit(1);

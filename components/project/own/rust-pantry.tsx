@@ -1,7 +1,8 @@
+import { Pick } from "./lazy";
 import { look } from "@/lib/site/fields";
 import { Jars, sketch } from "../sketch";
 import type { texts } from "../story";
-import { Pick, type PickWords } from "./pantry-pick";
+import type { PickWords } from "./pantry-pick";
 import { Band, css } from "./parts";
 import "./rust-pantry.css";
 

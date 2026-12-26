@@ -5,8 +5,11 @@ import { along, CARS, onLine, onRoad, RATE, right, stepAt, STEPS } from "./formu
 
 const RED = "#e10600", ROAD = "#25282b", HALF = 7, YOU = 0;
 const PIVOT = 0.4; // how far down the screen your car drives
-const parts = (root: Element) => [...root.querySelectorAll<HTMLElement>("[data-from]")];
-const from = (part: HTMLElement) => Number(part.dataset.from);
+// The pieces of road on the page, and how far along each begins. One that says "on" goes on where the one before it ended.
+function parts(root: Element, k: number) {
+  let end = 0;
+  return [...root.querySelectorAll<HTMLElement>("[data-from]")].map((el) => { const from = el.dataset.from === "on" ? end : Number(el.dataset.from); end = from + el.offsetHeight / k; return { el, from }; });
+}
 // One metre of road in pixels, as the style sheet has it.
 const metre = (canvas: Element) => parseFloat(getComputedStyle(canvas).scrollMarginTop);
 const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -26,19 +29,19 @@ function shapes() {
 export function Road({ children }: { children: React.ReactNode }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
-    const c = canvas.current!, g = c.getContext("2d")!, car = shapes(), still = calm(), place = still ? onLine : onRoad, all = parts(c.parentElement!);
-    let frame = 0, w = 0, h = 0, k = 1;
+    const c = canvas.current!, g = c.getContext("2d")!, car = shapes(), still = calm(), place = still ? onLine : onRoad, root = c.parentElement!;
+    let frame = 0, w = 0, h = 0, k = 1, all: ReturnType<typeof parts> = [];
     const quad = (path: Path2D, a: number, b: number, l: number, r: number) => [[a, l], [b, l], [b, r], [a, r]].forEach(([s, y], i) => { const p = place(s!, y!); if (i) path.lineTo(p.x, p.y); else path.moveTo(p.x, p.y); });
     const line = (path: Path2D, n: number, step: number, half: number) => { const s = along(n, step), y = right(n, step), a = place(s, y - half), b = place(s, y + half); path.moveTo(a.x, a.y); path.lineTo(b.x, b.y); };
 
-    function part(el: HTMLElement, top: number, bottom: number) {
-      const at = from(el), y = h * PIVOT, here = at + (y - top) / k, back = here - y / k - 3, ahead = here + (h - y) / k + 3, tall = (bottom - top) / k;
+    function part({ el, from: at }: (typeof all)[number], top: number, bottom: number) {
+      const y = h * PIVOT, here = at + (y - top) / k, back = here - y / k - 3, ahead = here + (h - y) / k + 3, tall = (bottom - top) / k;
       const now = stepAt(YOU, still ? at + tall * 0.8 : here);
       // The screen is turned so that the road it shows comes in at the top and goes out at the bottom.
       const a = place(back), b = place(ahead), turn = Math.atan2(b.y - a.y, b.x - a.x), p = place(here), off = (s: number) => { const q = place(s); return -(q.x - p.x) * Math.sin(turn) + (q.y - p.y) * Math.cos(turn); };
       const sides = [0, 0.25, 0.5, 0.75, 1].map((t) => off(back + (ahead - back) * t)), side = (Math.min(...sides) + Math.max(...sides)) / 2;
       g.save();
-      g.beginPath(); g.rect(0, top, w, bottom - top); g.clip();
+      g.beginPath(); g.rect(0, Math.round(top), w, Math.round(bottom) - Math.round(top)); g.clip(); // whole pixels, so that no seam shows between two pieces
       g.fillStyle = RED; g.fillRect(0, 0, w, h);
       g.translate(w / 2 + side * k, y); g.scale(k, k); g.rotate(Math.PI / 2 - turn); g.translate(-p.x, -p.y);
 
@@ -56,7 +59,7 @@ export function Road({ children }: { children: React.ReactNode }) {
       if (back < -46) for (let n = 0; n < 5; n++) { const q = place(-47.5, (2 - n) * 1.9), lit = here < along(YOU, 0) - 0.4 && here > -57 + n * 2.6; g.fillStyle = lit ? RED : "#0f1113"; g.beginPath(); g.arc(q.x, q.y, 0.66, 0, 7); g.fill(); }
 
       const lines = el.dataset.lines; // whose calculations are drawn: yours, or everybody's
-      if (lines) for (let n = 0; n < (lines === "all" ? CARS : 1); n++) for (let i = Math.ceil(stepAt(n, Math.max(back, at - 40))); i <= Math.min(now, STEPS); i++) { if (along(n, i) > ahead) break; if (i % 8) line(thin, n, i, 0.62); else line(wide, n, i, 1.3); }
+      if (lines) for (let n = 0; n < (lines === "all" ? CARS : 1); n++) for (let i = Math.ceil(stepAt(n, n === YOU ? back : Math.max(back, at + 6))); i <= Math.min(now, STEPS); i++) { if (along(n, i) > ahead) break; if (i % 8) line(thin, n, i, 0.62); else line(wide, n, i, 1.3); }
       g.strokeStyle = RED; g.lineWidth = Math.max(0.036, 1 / k); g.stroke(thin); g.lineWidth *= 2; g.stroke(wide);
 
       for (let n = CARS - 1; n >= 0; n--) {
@@ -77,12 +80,12 @@ export function Road({ children }: { children: React.ReactNode }) {
       if (top > innerHeight || top < -h) return;
       const d = Math.min(2, devicePixelRatio);
       g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, w, h);
-      for (const el of all) { const r = el.getBoundingClientRect(); if (r.bottom > top && r.top < top + h) part(el, r.top - top, r.bottom - top); }
+      for (const p of all) { const r = p.el.getBoundingClientRect(); if (r.bottom > top && r.top < top + h) part(p, r.top - top, r.bottom - top); }
     };
     const ask = () => void (frame ||= requestAnimationFrame(show));
-    const size = () => { w = c.clientWidth; h = c.clientHeight; k = metre(c); const d = Math.min(2, devicePixelRatio); c.width = w * d; c.height = h * d; show(); };
+    const size = () => { w = c.clientWidth; h = c.clientHeight; k = metre(c); all = parts(root, k); const d = Math.min(2, devicePixelRatio); c.width = w * d; c.height = h * d; show(); };
     const seen = new ResizeObserver(size);
-    seen.observe(c);
+    seen.observe(c); seen.observe(root); // the words may need more room than they had
     addEventListener("scroll", ask, { passive: true });
     return () => { seen.disconnect(); cancelAnimationFrame(frame); removeEventListener("scroll", ask); };
   }, []);
@@ -92,25 +95,25 @@ export function Road({ children }: { children: React.ReactNode }) {
 // How long the car needs for the road on this page, and the page at that speed.
 export function Drive({ say, go, lang }: { say: string; go: string; lang: "en" | "sv" }) {
   const [time, setTime] = useState<number>(), here = useRef<HTMLDivElement>(null), stop = useRef<() => void>(undefined);
-  const road = () => { const c = here.current!.closest(".frm")!.querySelector("canvas")!; return { k: metre(c), high: c.clientHeight * PIVOT, all: parts(c.parentElement!) }; };
+  const road = () => { const c = here.current!.closest(".frm")!.querySelector("canvas")!; const k = metre(c); return { k, high: c.clientHeight * PIVOT, all: parts(c.parentElement!, k) }; };
   useEffect(() => {
-    const count = () => { const { k, all } = road(); setTime(all.reduce((n, el) => n + stepAt(YOU, from(el) + el.offsetHeight / k) - stepAt(YOU, from(el)), 0) / RATE); };
+    const count = () => { const { k, all } = road(); setTime(all.reduce((n, { el, from }) => n + stepAt(YOU, from + el.offsetHeight / k) - stepAt(YOU, from), 0) / RATE); };
     count();
     addEventListener("resize", count);
     return () => { removeEventListener("resize", count); stop.current?.(); };
   }, []);
 
   function drive() {
-    const { k, high, all } = road(), end = scrollY, tops = all.map((el) => el.getBoundingClientRect().top + scrollY - high), given = ["wheel", "touchstart", "keydown", "pointerdown"] as const;
-    let y = tops[0]! + (along(YOU, 0) - from(all[0]!)) * k, speed = 0, last = 0, frame = 0, wait = 0.9;
+    const { k, high, all } = road(), end = scrollY, tops = all.map(({ el }) => el.getBoundingClientRect().top + scrollY - high), given = ["wheel", "touchstart", "keydown", "pointerdown"] as const;
+    let y = tops[0]! + (along(YOU, 0) - all[0]!.from) * k, speed = 0, last = 0, frame = 0, wait = 0.9;
     const done = () => { cancelAnimationFrame(frame); given.forEach((e) => removeEventListener(e, done)); };
     const next = (t: number) => {
       const s = last ? Math.min(0.05, (t - last) / 1000) : 0; last = t;
       if (wait > 0) wait -= s;
       else {
-        const n = tops.findIndex((top, i) => y >= top && y < top + all[i]!.offsetHeight), before = y;
+        const n = tops.findIndex((top, i) => y >= top && y < top + all[i]!.el.offsetHeight), before = y;
         if (n < 0) y += speed * s; // over the pictures at the speed it had
-        else { const at = from(all[n]!); y = tops[n]! + (along(YOU, stepAt(YOU, at + (y - tops[n]!) / k) + s * RATE) - at) * k; if (s) speed = (y - before) / s; }
+        else { const at = all[n]!.from; y = tops[n]! + (along(YOU, stepAt(YOU, at + (y - tops[n]!) / k) + s * RATE) - at) * k; if (s) speed = (y - before) / s; }
       }
       scrollTo({ top: Math.min(y, end), behavior: "instant" });
       if (y < end) frame = requestAnimationFrame(next); else done();

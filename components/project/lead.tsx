@@ -4,7 +4,7 @@ import { fit } from "@/lib/site/type";
 import type { Locale, Project } from "@/types";
 import type { Stage } from "./content";
 import { words } from "./copy";
-import { Cut } from "./cut";
+import { Cut } from "./own/lazy";
 import { Meridian } from "./own/meridian";
 import { Shot } from "./picture";
 import { opens } from "./sketch";
@@ -62,7 +62,7 @@ export function Lead({ project, lang, stage, children }: { project: Project; lan
         <section {...here} className={`${root} thing figure`} style={room()}>
           {word(2, 5.4)}
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <div className="view"><img alt={words[GENOMLYST][lang]} fetchPriority="high" height={1046} sizes="(min-width: 900px) 62vw, 100vw" src={`/images/own/${GENOMLYST}.webp`} srcSet={`/images/own/${GENOMLYST}-sm.webp 640w, /images/own/${GENOMLYST}.webp 1147w`} width={1147} /></div>
+          <div className="view"><img alt={words[GENOMLYST][lang]} fetchPriority="high" height={1046} sizes="(min-width: 900px) 62vw, 100vw" src={`/images/own/${GENOMLYST}.webp`} srcSet={`/images/own/${GENOMLYST}-sm.webp 640w, /images/own/${GENOMLYST}-md.webp 860w, /images/own/${GENOMLYST}.webp 1147w`} width={1147} /></div>
           {say}
         </section>
       );
@@ -89,8 +89,8 @@ export function Lead({ project, lang, stage, children }: { project: Project; lan
       return (
         <section {...here} className={`${root} screen ${stage.tall ? "has-tall" : ""} ${stage.tall?.screen === "phone" || project.id === "fasttalk" ? "" : "has-near"} ${stage.wide ? "" : "no-wide"}`} style={room(lap(stage.tall ? 2 : 1.7, 5.8))}>
           {word(stage.tall ? 2 : 1.7, 5.8)}
-          {stage.wide ? <div className="view wide"><Shot eager lang={lang} m={stage.wide} sizes="(min-width: 900px) 72vw, 100vw" /></div> : null}
-          {stage.tall ? <div className="view tall"><Shot eager lang={lang} m={stage.tall} sizes="(min-width: 900px) 24vw, 100vw" /></div> : null}
+          {stage.wide ? <div className="view wide"><Shot eager hidden={stage.tall ? "(max-width: 599px)" : undefined} lang={lang} m={stage.wide} sizes="(min-width: 900px) 72vw, 100vw" /></div> : null}
+          {stage.tall ? <div className="view tall"><Shot eager hidden={stage.wide ? "(min-width: 600px)" : undefined} lang={lang} m={stage.tall} sizes="(min-width: 900px) 24vw, 100vw" /></div> : null}
           {say}
         </section>
       );

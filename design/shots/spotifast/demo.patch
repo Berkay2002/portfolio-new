@@ -51,3 +51,17 @@ index 4a232c2c..cf232495 100644
                              ),
                          ];
                      }
+diff --git a/src/theme.rs b/src/theme.rs
+--- a/src/theme.rs
++++ b/src/theme.rs
+@@ -375,8 +375,8 @@
+         dormant_background_opacity: 0.0,
+         dormant_handle_opacity: 0.0,
+         active_background_opacity: 0.0,
+-        active_handle_opacity: 0.55,
+-        interact_handle_opacity: 0.85,
++        active_handle_opacity: 0.0,
++        interact_handle_opacity: 0.0,
+         foreground_color: true,
+         ..egui::style::ScrollStyle::floating()
+     };

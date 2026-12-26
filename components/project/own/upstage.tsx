@@ -2,7 +2,7 @@ import { statsforspotify } from "@/lib/data/projects/statsforspotify";
 import { words as heads } from "../copy";
 import type { texts } from "../story";
 import { Fin } from "./ends";
-import { UpsFirst } from "./lazy";
+import { First } from "./lazy";
 import { Band, type Find, Near, Pic } from "./parts";
 import type { FirstWords } from "./upstage-first";
 import "./upstage.css";
@@ -99,7 +99,7 @@ export function Upstage({ t, lang, find }: { t: ReturnType<typeof texts>; lang: 
         <Line box="0 0 1000 560" className="if-wide" d="M500 0A380 380 0 0 0 880 380H1010" w={360} />
         <Line box="0 0 430 330" className="if-narrow" d="M215 0A172 172 0 0 0 387 172H440" w={310} />
         <p className="ups-say ups-across">{problem.slice(1).join(" ")}</p>
-        <UpsFirst lang={lang} t={w}>{t.choice}</UpsFirst>
+        <First lang={lang} t={w}>{t.choice}</First>
       </Band>
       <Band className="ups-beside" field={DARK} ink="#ffe4ea">
         <p className="ups-say">{told[1]}</p>

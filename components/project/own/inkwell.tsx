@@ -1,6 +1,6 @@
+import { Ask, Tiles } from "./lazy";
 import type { texts } from "../story";
-import { Ask, type AskWords } from "./inkwell-ask";
-import { Tiles } from "./inkwell-tiles";
+import type { AskWords } from "./inkwell-ask";
 import { Band, css, type Find, Near, Pic } from "./parts";
 import "./inkwell.css";
 

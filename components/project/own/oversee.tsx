@@ -1,6 +1,7 @@
+import { Floor } from "./lazy";
 import type { texts } from "../story";
 import { Car } from "./oversee-cars";
-import { Floor, type FloorWords } from "./oversee-floor";
+import type { FloorWords } from "./oversee-floor";
 import { Band } from "./parts";
 import "./oversee.css";
 

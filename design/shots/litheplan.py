@@ -23,7 +23,7 @@ def until(f, pg, words, picture=True, most=12):
 
 def plan(name, w, h, px, y0, y1):
     """Two courses clash in red, one of them moves to another term and everything fits; then all three terms, and the courses drop in again."""
-    with page(width=w, height=h, px=px, mobile=w < 500) as pg:
+    with page(width=w, height=h, px=px, mobile=w < 500, gpu=True) as pg: # gpu: without it the letters on the tilted cards are jagged
         go(pg); pg.get_by_text('Play again').wait_for(timeout=30000); a, b = y0(pg), y1(pg); to(pg, b); pg.wait_for_timeout(1500); to(pg, a); pg.wait_for_timeout(500)
         f = Film(pg, name); pg.get_by_text('Play again').click(); until(f, pg, CLASH, picture=False)
         for _ in range(40): pg.clock.run_for(17); pg.evaluate(FOLLOW, 17) # the red has landed

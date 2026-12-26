@@ -1,5 +1,6 @@
+import { Board } from "./lazy";
 import type { texts } from "../story";
-import { Board, type BoardWords } from "./litheplan-board";
+import type { BoardWords } from "./litheplan-board";
 import { oneSided, pairs } from "./litheplan-plan";
 import { Band, css, type Find, Near } from "./parts";
 import "./litheplan.css";

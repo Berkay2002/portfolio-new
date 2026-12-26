@@ -2,7 +2,7 @@ import { kliv } from "@/lib/data/projects/kliv";
 import type { texts } from "../story";
 import { Bars } from "./ends";
 import type { ClubWords } from "./kliv-calendar";
-import { KlivCalendar } from "./lazy";
+import { Calendar } from "./lazy";
 import { Band, type Find, Near, Pic } from "./parts";
 import "./kliv.css";
 
@@ -84,7 +84,7 @@ export function Kliv({ t, lang, find }: { t: ReturnType<typeof texts>; lang: "en
   return (
     <div className="own klv">
       <Band className="klv-club" field={GREEN} ink="#000000">
-        <KlivCalendar
+        <Calendar
           mail={<p>{choice[lang].slice(cut + 1)}</p>}
           only={<>{t.title}<p>{choice[lang].slice(0, cut)}</p></>}
           problem={<p>{problem[lang]}</p>}

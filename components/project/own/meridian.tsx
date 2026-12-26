@@ -1,7 +1,7 @@
+import { Flight } from "./lazy";
 import { Word } from "@/components/site/word";
 import type { Locale, Text } from "@/types";
 import type { texts } from "../story";
-import { Flight } from "./meridian-flight";
 import { DIAL, EYE, type Line, lines, LONG, placeOf, screenAt } from "./meridian-map";
 import { wake } from "./meridian-wake";
 import "./meridian.css";

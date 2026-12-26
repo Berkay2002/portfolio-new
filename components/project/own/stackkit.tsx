@@ -1,6 +1,7 @@
+import { Tower } from "./lazy";
 import type { texts } from "../story";
 import { Band, css } from "./parts";
-import { Tower, type TowerWords } from "./stackkit-tower";
+import type { TowerWords } from "./stackkit-tower";
 import "./stackkit.css";
 
 // Stackkit: one command, and the project it makes as a tower of its own files, a block for each part. The parts can be taken out and put in again, and every file that goes

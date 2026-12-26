@@ -1,6 +1,6 @@
+import { Again, Back } from "./lazy";
 import type { texts } from "../story";
 import { Grades } from "./ends";
-import { Again, Back } from "./genomlyst-again";
 import { example, grade, type Key, level, order } from "./genomlyst-rules";
 import { Band, css, type Find, Near, Pic } from "./parts";
 import "./genomlyst.css";

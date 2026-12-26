@@ -1,7 +1,7 @@
+import { Took } from "./lazy";
 import { Fragment } from "react";
 import { look } from "@/lib/site/fields";
 import type { texts } from "../story";
-import { Took } from "./fasttalk-took";
 import { Band, css } from "./parts";
 import "./fasttalk.css";
 

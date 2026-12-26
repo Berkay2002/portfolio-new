@@ -434,45 +434,85 @@
   "height": 1554,
   "bytes": 132711
  },
- "/images/projects/formula-racing/race-hud-sm.webp": {
-  "width": 800,
-  "height": 450,
-  "bytes": 33478
+ "/images/projects/formula-racing/corner-1290.avif": {
+  "width": 1290,
+  "height": 725,
+  "bytes": 51995
  },
- "/images/projects/formula-racing/race-hud.webp": {
+ "/images/projects/formula-racing/corner-1720.avif": {
+  "width": 1720,
+  "height": 966,
+  "bytes": 73984
+ },
+ "/images/projects/formula-racing/corner-860.avif": {
+  "width": 860,
+  "height": 483,
+  "bytes": 31690
+ },
+ "/images/projects/formula-racing/corner-close-1290.avif": {
+  "width": 1290,
+  "height": 967,
+  "bytes": 55555
+ },
+ "/images/projects/formula-racing/corner-close-860.avif": {
+  "width": 860,
+  "height": 645,
+  "bytes": 34458
+ },
+ "/images/projects/formula-racing/corner-close.avif": {
+  "width": 1494,
+  "height": 1120,
+  "bytes": 70981
+ },
+ "/images/projects/formula-racing/corner.avif": {
+  "width": 1994,
+  "height": 1120,
+  "bytes": 94077
+ },
+ "/images/projects/formula-racing/race-close-poster-1290.avif": {
+  "width": 1290,
+  "height": 967,
+  "bytes": 56459
+ },
+ "/images/projects/formula-racing/race-close-poster-860.avif": {
+  "width": 860,
+  "height": 645,
+  "bytes": 32384
+ },
+ "/images/projects/formula-racing/race-close-poster.avif": {
+  "width": 1494,
+  "height": 1120,
+  "bytes": 73058
+ },
+ "/images/projects/formula-racing/race-poster-1290.avif": {
+  "width": 1290,
+  "height": 725,
+  "bytes": 55083
+ },
+ "/images/projects/formula-racing/race-poster-1720.avif": {
+  "width": 1720,
+  "height": 966,
+  "bytes": 82725
+ },
+ "/images/projects/formula-racing/race-poster-860.avif": {
+  "width": 860,
+  "height": 483,
+  "bytes": 32762
+ },
+ "/images/projects/formula-racing/race-poster.avif": {
+  "width": 1994,
+  "height": 1120,
+  "bytes": 109361
+ },
+ "/images/projects/formula-racing/silverstone-aerial-860.avif": {
+  "width": 860,
+  "height": 484,
+  "bytes": 27856
+ },
+ "/images/projects/formula-racing/silverstone-aerial.avif": {
   "width": 1280,
   "height": 720,
-  "bytes": 74470
- },
- "/images/projects/formula-racing/race-poster-sm.webp": {
-  "width": 640,
-  "height": 360,
-  "bytes": 26218
- },
- "/images/projects/formula-racing/race-poster.webp": {
-  "width": 1280,
-  "height": 720,
-  "bytes": 69122
- },
- "/images/projects/formula-racing/silverstone-aerial-sm.webp": {
-  "width": 800,
-  "height": 450,
-  "bytes": 28978
- },
- "/images/projects/formula-racing/silverstone-aerial.webp": {
-  "width": 1280,
-  "height": 720,
-  "bytes": 67622
- },
- "/images/projects/formula-racing/silverstone-straight-sm.webp": {
-  "width": 800,
-  "height": 450,
-  "bytes": 19014
- },
- "/images/projects/formula-racing/silverstone-straight.webp": {
-  "width": 1280,
-  "height": 720,
-  "bytes": 46928
+  "bytes": 52044
  },
  "/images/projects/fractured-crown/council-1290.avif": {
   "width": 1290,
@@ -1032,12 +1072,12 @@
  "/images/projects/litheplan/start-phone-poster-860.avif": {
   "width": 860,
   "height": 1222,
-  "bytes": 22891
+  "bytes": 24180
  },
  "/images/projects/litheplan/start-phone-poster.avif": {
   "width": 1290,
   "height": 1833,
-  "bytes": 30550
+  "bytes": 32445
  },
  "/images/projects/litheplan/start-phone-sm.webp": {
   "width": 780,
@@ -1052,22 +1092,22 @@
  "/images/projects/litheplan/start-poster-1290.avif": {
   "width": 1290,
   "height": 806,
-  "bytes": 26887
+  "bytes": 28869
  },
  "/images/projects/litheplan/start-poster-1720.avif": {
   "width": 1720,
   "height": 1075,
-  "bytes": 35161
+  "bytes": 38553
  },
  "/images/projects/litheplan/start-poster-860.avif": {
   "width": 860,
   "height": 538,
-  "bytes": 18283
+  "bytes": 19545
  },
  "/images/projects/litheplan/start-poster.avif": {
   "width": 2560,
   "height": 1600,
-  "bytes": 46501
+  "bytes": 51962
  },
  "/images/projects/litheplan/start-sm.webp": {
   "width": 800,
@@ -1377,42 +1417,42 @@
  "/images/projects/spotifast/dj-chat-1290.avif": {
   "width": 1290,
   "height": 806,
-  "bytes": 47626
+  "bytes": 47567
  },
  "/images/projects/spotifast/dj-chat-1720.avif": {
   "width": 1720,
   "height": 1075,
-  "bytes": 68685
+  "bytes": 68492
  },
  "/images/projects/spotifast/dj-chat-2560.avif": {
   "width": 2560,
   "height": 1600,
-  "bytes": 116178
+  "bytes": 115705
  },
  "/images/projects/spotifast/dj-chat-860.avif": {
   "width": 860,
   "height": 538,
-  "bytes": 25516
+  "bytes": 25698
  },
  "/images/projects/spotifast/dj-chat-close-1290.avif": {
   "width": 1290,
   "height": 1275,
-  "bytes": 33490
+  "bytes": 26227
  },
  "/images/projects/spotifast/dj-chat-close-860.avif": {
   "width": 860,
   "height": 850,
-  "bytes": 21127
+  "bytes": 17452
  },
  "/images/projects/spotifast/dj-chat-close.avif": {
   "width": 1506,
   "height": 1488,
-  "bytes": 28609
+  "bytes": 27042
  },
  "/images/projects/spotifast/dj-chat.avif": {
   "width": 2880,
   "height": 1800,
-  "bytes": 115986
+  "bytes": 115831
  },
  "/images/projects/spotifast/home-1290.avif": {
   "width": 1290,
@@ -2889,26 +2929,6 @@
   "height": 300,
   "bytes": 36038
  },
- "/images/projects/thesis/title-page-sm.webp": {
-  "width": 800,
-  "height": 614,
-  "bytes": 23746
- },
- "/images/projects/thesis/title-page.webp": {
-  "width": 1400,
-  "height": 1075,
-  "bytes": 52088
- },
- "/images/projects/thesis/two-designs-close-sm.webp": {
-  "width": 800,
-  "height": 954,
-  "bytes": 23468
- },
- "/images/projects/thesis/two-designs-close.webp": {
-  "width": 1040,
-  "height": 1240,
-  "bytes": 35664
- },
  "/images/projects/thesis/two-designs-sm.webp": {
   "width": 800,
   "height": 441,
@@ -3457,23 +3477,47 @@
   "bytes": 964806,
   "seconds": 11.8
  },
- "/videos/formula-racing/race-sm.mp4": {
-  "width": 640,
-  "height": 360,
-  "bytes": 583213,
-  "seconds": 12
+ "/videos/formula-racing/race-1290.mp4": {
+  "width": 1290,
+  "height": 724,
+  "bytes": 3082171,
+  "seconds": 11.6
+ },
+ "/videos/formula-racing/race-1720.mp4": {
+  "width": 1720,
+  "height": 966,
+  "bytes": 4641995,
+  "seconds": 11.6
+ },
+ "/videos/formula-racing/race-860.mp4": {
+  "width": 860,
+  "height": 484,
+  "bytes": 1085879,
+  "seconds": 11.6
+ },
+ "/videos/formula-racing/race-close-1290.mp4": {
+  "width": 1290,
+  "height": 968,
+  "bytes": 3108377,
+  "seconds": 11.6
+ },
+ "/videos/formula-racing/race-close-860.mp4": {
+  "width": 860,
+  "height": 644,
+  "bytes": 1078374,
+  "seconds": 11.6
+ },
+ "/videos/formula-racing/race-close.mp4": {
+  "width": 1494,
+  "height": 1120,
+  "bytes": 4026388,
+  "seconds": 11.6
  },
  "/videos/formula-racing/race.mp4": {
-  "width": 1280,
-  "height": 720,
-  "bytes": 1920187,
-  "seconds": 12
- },
- "/videos/fractured-crown-intro.mp4": {
-  "width": 1280,
-  "height": 720,
-  "bytes": 2143263,
-  "seconds": 8
+  "width": 1994,
+  "height": 1120,
+  "bytes": 5970539,
+  "seconds": 11.6
  },
  "/videos/genomlyst/monthly-cost-1290.mp4": {
   "width": 1290,
@@ -3766,38 +3810,38 @@
  "/videos/litheplan/start-1290.mp4": {
   "width": 1290,
   "height": 806,
-  "bytes": 1654530,
-  "seconds": 12.2
+  "bytes": 1968771,
+  "seconds": 12.1
  },
  "/videos/litheplan/start-1720.mp4": {
   "width": 1720,
   "height": 1076,
-  "bytes": 2107091,
-  "seconds": 12.2
+  "bytes": 2461140,
+  "seconds": 12.1
  },
  "/videos/litheplan/start-860.mp4": {
   "width": 860,
   "height": 538,
-  "bytes": 749271,
-  "seconds": 12.2
+  "bytes": 854780,
+  "seconds": 12.1
  },
  "/videos/litheplan/start-phone-860.mp4": {
   "width": 860,
   "height": 1222,
-  "bytes": 1436688,
+  "bytes": 1449331,
   "seconds": 12.1
  },
  "/videos/litheplan/start-phone.mp4": {
   "width": 1290,
   "height": 1834,
-  "bytes": 2837435,
+  "bytes": 3043112,
   "seconds": 12.1
  },
  "/videos/litheplan/start.mp4": {
   "width": 2560,
   "height": 1600,
-  "bytes": 2859696,
-  "seconds": 12.2
+  "bytes": 3496453,
+  "seconds": 12.1
  },
  "/videos/solar-system/planets-1290.mp4": {
   "width": 1290,

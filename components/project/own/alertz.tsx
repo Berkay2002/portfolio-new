@@ -1,5 +1,6 @@
+import { Levels } from "./lazy";
 import type { texts } from "../story";
-import { Levels, type LevelWords } from "./alertz-levels";
+import type { LevelWords } from "./alertz-levels";
 import { Band } from "./parts";
 import "./alertz.css";
 

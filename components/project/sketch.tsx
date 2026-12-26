@@ -228,7 +228,7 @@ const Feta = () => <><path d="M-78 -30L10 -66L84 -30L-4 10Z" fill="#fffdf5" /><p
 const Pepper = () => <><path d="M-8 -84C-34 -112 -108 -96 -106 -26C-104 44 -70 118 -34 116C-18 116 -12 108 0 108S18 116 34 116C70 118 104 44 106 -26C108 -96 34 -112 8 -84Z" fill="#b5121b" /><path d="M-64 -62C-86 -40 -78 24 -58 62" fill="none" stroke="#f0605a" strokeLinecap="round" strokeWidth="15" /><path d="M-14 -78C-10 -108 -22 -126 -34 -138L-8 -150C10 -130 14 -104 14 -78Q0 -66 -14 -78Z" fill="#3f8a3c" /></>;
 const Leaf = () => <><path d="M0 118C-10 84 -84 70 -84 -8C-84 -70 -34 -98 0 -128C34 -98 84 -70 84 -8C84 70 10 84 0 118Z" fill="#3f9a45" /><path d="M0 150V-84M0 34L-44 0M0 34L44 0M0 -18L-34 -46M0 -18L34 -46" fill="none" stroke="#a9d98a" strokeLinecap="round" strokeWidth="9" /></>;
 const food = [Tomato, Bow, Onion, Feta, Pepper, Leaf];
-const Food = ({ of, x, y, a = 0, s = 1 }: { of: number; x: number; y: number; a?: number; s?: number }) => { const F = food[of]!; return <g transform={`translate(${x} ${y}) rotate(${a}) scale(${s})`}><F /></g>; };
+export const Food = ({ of, x, y, a = 0, s = 1 }: { of: number; x: number; y: number; a?: number; s?: number }) => { const F = food[of]!; return <g transform={`translate(${x} ${y}) rotate(${a}) scale(${s})`}><F /></g>; };
 const Pan: Draw = () => board("pan", (
   <>
     <rect fill="#3d1500" height="124" rx="40" width="900" x="1130" y="388" />

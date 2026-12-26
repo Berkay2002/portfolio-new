@@ -1,4 +1,4 @@
-import { Film } from "@/components/site/film";
+import { EMPTY, Film } from "@/components/site/film";
 import type { Locale, Media } from "@/types";
 import { words } from "./copy";
 
@@ -6,11 +6,12 @@ import { words } from "./copy";
 export const set = (m: Media) => (m.posterSizes ?? m.sizes).map((f) => `${f.src} ${f.width}w`).join(", ");
 
 // A picture or a film in the size it is shown.
-export function Shot({ m, lang, sizes, eager }: { m: Media; lang: Locale; sizes: string; eager?: boolean }) {
+export function Shot({ m, lang, sizes, eager, hidden }: { m: Media; lang: Locale; sizes: string; eager?: boolean; hidden?: string }) {
   if (m.kind === "film")
-    return <Film eager={eager} height={m.height} label={m.alt[lang]} pause={words.pause[lang]} play={words.play[lang]} poster={m.poster} posterSet={set(m)} sizes={sizes} sources={m.sizes} width={m.width} />;
+    return <Film eager={eager} height={m.height} hidden={hidden} label={m.alt[lang]} pause={words.pause[lang]} play={words.play[lang]} poster={m.poster} posterSet={set(m)} sizes={sizes} sources={m.sizes} width={m.width} />;
   // eslint-disable-next-line @next/next/no-img-element
-  return <img alt={m.alt[lang]} decoding={eager ? "sync" : "async"} fetchPriority={eager ? "high" : undefined} height={m.height} loading={eager ? "eager" : "lazy"} sizes={sizes} src={m.src} srcSet={set(m)} width={m.width} />;
+  const img = <img alt={m.alt[lang]} decoding={eager ? "sync" : "async"} fetchPriority={eager ? "high" : undefined} height={m.height} loading={eager ? "eager" : "lazy"} sizes={sizes} src={m.src} srcSet={set(m)} width={m.width} />;
+  return hidden ? <picture><source media={hidden} srcSet={EMPTY} />{img}</picture> : img;
 }
 
 // The same, and a press shows it as large as the screen allows. Without a script the link goes to the file.

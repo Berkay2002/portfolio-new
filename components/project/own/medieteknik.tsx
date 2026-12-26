@@ -2,7 +2,7 @@ import { medieteknik } from "@/lib/data/projects/medieteknik";
 import { words as heads } from "../copy";
 import type { texts } from "../story";
 import { Fin } from "./ends";
-import { MtkSew } from "./lazy";
+import { Sew } from "./lazy";
 import type { SewWords } from "./medieteknik-sew";
 import { Band, type Find } from "./parts";
 import "./medieteknik.css";
@@ -43,7 +43,7 @@ export function Medieteknik({ t, lang }: { t: ReturnType<typeof texts>; lang: "e
         <div className="mtk-sew">
           <h2 className="vh">{heads.result[lang]}</h2>
           <p className="mtk-found">{told[0]}</p>
-          <MtkSew lang={lang} t={w} />
+          <Sew lang={lang} t={w} />
           <p className="mtk-from">{w.from}</p>
         </div>
         <Fin kind="turned" t={{ ...t, now: <Sewn className="mtk-run"><p>{told[1]}</p></Sewn> }}><Legs /></Fin>

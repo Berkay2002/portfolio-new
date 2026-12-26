@@ -15,7 +15,7 @@ export const fracturedCrown: Project = {
   why: { en: "I wanted to play a game of hidden roles with friends without printed cards.", sv: "Jag ville spela ett spel med hemliga roller med vänner utan tryckta kort." },
   decision: {
     problem: { en: "Anyone can open the browser’s tools and look for the others’ secret roles.", sv: "Vem som helst kan öppna webbläsarens verktyg och leta efter de andras hemliga roller." },
-    choice: { en: "The server decides everything. A role or a hand of cards is only sent to the player it belongs to.", sv: "Servern bestämmer allt. En roll eller en hand med kort skickas bara till spelaren den tillhör." },
+    choice: { en: "The server decides everything. A role is only sent to the player it belongs to until the game is over.", sv: "Servern bestämmer allt. En roll skickas bara till spelaren den tillhör tills spelet är slut." },
   },
   result: { date: "2026-03-08", text: { en: "Share a room code, and five to ten friends are in the game without an account. Then nobody can be trusted.", sv: "Dela en rumskod, så är fem till tio vänner med i spelet utan konto. Sedan går ingen att lita på." } },
   role: { en: "The idea and the design. Most of the code was written with Lovable, a tool that builds apps with AI. The rules follow the board game Secret Hitler.", sv: "Idén och utformningen. Det mesta av koden skrevs med Lovable, ett verktyg som bygger appar med AI. Reglerna följer brädspelet Secret Hitler." },
@@ -31,9 +31,9 @@ export const fracturedCrown: Project = {
   ],
   title: "Fractured Crown",
   description:
-    "A game of hidden roles for 5 to 10 players in the browser. The server keeps the rules and the secrets, and the game can also be played inside Discord.",
+    "A game of hidden roles for 5 to 10 players in the browser. The server keeps the rules and the secret roles, and the game can also be played inside Discord.",
   descriptionSv:
-    "Ett spel med hemliga roller för 5 till 10 spelare i webbläsaren. Servern håller reglerna och hemligheterna, och spelet kan också spelas inne i Discord.",
+    "Ett spel med hemliga roller för 5 till 10 spelare i webbläsaren. Servern håller reglerna och de hemliga rollerna, och spelet kan också spelas inne i Discord.",
   technologies: [
     "TypeScript",
     "React",
@@ -49,7 +49,6 @@ export const fracturedCrown: Project = {
   ],
   link: "https://fractured-crown.lovable.app/",
   githubLink: "https://github.com/Berkay2002/fractured-crown",
-  video: "/videos/fractured-crown-intro.mp4",
   image: "/images/projects/fractured-crown/council.avif",
   imageAlt: "The council in Fractured Crown, where a player chooses between three edicts",
   imageAltSv: "Rådet i Fractured Crown, där en spelare väljer mellan tre lagar",
@@ -61,7 +60,7 @@ export const fracturedCrown: Project = {
     "The server runs the game: 13 functions handle elections, laws, the leader’s powers, the veto, the law that passes by itself after three failed votes, and every way to win. The browser never changes the game itself",
     "Changes reach every player as they happen, and the page also asks the server every two seconds, because the live messages don’t always arrive",
     "The more shadow laws are passed, the more the board decays, in six stages: ash, darker edges, red stains and a shaking screen",
-    "The secrets stay on the server: votes are hidden until all are counted, a role is only shown to its owner until the game is over, and a hand of cards is sent only to the player who holds it",
+    "Votes are hidden until all are counted, and a role is only sent to its owner until the game is over",
     "The game can be played inside Discord, with Discord’s own login",
     "All sounds are made by code in the browser, without a single sound file",
     "Made for phones too, with an action bar of its own, the keys J and N for voting, and cards that turn over when the roles are shown",
@@ -70,7 +69,7 @@ export const fracturedCrown: Project = {
     "Servern kör spelet: 13 funktioner sköter val, lagar, ledarens befogenheter, vetot, lagen som går igenom av sig själv efter tre misslyckade omröstningar och alla sätt att vinna. Webbläsaren ändrar aldrig själva spelet",
     "Ändringar når alla spelare när de sker, och sidan frågar dessutom servern varannan sekund, eftersom direktmeddelandena inte alltid kommer fram",
     "Ju fler skugglagar som går igenom, desto mer förfaller brädet, i sex steg: aska, mörkare kanter, röda fläckar och en skärm som skakar",
-    "Hemligheterna stannar på servern: röster är dolda tills alla är räknade, en roll visas bara för sin ägare tills spelet är slut, och korten på handen skickas bara till spelaren som har dem",
+    "Röster är dolda tills alla är räknade, och en roll skickas bara till sin ägare tills spelet är slut",
     "Spelet kan spelas inne i Discord, med Discords egen inloggning",
     "Alla ljud görs med kod i webbläsaren, utan en enda ljudfil",
     "Gjort även för mobilen, med en egen rad för knapparna, tangenterna J och N för att rösta och kort som vänds när rollerna visas",

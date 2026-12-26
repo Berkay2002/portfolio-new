@@ -1,8 +1,8 @@
+import { Marks } from "./lazy";
 import { cloneElement } from "react";
 import { look } from "@/lib/site/fields";
 import { sketch } from "../sketch";
 import type { texts } from "../story";
-import { Marks } from "./clairvoyant-marks";
 import { Curtain } from "./ends";
 import { Band } from "./parts";
 import "./clairvoyant.css";
