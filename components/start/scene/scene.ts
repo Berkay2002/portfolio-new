@@ -12,8 +12,8 @@ type Letter = { x: number; w: number; v: number[]; i: number[]; vao: WebGLVertex
 type Cut = 't' | 'w'
 type Letters = Record<string, Record<Cut, { width: number; letters: Letter[] }>>
 type Face = { w: number; h: number; lens: Vec[][] }
-type FilmTrack = { n: number; track: Vec3[]; from: number; group: number; rest: Vec; cuts: Record<string, Omit<Coded, 'dir'>> } // the last four: what a large screen gets (design/tools/film4k.py)
-type FilmNow = { fa: WebGLTexture; fb: WebGLTexture; ft: number; fbox: number[]; sun: Vec; horizon: number }
+type FilmTrack = { n: number; track: Vec3[]; from: number; group: number; rest: Vec; cuts: Record<string, Omit<Coded, 'dir'>>; drift: { from: number; most: number[] } } // the last five: what a large screen gets (design/tools/film4k.py)
+type FilmNow = { fa: WebGLTexture; fb: WebGLTexture; ft: number; slide: Vec3; fbox: number[]; sun: Vec; horizon: number }
 type Sharp = { i: number; tex: WebGLTexture; set: string }
 type Slot = { tex: WebGLTexture; i: number; large: boolean }
 type Place = { x?: number; y: number; cap: number }
@@ -134,6 +134,7 @@ export async function start(stage: HTMLElement): Promise<Scene | null> {
   // Phones, slow nets and the first moments have the light set: small pictures, one for each frame. A large screen has the film cut from the 4K master,
   // unpacked by the browser's own decoder.
   const frames: Blob[] = [], bitmaps = new Map<number, ImageBitmap | null>(), slots: Slot[] = [0, 1, 2].map(() => ({ tex: texture(gl), i: -1, large: false }))
+  let drift: WebGLTexture | null = null // how everything moves between two frames of the whole film. Without it they are only faded into each other.
   let set = '', hurry = () => {}, engineCame = () => {}, flight: Flight | undefined, opening = false, able4k = true, plays4k = false, began = false
   const moved = new Promise<void>((r) => (hurry = () => { began = true; r() })), engine = new Promise<void>((r) => (engineCame = r))
   const wide4k = () => L.film[2]! * canvas.width / W // how many of the screen's pixels the film is wide
@@ -167,6 +168,7 @@ export async function start(stage: HTMLElement): Promise<Scene | null> {
       await Promise.all([openFlight(), ...order.filter((i) => i > 11 && i <= film.from).map((i) => { order.splice(order.indexOf(i), 1); return get(i).catch(() => {}) })])
     }
     await moved
+    if (entire && !drift) image('film/drift.avif').then((b) => { drift = upload(b); b.close() }).catch(() => {})
     await Promise.all(order.splice(0, 9).map(get))
     // With the film one does not need the small pictures between these. On a slower net they come first, and then the film, however slow the start was.
     const need = () => order.length && set === want && !(flight && !flight.broken())
@@ -229,7 +231,8 @@ export async function start(stage: HTMLElement): Promise<Scene | null> {
     for (const [k, bmp] of bitmaps) if (bmp && Math.abs(k - a) > 18) { bmp.close(); bitmaps.delete(k) }
     const A = frameTex(a), B = frameTex(b, A), at = film.track[a]!, to = film.track[b]!, t = A.i === a && B.i === b ? f - a : 0 // two frames far apart are never laid over each other
     const [sx, sy, hz] = at.map((v, i) => mix(v, to[i]!, t)) as Vec3, x = entire ? sx : (sx * 1920 - 420) / 1080, [bx, by, bw, bh] = fbox as [number, number, number, number]
-    return { fa: A.tex, fb: B.tex, ft: t, fbox, sun: [bx + x * bw, by + sy * bh], horizon: by + hz * bh }
+    const most = entire && drift && A.i === a ? film.drift.most[a - film.drift.from] ?? 0 : 0
+    return { fa: A.tex, fb: B.tex, ft: t, slide: [2 * (a - film.drift.from), most, sharp ? clamp(sharp.i - a - t, -1, 1) : 0], fbox, sun: [bx + x * bw, by + sy * bh], horizon: by + hz * bh }
   }
 
   // ---- drawing
@@ -248,7 +251,7 @@ export async function start(stage: HTMLElement): Promise<Scene | null> {
   // `view` is how much more of the world than the screen's own is drawn: a small glass far away shows a wide sky.
   function drawFilm(F: FilmNow, y: number, view: number) {
     const x_ = (x: number) => W / 2 + (x - W / 2) / view, y_ = (y: number) => H / 2 + (y - H / 2) / view, box = ([x, y, w, h]: number[]) => [x_(x!), y_(y!), w! / view, h! / view]
-    const U: Values = { fa: F.fa, fb: F.fb, ft: F.ft, fbox: box(F.fbox), crisp: large ? canvas.width / W : 0, sharp: sharp?.tex ?? F.fa, there: sharp ? ease(there) : 0, sbox: box(sharpBox(F.fbox)) }
+    const U: Values = { fa: F.fa, fb: F.fb, ft: F.ft, drift: drift ?? F.fa, slide: F.slide, fbox: box(F.fbox), crisp: large ? canvas.width / W : 0, sharp: sharp?.tex ?? F.fa, there: sharp ? ease(there) : 0, sbox: box(sharpBox(F.fbox)) }
     rt.film.begin(...pw()); gl.disable(gl.BLEND)
     full(P.film!, { ...U, floorInk: VIOLET, lift: !tall && V <= 520 ? 100 / view : 0, rise: (tall ? [Math.min(V * 0.6, L.say[1]! - 120), Math.min(V * 0.9, L.say[1]! + 70)] : [Math.min(V * 0.7, L.say[1]! - 60), Math.min(V * 0.97, L.say[1]! + 60)]).map(y_) }); over()
     // The word rises out of the clouds behind the tower, like the light does, and stays high in the sky, where only the spires pass in
@@ -465,7 +468,7 @@ export async function start(stage: HTMLElement): Promise<Scene | null> {
     run: () => run(true),
     // in screens and screens a second; far away once the stage has left the window
     place: () => (running ? { y, speed } : { y: 99, speed: 0 }),
-    loaded: () => { ask(); return !!motor && !!shotTex.t && !!shotTex.w && (frames.filter(Boolean).length === film.n || (flight?.loaded() ?? 0) >= (film.n - film.from) / film.group) },
+    loaded: () => { ask(); return !!motor && !!shotTex.t && !!shotTex.w && (!entire || !!drift) && (frames.filter(Boolean).length === film.n || (flight?.loaded() ?? 0) >= (film.n - film.from) / film.group) },
     async at(yy, time, pictures = 10) { // for recordings, frame by frame
       running = false; most = pictures
       const rest = yy >= POUR[1] && yy <= TURNS[1]![0]

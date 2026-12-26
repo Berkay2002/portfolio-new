@@ -25,7 +25,7 @@ in vec2 px; out vec4 o; uniform vec3 ink; uniform float alpha,sa; void main(){ o
 // `crisp`: on a large screen, how many pixels it has to a point. There the picture is laid on the screen with nothing lost: where it has more pixels
 // than the screen each of the screen's is the middle of four places, and where it has as many they are read with a curve and not a straight line.
 const FILM = `
-uniform sampler2D fa,fb,sharp; uniform float ft,there,crisp; uniform vec4 fbox,sbox;
+uniform sampler2D fa,fb,sharp,drift; uniform float ft,there,crisp; uniform vec3 slide; uniform vec4 fbox,sbox;
 vec3 look(sampler2D s,vec2 uv,vec2 one){ vec2 n=vec2(textureSize(s,0)); if(crisp==0.) return texture(s,uv).rgb;
   if(one.x*n.x>1.2){ vec2 d=one*.27; return (texture(s,uv+vec2(d.x,d.y)).rgb+texture(s,uv+vec2(-d.x,d.y)).rgb+texture(s,uv+vec2(d.x,-d.y)).rgb+texture(s,uv-vec2(d.x,d.y)).rgb)*.25; }
   vec2 p=uv*n, c=floor(p-.5)+.5, f=p-c, a=f*(-.5+f*(1.-.5*f)), b=1.+f*f*(-2.5+1.5*f), e=f*(.5+f*(2.-1.5*f)), g=f*f*(-.5+.5*f), m=b+e; vec2 q=(c+e/m)/n, u=(c-1.)/n, v=(c+2.)/n;
@@ -34,16 +34,22 @@ vec3 look(sampler2D s,vec2 uv,vec2 one){ vec2 n=vec2(textureSize(s,0)); if(crisp
 vec3 pic(sampler2D s,vec2 uv,vec2 one){ return look(s,vec2(uv.x,clamp(uv.y,.002,.998)*2./3.),one*vec2(1.,2./3.)); }
 float mat(sampler2D s,vec2 uv){ return texture(s,vec2(clamp(uv.x,.002,.997)*.5,2./3.+clamp(uv.y,.003,.997)/3.)).r; }
 vec2 fuv(vec2 px){ vec2 u=(px-fbox.xy)/fbox.zw; u.x=abs(mod(u.x+1.,2.)-1.); return u; }
-vec3 airAt(vec2 px){ vec2 u=fuv(px), k=vec2(1.)/max(crisp,1.); if(there>=1.) return pic(sharp,(px-sbox.xy)/sbox.zw,k/sbox.zw);
-  vec3 c=pic(fa,u,k/fbox.zw); if(ft>0.) c=mix(c,pic(fb,u,k/fbox.zw),ft); return there>0.?mix(c,pic(sharp,(px-sbox.xy)/sbox.zw,k/sbox.zw),there):c; }
-float inFront(vec2 px){ vec2 u=fuv(px); float m=mix(mat(fa,u),mat(fb,u),ft); return there>0.?mix(m,mat(sharp,(px-sbox.xy)/sbox.zw),there):m; }
+// Between two frames everything has gone a part of its way, a ship further than the tower. The sheet drift says how far it goes in this gap (film4k.py),
+// and both frames, and the sharp one, are looked up where the thing is in them. slide: the gap's first map on the sheet, the longest way, the sharp frame's place.
+vec2 ua,ub,us; float share;
+void place(vec2 px){ vec2 u=fuv(px), v=vec2(0); if(slide.y>0.){ vec2 n=vec2(textureSize(drift,0)), t=n/16., m=clamp(u*t,vec2(.5),t-.5), c=t*vec2(mod(slide.x,16.),floor(slide.x/16.));
+    v=(vec2(texture(drift,(m+c)/n).r,texture(drift,(m+c+vec2(t.x,0))/n).r)*255.-128.)/127.*slide.y*vec2(1,16./9.); }
+  ua=u-ft*v; ub=u+(1.-ft)*v; us=(px-sbox.xy)/sbox.zw+slide.z*v; share=ub.x<0.||ub.x>1.?0.:ua.x<0.||ua.x>1.?1.:ft; } // what comes in at the side is only in one of them
+vec3 airAt(){ vec2 k=vec2(1.)/max(crisp,1.); if(there>=1.) return pic(sharp,us,k/sbox.zw);
+  vec3 c=pic(fa,ua,k/fbox.zw); if(ft>0.) c=mix(c,pic(fb,ub,k/fbox.zw),share); return there>0.?mix(c,pic(sharp,us,k/sbox.zw),there):c; }
+float inFront(){ float m=mix(mat(fa,ua),mat(fb,ub),share); return there>0.?mix(m,mat(sharp,us),there):m; }
 // Less than one step of the screen's own colours, so that a sky has none.
 vec3 grain(vec3 c){ uvec2 v=uvec2(gl_FragCoord.xy)*1664525u+1013904223u; v.x+=v.y*1664525u; v.y+=v.x*1664525u; v^=v>>16u; v.x+=v.y*1664525u; v.y+=v.x*1664525u; return c+(float(v.x>>24u)+float(v.y>>24u)-255.)/255./255.; }`
 export const FILM_FS = `in vec2 px; out vec4 o; uniform vec3 floorInk; uniform vec2 rise,size; uniform float lift; ${FILM} // lift: on a phone on its side the ground stands higher on the left, under the links
-void main(){ vec3 c=airAt(px); c=mix(vec3(dot(c,vec3(.3,.59,.11))),c,1.16); c=mix(c,floorInk,smoothstep(rise.x,rise.y,px.y+lift*(1.-smoothstep(.2,.42,px.x/size.x)))); o=vec4(grain(c),smoothstep(.15,.85,inFront(px))); }`
+void main(){ place(px); vec3 c=airAt(); c=mix(vec3(dot(c,vec3(.3,.59,.11))),c,1.16); c=mix(c,floorInk,smoothstep(rise.x,rise.y,px.y+lift*(1.-smoothstep(.2,.42,px.x/size.x)))); o=vec4(grain(c),smoothstep(.15,.85,inFront())); }`
 // A letter standing in the film: whatever is nearer than the letter covers it.
 export const FILM_LETTER_FS = `in vec2 px; out vec4 o; uniform vec3 ink; uniform float alpha; uniform vec2 foot; ${FILM}
-void main(){ float far=smoothstep(foot.x,foot.y,px.y); vec3 c=mix(ink,airAt(px),.02+.10*far); o=vec4(grain(c),(1.-smoothstep(.15,.85,inFront(px)))*alpha); }`
+void main(){ place(px); float far=smoothstep(foot.x,foot.y,px.y); vec3 c=mix(ink,airAt(),.02+.10*far); o=vec4(grain(c),(1.-smoothstep(.15,.85,inFront()))*alpha); }`
 
 // Upstage: the real screenshot, whose own background is the field, so it has no edge. The artists' pictures aren't faded: from pics.w and
 // down their column (from pics.x on the first row, which ends at pics.z, and pics.y on the others) has the row's own colour instead.
