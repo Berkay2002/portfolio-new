@@ -20,6 +20,12 @@ export const flows: Record<string, Station[]> = {
     s("graph", "Postgres", "deck, votes, row-level security", "kortlek, röster, radsäkerhet"),
     s("fan", "realtime", "presence and broadcast", "presence och broadcast"),
   ],
+  "the-meridian": [
+    s("in", "a moment", "any second of the film", "vilken sekund som helst i filmen", "ett ögonblick"),
+    s("graph", "the world", "where everything is just then", "var allt är just då", "världen"),
+    s("wave", "OptiX", "traces the light", "följer ljuset"),
+    s("fan", "the film", "picture and sound together", "bild och ljud tillsammans", "filmen"),
+  ],
   "voxel-project": [
     s("in", "seed", "noise for terrain and caves", "brus för terräng och grottor"),
     s("fan", "worker threads", "mesh chunks in parallel", "meshar chunkar parallellt", "arbetstrådar"),

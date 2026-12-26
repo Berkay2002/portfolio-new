@@ -13,6 +13,7 @@ import { ignitionLab } from "./projects/ignition-lab";
 import { inkwell } from "./projects/inkwell";
 import { rustPantry } from "./projects/rust-pantry";
 import { spotifast } from "./projects/spotifast";
+import { theMeridian } from "./projects/the-meridian";
 import { stackkit } from "./projects/stackkit";
 import { vokko } from "./projects/vokko";
 import { alertz } from "./projects/alertz";
@@ -43,6 +44,7 @@ export const personalInfo: PersonalInfo = {
 export const projects: Project[] = [
   agentTooling,
   vokko,
+  theMeridian,
   inkwell,
   spotifast,
   genomlyst,
@@ -76,6 +78,7 @@ export type ProjectTag = "ai" | "web" | "graphics" | "mobile";
 export const projectMeta: Record<string, { year: number; tags: ProjectTag[] }> = {
   "agent-tooling": { year: 2026, tags: ["ai"] },
   vokko: { year: 2026, tags: ["web"] },
+  "the-meridian": { year: 2026, tags: ["graphics"] },
   inkwell: { year: 2026, tags: ["graphics"] },
   spotifast: { year: 2026, tags: ["ai"] },
   genomlyst: { year: 2026, tags: ["web", "ai"] },
