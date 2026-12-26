@@ -29,7 +29,6 @@ export const Sew = part(() => import("./medieteknik-sew").then((m) => m.Sew));
 export const Flight = part(() => import("./meridian-flight").then((m) => m.Flight));
 export const Floor = part(() => import("./oversee-floor").then((m) => m.Floor));
 export const Pick = part(() => import("./pantry-pick").then((m) => m.Pick));
-export const Paint = part(() => import("./retrofy-paint").then((m) => m.Paint));
 export const Orbits = part(() => import("./solar-system-orbits").then((m) => m.Orbits));
 export const Steps = part(() => import("./solar-system-orbits").then((m) => m.Steps));
 export const Tower = part(() => import("./stackkit-tower").then((m) => m.Tower));

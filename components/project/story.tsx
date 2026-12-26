@@ -4,7 +4,7 @@ import type { Look } from "@/lib/site/fields";
 import type { Locale, Project } from "@/types";
 import { opening, type Stage } from "./content";
 import { day, list, old, oldList, plain, words } from "./copy";
-import { Evening, Fin, type Kind } from "./own/ends";
+import { Fin, type Kind } from "./own/ends";
 import { Band, Pic } from "./own/parts";
 import { Gallery } from "./gallery";
 import { Larder, sketch } from "./sketch";
@@ -61,7 +61,6 @@ export function Story(props: Props) {
 
 // How the short pages end: with their drawing, or with a shape of their own when the drawing came first.
 const ends: Record<string, { kind: Kind; shape?: React.ReactNode } | undefined> = {
-  retrofy: { kind: "split", shape: <Evening /> },
   snapgredient: { kind: "turned", shape: <Larder /> },
 };
 

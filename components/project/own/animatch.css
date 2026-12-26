@@ -1,21 +1,15 @@
 /* AniMatch: the fan of titles (animatch-fan.tsx). --r is the length of an arrow, and everything in the fan is a part of it. */
 /* An arrow with words on its shaft. --t is the shaft's thickness, --l the arrow's length. */
-.anif-say p, .anif-made { --t: 17vw; }
-.anif-say p > span, .anif-made > span { position: absolute; left: -2vw; width: var(--l); height: calc(var(--t) * 1.8); transform-origin: 0 50%; background: var(--paint); clip-path: polygon(0 22.3%, calc(100% - var(--t)) 22.3%, calc(100% - var(--t)) 0, 100% 50%, calc(100% - var(--t)) 100%, calc(100% - var(--t)) 77.7%, 0 77.7%); display: grid; align-items: center; padding-left: calc(var(--m) + 2vw); white-space: nowrap; }
+.anif-say p { --t: 17vw; }
+.anif-say p > span { position: absolute; left: -2vw; width: var(--l); height: calc(var(--t) * 1.8); transform-origin: 0 50%; background: var(--paint); clip-path: polygon(0 22.3%, calc(100% - var(--t)) 22.3%, calc(100% - var(--t)) 0, 100% 50%, calc(100% - var(--t)) 100%, calc(100% - var(--t)) 77.7%, 0 77.7%); display: grid; align-items: center; padding-left: calc(var(--m) + 2vw); white-space: nowrap; }
 .anif-say.band { height: 82vw; padding: 0; margin-top: 0; }
 .anif-say p { font-weight: 700; font-size: 6vw; line-height: 1.1; }
 .anif-say p > span > span > span { display: block; }
 .anif-say p > span:first-child { --l: 91vw; --paint: #261649; --a: -13deg; bottom: calc(var(--t) * 0.62 + 2vw); transform: rotate(var(--a)); color: #fff; }
 .anif-say p > span:last-child { --l: 101vw; --paint: #f2f0fe; bottom: calc(var(--t) * -0.46); transform: rotate(-8deg); color: #261649; }
 .anif-say::after { content: ""; position: absolute; inset: auto 0 -1px; height: calc(14.05vw + 3px); background: #f2f0fe; clip-path: polygon(0 calc(100% - 3px), 100% 0, 100% 100%, 0 100%); } /* the lower arrow is the edge of the next colour */
-.anif-made { position: relative; isolation: isolate; height: calc(var(--t) * 2.6); margin-inline: calc(-1 * var(--m)); --t: 18vw; }
-.own .anif-made.title { font-size: 8.8vw; }
-.anif-made::after { content: ""; position: absolute; z-index: -1; inset: auto 0 -1px; height: calc(var(--t) * 0.5); background: #7c3aed; }
-.anif-made > span:first-child { --l: 86vw; --paint: #cdbffb; bottom: calc(var(--t) * 0.95); }
-.anif-made > span:last-child { --l: 101vw; --paint: #7c3aed; bottom: calc(var(--t) * -0.41); color: #fff; }
 .anif.band { padding: clamp(40px, 4vw, 90px) var(--m) 0; --r: calc(100vw - 2 * var(--m)); --violet: #7c3aed; margin-top: 0; }
 .anif.band > * { margin-top: 0; }
-.anif.band > .anif-made { margin-top: clamp(64px, 7vw, 140px); }
 .anif > .title:first-child span { display: block; }
 .anif.band > .anif-how { margin-top: 0.8em; font-size: clamp(1.125rem, 1rem + 0.7vw, 1.75rem); line-height: 1.35; }
 .anif.band > .anif-play { margin-top: 28px; }
@@ -66,9 +60,6 @@
   .anif-fan { grid-area: 1 / 1 / 4; align-self: end; }
   .anif-weights { grid-area: 3 / 2; align-self: end; gap: clamp(0px, 0.8svh, 10px); font-size: 1.1em; margin-top: 24px; }
   .anif-weights input { height: clamp(44px, 5.4svh, 58px); }
-  .anif-made { grid-area: 5 / 1 / 6 / 3; --t: 9vw; }
-  .own .anif-made.title { font-size: 5vw; }
-  .anif-made > span:first-child { --l: 52vw; }
   .anif-say.band { height: 46vw; } .anif-say p { --t: 8vw; font-size: 3.2vw; } .anif-say p > span > span > span { display: inline; }
   .anif-say p > span:first-child { --l: 74vw; } .anif-say p > span:last-child { --l: 100vw; }
   .anif.band > .anif-note { grid-area: 4 / 1 / 5 / 3; margin-top: clamp(40px, 4vw, 80px); }
@@ -76,26 +67,22 @@
 .anif-end.band { padding: clamp(40px, 5vw, 100px) 0 0; margin-top: 0; }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .anif-say, .anif-made { view-timeline: --anis block; }
-    :is(.anif-say p, .anif-made) > span { animation: linear both; animation-timeline: --anis; }
+    .anif-say { view-timeline: --anis block; }
+    .anif-say p > span { animation: linear both; animation-timeline: --anis; }
     .anif-say p > span:first-child { animation-name: anif-closes; animation-range: entry 30% cover 50%; }
     .anif-say p > span:last-child { animation-name: anif-lands; animation-range: entry 0% entry 90%; }
-    .anif-made > span { animation-name: anif-goes; animation-range: entry 0% entry 110%; }
-    .anif-made > span:last-child { animation-range: entry 40% cover 42%; }
     .anif-fan { view-timeline: --anif block; }
     .anif-fan li { animation: anif-opens linear both; animation-timeline: --anif; animation-range: entry 20% entry 92%; } /* they lie on the ground and rise as the page comes */
   }
 }
 @keyframes anif-closes { from { transform: rotate(-31deg); } }
 @keyframes anif-lands { from { transform: rotate(-8deg) translateX(-88%); } }
-@keyframes anif-goes { from { transform: translateX(-96%); } }
 @keyframes anif-opens { from { transform: rotate(calc(var(--a) * 0.9deg)); } }
 @media (prefers-reduced-motion: reduce) { .anif-fan button, .anif-fan button.away { transition: opacity 200ms ease, visibility 0s; } }
 
 /* One flick of the thumb brings one new thing */
 @media (max-width: 759px) {
   .anif.band { padding-top: 110px; }
-  .anif.band > .anif-made { margin-top: 200px; }
   .anif-end.band { padding-top: 170px; }
   .anif-end .facts { margin-top: 80px; }
 }

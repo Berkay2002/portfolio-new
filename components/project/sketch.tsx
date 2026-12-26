@@ -202,24 +202,6 @@ const Ways: Draw = (c) => {
   return <>{draw("if-wide", "0 0 1600 800", "xMaxYMid meet", "M130 400H260", [260, 620, 960, 1300], "H1700")}{draw("if-narrow", "-60 0 980 800", "xMidYMid meet", "M-140 400H130", [130, 330, 530, 730], "H1000")}</>;
 };
 
-// Retrofy: a picture that changes where the text has passed.
-const Land = ({ sky, sun, hills }: { sky: string; sun: string; hills: string[] }) => (
-  <>
-    <rect fill={sky} height="720" width="1600" /><circle cx="800" cy="300" fill={sun} r="190" />
-    <path d="M0 420C240 280 420 300 640 400S1120 470 1600 270V720H0Z" fill={hills[0]} />
-    <path d="M0 520C300 440 520 560 820 500S1300 400 1600 500V720H0Z" fill={hills[1]} />
-    <path d="M0 640C260 560 620 660 900 610S1400 580 1600 640V720H0Z" fill={hills[2]} />
-  </>
-);
-const Change: Draw = (c) => board("change", (
-  <>
-    <Land hills={["#d99a1e", "#a8660f", c.deep]} sky={c.pale} sun="#e2571e" />
-    <clipPath id="passed"><rect className="passes" height="720" width="1600" x="-800" /></clipPath>
-    <g clipPath="url(#passed)"><Land hills={["#4a76ee", "#12338f", "#081a4f"]} sky={c.word} sun={c.pale} /></g>
-    <path className="passes" d="M730 0H786L800 16L814 0H870V34H826L817 46V674L826 686H870V720H814L800 704L786 720H730V686H774L783 674V46L774 34H730Z" fill="#fff" stroke={c.deep} strokeWidth="6" />
-  </>
-));
-
 // Snapgredient: the six things in the example photo (snapgredient/ingredients), large and flat.
 const Tomato = () => <><circle fill="#d92d20" r="104" /><circle fill="#f4685a" r="84" />{[0, 120, 240].map((a) => <path d="M0 -14C34 -22 46 -56 24 -70Q0 -80 -24 -70C-46 -56 -34 -22 0 -14Z" fill="#ffd9a0" key={a} transform={`rotate(${a})`} />)}</>;
 const Bow = () => <><path d="M-112 -66L-96 -48L-112 -30L-96 -10L-112 8L-96 28L-112 46L-98 66L-20 24H20L98 66L112 46L96 28L112 8L96 -10L112 -30L96 -48L112 -66L20 -24H-20Z" fill="#ffdf85" /><path d="M-22 -26Q0 -8 22 -26V26Q0 8 -22 26Z" fill="#e9b64a" /></>;
@@ -258,7 +240,6 @@ const drawings: Record<string, { draw: Draw; first?: boolean; floor?: (c: Colour
   researcher: { draw: Send, first: true },
   clairvoyant: { draw: Ball, first: true },
   oversee: { draw: Steps, floor: (c) => c.deep },
-  retrofy: { draw: Change, first: true },
   snapgredient: { draw: Pan },
 };
 // The pages without any picture have theirs on the first screen (lead.tsx).

@@ -2,7 +2,7 @@ import type { Locale } from "@/types";
 import { type Cut, type Film, openFilm, readable } from "./meridian-film";
 import data from "./meridian-flight.json";
 import { front } from "./meridian-front";
-import { DIAL, EYE, lines, LONG, placeOf, RING, ringAt, screenAt, secondOf } from "./meridian-map";
+import { DIAL, EYE, FIRST, lines, LONG, placeOf, RING, ringAt, screenAt, secondOf } from "./meridian-map";
 import { type Voice, voice } from "./meridian-sound";
 
 // The Meridian's page while it moves. The scroll is the film's time: the same place always gives the same picture, both ways.
@@ -13,6 +13,7 @@ const step = (a: number, b: number, x: number) => { const t = clamp((x - a) / (b
 const dot = (a: V3, b: V3) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 const FILES = "/videos/the-meridian/flight/", PICTURES = "/images/projects/the-meridian/flight/";
 const LIGHT = "#f3f0fe", DARK = "#1b0d45", DUSK = "#35245f", DAWN = "#7b6583", NIGHT = "#07040f";
+const SWING = 23; // half the way out: 46 places, which is less than the two groups of pictures the film keeps unpacked
 const PLANET = 6e6; // metres, the planet's radius in the film's code
 const EDGE = [240, RING - 272] as const; // the places that have a matte: before the first and after the second
 const FIRST_S = 2, LAST_S = 166; // what the dial reaches
@@ -156,7 +157,7 @@ export async function start(el: HTMLElement, lang: Locale) {
     const i = kept.get(n)!;
     return i.complete && i.naturalWidth ? i : undefined;
   }
-  let hung: ImageBitmap | undefined; // the picture that hangs on the canvas: at rest the place moves sixty times a second, the picture about six
+  let hung: ImageBitmap | undefined; // the picture that hangs on the canvas
   const fading = (k: number) => said.some((s) => (k > s.from && k < s.from + 14) || (k > s.to - 14 && k < s.to)); // no rest where a line is half there
   const rests = [...data.rests.filter((k) => !fading(k)), RING].map((k) => ({ k, u: screenAt(k) }));
   function paint(k: number, u: number) {
@@ -177,6 +178,17 @@ export async function start(el: HTMLElement, lang: Locale) {
       if (!pa && !pb && !small()) return false;
       if (pa) put(pa, grow(t));
       if (pb && (mix || !pa)) { ctx.globalAlpha = pa ? mix : 1; put(pb, grow(t - 1 + 0.05)); ctx.globalAlpha = 1; }
+      return true;
+    }
+    // The first screen moves so slowly that one would see it step from picture to picture beside the name, so there they flow into each other.
+    const a = Math.floor(k), t = k - a, pa = k > 0 && k < FIRST ? film?.get(a) : undefined, pb = pa && film?.get(a + 1);
+    if (pa && pb && before && mattes && before.draw(pa, mattes, a, box, W, H, { p: pb, t })) {
+      put(pa);
+      ctx.globalAlpha = t;
+      put(pb);
+      ctx.globalAlpha = 1;
+      hung = undefined;
+      el.classList.add("stood");
       return true;
     }
     const p = film?.get(r) ?? film?.near(r)?.[1];
@@ -440,13 +452,14 @@ export async function start(el: HTMLElement, lang: Locale) {
       const wants = still0 || !film ? 0 : 1 - step(0, 0.16, y);
       amp += (wants - amp) * (1 - Math.exp(-dt / 500));
       if (wants) swing += dt / 1000;
-      k = clamp(ringAt(y) + (amp > 0.002 ? 34 * amp * (1 - Math.cos((swing * Math.PI) / 9)) : 0), 0, RING - 1);
+      k = clamp(ringAt(y) + (amp > 0.002 ? SWING * amp * (1 - Math.cos((swing * Math.PI) / 9)) : 0), 0, RING - 1);
       if (held !== undefined) k = clamp(placeOf(held), 0, RING - 1);
       else if (y > EYE[0] + 0.2 && y < EYE[1] - 0.2) k = clamp(ringAt(y), 0, RING - 1);
       if (y === aim && glide && now - glide.at > glide.ms) { const r = rests.find((r) => Math.abs(r.u - y) < 0.002); if (r) rest(r.k); }
       if (opens && opened === 1 && shown < 0) rest(2965);
     }
     const r = clamp(Math.round(k), 0, RING - 1);
+    if (amp > 0.5 && r < 48 && now - quiet > 140) way = r < 24 ? 1 : -1; // the swing's two groups of pictures stay unpacked
     film?.want(r, way, held !== undefined ? 1 : 3);
     if (r < EDGE[0] + 24 || r >= EDGE[1] - 24) mattes?.want(r, way, 1);
     eye(y, dt);

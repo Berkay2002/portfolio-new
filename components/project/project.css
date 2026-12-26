@@ -360,9 +360,6 @@
   .row.two { grid-template-columns: 5fr 3fr; }
   .row.two .shot img { height: 58vw; object-fit: cover; }
   .row.two:nth-child(4n) { grid-template-columns: 3fr 5fr; }
-  /* Retrofy's phone screen from edge to edge. */
-  .hands .tall:has(a > img[src*="/retrofy/"]) { width: 100%; margin: 0; }
-  .band .hands .tall a > img[src*="/retrofy/"] { aspect-ratio: auto; border-radius: 0; }
 }
 
 /* ---- The long text ---- */

@@ -205,7 +205,7 @@
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     .sketch { view-timeline: --sketch block; }
-    .sketch :is(.bars, .blade, .taken, .hour, .minute, .answers, .arm, .sent, .curtain, .meridian, .closes, .car, .wheel, .rings, .passes, .slides, .fills, .pulled, .stirred) { animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --sketch; animation-range: cover 15% cover 75%; } /* not the short form: without a name the build drops its fill */
+    .sketch :is(.bars, .blade, .taken, .hour, .minute, .answers, .arm, .sent, .curtain, .meridian, .closes, .car, .wheel, .rings, .slides, .fills, .pulled, .stirred) { animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --sketch; animation-range: cover 15% cover 75%; } /* not the short form: without a name the build drops its fill */
     .sketch .bars { animation-name: next-source; }
     .sketch .blade { animation-name: unfold; animation-range: cover calc(12% + var(--n) * 5%) cover calc(38% + var(--n) * 5%); animation-timing-function: var(--ease-out); }
     .sketch .taken { animation-name: take; }
@@ -219,7 +219,6 @@
     .sketch .closes { animation-name: closes; }
     .sketch .car { animation-name: moves; } .sketch .wheel { animation-name: rolls; }
     .sketch .rings { animation-name: rings; animation-range: cover 40% cover 80%; }
-    .sketch .passes { animation-name: passes; }
     .sketch .stirred { animation-name: stir; animation-range: cover; }
     .sketch .slides { animation-name: slides; animation-range: cover 30% cover 48%; animation-timing-function: var(--ease-out); }
     .sketch .fills { animation-name: fills; }
@@ -256,7 +255,6 @@
 @keyframes moves { from { transform: translateX(-560px); } to { transform: translateX(110px); } }
 @keyframes rolls { from { transform: rotate(-480deg); } to { transform: rotate(290deg); } }
 @keyframes rings { 0%, 100% { transform: none; } 14%, 58% { transform: rotate(13deg); } 36% { transform: rotate(-13deg); } 78% { transform: rotate(-7deg); } }
-@keyframes passes { from { transform: translateX(-340px); } to { transform: translateX(340px); } }
 @keyframes stir { from { transform: rotate(-70deg); } to { transform: rotate(70deg); } }
 @keyframes slides { from { transform: translateX(-384px); } }
 @keyframes fills { from { stroke-dasharray: 8 100; } }
