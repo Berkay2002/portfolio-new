@@ -17,7 +17,6 @@ import { rustPantry } from "./projects/rust-pantry";
 import { stackkit } from "./projects/stackkit";
 import { vokko } from "./projects/vokko";
 import { alertz } from "./projects/alertz";
-import { retrofy } from "./projects/ai-image-editor";
 import { albyradet } from "./projects/albyradet";
 import { animatch } from "./projects/animatch";
 import { chatbot } from "./projects/chatbot";
@@ -81,7 +80,6 @@ export const projects: Project[] = [
   animatch,
   alertz,
   oversee,
-  retrofy,
   solarSystem,
   medieteknik,
 ];
@@ -108,7 +106,6 @@ export const projectMeta: Record<string, { year: number; tags: ProjectTag[] }> =
   fasttalk: { year: 2025, tags: ["ai"] },
   researcher: { year: 2025, tags: ["ai"] },
   oversee: { year: 2025, tags: ["web"] },
-  retrofy: { year: 2025, tags: ["ai", "web"] },
   albyradet: { year: 2024, tags: ["web"] },
   animatch: { year: 2024, tags: ["ai", "web"] },
   kliv: { year: 2025, tags: ["web"] },

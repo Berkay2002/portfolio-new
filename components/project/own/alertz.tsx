@@ -6,7 +6,7 @@ import "./alertz.css";
 
 // Alertz: a week of falling prices, and the visitor writes down the levels. What happens then is the app's own rule (alertz-week.ts).
 const INDIGO = "#282876";
-export const last = "#f4c430"; // the envelope is Retrofy's own yellow, so the next name stands on it without a passage
+export const last = "#f4c430"; // the envelope
 const GREEN = "#16a34a", PALE = "#e7f8e9";
 
 const words = {

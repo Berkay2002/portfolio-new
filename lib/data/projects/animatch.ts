@@ -13,7 +13,7 @@ export const animatch: Project = {
   colorInk: "#ffffff",
   why: { en: "It began as a course project about finding titles that resemble each other.", sv: "Det började som ett kursprojekt om att hitta titlar som liknar varandra." },
   result: { date: "2026-01-23", text: { en: "Choose a few titles you like, and it finds others with the same kind of story, genre and theme. The comparison runs in your own browser.", sv: "Välj några titlar du tycker om, så hittar den andra med samma slags handling, genre och tema. Jämförelsen görs i din egen webbläsare." } },
-  role: { en: "A course project by two students that I later kept building on.", sv: "Ett kursprojekt av två studenter som jag sedan fortsatte att bygga på." },
+  role: { en: "A course project I made with another student, and have developed further since.", sv: "Ett kursprojekt som jag gjorde tillsammans med en annan student och sedan har utvecklat vidare." },
   stack: ["Next.js", "Python", "PostgreSQL", "Web Worker"],
   links: [
     { kind: "source", label: { en: "Source code", sv: "Källkod" }, href: "https://github.com/Berkay2002/anime-recommendation" },

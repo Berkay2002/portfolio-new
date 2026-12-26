@@ -88,9 +88,6 @@ export const Heads = () => <svg {...whole} className="tail heads" viewBox="0 0 1
 // Clairvoyant: the curtain falls.
 export const Curtain = () => <div aria-hidden="true" className="tail curtains"><i /><i /></div>;
 
-// Retrofy: the picture's own evening.
-export const Evening = () => <svg {...whole} className="tail evening" viewBox="0 0 1000 420"><circle className="sun" cx="690" cy="190" fill="#e2571e" r="170" /><path d="M0 190C170 90 300 110 430 190S800 250 1000 110V420H0Z" fill="#4a76ee" /><path d="M0 260C200 200 330 290 520 240S820 180 1000 250V420H0Z" fill="#12338f" /></svg>;
-
 // Agent tooling: the six tools, standing in their case.
 export const Tools = () => <svg {...whole} className="tail tools" viewBox="0 0 1600 700">{[more[0]!, tools[2]!, more[1]!, tools[1]!, more[2]!, tools[0]!].map((d, i) => <g key={d} transform={`translate(${150 + i * 260} ${[1290, 1240, 1330, 1260, 1230, 1300][i]}) rotate(-90) scale(2)`}><path className="tool" d={d} fill={["#feefea", "#ffdccd", "#f3b79f"][i % 3]} style={css({ "--n": i })} /></g>)}</svg>;
 

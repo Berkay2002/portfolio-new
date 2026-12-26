@@ -31,7 +31,7 @@ const genomlystSizes = { reader: [640, 740, 860, 1147].map((w) => `/images/own/r
 const most: Record<string, number> = { atom: 194, fasttalk: 189, "fractured-crown": 225, genomlyst: 185, "ignition-lab": 201, inkwell: 194, kliv: 212, medieteknik: 194, "perfect-six": 214, "primitive-ui": 190, "solar-system": 196, spotifast: 199, statsforspotify: 210, vokko: 226, "voxel-project": 193 };
 
 // A short name would fill a wide screen by itself. These are lower there, so the drawing after them (story.tsx) is on the first screen too.
-const lower = new Set(["free-tv-addon", "retrofy", "researcher"]);
+const lower = new Set(["free-tv-addon", "researcher"]);
 
 // The first screen: the word and the picture stand in each other, in the way that suits the picture (stage() in content.ts).
 // The sentence and the links come in as children.

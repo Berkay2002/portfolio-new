@@ -11,7 +11,7 @@ const nextConfig = {
       // What people type or share for the CV. Redirects don't see capitals, so /resume.pdf is a rewrite below, or the file would lead to itself.
       ...["/cv", "/cv.pdf", "/resume", "/sv/cv", "/sv/cv.pdf", "/sv/resume", "/sv/resume.pdf"].map((source) => ({ source, destination: "/Resume.pdf", permanent: false })),
       // Left out of the site; not permanent, in case one comes back.
-      ...["atom", "free-tv-addon", "agent-tooling", "spotifast", "perfect-six", "clairvoyant", "snapgredient", "primitive-ui", "wikillm"].flatMap((id) => [
+      ...["atom", "free-tv-addon", "agent-tooling", "spotifast", "perfect-six", "clairvoyant", "snapgredient", "primitive-ui", "retrofy", "wikillm"].flatMap((id) => [
         { source: `/projects/${id}`, destination: "/projects", permanent: false },
         { source: `/sv/projects/${id}`, destination: "/sv/projects", permanent: false },
       ]),

@@ -18,7 +18,6 @@ import { Chatbot, last as kom } from "./municipality-chatbot";
 import { last as ovs, Oversee } from "./oversee";
 import type { Find } from "./parts";
 import { last as pan, Pantry } from "./rust-pantry";
-import { last as rfy, Retrofy } from "./retrofy";
 import { last as sly, Solar } from "./solar-system";
 import { last as stk, Stackkit } from "./stackkit";
 import { last as syng, Syngraph } from "./syngraph";
@@ -49,7 +48,6 @@ export const owns: Record<string, Own | undefined> = {
   "fractured-crown": own(Crown, crwn),
   medieteknik: own(Medieteknik, mtk),
   "voxel-project": own(Voxel, vxlc),
-  retrofy: own(Retrofy, rfy),
   "solar-system": own(Solar, sly),
   "ignition-lab": own(Ignition, iglb),
   "rust-pantry": own(Pantry, pan),

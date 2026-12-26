@@ -68,11 +68,6 @@ export const flows: Record<string, Station[]> = {
     s("graph", "Supabase", "scoped per org and role", "per organisation och roll"),
     s("fan", "dashboards", "analytics in Swedish", "analys på svenska", "dashboards"),
   ],
-  retrofy: [
-    s("in", "image + prompt", "resized in the browser", "skalas om i webbläsaren", "bild + prompt"),
-    s("wave", "Gemini", "edits the image", "redigerar bilden"),
-    s("graph", "history", "every version kept", "varje version sparas", "historik"),
-  ],
   albyradet: [
     s("in", "forms", "membership and contact", "medlemskap och kontakt", "formulär"),
     s("wave", "API", "limits requests, cleans the text", "begränsar anropen, rensar texten"),
