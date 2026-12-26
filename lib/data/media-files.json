@@ -1,9 +1,4 @@
 {
- "/images/projects/albyradet.png": {
-  "width": 1666,
-  "height": 1259,
-  "bytes": 1782504
- },
  "/images/projects/albyradet/goals-phone-860.avif": {
   "width": 860,
   "height": 1432,
@@ -153,21 +148,6 @@
   "width": 1600,
   "height": 1000,
   "bytes": 121518
- },
- "/images/projects/alertz/analytics.png": {
-  "width": 1997,
-  "height": 1200,
-  "bytes": 299281
- },
- "/images/projects/alertz/pick-detail.png": {
-  "width": 1997,
-  "height": 1200,
-  "bytes": 169003
- },
- "/images/projects/alertz/picks-dashboard.png": {
-  "width": 1997,
-  "height": 1200,
-  "bytes": 195069
  },
  "/images/projects/animatch.png": {
   "width": 1861,
@@ -2714,6 +2694,21 @@
   "height": 1800,
   "bytes": 65653
  },
+ "/images/projects/vokko/bot-1290.avif": {
+  "width": 1290,
+  "height": 1800,
+  "bytes": 78901
+ },
+ "/images/projects/vokko/bot-860.avif": {
+  "width": 860,
+  "height": 1200,
+  "bytes": 45477
+ },
+ "/images/projects/vokko/bot.avif": {
+  "width": 1720,
+  "height": 2400,
+  "bytes": 111127
+ },
  "/images/projects/vokko/chat-1290.avif": {
   "width": 1290,
   "height": 778,
@@ -2733,16 +2728,6 @@
   "width": 860,
   "height": 519,
   "bytes": 34643
- },
- "/images/projects/vokko/chat-close-860.avif": {
-  "width": 860,
-  "height": 1432,
-  "bytes": 67403
- },
- "/images/projects/vokko/chat-close.avif": {
-  "width": 1290,
-  "height": 2148,
-  "bytes": 110489
  },
  "/images/projects/vokko/chat.avif": {
   "width": 3024,
@@ -2784,45 +2769,60 @@
   "height": 1901,
   "bytes": 66679
  },
- "/images/projects/vokko/four-860.avif": {
-  "width": 860,
-  "height": 1800,
-  "bytes": 42008
- },
- "/images/projects/vokko/four.avif": {
-  "width": 1290,
-  "height": 2700,
-  "bytes": 59232
- },
- "/images/projects/vokko/game-phone-poster-860.avif": {
-  "width": 860,
-  "height": 1224,
-  "bytes": 31751
- },
- "/images/projects/vokko/game-phone-poster.avif": {
-  "width": 1290,
-  "height": 1836,
-  "bytes": 46742
- },
  "/images/projects/vokko/game-poster-1290.avif": {
   "width": 1290,
-  "height": 686,
-  "bytes": 38687
+  "height": 685,
+  "bytes": 41697
  },
  "/images/projects/vokko/game-poster-1720.avif": {
   "width": 1720,
   "height": 914,
-  "bytes": 54278
+  "bytes": 59043
  },
  "/images/projects/vokko/game-poster-860.avif": {
   "width": 860,
   "height": 457,
-  "bytes": 23068
+  "bytes": 25079
  },
  "/images/projects/vokko/game-poster.avif": {
   "width": 2560,
-  "height": 1361,
-  "bytes": 75837
+  "height": 1360,
+  "bytes": 82413
+ },
+ "/images/projects/vokko/people-1290.avif": {
+  "width": 1290,
+  "height": 1800,
+  "bytes": 25695
+ },
+ "/images/projects/vokko/people-860.avif": {
+  "width": 860,
+  "height": 1200,
+  "bytes": 17948
+ },
+ "/images/projects/vokko/people-wide-1290.avif": {
+  "width": 1290,
+  "height": 526,
+  "bytes": 11390
+ },
+ "/images/projects/vokko/people-wide-1720.avif": {
+  "width": 1720,
+  "height": 701,
+  "bytes": 14292
+ },
+ "/images/projects/vokko/people-wide-860.avif": {
+  "width": 860,
+  "height": 351,
+  "bytes": 7746
+ },
+ "/images/projects/vokko/people-wide.avif": {
+  "width": 2560,
+  "height": 1044,
+  "bytes": 19343
+ },
+ "/images/projects/vokko/people.avif": {
+  "width": 1720,
+  "height": 2400,
+  "bytes": 29428
  },
  "/images/projects/vokko/phone-860.avif": {
   "width": 860,
@@ -2833,6 +2833,46 @@
   "width": 1290,
   "height": 2160,
   "bytes": 214529
+ },
+ "/images/projects/vokko/roles-860.avif": {
+  "width": 860,
+  "height": 1355,
+  "bytes": 22147
+ },
+ "/images/projects/vokko/roles.avif": {
+  "width": 1290,
+  "height": 2033,
+  "bytes": 26307
+ },
+ "/images/projects/vokko/servers-1290.avif": {
+  "width": 1290,
+  "height": 1724,
+  "bytes": 27392
+ },
+ "/images/projects/vokko/servers-860.avif": {
+  "width": 860,
+  "height": 1150,
+  "bytes": 18378
+ },
+ "/images/projects/vokko/servers.avif": {
+  "width": 1720,
+  "height": 2299,
+  "bytes": 30008
+ },
+ "/images/projects/vokko/thread-1290.avif": {
+  "width": 1290,
+  "height": 1800,
+  "bytes": 45111
+ },
+ "/images/projects/vokko/thread-860.avif": {
+  "width": 860,
+  "height": 1200,
+  "bytes": 31132
+ },
+ "/images/projects/vokko/thread.avif": {
+  "width": 1720,
+  "height": 2400,
+  "bytes": 50504
  },
  "/images/projects/voxel-project/caves-poster-1290.avif": {
   "width": 1290,
@@ -3564,37 +3604,25 @@
  "/videos/vokko/game-1290.mp4": {
   "width": 1290,
   "height": 686,
-  "bytes": 690121,
+  "bytes": 717350,
   "seconds": 11.6
  },
  "/videos/vokko/game-1720.mp4": {
   "width": 1720,
   "height": 914,
-  "bytes": 934155,
+  "bytes": 1006210,
   "seconds": 11.6
  },
  "/videos/vokko/game-860.mp4": {
   "width": 860,
-  "height": 458,
-  "bytes": 352728,
-  "seconds": 11.6
- },
- "/videos/vokko/game-phone-860.mp4": {
-  "width": 860,
-  "height": 1224,
-  "bytes": 474285,
-  "seconds": 11.6
- },
- "/videos/vokko/game-phone.mp4": {
-  "width": 1290,
-  "height": 1836,
-  "bytes": 996277,
+  "height": 456,
+  "bytes": 346556,
   "seconds": 11.6
  },
  "/videos/vokko/game.mp4": {
   "width": 2560,
-  "height": 1362,
-  "bytes": 1476129,
+  "height": 1360,
+  "bytes": 1501863,
   "seconds": 11.6
  },
  "/videos/voxel-project/caves-1290.mp4": {

@@ -28,7 +28,7 @@ const genomlystSizes = { reader: [640, 740, 860, 1147].map((w) => `/images/own/r
 
 // Phones: the whole first screen, down to under the button, is never taller than what is seen when the visit begins. The picture takes
 // what the word and the text leave (.fit in project.css). This is the height it stops at, in hundredths of the width.
-const most: Record<string, number> = { atom: 194, fasttalk: 189, "fractured-crown": 225, genomlyst: 185, "ignition-lab": 201, inkwell: 194, kliv: 212, medieteknik: 194, "perfect-six": 214, "primitive-ui": 190, "solar-system": 196, spotifast: 199, statsforspotify: 210, vokko: 226, "voxel-project": 193 };
+const most: Record<string, number> = { atom: 194, fasttalk: 189, "fractured-crown": 225, genomlyst: 185, "ignition-lab": 201, inkwell: 194, kliv: 212, medieteknik: 194, "perfect-six": 214, "primitive-ui": 190, "solar-system": 196, spotifast: 199, statsforspotify: 210, vokko: 176, "voxel-project": 193 };
 
 // A short name would fill a wide screen by itself. These are lower there, so the drawing after them (story.tsx) is on the first screen too.
 const lower = new Set(["free-tv-addon", "researcher"]);

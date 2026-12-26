@@ -1,6 +1,8 @@
-import type { Project } from "@/types";
-import { ACROSS, belt, brush, found, ribbons, steps, TESTS } from "./shapes";
+import type { Locale, Project } from "@/types";
+import { belt, brush, ribbons, steps } from "./shapes";
 import "./scenes.css";
+import { Tests } from "./thesis";
+import { App } from "./vokko";
 
 // One large thing for each project, taken from its own work, standing free in the project's colour. Pictures for the eye only: the
 // name and the sentence beside it say what it is. Each has one small movement of its own that goes on while it is the chosen one.
@@ -89,23 +91,6 @@ const Plan = () => {
     </Draw>
   );
 };
-// Its drawing game: one of the three draws a mountain, the same as in the pictures on its page, and the others look on.
-const Faces = () => (
-  <Draw from="xMidYMid" view="10 20 860 770" whole>
-    <g transform="translate(70 40) rotate(-3 360 280) scale(2.4)">
-      <rect className="paper" height="233" rx="9" width="310" />
-      {[["ink-hill", "M31 186 78 67 116 133 153 46 213 186Z"], ["ink-sun", "M253 17 267 31 253 45 239 31Z"], ["ink-ground", "M12 209 103 197 213 213 298 202"]].map(([c, d], i) => <path className={`stroke ${c}`} d={d} key={c} pathLength="1" style={n(i)} />)}
-    </g>
-    {[["red", 40, 520, 240], ["amber", 316, 560, 210], ["mist", 566, 490, 280]].map(([c, x, y, s], i) => (
-      <g className="face" key={c}>
-        <g className={String(c)} transform={`translate(${x} ${y}) scale(${Number(s) / 100})`}>
-          <path d="M50 4c30 0 44 16 44 43 0 31-16 49-44 49S6 78 6 47C6 20 20 4 50 4Z" />
-          <g className="eyes" style={n(i)}><circle cx="35" cy="36" r="7" /><circle cx="65" cy="36" r="7" /></g>
-        </g>
-      </g>
-    ))}
-  </Draw>
-);
 // A paper of his with its title marked in the app's own yellow.
 const Pages = () => (
   <div className="pages">
@@ -116,27 +101,6 @@ const Pages = () => (
     <svg viewBox="0 0 760 983"><path d="M66 106 690 103" pathLength="1" /></svg>
   </div>
 );
-// Every test is a dot. A round glass goes over them, and under it one sees the few that matter.
-const Dots = () => {
-  const step = 840 / ACROSS, rows = Math.floor(TESTS / ACROSS), near = step * 8;
-  const dots = (id: string, size: number, r: number) => <pattern height={size} id={id} patternUnits="userSpaceOnUse" width={size}><circle cx={size / 2} cy={size / 2} r={r} /></pattern>;
-  return (
-    <Draw from="xMidYMin">
-      <defs>{dots("tests", step, 1.9)}{dots("near", near, 15)}<linearGradient id="shade"><stop /><stop offset="0.4" /></linearGradient><mask id="fade"><rect fill="url(#shade)" height="1100" width="840" /></mask><clipPath id="glass"><circle cx="440" cy="450" r="262" /></clipPath></defs>
-      <g mask="url(#fade)">
-        <rect className="tests" fill="url(#tests)" height={rows * step} width="840" />
-        <rect className="tests" fill="url(#tests)" height={step} width={(TESTS % ACROSS) * step} y={rows * step} />
-      </g>
-      <g className="held"><g className="glass">
-        <circle className="hole" cx="440" cy="450" r="262" />
-        <g clipPath="url(#glass)"><g className="under">
-          <rect fill="url(#near)" height={near * 40} width={near * 40} x={near * -14} y={near * -14} />
-          {found.map(([x, y]) => <circle className="hit" cx={(x! + 0.5) * near} cy={(y! + 0.5) * near} key={`${x} ${y}`} r="31" />)}
-        </g></g>
-      </g></g>
-    </Draw>
-  );
-};
 // It talks with you: a mouth.
 const Mouth = () => (
   <Draw from="xMidYMid" view="10 210 820 530" whole>
@@ -149,7 +113,7 @@ const Mouth = () => (
   </Draw>
 );
 
-const scenes: Record<string, (() => React.ReactNode) | undefined> = {
-  kliv: Kliv, "ea-bygg-detalj": Steps, albyradet: Alby, genomlyst: Reader, statsforspotify: Upstage, litheplan: Plan, vokko: Faces, inkwell: Pages, "ignition-lab": Engine, thesis: Dots, fasttalk: Mouth,
+const scenes: Record<string, ((p: { lang: Locale }) => React.ReactNode) | undefined> = {
+  kliv: Kliv, "ea-bygg-detalj": Steps, albyradet: Alby, genomlyst: Reader, statsforspotify: Upstage, litheplan: Plan, vokko: App, inkwell: Pages, "ignition-lab": Engine, thesis: Tests, fasttalk: Mouth,
 };
 export const sceneOf = (p: Project) => scenes[p.id];

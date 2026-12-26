@@ -1,3 +1,4 @@
+import { Tests } from "@/components/list/scenes/thesis";
 import type { Locale } from "@/types";
 import { css } from "./own/parts";
 
@@ -187,20 +188,8 @@ const bell = (c: Colours, k: number, h: number, at: string, fit?: string) => boa
   </>
 ), `0 0 1600 ${h}`, fit);
 
-// The thesis: a question parts in three, each part goes through a tool of its own, and the three dots meet as one.
-const Ways: Draw = (c) => {
-  const draw = (name: string, box: string, fit: string, start: string, [x, x1, x2, x3]: number[], end: string) => {
-    const ways = [130, 400, 670].map((y) => `${start}C${x! + 150} 400 ${x! + 150} ${y} ${x1} ${y}H${x2}C${x2! + 150} ${y} ${x2! + 150} 400 ${x3} 400`);
-    return <div className={name}>{board("paths", (
-      <>
-        <g fill="none" stroke={c.word} strokeLinecap="round" strokeWidth="120">{name === "if-narrow" ? <path d="M-1400 400H130M730 400H2300" /> : null}{ways.map((d) => <path d={d + end} key={d} />)}</g>
-        {[130, 400, 670].map((y) => <circle cx={(x1! + x2!) / 2} cy={y} fill={c.pale} key={y} r="104" />)}
-        {ways.map((d, i) => <circle className="asked" fill={c.deep} key={d} r="38" style={css({ "offsetPath": `path("${d}")`, "--n": i })} />)}
-      </>
-    ), box, fit)}</div>;
-  };
-  return <>{draw("if-wide", "0 0 1600 800", "xMaxYMid meet", "M130 400H260", [260, 620, 960, 1300], "H1700")}{draw("if-narrow", "-60 0 980 800", "xMidYMid meet", "M-140 400H130", [130, 330, 530, 730], "H1000")}</>;
-};
+// The thesis: the card index, wide (components/list/scenes/thesis.tsx).
+const Index: Draw = (_, lang) => <Tests lang={lang} page />;
 
 // Snapgredient: the six things in the example photo (snapgredient/ingredients), large and flat.
 const Tomato = () => <><circle fill="#d92d20" r="104" /><circle fill="#f4685a" r="84" />{[0, 120, 240].map((a) => <path d="M0 -14C34 -22 46 -56 24 -70Q0 -80 -24 -70C-46 -56 -34 -22 0 -14Z" fill="#ffd9a0" key={a} transform={`rotate(${a})`} />)}</>;
@@ -243,6 +232,6 @@ const drawings: Record<string, { draw: Draw; first?: boolean; floor?: (c: Colour
   snapgredient: { draw: Pan },
 };
 // The pages without any picture have theirs on the first screen (lead.tsx).
-export const opens: Record<string, Draw | undefined> = { "agent-tooling": Knife, "municipality-chatbot": Hall, animatch: Alike, oversee: Board, alertz: Bell, thesis: Ways };
+export const opens: Record<string, Draw | undefined> = { "agent-tooling": Knife, "municipality-chatbot": Hall, animatch: Alike, oversee: Board, alertz: Bell, thesis: Index };
 export const isDrawn = (id: string) => id in drawings || id in opens;
 export const sketch = (id: string, c: Colours, lang: Locale) => { const d = drawings[id]; return d ? { first: d.first, floor: d.floor?.(c) ?? c.field, picture: d.draw(c, lang) } : undefined; };

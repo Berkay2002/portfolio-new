@@ -224,7 +224,7 @@
 .opens .view { overflow: clip; }
 .opens .view .sketch { height: 100%; }
 @media (orientation: landscape) { .opens .fourth { display: none; } } /* Oversee: there the board ends under the third row */
-.opens .if-narrow :is(.hall, .paths) { overflow: visible; } /* the ground and the ribbons go on to the edges */
+.opens .if-narrow .hall { overflow: visible; } /* the ground goes on to the edges */
 .opens .view > div { height: 100%; }
 @media (max-width: 899px) {
   .opens .view > .if-wide { display: none; }
@@ -260,7 +260,8 @@
   [data-project="municipality-chatbot"].opens .view .sketch { position: static; height: 45vw; }
   [data-project="municipality-chatbot"].opens :is(.stand, .spoken) { z-index: 1; }
   [data-project="municipality-chatbot"].opens .spoken { align-self: start; max-width: 40vw; padding-bottom: 27vw; }
-  [data-project="thesis"].opens .view { margin-right: 0; }
+  [data-project="thesis"].opens .view { grid-column: 1 / -1; margin: 0; }
+  [data-project="thesis"].opens .spoken { z-index: 1; }
   /* The sentence stands in what the price has under it. */
   [data-project="alertz"].opens { grid-template-columns: 38% minmax(0, 1fr); }
   [data-project="alertz"].opens .view { grid-column: 1 / -1; }
@@ -280,14 +281,11 @@
   .opens .sketch .steeper { animation: steeper 1100ms 350ms var(--ease-out) backwards; }
   .opens .sketch .answers { animation: answers 260ms 700ms var(--ease-out) backwards; }
   .opens .sketch .rings { animation: rings-once 1300ms 700ms ease-in-out backwards; }
-  .opens .sketch .asked { animation: asked 1400ms calc(500ms + var(--n) * 90ms) cubic-bezier(0.77, 0, 0.175, 1) backwards; }
   .opens .sketch .dragged { animation: dragged 1000ms 500ms var(--ease-in-out, cubic-bezier(0.77, 0, 0.175, 1)) backwards; }
 }
 @keyframes closes-once { from { transform: rotate(-39deg); } }
 @keyframes steeper { from { transform: rotate(-76deg); } }
 @keyframes rings-once { 20%, 60% { transform: rotate(11deg); } 40% { transform: rotate(-11deg); } 80% { transform: rotate(-5deg); } }
-.sketch .asked { offset-rotate: 0deg; offset-distance: 100%; }
-@keyframes asked { from { offset-distance: 8%; } }
 @keyframes dragged { from { transform: translate(-228px, 200px); } }
 
 /* ---- After it: the pale part ---- */
@@ -427,8 +425,6 @@
   .lead.thing .word > span { font-size: min(calc(var(--ws) * 1cqw), 46svh); }
   .through .word > span { font-size: min(calc(var(--ws) * 1cqw), 40svh); }
   .through .stand { top: 58px; }
-  [data-project="thesis"].opens .view > .if-wide { display: block; }
-  [data-project="thesis"].opens .view > .if-narrow { display: none; }
   /* The tower and the name fill the screen, and the text lies in the dusk at its foot. */
   .through { --up: max(0px, 56.25vw + 146px - 100svh); }
   .through .spoken { margin-top: calc(-1 * var(--up)); padding-bottom: 20px; }

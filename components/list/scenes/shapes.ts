@@ -35,11 +35,6 @@ export function brush(x: number, y: number, long: number, high: number, seed: nu
 // The sixty measured waits of the FastTalk benchmark, one bar each, model by model in turn, so they read as a voice.
 export const voice = Array.from({ length: 20 }, (_, i) => runs.map((r) => r[i]!)).flat();
 
-// 11,366 tests, one dot each.
-export const TESTS = 11366, ACROSS = 94;
-// The few that matter: cells of the enlarged field, spread so that two to four are under the glass wherever it is.
-export const found = [[4, 4], [8, 7], [5, 9], [9, 3], [12, 6], [1, 6], [11, 11], [2, 1], [7, 13], [14, 2], [15, 9], [-2, 3], [-3, 9], [3, 14], [12, 15], [7, 0], [-1, 12], [16, 13], [10, -3], [4, -4], [-4, -1], [15, -4]];
-
 // Two weeks of a chart: from what place to what place. The first one climbs from nine to one.
 export const ribbons = ([[9, 1], [1, 3], [2, 5], [4, 2], [3, 7]] as const).map(([a, b]) => {
   const y = (p: number) => 40 + p * 94;

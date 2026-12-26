@@ -97,7 +97,7 @@ export function Fasttalk({ t }: Props) {
         <Why t={t} />
         <div aria-hidden="true" className="talks">
           <svg {...svg} className="voice" viewBox="0 0 1200 640">{voice.map((ms, i) => <rect height={heard(ms)} key={i} width="13" x={i * 20 + 3.5} y={320 - heard(ms) / 2} />)}</svg>
-          <div className="mouth" data-on=""><div className="scene"><Mouth /></div></div>
+          <div className="mouth" data-on=""><div className="scene"><Mouth lang="en" /></div></div>
         </div>
         <Told t={t} />
       </Band>

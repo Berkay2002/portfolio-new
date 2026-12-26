@@ -88,7 +88,7 @@ export function TwoWays({ lang, why, children }: { lang: Locale; why: React.Reac
   const s = said[lang], paper = links(thesis, lang)[0];
   return (
     <>
-      <Band className="round" field="#0d2634" ink="#eaf2f6">
+      <Band className="round" field="#2b0a1c" ink="#ffeedd">
         {why}
         <div className="parts"><h2 className="title">{s.react}</h2><Loop lang={lang} s={s} /></div>
       </Band>

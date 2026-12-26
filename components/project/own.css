@@ -189,13 +189,13 @@
 .thes .round { padding-bottom: 0; }
 .thes .round .way { margin-bottom: -1px; }
 .thes .line { fill: none; stroke: #f58a1f; }
-.thes .tasks .line { stroke: #0d2634; }
-.thes .hub { fill: #0d2634; }
+.thes .tasks .line { stroke: #2b0a1c; }
+.thes .hub { fill: #2b0a1c; }
 .thes .tasks .way { fill: #fff; }
 .thes .way .big { font-family: var(--font-display), "Arial Black", sans-serif; font-weight: 900; font-stretch: 78%; }
 .thes .way .dark { fill: #261300; }
-.thes .tool { fill: #0d2634; }
-.thes .tool circle { fill: #cfe0ea; }
+.thes .tool { fill: #2b0a1c; }
+.thes .tool circle { fill: #ffe0b5; }
 .thes .dot { fill: #fff; offset-distance: 14%; offset-rotate: 0deg; }
 .thes .tasks .dot { fill: #f58a1f; offset-distance: 32%; }
 .thes .parts > p { margin-top: clamp(24px, 3vw, 56px); }
