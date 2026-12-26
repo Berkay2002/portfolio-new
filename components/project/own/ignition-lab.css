@@ -7,11 +7,13 @@
 .iglb-edge { width: 100%; height: var(--edge); transform: scaleY(-1); }
 
 /* The film is wider than the page: Pause stands at the page's margin. */
-.iglb .iglb-crank .film button { right: 18vw; }
+.iglb .iglb-crank .film button { right: 6vw; }
 
 /* The crank, and the words where it turns. */
 .iglb-crank { padding-bottom: clamp(36px, 5vw, 96px) !important; }
-.iglb-crank .shot { width: 128vw; margin-left: -10vw; }
+.iglb-crank .shot { width: 112vw; margin-left: -6vw; }
+.iglb-bare { mix-blend-mode: multiply; } /* its ground is white: it takes the band's colour. The whole of it at once, or the poster shows through the film */
+.iglb-bare video { filter: brightness(1.01); } /* the film's white comes out as 253, and that is a box one can see */
 .iglb-crank > div { padding: 0 var(--m); margin-top: -4vw; }
 
 /* The eight, one below the other, each a quarter of a turn after the one before. */
@@ -52,7 +54,6 @@
 .iglb-piston .more { padding: 0; }
 @media (min-width: 760px) {
   .iglb-crank { display: grid; grid-template-columns: 5fr 8fr; align-items: center; } .iglb-crank .iglb-edge { grid-column: 1 / -1; }
-  .iglb .iglb-crank .film button { right: 6vw; }
   .iglb-crank .shot { grid-area: 2 / 2; width: 70vw; margin: -5vw -6vw 0 0; } .iglb-crank > div { grid-area: 2 / 1; margin: 0; padding-right: 0; z-index: 1; }
   .iglb-said { display: grid; grid-template-columns: max-content 1fr; gap: 0 5vw; align-items: center; } .own .iglb-said .title { font-size: 4.2vw; } .iglb-said p { margin: 0; font-size: 1.12em; } .iglb-said p + p { margin-top: 0.8em; } .own .iglb-said p { max-width: 42em; }
   .iglb-play { padding: 0; } .iglb-dark { --row: 74px; }

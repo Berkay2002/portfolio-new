@@ -10,11 +10,11 @@ import { Meridian } from "./own/meridian";
 import { Shot } from "./picture";
 import { notes, opens } from "./sketch";
 
-// Ignition Lab: his own Blender model, without its studio, opening in front of the word. Made by design/tools/engine_open.py.
-const still = "/images/projects/ignition-lab/engine-open";
+// Ignition Lab: his own model, opening in front of the word, drawn as on the start page. Made by design/tools/engine_files.py.
+const still = "/images/projects/ignition-lab/v8-open";
 const engine = {
-  wide: { film: "/videos/ignition-lab/engine-open.mp4", front: `${still}-front.webp`, width: 1800, height: 1800 },
-  tall: { film: "/videos/ignition-lab/engine-open-phone.mp4", front: `${still}-phone-front-860.avif 860w, ${still}-phone-front.avif 1440w`, sizes: "117vw", width: 1440, height: 1440 },
+  wide: { film: "/videos/ignition-lab/v8-open.mp4", front: `${still}-front-1200.avif 1200w, ${still}-front.avif 2400w`, sizes: "(max-width: 1023px) 93vw, 68vw", width: 2400, height: 2400 },
+  tall: { film: "/videos/ignition-lab/v8-open-phone.mp4", front: `${still}-phone-front-860.avif 860w, ${still}-phone-front.avif 1440w`, sizes: "117vw", width: 1440, height: 1440 },
 };
 
 // Genomlyst: the woman who reads the report, from its own start page (design/tools/own_shapes.py), or the report itself (design/tools/genomlyst_report.mjs).

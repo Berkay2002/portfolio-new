@@ -15,7 +15,13 @@
 .scene.albyradet text { fill: #111; }
 .scene .pull { fill: #fff; transform-origin: 0 0; }
 .scene .reader { position: absolute; left: 1cqw; top: 9cqh; width: max(112cqw, 100cqh); max-width: none; }
-.scene .engine { position: absolute; left: 2cqw; top: calc(50% + 36px); width: min(106cqw, (100cqh - 120px) * 1.1); max-width: none; translate: 0 -52%; } /* whole: inside the edge of the page and under the bar */
+.scene .engine { position: absolute; left: 2cqw; top: calc(50% + 36px); width: min(106cqw, (100cqh - 120px) * 1.1); aspect-ratio: 1; translate: 0 -52%; } /* whole: inside the edge of the page and under the bar */
+@property --rock { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --shut { syntax: "<number>"; inherits: true; initial-value: 0; }
+/* How far open: 0.66 is all the way, as on its own page. Each piece goes its own way (engine-parts.ts). */
+.scene .engine { --open: calc(max(0, 0.66 - 0.12 * var(--rock) - 0.6 * var(--shut))); }
+.scene .engine i { position: absolute; overflow: hidden; translate: calc(var(--x) * 1% * var(--open)) calc(var(--y) * 1% * var(--open)); }
+.scene .engine img { position: absolute; max-width: none; height: auto; }
 .scene .ribbon { fill: none; stroke-width: 84; stroke: #f599b4; stroke-linecap: round; }
 .scene .r0 { stroke: #f7b7a0; }
 .scene .r1 { stroke: #f0769a; }
@@ -38,7 +44,7 @@
 
 /* The thing stands there already when its colour uncovers it: one entrance, not two. Then it does one thing of its own. */
 @media (prefers-reduced-motion: no-preference) {
-  [data-on] .engine { animation: idle 170ms linear 700ms infinite alternate; }
+  [data-on] .engine { animation: rock 4.6s var(--ease-in-out) 500ms infinite alternate; transition: --shut 450ms var(--ease-out); }
   /* What it goes on doing. Only the chosen one moves, and nothing does when the list is off the screen (pouring.tsx). */
   .scene :is(.tied, .runs) { transform-box: fill-box; }
   [data-on] .tied { transform-origin: 0 0; animation: sway 2.6s ease-in-out infinite alternate; }
@@ -49,7 +55,7 @@
   [data-on] picture img { transform-origin: 60% 40%; animation: closer 16s ease-in-out infinite alternate; }
   .names[data-away] * { animation-play-state: paused !important; }
 }
-@keyframes idle { to { transform: translate(1.5px, -2px); } }
+@keyframes rock { to { --rock: 1; } }
 @keyframes sway { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
 @keyframes stroke { 0% { transform: scaleX(0); } 6%, 94% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
 @keyframes nod { to { transform: rotate(-1.6deg); } }

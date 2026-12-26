@@ -657,22 +657,22 @@
  "/images/projects/ignition-lab/crank-poster-1290.avif": {
   "width": 1290,
   "height": 1103,
-  "bytes": 20748
+  "bytes": 39903
  },
  "/images/projects/ignition-lab/crank-poster-1720.avif": {
   "width": 1720,
   "height": 1470,
-  "bytes": 28720
+  "bytes": 55759
  },
  "/images/projects/ignition-lab/crank-poster-860.avif": {
   "width": 860,
   "height": 735,
-  "bytes": 12808
+  "bytes": 25087
  },
  "/images/projects/ignition-lab/crank-poster.avif": {
-  "width": 2536,
-  "height": 2168,
-  "bytes": 48542
+  "width": 2688,
+  "height": 2298,
+  "bytes": 119125
  },
  "/images/projects/ignition-lab/cutaway-sm.webp": {
   "width": 800,
@@ -724,21 +724,6 @@
   "height": 900,
   "bytes": 69878
  },
- "/images/projects/ignition-lab/engine-open-front.webp": {
-  "width": 1800,
-  "height": 1800,
-  "bytes": 138846
- },
- "/images/projects/ignition-lab/engine-open-phone-front-860.avif": {
-  "width": 860,
-  "height": 860,
-  "bytes": 53588
- },
- "/images/projects/ignition-lab/engine-open-phone-front.avif": {
-  "width": 1440,
-  "height": 1440,
-  "bytes": 79730
- },
  "/images/projects/ignition-lab/exploded-sm.webp": {
   "width": 800,
   "height": 500,
@@ -778,6 +763,26 @@
   "width": 2560,
   "height": 1680,
   "bytes": 108743
+ },
+ "/images/projects/ignition-lab/v8-open-front-1200.avif": {
+  "width": 1200,
+  "height": 1200,
+  "bytes": 84383
+ },
+ "/images/projects/ignition-lab/v8-open-front.avif": {
+  "width": 2400,
+  "height": 2400,
+  "bytes": 195399
+ },
+ "/images/projects/ignition-lab/v8-open-phone-front-860.avif": {
+  "width": 860,
+  "height": 860,
+  "bytes": 47669
+ },
+ "/images/projects/ignition-lab/v8-open-phone-front.avif": {
+  "width": 1440,
+  "height": 1440,
+  "bytes": 75458
  },
  "/images/projects/inkwell/assistant-close-poster-860.avif": {
   "width": 860,
@@ -3228,25 +3233,25 @@
  "/videos/ignition-lab/crank-1290.mp4": {
   "width": 1290,
   "height": 1102,
-  "bytes": 1630754,
+  "bytes": 1403427,
   "seconds": 4
  },
  "/videos/ignition-lab/crank-1720.mp4": {
   "width": 1720,
   "height": 1470,
-  "bytes": 2407107,
+  "bytes": 1980512,
   "seconds": 4
  },
  "/videos/ignition-lab/crank-860.mp4": {
   "width": 860,
   "height": 736,
-  "bytes": 661602,
+  "bytes": 616367,
   "seconds": 4
  },
  "/videos/ignition-lab/crank.mp4": {
-  "width": 2536,
-  "height": 2168,
-  "bytes": 4416225,
+  "width": 2688,
+  "height": 2298,
+  "bytes": 3376946,
   "seconds": 4
  },
  "/videos/ignition-lab/drive-1290.mp4": {
@@ -3285,18 +3290,6 @@
   "bytes": 2242901,
   "seconds": 8
  },
- "/videos/ignition-lab/engine-open-phone.mp4": {
-  "width": 1440,
-  "height": 2160,
-  "bytes": 940351,
-  "seconds": 6.6
- },
- "/videos/ignition-lab/engine-open.mp4": {
-  "width": 1800,
-  "height": 2700,
-  "bytes": 1383374,
-  "seconds": 6.6
- },
  "/videos/ignition-lab/lab-1290.mp4": {
   "width": 1290,
   "height": 846,
@@ -3332,6 +3325,18 @@
   "height": 1680,
   "bytes": 6633209,
   "seconds": 10.6
+ },
+ "/videos/ignition-lab/v8-open-phone.mp4": {
+  "width": 1440,
+  "height": 2160,
+  "bytes": 816933,
+  "seconds": 6.6
+ },
+ "/videos/ignition-lab/v8-open.mp4": {
+  "width": 2400,
+  "height": 3600,
+  "bytes": 1403133,
+  "seconds": 6.6
  },
  "/videos/inkwell/assistant-1290.mp4": {
   "width": 1290,

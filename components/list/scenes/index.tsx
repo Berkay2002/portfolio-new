@@ -1,6 +1,7 @@
 import type { Locale, Project } from "@/types";
 import { Site } from "./ea-bygg";
 import { Talk } from "./fasttalk";
+import { Engine } from "./engine";
 import { belt, brush, ribbons } from "./shapes";
 import { Paper } from "./inkwell";
 import { Terms } from "./litheplan";
@@ -56,10 +57,6 @@ const Upstage = () => (
     <text className="last" x="24" y="926">9</text>
     <text className="first" x="640" y="174">1</text>
   </Draw>
-);
-const Engine = () => (
-  // eslint-disable-next-line @next/next/no-img-element
-  <img alt="" className="engine" decoding="async" height={1800} loading="lazy" sizes="(min-width: 760px) 53vw, 105vw" src="/images/own/engine-open.webp" srcSet="/images/own/engine-open-md.webp 860w, /images/own/engine-open.webp 1800w" width={1800} />
 );
 const scenes: Record<string, ((p: { lang: Locale }) => React.ReactNode) | undefined> = {
   kliv: Kliv, "ea-bygg-detalj": Site, albyradet: Alby, genomlyst: Reader, statsforspotify: Upstage, litheplan: Terms, vokko: App, inkwell: Paper, "ignition-lab": Engine, thesis: Tests, fasttalk: Talk, "voxel-project": () => <VoxelWorld />,

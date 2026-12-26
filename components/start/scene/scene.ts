@@ -1,4 +1,5 @@
 import { type Cut as Coded, type Film as Flight, openFilm, readable } from '@/components/site/flight'
+import { type Engine, painter, piston, R0, read, ROD, SHADERS } from './engine'
 import { context, move, mul, program, ready, target, texture, turn, bind, type Program, type Values } from './gl'
 import { FACE_FS, type Frame, GLASS_FS, type Layer, sheets } from './glasses'
 import * as S from './shaders'
@@ -15,7 +16,6 @@ type FilmTrack = { n: number; track: Vec3[]; from: number; group: number; rest: 
 type FilmNow = { fa: WebGLTexture; fb: WebGLTexture; ft: number; fbox: number[]; sun: Vec; horizon: number }
 type Sharp = { i: number; tex: WebGLTexture; set: string }
 type Slot = { tex: WebGLTexture; i: number; large: boolean }
-type Part = { vao: WebGLVertexArrayObject; n: number; kind: string; id: number }
 type Place = { x?: number; y: number; cap: number }
 export type Scene = { stop(): void; place(): { y: number; speed: number }; run(): void; at(y: number, time: number, pictures?: number): Promise<void>; loaded(): boolean }
 
@@ -58,7 +58,7 @@ export async function start(stage: HTMLElement): Promise<Scene | null> {
   const gl = maybe
   const shaders: Record<string, Vec2String> = {
     letter: [S.LETTER_VS, S.LETTER_FS], film: [S.FULL, S.FILM_FS], filmLetter: [S.LETTER_VS, S.FILM_LETTER_FS],
-    engine: [S.ENGINE_VS, S.ENGINE_FS], shot: [S.FULL, S.SHOT_FS], copy: [S.FULL, S.COPY_FS], shade: [S.FULL, S.SHADE_FS], fade: [S.FULL, S.FADE_FS],
+    pieces: [...SHADERS.pieces], ink: [S.FULL, SHADERS.ink], shot: [S.FULL, S.SHOT_FS], copy: [S.FULL, S.COPY_FS], shade: [S.FULL, S.SHADE_FS], fade: [S.FULL, S.FADE_FS],
     face: [S.FULL, FACE_FS], glass: [S.FULL, GLASS_FS], sun: [S.FULL, S.SUN_FS], smoke: [S.FULL, S.SMOKE_FS],
   }
   const later = gl.getExtension('KHR_parallel_shader_compile')
@@ -83,23 +83,11 @@ export async function start(stage: HTMLElement): Promise<Scene | null> {
     buffer(gl.ARRAY_BUFFER, new Float32Array(l.v)); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0)
     buffer(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(l.i)); l.n = l.i.length
   }
-  let parts: Part[] = [], engineScale = 1, still: { tex: WebGLTexture; w: number; h: number } | null = null, stillAt = 0
+  let motor: Engine | undefined, still: { tex: WebGLTexture; w: number; h: number } | null = null, stillAt = 0
+  const paint = painter(gl, P.pieces!, P.ink!)
   async function loadEngine() {
-    const [info, data] = await Promise.all([json<{ scale: number; groups: { name: string; v: number; i: number }[] }>('engine.json'), unzip('engine.bin.gz')])
-    let off = 0
-    const got: Part[] = []
-    for (const g of info.groups) {
-      const vao = gl.createVertexArray(); gl.bindVertexArray(vao)
-      buffer(gl.ARRAY_BUFFER, new Uint8Array(data, off, g.v * 16)); off += g.v * 16
-      gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.SHORT, true, 16, 0)
-      gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 3, gl.BYTE, true, 16, 8)
-      gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, 4, gl.UNSIGNED_BYTE, true, 16, 12)
-      buffer(gl.ELEMENT_ARRAY_BUFFER, new Uint8Array(data, off, g.i * 2)); off += g.i * 2
-      const [kind, n] = g.name.split(':')
-      got.push({ vao, n: g.i, kind: kind!, id: Number(n ?? 0) })
-      await breathe()
-    }
-    engineScale = info.scale; parts = got
+    const [info, data] = await Promise.all([json<Parameters<typeof read>[1]>('v8.json'), unzip('v8.bin.gz')])
+    motor = await read(gl, info, data, breathe)
   }
 
   // ---- pictures
@@ -107,7 +95,7 @@ export async function start(stage: HTMLElement): Promise<Scene | null> {
   const shotTex: Record<Cut, WebGLTexture | null> = { t: null, w: null }
   const frameEdges = texture(gl)
   gl.texImage2D(gl.TEXTURE_2D, 0, gl.RG16F, ...frame.cells, 0, gl.RG, gl.HALF_FLOAT, new Uint16Array(near))
-  const rt = { portrait: target(gl), film: target(gl, { mips: true }), engine: target(gl, { depth: true }), shot: target(gl) }
+  const rt = { portrait: target(gl), film: target(gl, { mips: true }), engine: target(gl), shot: target(gl) }
 
   // ---- layout. W x H is the picture, V the part of its height that is always seen, also with the browser's bars out.
   let W = 0, H = 0, V = 0, tall = true, quality = 1, tries = 0
@@ -254,7 +242,7 @@ export async function start(stage: HTMLElement): Promise<Scene | null> {
   }
   // colour blends, but the alpha channel keeps saying "something stands here"
   const over = () => { gl.enable(gl.BLEND); gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ZERO, gl.ONE) }
-  const clear = (c: Vec3) => { gl.clearColor(...c, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT) }
+  const clear = (c: Vec3) => { gl.clearColor(...c, 0); gl.clear(gl.COLOR_BUFFER_BIT) }
   const pw = () => [canvas.width, canvas.height] as const
 
   // `view` is how much more of the world than the screen's own is drawn: a small glass far away shows a wide sky.
@@ -294,27 +282,6 @@ export async function start(stage: HTMLElement): Promise<Scene | null> {
     gl.disable(gl.BLEND); rt.portrait.end()
   }
 
-  const ORDER = [1, 8, 4, 3, 6, 5, 7, 2], rad = Math.PI / 180, R0 = 0.043, ROD = 0.143
-  function piston(crank: number, id: number) { // the slider-crank from his own engine.ts
-    const bank = (id % 2 ? -1 : 1) * Math.PI / 4, a = (((crank - ORDER.indexOf(id) * 90 + 360) % 720) + 720) % 720 * rad
-    const u: Vec = [Math.sin(bank), Math.cos(bank)], n: Vec = [Math.cos(bank), -Math.sin(bank)]
-    return { u, pin: [R0 * (u[0] * Math.cos(a) - n[0] * Math.sin(a)), R0 * (u[1] * Math.cos(a) - n[1] * Math.sin(a))] as Vec, d: R0 * Math.cos(a) + Math.sqrt(ROD ** 2 - R0 ** 2 * Math.sin(a) ** 2) }
-  }
-  function partMatrix({ kind, id }: Part, crank: number, e: number) {
-    const q = Math.SQRT1_2
-    if (kind === 'crank') return turn('z', crank * rad)
-    if (kind === 'flywheel') return mul(move(0, 0, 0.16 * e), turn('z', crank * rad))
-    if (kind === 'piston') { const a = piston(0, id), b = piston(crank, id); return move(b.u[0] * (b.d - a.d), b.u[1] * (b.d - a.d), 0) }
-    if (kind === 'rod') {
-      const a = piston(0, id), b = piston(crank, id), ang = (k: typeof a) => Math.atan2(k.u[1] * k.d - k.pin[1], k.u[0] * k.d - k.pin[0])
-      return mul(move(b.pin[0], b.pin[1], 0), mul(turn('z', ang(b) - ang(a)), move(-a.pin[0], -a.pin[1], 0)))
-    }
-    // how far each group moves when the engine opens, also his own numbers
-    const apart: Record<string, Vec3> = { block: [0, 0.115, 0], bearings: [0, -0.075, 0], pan: [0, -0.19, 0], heads: [id * q * 0.12, 0.15 + q * 0.12, 0], valves: id ? [id * q * 0.17, 0.18 + q * 0.17, 0] : [0, 0.05, 0],
-      covers: [id * q * 0.23, 0.25 + q * 0.23, 0], intake: [0, 0.39, 0], exhaust: [id * 0.19, 0, 0], timing: [0, 0, -0.16] }
-    const [x, y, z] = apart[kind] ?? [0, 0, 0]
-    return move(x * e, y * e, z * e)
-  }
   function drawEngine(y: number, time: number) {
     const come = ease(seg(y, [SUN[0] + 0.5, SUN[1] + 0.15])), go = seg(y, [SUN[1], SMOKE[1]])
     const open = ease(seg(y, [OPEN[0], mix(...OPEN, 0.5)])) * (1 - ease(seg(y, [mix(...OPEN, 0.58), OPEN[1]])))
@@ -322,7 +289,6 @@ export async function start(stage: HTMLElement): Promise<Scene | null> {
     const cap = L.cap.Ignition!, place = { cap, y: (tall ? V * 0.13 : Math.max(64, V * 0.125)) + cap }
     // the letters come up one after the other, as the pistons do
     const up = calm ? 1 : seg(seg(y, SUN), [0.7, 1]), bob = (i: number): Vec => { const t = clamp(up * 3.1 - i * 0.3); return [-(piston(crank, i + 1).d - ROD) / R0 * cap * 0.13 + (1 - ease(t)) * cap * 0.7, clamp(t * 2.5)] }
-    rt.engine.begin(...pw()); clear(ORANGE)
     // camera: long lens, engine placed on the screen by shifting the picture, not the view
     const f = 1 / Math.tan(0.2), dist = 2.6, unit = tall ? W / 390 : Math.min(W / 1440, V / 900)
     const low = place.y + cap * 0.3, room = L.say[2]! - low // between the word and the text
@@ -333,17 +299,14 @@ export async function start(stage: HTMLElement): Promise<Scene | null> {
     const cx = goal[0], cy = goal[1] + (1 - come) * V * 0.05 + open * (tall ? 14 : 20) * unit
     const n = 1, far = 5, proj = new Float32Array([sx, 0, 0, 0, 0, sy, 0, 0, -(cx / W * 2 - 1), -(1 - cy / H * 2), -(far + n) / (far - n), -1, 0, 0, -2 * far * n / (far - n), 0])
     const view = move(0, -0.03 - open * 0.1, -dist), model = mul(turn('x', pitch), turn('y', yaw)), vp = mul(proj, view)
-    gl.enable(gl.DEPTH_TEST); gl.disable(gl.BLEND)
-    bind(gl, P.engine!, { vp, model, scale: engineScale, eye: [0, 0.03, dist], field: ORANGE, deep: VIOLET })
-    const loc = P.engine!.u.part![0]
-    for (const p of parts) { gl.uniformMatrix4fv(loc, false, partMatrix(p, crank, open)); gl.bindVertexArray(p.vao); gl.drawElements(gl.TRIANGLES, p.n, gl.UNSIGNED_SHORT, 0) }
-    over()
-    if (parts.length) word(P.letter!, 'Ignition', place, VIOLET, { depth: 0.999 }, bob) // behind the whole engine
+    if (motor) paint.pieces(...pw(), canvas.width / W, motor, { vp, model, points: px, crank, open })
+    rt.engine.begin(...pw()); clear(ORANGE); over()
+    if (motor) { word(P.letter!, 'Ignition', place, VIOLET, {}, bob); paint.lines(canvas.width / W, ...pw()); over() }
     const now = performance.now()
-    if (!parts.length) stillAt = now // it is on the screen, and fades when the engine has come
+    if (!motor) stillAt = now // it is on the screen, and fades when the engine has come
     const there = still && stillAt ? 1 - clamp((now - stillAt) / 250) : 0
-    if (there) { gl.disable(gl.DEPTH_TEST); const k = Math.max(W / still!.w, H / still!.h), w = still!.w * k; full(P.shot!, { shot: still!.tex, field: ORANGE, top: 0, drawn: 9, pics: [1, 1, 1, 1], there, fade: [2 * H, 3 * H], box: [(W - w) / 2, 0, w, still!.h * k] }) }
-    gl.disable(gl.BLEND); gl.disable(gl.DEPTH_TEST); rt.engine.end()
+    if (there) { const k = Math.max(W / still!.w, H / still!.h), w = still!.w * k; full(P.shot!, { shot: still!.tex, field: ORANGE, top: 0, drawn: 9, pics: [1, 1, 1, 1], there, fade: [2 * H, 3 * H], box: [(W - w) / 2, 0, w, still!.h * k] }) }
+    gl.disable(gl.BLEND); rt.engine.end()
     // where the near exhaust pipe ends, for the smoke
     const e = mul(vp, model), at = (z: number): Vec => { const q = [0.22 + 0.19 * open, -0.005, z], c = [0, 1, 3].map((i) => e[i]! * q[0]! + e[4 + i]! * q[1]! + e[8 + i]! * q[2]! + e[12 + i]!) as Vec3; return [(c[0] / c[2] * 0.5 + 0.5) * W, (0.5 - c[1] / c[2] * 0.5) * H] }
     L.pipe = at(0.275); const to = at(0.4), len = Math.hypot(to[0] - L.pipe[0], to[1] - L.pipe[1]); L.dir = [(to[0] - L.pipe[0]) / len, (to[1] - L.pipe[1]) / len]
@@ -502,7 +465,7 @@ export async function start(stage: HTMLElement): Promise<Scene | null> {
     run: () => run(true),
     // in screens and screens a second; far away once the stage has left the window
     place: () => (running ? { y, speed } : { y: 99, speed: 0 }),
-    loaded: () => { ask(); return parts.length > 0 && !!shotTex.t && !!shotTex.w && (frames.filter(Boolean).length === film.n || (flight?.loaded() ?? 0) >= (film.n - film.from) / film.group) },
+    loaded: () => { ask(); return !!motor && !!shotTex.t && !!shotTex.w && (frames.filter(Boolean).length === film.n || (flight?.loaded() ?? 0) >= (film.n - film.from) / film.group) },
     async at(yy, time, pictures = 10) { // for recordings, frame by frame
       running = false; most = pictures
       const rest = yy >= POUR[1] && yy <= TURNS[1]![0]

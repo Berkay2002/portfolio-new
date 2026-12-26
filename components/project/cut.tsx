@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-type Size = { film: string; front: string; back?: string; sizes?: string; width: number; height: number }; // on a phone the still may be a set of sizes
+type Size = { film: string; front: string; back?: string; sizes?: string; width: number; height: number }; // `front` may be a set of sizes
 
 // A film where some of what moves stands in front of the word. The video holds the film and, under it, a matte: white is in front.
 // The film itself is the bottom layer, the word (children) lies on it, and a canvas draws the front from the same frame. Until the
@@ -83,7 +83,7 @@ export function Cut({ wide, tall, label, play, pause, children }: { wide: Size; 
     wide[key] ? (
       <picture className={key}>
         {tall?.[key] ? <source height={tall.height} media="(max-width: 759px)" sizes={tall.sizes} srcSet={tall[key]} width={tall.width} /> : null}
-        <img alt={alt} decoding="sync" fetchPriority="high" height={wide.height} onLoad={() => setThere(true)} src={wide[key]} width={wide.width} />
+        <img alt={alt} decoding="sync" fetchPriority="high" height={wide.height} onLoad={() => setThere(true)} sizes={wide.sizes} src={wide[key].split(", ").at(-1)!.split(" ")[0]} srcSet={wide.sizes ? wide[key] : undefined} width={wide.width} />
       </picture>
     ) : null;
 

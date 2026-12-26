@@ -21,7 +21,7 @@ export function Ignition({ t, lang, find }: { t: ReturnType<typeof texts>; lang:
     <div className="own iglb">
       <Band className="iglb-crank" field={PALE} ink={DARK}>
         <Edge fill={colours.field} rpm={2400} />
-        <Pic className="iglb-bare" lang={lang} m={find("crank", "film")} sizes="(min-width: 760px) 70vw, 130vw" />
+        <Pic className="iglb-bare" lang={lang} m={find("crank", "film")} sizes="(min-width: 760px) 70vw, 112vw" />
         <div>{t.why}</div>
       </Band>
       <Band className="iglb-dark" field={DARK} ink="#ffffff">
