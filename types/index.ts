@@ -82,9 +82,9 @@ export type Project = {
   linkLabelSv?: string; // Swedish custom label for the link button
   frontendLink?: string; // Optional link to dedicated frontend UI
   institution?: string;
-  image?: string; // Path to screenshot/image
-  imageAlt?: string; // Alternative text for the image, also shown as the cover caption
-  imageAltSv?: string; // Swedish cover caption
+  image?: string; // Read by nothing; KLIV IF, Genomlyst and The Meridian still have it, here and in `gallery`
+  imageAlt?: string; // The older cover in words, for Ask (lib/ask/docs.ts)
+  imageAltSv?: string;
   detailedDescription?: string; // Longer description for project detail page
   detailedDescriptionSv?: string; // Swedish longer description for project detail page
   features?: string[]; // List of key features
@@ -106,12 +106,11 @@ export type Project = {
     link?: string;
   }[];
   gallery?: {
-    image: string;
+    image?: string;
     alt: string;
-    video?: string; // Video source — when set, renders a looping video instead of a static image
     caption?: string;
     captionSv?: string;
-  }[]; // Additional images/videos for the project
+  }[]; // The older pictures in words, for Ask (lib/ask/docs.ts)
 };
 
 export type PersonalInfo = {

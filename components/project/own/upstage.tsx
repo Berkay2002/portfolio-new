@@ -107,7 +107,7 @@ export function Upstage({ t, lang, find }: { t: ReturnType<typeof texts>; lang: 
       </Band>
       <Band className="ups-beside" field={DARK} ink="#ffe4ea">
         <p className="ups-say">{told[1]}</p>
-        {find("friend", "film") ? <Near find={find} kind="film" lang={lang} name="friend" /> : <><Pic className="melt if-wide" lang={lang} m={find("friend")} sizes="100vw" /><Pic className="melt tall if-narrow" lang={lang} m={find("friend-phone")} sizes="100vw" /></>}
+        <Near find={find} kind="film" lang={lang} name="friend" />
       </Band>
       <Band className="ups-end last" field={DARK} ink="#ffe4ea">
         <Fin kind="big" t={{ ...t, now: undefined }} />

@@ -24,8 +24,6 @@ export const stackkit: Project = {
   media: [
     image("stackkit/customizer", { en: "The page where a project is put together: a ready-made set of parts to the left, and the command that builds it to the right", sv: "Sidan där ett projekt sätts ihop: en färdig uppsättning delar till vänster och kommandot som bygger den till höger" }, { screen: "desktop" }),
     image("stackkit/customizer-phone", { en: "The same page on a phone", sv: "Samma sida på en mobil" }, { screen: "phone" }),
-    image("stackkit/choices", { en: "Three choices of two: Next.js, ShadCN and FastAPI are picked instead of nothing", sv: "Tre val mellan två: Next.js, ShadCN och FastAPI är valda i stället för inget" }, { screen: "desktop" }),
-    image("stackkit/needed", { en: "Seven of the modules the choices lead to, from pnpm and TypeScript to Postgres", sv: "Sju av modulerna som valen leder till, från pnpm och TypeScript till Postgres" }, { screen: "desktop" }),
   ],
   title: "Stackkit: Managed Monorepo Generator",
   description:
@@ -89,7 +87,6 @@ export const stackkit: Project = {
       href: "https://www.npmjs.com/package/@berkayorhan/stackkit",
     },
   ],
-  image: "/images/projects/stackkit/customizer.avif",
   imageAlt:
     "The Stackkit customizer, where you choose a preset or your own parts",
   imageAltSv: "Stackkit-customizern, där du väljer en preset eller egna delar",
@@ -139,7 +136,6 @@ export const stackkit: Project = {
     "En generatorplattform i tidig alfa i ett publikt monorepo, med en stödd preset (Next.js, ShadCN, FastAPI, Postgres, SQLAlchemy, Auth0 och Docker), körbara preview-alternativ, fem runtime-paket under npm-scopet @berkayorhan och en driftsatt customizer på stackkit-customizer.vercel.app som ger offline-receptkommandon. Målet är inte en enda fast startmall utan ett sätt att generera, kontrollera och utveckla anpassningsbara monorepo-boilerplates.",
   gallery: [
     {
-      image: "/images/projects/stackkit/customizer.avif",
       alt: "Stackkit customizer start page with the preset cards",
       caption:
         "Customizer: pick a preset or build a custom stack, then copy the offline recipe command",
@@ -147,7 +143,6 @@ export const stackkit: Project = {
         "Customizer: välj en preset eller bygg en egen stack och kopiera sedan offline-receptkommandot",
     },
     {
-      image: "/images/projects/stackkit/choices.avif",
       alt: "The application shape in the Stackkit customizer, with Next.js, ShadCN and FastAPI chosen",
       caption:
         "Choices resolve to canonical modules such as web/nextjs, api/fastapi and auth/auth0-nextjs",

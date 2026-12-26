@@ -109,16 +109,6 @@
   "height": 1290,
   "bytes": 68490
  },
- "/images/projects/albyradet/words-phone-sm.webp": {
-  "width": 780,
-  "height": 1688,
-  "bytes": 113058
- },
- "/images/projects/albyradet/words-phone.webp": {
-  "width": 780,
-  "height": 1688,
-  "bytes": 128222
- },
  "/images/projects/albyradet/words-poster-1290.avif": {
   "width": 1290,
   "height": 568,
@@ -138,21 +128,6 @@
   "width": 2560,
   "height": 1128,
   "bytes": 81243
- },
- "/images/projects/albyradet/words-sm.webp": {
-  "width": 800,
-  "height": 500,
-  "bytes": 43650
- },
- "/images/projects/albyradet/words.webp": {
-  "width": 1600,
-  "height": 1000,
-  "bytes": 121518
- },
- "/images/projects/animatch.png": {
-  "width": 1861,
-  "height": 1299,
-  "bytes": 2460263
  },
  "/images/projects/ea-bygg-detalj/ask-altan-640.avif": {
   "width": 640,
@@ -434,41 +409,6 @@
   "height": 1554,
   "bytes": 132711
  },
- "/images/projects/formula-racing/corner-1290.avif": {
-  "width": 1290,
-  "height": 725,
-  "bytes": 51995
- },
- "/images/projects/formula-racing/corner-1720.avif": {
-  "width": 1720,
-  "height": 966,
-  "bytes": 73984
- },
- "/images/projects/formula-racing/corner-860.avif": {
-  "width": 860,
-  "height": 483,
-  "bytes": 31690
- },
- "/images/projects/formula-racing/corner-close-1290.avif": {
-  "width": 1290,
-  "height": 967,
-  "bytes": 55555
- },
- "/images/projects/formula-racing/corner-close-860.avif": {
-  "width": 860,
-  "height": 645,
-  "bytes": 34458
- },
- "/images/projects/formula-racing/corner-close.avif": {
-  "width": 1494,
-  "height": 1120,
-  "bytes": 70981
- },
- "/images/projects/formula-racing/corner.avif": {
-  "width": 1994,
-  "height": 1120,
-  "bytes": 94077
- },
  "/images/projects/formula-racing/race-close-poster-1290.avif": {
   "width": 1290,
   "height": 967,
@@ -673,66 +613,6 @@
   "width": 2688,
   "height": 2298,
   "bytes": 119125
- },
- "/images/projects/ignition-lab/cutaway-sm.webp": {
-  "width": 800,
-  "height": 500,
-  "bytes": 28670
- },
- "/images/projects/ignition-lab/cutaway.webp": {
-  "width": 1440,
-  "height": 900,
-  "bytes": 72636
- },
- "/images/projects/ignition-lab/drive-phone-poster-860.avif": {
-  "width": 860,
-  "height": 1798,
-  "bytes": 48703
- },
- "/images/projects/ignition-lab/drive-phone-poster.avif": {
-  "width": 1290,
-  "height": 2697,
-  "bytes": 75713
- },
- "/images/projects/ignition-lab/drive-poster-1290.avif": {
-  "width": 1290,
-  "height": 847,
-  "bytes": 42595
- },
- "/images/projects/ignition-lab/drive-poster-1720.avif": {
-  "width": 1720,
-  "height": 1129,
-  "bytes": 61449
- },
- "/images/projects/ignition-lab/drive-poster-860.avif": {
-  "width": 860,
-  "height": 564,
-  "bytes": 24665
- },
- "/images/projects/ignition-lab/drive-poster.avif": {
-  "width": 2560,
-  "height": 1680,
-  "bytes": 98197
- },
- "/images/projects/ignition-lab/driving-lab-sm.webp": {
-  "width": 800,
-  "height": 500,
-  "bytes": 28202
- },
- "/images/projects/ignition-lab/driving-lab.webp": {
-  "width": 1440,
-  "height": 900,
-  "bytes": 69878
- },
- "/images/projects/ignition-lab/exploded-sm.webp": {
-  "width": 800,
-  "height": 500,
-  "bytes": 26780
- },
- "/images/projects/ignition-lab/exploded.webp": {
-  "width": 1440,
-  "height": 900,
-  "bytes": 67314
  },
  "/images/projects/ignition-lab/lab-phone-poster-860.avif": {
   "width": 860,
@@ -984,51 +864,6 @@
   "height": 1032,
   "bytes": 56682
  },
- "/images/projects/litheplan/compare.webp": {
-  "width": 2000,
-  "height": 1250,
-  "bytes": 57422
- },
- "/images/projects/litheplan/count-1290.avif": {
-  "width": 1290,
-  "height": 629,
-  "bytes": 18081
- },
- "/images/projects/litheplan/count-1720.avif": {
-  "width": 1720,
-  "height": 838,
-  "bytes": 22509
- },
- "/images/projects/litheplan/count-2560.avif": {
-  "width": 2560,
-  "height": 1248,
-  "bytes": 34162
- },
- "/images/projects/litheplan/count-860.avif": {
-  "width": 860,
-  "height": 419,
-  "bytes": 11791
- },
- "/images/projects/litheplan/count-close-860.avif": {
-  "width": 860,
-  "height": 1180,
-  "bytes": 25554
- },
- "/images/projects/litheplan/count-close.avif": {
-  "width": 1290,
-  "height": 1770,
-  "bytes": 32761
- },
- "/images/projects/litheplan/count.avif": {
-  "width": 3024,
-  "height": 1474,
-  "bytes": 33296
- },
- "/images/projects/litheplan/course.webp": {
-  "width": 2000,
-  "height": 1250,
-  "bytes": 64008
- },
  "/images/projects/litheplan/planner-1290.avif": {
   "width": 1290,
   "height": 796,
@@ -1074,16 +909,6 @@
   "height": 1833,
   "bytes": 32445
  },
- "/images/projects/litheplan/start-phone-sm.webp": {
-  "width": 780,
-  "height": 1688,
-  "bytes": 52090
- },
- "/images/projects/litheplan/start-phone.webp": {
-  "width": 780,
-  "height": 1688,
-  "bytes": 56360
- },
  "/images/projects/litheplan/start-poster-1290.avif": {
   "width": 1290,
   "height": 806,
@@ -1103,21 +928,6 @@
   "width": 2560,
   "height": 1600,
   "bytes": 51962
- },
- "/images/projects/litheplan/start-sm.webp": {
-  "width": 800,
-  "height": 500,
-  "bytes": 22654
- },
- "/images/projects/litheplan/start.webp": {
-  "width": 1600,
-  "height": 1000,
-  "bytes": 48846
- },
- "/images/projects/livenotes.png": {
-  "width": 3830,
-  "height": 1822,
-  "bytes": 206005
  },
  "/images/projects/medieteknik/start-1290.avif": {
   "width": 1290,
@@ -1174,21 +984,6 @@
   "height": 1440,
   "bytes": 30492
  },
- "/images/projects/stackkit/choices-1290.avif": {
-  "width": 1290,
-  "height": 1024,
-  "bytes": 23623
- },
- "/images/projects/stackkit/choices-860.avif": {
-  "width": 860,
-  "height": 683,
-  "bytes": 15503
- },
- "/images/projects/stackkit/choices.avif": {
-  "width": 1845,
-  "height": 1465,
-  "bytes": 27982
- },
  "/images/projects/stackkit/customizer-1290.avif": {
   "width": 1290,
   "height": 681,
@@ -1223,36 +1018,6 @@
   "width": 2856,
   "height": 1508,
   "bytes": 138437
- },
- "/images/projects/stackkit/needed-860.avif": {
-  "width": 860,
-  "height": 885,
-  "bytes": 19761
- },
- "/images/projects/stackkit/needed.avif": {
-  "width": 1363,
-  "height": 1402,
-  "bytes": 27463
- },
- "/images/projects/statsforspotify-friends.webp": {
-  "width": 2560,
-  "height": 1600,
-  "bytes": 88912
- },
- "/images/projects/statsforspotify-overview.webp": {
-  "width": 2560,
-  "height": 1662,
-  "bytes": 105450
- },
- "/images/projects/statsforspotify-phone.webp": {
-  "width": 1170,
-  "height": 2532,
-  "bytes": 107028
- },
- "/images/projects/statsforspotify-start.webp": {
-  "width": 2560,
-  "height": 1600,
-  "bytes": 114064
  },
  "/images/projects/the-meridian/crown-poster-sm.webp": {
   "width": 800,
@@ -2699,41 +2464,6 @@
   "height": 2436,
   "bytes": 75242
  },
- "/images/projects/upstage/overview-1290.avif": {
-  "width": 1290,
-  "height": 837,
-  "bytes": 33021
- },
- "/images/projects/upstage/overview-1720.avif": {
-  "width": 1720,
-  "height": 1117,
-  "bytes": 44757
- },
- "/images/projects/upstage/overview-2560.avif": {
-  "width": 2560,
-  "height": 1662,
-  "bytes": 65363
- },
- "/images/projects/upstage/overview-860.avif": {
-  "width": 860,
-  "height": 558,
-  "bytes": 21274
- },
- "/images/projects/upstage/overview-phone-860.avif": {
-  "width": 860,
-  "height": 1446,
-  "bytes": 39489
- },
- "/images/projects/upstage/overview-phone.avif": {
-  "width": 1290,
-  "height": 2169,
-  "bytes": 52857
- },
- "/images/projects/upstage/overview.avif": {
-  "width": 3024,
-  "height": 1963,
-  "bytes": 65219
- },
  "/images/projects/upstage/start-phone-poster-860.avif": {
   "width": 860,
   "height": 828,
@@ -2778,31 +2508,6 @@
   "width": 1720,
   "height": 2400,
   "bytes": 111127
- },
- "/images/projects/vokko/chat-1290.avif": {
-  "width": 1290,
-  "height": 778,
-  "bytes": 60069
- },
- "/images/projects/vokko/chat-1720.avif": {
-  "width": 1720,
-  "height": 1037,
-  "bytes": 89142
- },
- "/images/projects/vokko/chat-2560.avif": {
-  "width": 2560,
-  "height": 1544,
-  "bytes": 150964
- },
- "/images/projects/vokko/chat-860.avif": {
-  "width": 860,
-  "height": 519,
-  "bytes": 34643
- },
- "/images/projects/vokko/chat.avif": {
-  "width": 3024,
-  "height": 1824,
-  "bytes": 176173
  },
  "/images/projects/vokko/chess-1290.avif": {
   "width": 1290,
@@ -2893,16 +2598,6 @@
   "width": 1720,
   "height": 2400,
   "bytes": 29428
- },
- "/images/projects/vokko/phone-860.avif": {
-  "width": 860,
-  "height": 1440,
-  "bytes": 117214
- },
- "/images/projects/vokko/phone.avif": {
-  "width": 1290,
-  "height": 2160,
-  "bytes": 214529
  },
  "/images/projects/vokko/roles-860.avif": {
   "width": 860,
@@ -3253,42 +2948,6 @@
   "height": 2298,
   "bytes": 3376946,
   "seconds": 4
- },
- "/videos/ignition-lab/drive-1290.mp4": {
-  "width": 1290,
-  "height": 846,
-  "bytes": 965156,
-  "seconds": 8
- },
- "/videos/ignition-lab/drive-1720.mp4": {
-  "width": 1720,
-  "height": 1128,
-  "bytes": 1370604,
-  "seconds": 8
- },
- "/videos/ignition-lab/drive-860.mp4": {
-  "width": 860,
-  "height": 564,
-  "bytes": 429936,
-  "seconds": 8
- },
- "/videos/ignition-lab/drive-phone-860.mp4": {
-  "width": 860,
-  "height": 1798,
-  "bytes": 605496,
-  "seconds": 7.5
- },
- "/videos/ignition-lab/drive-phone.mp4": {
-  "width": 1290,
-  "height": 2698,
-  "bytes": 1386648,
-  "seconds": 7.5
- },
- "/videos/ignition-lab/drive.mp4": {
-  "width": 2560,
-  "height": 1680,
-  "bytes": 2242901,
-  "seconds": 8
  },
  "/videos/ignition-lab/lab-1290.mp4": {
   "width": 1290,

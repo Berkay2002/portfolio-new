@@ -1,19 +1,16 @@
-import { Pour, shore } from "@/components/site/pour";
 import type { Live } from "@/lib/live";
 import type { Look } from "@/lib/site/fields";
 import type { Locale, Project } from "@/types";
 import { opening, type Stage } from "./content";
 import { day, list, old, oldList, plain, words } from "./copy";
-import { Fin, type Kind } from "./own/ends";
+import { Fin } from "./own/ends";
 import { Band, Pic } from "./own/parts";
-import { Gallery } from "./gallery";
-import { Larder, sketch } from "./sketch";
 import { Viewer } from "./viewer";
 
-type Props = { project: Project; lang: Locale; colours: Look; stage: Stage; live?: Live; year?: string };
+type Said = { project: Project; lang: Locale; live?: Live; year?: string };
 
 // The texts of a page, each ready to be placed. A missing one is undefined.
-export function texts({ project, lang, live, year }: Omit<Props, "colours" | "stage">) {
+export function texts({ project, lang, live, year }: Said) {
   const { decision, result, role } = project;
   const first = opening(project, lang);
   return {
@@ -39,49 +36,21 @@ export function texts({ project, lang, live, year }: Omit<Props, "colours" | "st
 }
 export const viewer = (lang: Locale) => <Viewer after={words.after[lang]} before={words.before[lang]} close={words.close[lang]} />;
 
-// Everything after the first screen, on the project's pale colour: large words, pictures and calm reading by turns. The last picture
-// stands at the end, edge to edge, and the next project rises over it.
-export function Story(props: Props) {
-  const { project, lang, colours, stage } = props;
-  const t = texts(props);
-  const rest = [...stage.rest];
-  const end = rest.pop();
-  const pale = { ...colours, field: colours.pale, ink: colours.deep };
+// A project without a page of its own (own/index.tsx) still has a whole one: its words and its pictures, one after the other, in its own colour.
+export function Plain({ colours, stage, ...said }: Said & { colours: Look; stage: Stage }) {
+  const t = texts(said);
   return (
-    <Pour before={colours.field} className="story" look={pale} seed={`${project.id} pale`}>
-      {t.why ? <section>{t.why}</section> : null}
-      {t.title ? <section className="decision">{t.title}{t.problem}{t.choice}</section> : null}
-      {rest.length || stage.swap ? <Gallery cover={stage.swap ? stage.wide : undefined} lang={lang} media={rest} phone={stage.swap ? stage.tall : undefined} /> : null}
-      <Fin kind="turned" t={t} />
-      {end ? <div className="shored"><Pic className="lastly" lang={lang} m={end} sizes="(min-width: 760px) 100vw, 180vw" /><svg aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 1000 100"><path d={shore(`${project.id} last`).replace("M0 101", "M0 -1").replace("V101Z", "V-1Z")} /></svg></div> : null}
-      {rest.length || stage.swap ? viewer(lang) : null}
-    </Pour>
+    <div className="own">
+      <Band className="plain last" field={colours.field} ink={colours.ink}>
+        {t.why ? <div className="in">{t.why}</div> : null}
+        {t.title ? <div className="told">{t.title}{t.problem}{t.choice}</div> : null}
+        {stage.rest.map((m) => <Pic key={m.src} lang={said.lang} m={m} say sizes="100vw" />)}
+        <Fin t={t} />
+      </Band>
+      {viewer(said.lang)}
+    </div>
   );
 }
-
-// How the short pages end: with their drawing, or with a shape of their own when the drawing came first.
-const ends: Record<string, { kind: Kind; shape?: React.ReactNode } | undefined> = {
-  snapgredient: { kind: "turned", shape: <Larder /> },
-};
-
-// A small project: one short page in its own strong colour, from the word to the next project, with a drawing instead of a first picture.
-export function Short(props: Props) {
-  const { lang, project } = props, t = texts(props), drawn = sketch(project.id, props.colours, lang), end = ends[project.id];
-  const wide = props.stage.rest.filter((m) => m.screen !== "phone"), phones = props.stage.rest.filter((m) => m.screen === "phone");
-  return (
-    <div className="own"><Band className="short last" field={props.colours.field} ink={props.colours.ink}>
-      {drawn?.first ? drawn.picture : null}
-      {t.why ? <div className="in">{t.why}</div> : null}
-      {drawn && !drawn.first && end?.shape ? drawn.picture : null}
-      {wide.map((m) => <Pic className="if-wide" key={m.src} lang={lang} m={m} say />)}
-      {phones.length ? <div className={`hands ${wide.length ? "if-narrow" : ""}`}>{phones.toReversed().map((m) => <Pic key={m.src} lang={lang} m={m} say sizes="(min-width: 760px) 34vw, 78vw" />)}</div> : null}
-      {t.title ? <div className="told">{t.title}{t.problem}{t.choice}</div> : null}
-      <Fin kind={end?.kind} t={t}>{end?.shape ?? (drawn ? <div className="floor" style={{ background: drawn.floor }}>{drawn.picture}</div> : null)}</Fin>
-      {props.stage.rest.length ? viewer(lang) : null}
-    </Band></div>
-  );
-}
-export const lastOf = (id: string, c: Look) => (ends[id]?.shape ? undefined : sketch(id, c, "en")?.floor) ?? c.field;
 
 // Year, tools and what GitHub knows, as sentences.
 function Facts({ project, lang, role, year, live }: { project: Project; lang: Locale; role?: string; year?: string; live?: Live }) {

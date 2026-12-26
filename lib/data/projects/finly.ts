@@ -81,7 +81,6 @@ export const finly: Project = {
   ],
   link: "https://finly-ruddy.vercel.app",
   githubLink: "https://github.com/Berkay2002/Finly",
-  image: "/images/projects/finly/dashboard.avif",
   imageAlt:
     "Finly dashboard showing safe to spend, monthly cost, planned saving, accounts and savings goals for an example plan",
   imageAltSv: "Finlys översikt med vad du kan spendera, månadskostnad, planerat sparande, konton och sparmål för en exempelplan",
@@ -135,7 +134,6 @@ export const finly: Project = {
     "En driftsatt planerare med MIT-licens på finly-ruddy.vercel.app som fungerar utan konto, på svenska och engelska med ljust och mörkt läge. Den kan provas direkt med en exempelplan och installeras på hemskärmen som PWA.",
   gallery: [
     {
-      image: "/images/projects/finly/dashboard.avif",
       alt: "Finly dashboard with safe to spend, total income, monthly cost, planned saving and bank balance",
       caption:
         "Dashboard with the safe-to-spend figure, where the money goes, financial position and savings goals (example plan)",
@@ -143,7 +141,6 @@ export const finly: Project = {
         "Översikt med talet för vad du kan spendera, vart pengarna går, ekonomisk ställning och sparmål (exempelplan)",
     },
     {
-      image: "/images/projects/finly/afford.avif",
       alt: "Finly's answer to whether a computer for 15,990 kronor fits in the plan, with its cost per month",
       caption:
         "Can I afford this? A purchase set against the plan, with what is left and what it costs per month (example plan)",
@@ -151,7 +148,6 @@ export const finly: Project = {
         "Har jag råd med det här? Ett köp ställt mot planen, med vad som blir kvar och vad det kostar per månad (exempelplan)",
     },
     {
-      image: "/images/projects/finly/dashboard-phone.avif",
       alt: "Finly dashboard on a phone with the bottom navigation bar",
       caption: "The same dashboard on a phone, installable as a PWA (example plan)",
       captionSv: "Samma översikt på mobilen, installerbar som PWA (exempelplan)",

@@ -66,7 +66,6 @@ export const albyradet: Project = {
     "Webbplats för Albyrådet, en ungdomsorganisation i Alby, Botkyrka. En Next.js-sajt vars API-routes skickar medlemsansökningar och kontaktmeddelanden som mejl.",
   technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion", "Nodemailer"],
   link: "https://www.albyradet.se",
-  image: "/images/projects/albyradet/words-poster.avif",
   imageAlt: "Albyrådet youth organization platform homepage",
   imageAltSv: "Startsidan på ungdomsorganisationen Albyrådets webbplats",
   detailedDescription: 

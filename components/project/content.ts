@@ -2,7 +2,7 @@ import { allowed } from "@/lib/site/permission";
 import { to } from "@/lib/site/i18n";
 import type { Locale, Media, Project } from "@/types";
 import { old } from "./copy";
-import { isDrawn } from "./sketch";
+import { opens } from "./sketch";
 
 // Server only. What a project's page and its place in the list show.
 const stem = (src: string) => src.replace(/^\/(images\/projects|videos)\//, "").replace(/\.\w+$/, "");
@@ -21,14 +21,14 @@ export function pictures(p: Project) {
   return { wide, tall, close: rest.find(again), rest: rest.filter((m) => !again(m)) };
 }
 
-// How the first screen is composed (lead.tsx), and what is left for the rest of the page. `swap`: phones see `tall` first and
-// computers `wide`, so each gets the other one further down.
+// How the first screen is composed (lead.tsx), and what is left for the rest of the page.
 export function stage(p: Project) {
   const found = pictures(p);
   const near = p.id === "stackkit" ? found.close : undefined; // whole parts of the page, where the wide picture cuts one
   // Where there is no phone screen, a phone sees the close version of the wide picture first.
   const same = !near && !found.tall && found.close && found.wide && stem(found.close.src) === `${stem(found.wide.src)}-close` ? found.close : undefined;
-  if (same && !isDrawn(p.id)) return { lead: "screen" as const, wide: found.wide, tall: same, rest: found.rest, swap: false };
+  const drawn = p.id in opens;
+  if (same && !drawn) return { lead: "screen" as const, wide: found.wide, tall: same, rest: found.rest };
   const { wide, tall, rest } = near ? { ...found, wide: near } : found;
   const all = [wide, tall, ...rest].filter((m) => m !== undefined);
   if (p.id === "the-meridian" && wide) return { lead: "film" as const, wide, rest };
@@ -37,11 +37,11 @@ export function stage(p: Project) {
   if (p.id === "genomlyst") return { lead: "figure" as const, rest: all }; // the reader from its own start page, cut out
   if (p.id === "voxel-project") return { lead: "world" as const, rest: all }; // drawn by the same script as in the list
   if (p.id === "albyradet") return { lead: "square" as const, rest: all }; // the same square as in the list
-  if (isDrawn(p.id)) return { lead: "bare" as const, rest: all }; // the drawing comes first
+  if (drawn) return { lead: "bare" as const, rest: all }; // the drawing comes first
   if (!wide && !tall) return { lead: "bare" as const, rest };
   const r = wide && !wide.screen && !near ? wide.width / wide.height : 0;
   if (wide && r) return { lead: r < 1.1 ? ("disc" as const) : ("scene" as const), wide, rest: tall ? [tall, ...rest] : rest };
-  return { lead: "screen" as const, wide, tall, rest, swap: Boolean(wide && tall) };
+  return { lead: "screen" as const, wide, tall, rest };
 }
 export type Stage = ReturnType<typeof stage>;
 

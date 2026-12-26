@@ -49,7 +49,6 @@ export const fracturedCrown: Project = {
   ],
   link: "https://fractured-crown.lovable.app/demo",
   githubLink: "https://github.com/Berkay2002/fractured-crown",
-  image: "/images/projects/fractured-crown/council.avif",
   imageAlt: "The council in Fractured Crown, where a player chooses between three edicts",
   imageAltSv: "Rådet i Fractured Crown, där en spelare väljer mellan tre lagar",
   detailedDescription:

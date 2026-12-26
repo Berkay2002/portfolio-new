@@ -41,7 +41,6 @@ export const chatbot: Project = {
     "i18next",
   ],
   // Repo is private (404 for visitors); uncomment when public.
-  image: undefined,
   imageAlt: "Municipality Chatbot AI Platform",
   imageAltSv: "Kommunchattbotens AI-plattform",
   detailedDescription:

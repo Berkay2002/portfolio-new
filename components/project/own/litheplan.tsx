@@ -94,7 +94,7 @@ export function Litheplan({ t, lang, find }: { t: ReturnType<typeof texts>; lang
           <p className="title">{s.stop}</p>
         </div>
 
-        <div className="ltp-now"><p className="title">{s.now}</p><Near className={find("count") ? "" : "planner"} find={find} lang={lang} name="planner" /></div>
+        <div className="ltp-now"><p className="title">{s.now}</p><Near find={find} lang={lang} name="planner" /></div>
         <Columns className="ltp-rise" tall={[0.9, 2.2, 1.2, 3, 1.7, 2.5, 1.4]} />
       </Band>
       <Band className="last ltp-end" field={last} ink="#ffffff">

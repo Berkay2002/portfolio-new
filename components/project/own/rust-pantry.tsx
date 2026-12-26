@@ -1,6 +1,6 @@
 import { Pick } from "./lazy";
 import { look } from "@/lib/site/fields";
-import { Jars, sketch } from "../sketch";
+import { Jars, Shelves } from "../sketch";
 import type { texts } from "../story";
 import type { PickWords } from "./pantry-pick";
 import { Band, css } from "./parts";
@@ -69,7 +69,7 @@ const Same = ({ n }: { n: number }) => <div aria-hidden="true" className="pan-sa
 export function Pantry({ t, lang }: { t: ReturnType<typeof texts>; lang: "en" | "sv" }) {
   return (
     <div className="own pant">
-      <Band className="pan-top" field={last} ink="#fff">{sketch("rust-pantry", look("rust-pantry"), lang)!.picture}</Band>
+      <Band className="pan-top" field={last} ink="#fff">{Shelves(look("rust-pantry"), lang)}</Band>
       <Band className="pan-again" field={DEEP} ink={PALE}><Same n={0} />{t.why}<Same n={1} /></Band>
       <Band className="pan-store last" field={last} ink="#fff">
         <Pick t={words[lang]} />

@@ -50,11 +50,6 @@ def start_phone():
         live(pg, NO_BAR); a, b = rows(pg); to(pg, a); pg.wait_for_timeout(500); f = Film(pg, 'upstage/start-phone')
         f.rest(1.6); move(f, pg, a, b, 2.4); f.rest(1.4); move(f, pg, b, a, 2.2); f.rest(.4); make(f.done(), 'upstage/start-phone', 60)
 
-def overview():
-    with page(width=1280, height=831, px=3024, **DARK) as pg: app(pg, '/dashboard'); make(still(pg, 'upstage/overview'), 'upstage/overview') # ends between two rows
-def overview_phone():
-    with page(width=430, height=779, px=1290, mobile=True, **DARK) as pg: app(pg, '/dashboard', NO_BAR); make(still(pg, 'upstage/overview-phone', clip=(0, 56, 430, 723)), 'upstage/overview-phone')
-
 SET = "([e,v])=>{Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(e,v);e.dispatchEvent(new Event('input',{bubbles:true}))}"
 def friends(pg, css=''):
     """Iris's page on the day the two have the most artists in common. Gives the slider and that day's number."""
@@ -84,14 +79,6 @@ def artist():
     with page(width=1512, height=1172, px=3840, **DARK) as pg: lead(pg); make(still(pg, 'upstage/artist', clip=(0, 0, 1512, 1171)), 'upstage/artist', 62, FULL) # a point less, or the edge of what comes below shows
 def artist_phone():
     with page(width=430, height=860, px=1290, mobile=True, **DARK) as pg: lead(pg, NO_BAR); make(still(pg, 'upstage/artist-phone', clip=(0, 56, 430, 664)), 'upstage/artist-phone')
-def older():
-    """The four pictures from before, at the same names, sizes and views. They are used where a project has one picture and in its gallery."""
-    from PIL import Image
-    def put(pg, n): p = still(pg, f'upstage/older-{n}'); Image.open(p).convert('RGB').save(f'public/images/projects/statsforspotify-{n}.webp', quality=84, method=6)
-    light = dict(scheme='light', init="try{localStorage.setItem('theme','light')}catch{}")
-    with page(width=1280, height=800, px=2560, **light) as pg: live(pg); put(pg, 'start'); to(pg, top(pg, 'Compare with friends', 'h2') - UNDER); pg.wait_for_timeout(500); put(pg, 'friends')
-    with page(width=1280, height=831, px=2560, **DARK) as pg: app(pg, '/dashboard'); put(pg, 'overview')
-    with page(width=390, height=844, px=1170, mobile=True, **DARK) as pg: app(pg, '/dashboard'); put(pg, 'phone')
 
 def scene():
     """The start page of the portfolio draws on top of these: the same page, light, at rest. Two and three pixels per point, and -x is the wide one for a screen of 3840."""
@@ -110,4 +97,4 @@ def look(): # the frames the films begin and turn at
         for n, y in (('c', top(pg, 'Your artists', 'h2') - 66), ('d', top(pg, 'Compare with friends', 'h2') - UNDER)): to(pg, y); pg.wait_for_timeout(500); still(pg, f'upstage/look-{n}')
 
 if __name__ == '__main__':
-    for n in sys.argv[1:] or ['start', 'start_phone', 'overview', 'overview_phone', 'friend', 'friend_close', 'artist', 'artist_phone', 'older', 'scene']: globals()[n]()
+    for n in sys.argv[1:] or ['start', 'start_phone', 'friend', 'friend_close', 'artist', 'artist_phone', 'scene']: globals()[n]()

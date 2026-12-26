@@ -107,7 +107,6 @@ export const inkwell: Project = {
     },
   ],
   githubLink: "https://github.com/Berkay2002/inkwell",
-  image: "/images/projects/inkwell/assistant-poster.avif",
   imageAlt:
     "Inkwell with a lease open: three names are marked for redaction, and the assistant's card beside the page asks Apply or Reject",
   imageAltSv: "Inkwell med ett hyresavtal öppet: tre namn är markerade för maskning, och assistentens kort bredvid sidan frågar Apply eller Reject",
@@ -157,13 +156,11 @@ export const inkwell: Project = {
     "En fungerande PDF-app för Windows i ett tidigt skede, med öppen källkod under AGPL-3.0, där Acrobat Pros verktygsområden är implementerade och de återstående luckorna är dokumenterade område för område i repot. Motorn har enhetstester i Rust och gränssnittet har Vitest-tester, och repot innehåller en benchmark för motorn och skärmbildsskript för funktionerna. Det finns inga releaser ännu, så tills vidare bygger du den från källkod (Rust, Node, pnpm, LLVM och VS Build Tools; det första bygget kompilerar MuPDF och tar flera minuter) eller bygger den osignerade MSI-filen själv. Enligt repots egen anteckning ligger appen på cirka 550\u00a0MB totalt i viloläge med WebView2 i läget för enklare enheter.",
   gallery: [
     {
-      image: "/images/projects/inkwell/assistant-poster.avif",
       alt: "Inkwell with three names marked for redaction and the card Permanently redact 3 marks, with Apply and Reject",
       caption: "The assistant has marked a name in three places and asks before it redacts them for good",
       captionSv: "Assistenten har markerat ett namn på tre ställen och frågar innan den maskar dem för gott",
     },
     {
-      image: "/images/projects/inkwell/fill-poster.avif",
       alt: "Inkwell with an empty form and the card Fill 6 fields, which lists each field and its value",
       caption: "The assistant shows every value it wants to write in a form before it fills it in",
       captionSv: "Assistenten visar varje värde den vill skriva i ett formulär innan den fyller i det",

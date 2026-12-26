@@ -49,7 +49,6 @@ export const vokko: Project = {
   repos: ["Berkay2002/vokko"],
   media: [
     film("vokko/game", { en: "The whole app: servers and channels to the left, a call in the middle where Maya draws an octopus in a party hat, and the chat to the right. The others guess spider and angry carrot, and Elin gets it right", sv: "Hela appen: servrar och kanaler till vänster, ett samtal i mitten där Maya ritar en bläckfisk i partyhatt, och chatten till höger. De andra gissar spindel och arg morot, och Elin gissar rätt" }, { screen: "desktop", caption: demo }),
-    image("vokko/chat", { en: "A group plans its evening in a channel: a picture of the soup, answers and reactions", sv: "En grupp planerar kvällen i en kanal: en bild på soppan, svar och reaktioner" }, { screen: "desktop" }),
     image("vokko/servers", { en: "The servers down the side, and the channels of one of them: game-night, recipes, cabin-weekend, photos, and a call with five people in it", sv: "Servrarna längs kanten och kanalerna i en av dem: game-night, recipes, cabin-weekend, photos och ett samtal med fem personer" }, { caption: demo }),
     image("vokko/thread", { en: "A thread under a message about soup, with a poll: which bread? Focaccia leads with three votes", sv: "En tråd under ett meddelande om soppa, med en omröstning om vilket bröd det ska bli. Focaccia leder med tre röster" }, { caption: demo }),
     image("vokko/roles", { en: "The members by role, each role with its own colour: Hosts, Tonight’s cook and Regulars", sv: "Medlemmarna efter roll, varje roll med sin färg: Hosts, Tonight’s cook och Regulars" }, { caption: demo }),
@@ -115,7 +114,6 @@ export const vokko: Project = {
     },
   ],
   githubLink: "https://github.com/Berkay2002/vokko",
-  image: "/images/projects/vokko/game-poster.avif",
   imageAlt:
     "A call in Vokko where six friends play Sketch, a game where one draws and the others guess",
   imageAltSv: "Ett samtal i Vokko där sex vänner spelar Sketch, ett spel där en ritar och de andra gissar",
@@ -165,7 +163,6 @@ export const vokko: Project = {
     "En fungerande chattplattform med öppen källkod som du kan köra själv: en Rust-server, en webb- och skrivbordsklient, röst och video, botar och ett spel-SDK, släppt under AGPL-3.0. Den är före 1.0 och har skavanker, och repot säger det rakt ut, med färdplanen som ärlig redovisning av vad som är klart och vad som är delvis klart.",
   gallery: [
     {
-      image: "/images/projects/vokko/chat.avif",
       alt: "Vokko web client with the server rail, the channel list, a channel where a group plans its game night, and the member list",
       caption:
         "A server in the web client: the channel list, a conversation with pictures, answers and reactions, and the member list",
@@ -173,7 +170,6 @@ export const vokko: Project = {
         "En server i webbklienten: kanallistan, en konversation med bilder, svar och reaktioner, och medlemslistan",
     },
     {
-      image: "/images/projects/vokko/chess.avif",
       alt: "Vokko voice call with a game of chess in the middle, the channel list beside it and the people in the call below",
       caption:
         "Chess in a voice call: one of the built-in games, with the people in the call below the board",
@@ -181,7 +177,6 @@ export const vokko: Project = {
         "Schack i ett röstsamtal: ett av de inbyggda spelen, med de som är med i samtalet under brädet",
     },
     {
-      image: "/images/projects/vokko/game-poster.avif",
       alt: "Sketch, a draw-and-guess game, running in a call with a drawing of an octopus",
       caption:
         "Sketch running on the call grid: draw the word, everyone else guesses",
@@ -189,7 +184,6 @@ export const vokko: Project = {
         "Sketch i samtalsrutnätet: rita ordet, alla andra gissar",
     },
     {
-      image: "/images/projects/vokko/phone.avif",
       alt: "Vokko on a phone: a channel about a weekend in a cabin",
       caption: "The same client at phone width, with its own chat page",
       captionSv: "Samma klient i mobilbredd, med en egen chattsida",

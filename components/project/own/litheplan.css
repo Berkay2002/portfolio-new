@@ -1,5 +1,5 @@
 /* LiTHePlan: one timetable on one grey ground. */
-.ltp-ground.band { --red: #bf2f18; --black: #1e1e1e; --dim: #cdcec9; padding: 0; overflow: clip; }
+.ltp-ground.band { --red: #bf2f18; --black: #1e1e1e; padding: 0; overflow: clip; }
 .ltp-ground.band > * { margin: 0; }
 .ltp .title { max-width: none; font-size: min(10.4vw, 3.4rem); line-height: 1.02; }
 .ltp-ground > :is(.title, .large, .ltp-two, .ltp-all, .ltp-ways) { padding-inline: var(--m); }
@@ -53,7 +53,6 @@
 .ltp-note { margin-top: 14px; font-weight: 600; } .ltp-ways .title { margin-top: 9vw; }
 
 .ltp-now { padding-top: 26vw; } .ltp-now .title { padding: 0 var(--m); } .ltp-now .shot, .ltp-now .near { margin-top: 9vw; }
-.ltp .planner { --z: 100%; --x: 0%; --y: -5%; --ar: 2.95; }
 .ltp-ground > .ltp-rise { margin-top: 8vw; }
 .ltp-end.band { padding-top: 12vw; } .ltp-end > :is(.title, .facts, .more) { padding-inline: var(--m); } .ltp-end .facts { margin-top: 8vw; } .ltp-end .facts .title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .ltp-end .facts > div { margin: 0; } .ltp-end .facts p:first-child { font-size: 1.5rem; font-weight: 650; line-height: 1.22; } .ltp-end .tail { margin-top: 12vw; }
 

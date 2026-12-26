@@ -6,7 +6,7 @@ import { Lead } from "@/components/project/lead";
 import { Ways } from "@/components/project/links";
 import { Next } from "@/components/project/next";
 import { owns } from "@/components/project/own";
-import { lastOf, Short, Story } from "@/components/project/story";
+import { Plain } from "@/components/project/story";
 import { Colours } from "@/components/site/colours";
 import { projectMeta, projects } from "@/lib/data/portfolio-data";
 import { liveFacts } from "@/lib/live";
@@ -60,7 +60,6 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
   const colours = look(id);
   const shown = stage(project);
   const own = owns[id];
-  const bare = !own && shown.lead === "bare";
   const said = { project, lang, live, year: projectMeta[id]?.year?.toString() };
   return (
     <main id="main">
@@ -70,8 +69,8 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
         <p className="sum">{project.summary[lang]}</p>
         <Ways lang={lang} project={project} />
       </Lead>
-      {own ? own.page(said, finder(project, shown)) : bare ? <Short colours={colours} stage={shown} {...said} /> : <Story colours={colours} stage={shown} {...said} />}
-      <Next before={own ? own.last : bare ? lastOf(id, colours) : colours.pale} lang={lang} project={colours.next} />
+      {own ? own.page(said, finder(project, shown)) : <Plain colours={colours} stage={shown} {...said} />}
+      <Next before={own ? own.last : colours.field} lang={lang} project={colours.next} />
     </main>
   );
 }
