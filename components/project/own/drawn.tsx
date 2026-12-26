@@ -1,6 +1,3 @@
-import { sceneOf } from "@/components/list/scenes";
-import { voice } from "@/components/list/scenes/shapes";
-import { fasttalk } from "@/lib/data/projects/fasttalk";
 import type { texts } from "../story";
 import { Primitives } from "../sketch";
 import { Badges, Cloud, Fin, Hill, Kerb, Label, Loop, Pistons, Planets, Points, Ring, Rock } from "./ends";
@@ -83,28 +80,6 @@ export function Perfectsix({ t, lang, find }: Props) {
         <Near find={find} lang={lang} name="owned" />
       </Band>
       <Band className="last" field="#c8dccb" ink="#18271b"><Told t={t} /><Fin t={t}><div className="again">{row}{row}</div></Fin></Band>
-    </div>
-  );
-}
-
-// FastTalk: the mouth from the list, and a voice made of the sixty measured waits of its benchmark, one bar each. What differs between them is what shows.
-const heard = (ms: number) => Math.max(8, (ms - 220) * 3.4);
-const Mouth = sceneOf(fasttalk)!;
-export function Fasttalk({ t }: Props) {
-  return (
-    <div className="own fast">
-      <Band className="says" field="#0f1511" ink="#e9f3ec">
-        <Why t={t} />
-        <div aria-hidden="true" className="talks">
-          <svg {...svg} className="voice" viewBox="0 0 1200 640">{voice.map((ms, i) => <rect height={heard(ms)} key={i} width="13" x={i * 20 + 3.5} y={320 - heard(ms) / 2} />)}</svg>
-          <div className="mouth" data-on=""><div className="scene"><Mouth lang="en" /></div></div>
-        </div>
-        <Told t={t} />
-      </Band>
-      <Band className="hears last" field="#bfe9cb" ink="#0c2415">
-        <svg {...svg} className="voice" viewBox="0 0 1200 640">{voice.map((ms, i) => <rect height={heard(ms)} key={i} width="13" x={i * 20 + 3.5} />)}</svg>
-        <Fin kind="big" t={t}><svg {...svg} className="tail voice" viewBox="0 0 1200 640">{voice.map((ms, i) => <rect height={heard(voice[59 - i]!)} key={i} width="13" x={i * 20 + 3.5} y={640 - heard(voice[59 - i]!)} />)}</svg></Fin>
-      </Band>
     </div>
   );
 }

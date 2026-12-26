@@ -69,13 +69,12 @@
 .screen .view.tall { width: 66%; margin-inline: auto; }
 .screen .view.tall img, .screen .view.tall video { border-radius: 24px; }
 .screen.has-tall .view.wide { display: none; }
-/* The club's own week and FastTalk's own window go edge to edge, at the size they have on a phone. */
-:is([data-project="kliv"], [data-project="fasttalk"]) .view.tall { width: 100%; }
+/* The club's own week goes edge to edge, at the size it has on a phone. */
+[data-project="kliv"] .view.tall { width: 100%; }
 @media (max-width: 599px) { [data-project="kliv"].screen .view.tall { width: 79%; margin-right: 0; } } /* its three lines, and its week, whole */
-:is([data-project="kliv"], [data-project="fasttalk"]) .view.tall :is(img, video) { border-radius: 0; }
+[data-project="kliv"] .view.tall :is(img, video) { border-radius: 0; }
 @media (max-width: 599px) {
   .fit .view.tall :is(img, video) { object-position: 50% 0; }
-  [data-project="fasttalk"].fit .view.tall :is(img, video) { object-position: 50% 40%; } /* from the sound wave to the end of the answer */
   [data-project="primitive-ui"].fit .view.tall img { object-position: 50% 50%; } /* the card is in the middle, and whole */
   /* The whole call, as large as the room under the word allows. On a low screen it keeps 62% of the width, and shows the game and who is there. */
   [data-project="vokko"].fit .view.tall { width: 100%; container-type: size; }
@@ -234,6 +233,7 @@
   .opens .view .sketch { min-height: 0; height: 100%; position: absolute; inset: 0; }
   .opens .spoken { flex: none; }
   [data-project="oversee"].opens .stand { padding-bottom: 14px; }
+  [data-project="fasttalk"].opens .view { min-height: max(71vw, 272px); }
   [data-project="agent-tooling"].opens .view { min-height: 34vw; }
   :is([data-project="animatch"], [data-project="municipality-chatbot"]).opens .view { order: 3; }
   :is([data-project="animatch"], [data-project="municipality-chatbot"]).opens .spoken { padding-bottom: 0; }
@@ -262,6 +262,12 @@
   [data-project="municipality-chatbot"].opens .spoken { align-self: start; max-width: 40vw; padding-bottom: 27vw; }
   [data-project="thesis"].opens .view { grid-column: 1 / -1; margin: 0; }
   [data-project="thesis"].opens .spoken { z-index: 1; }
+  [data-project="fasttalk"].opens { grid-template-rows: auto minmax(max(20vw, min(27vw, 39svh)), 1fr) auto; }
+  [data-project="fasttalk"].opens .view { grid-column: 1 / -1; margin: 0; }
+  [data-project="fasttalk"].opens .spoken { grid-area: 3 / 1 / 4 / -1; padding: 0 var(--m) clamp(20px, 2vw, 44px); }
+  [data-project="fasttalk"].opens .spoken > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.5em 4vw; align-items: start; }
+  [data-project="fasttalk"].opens .ways { grid-area: 1 / 2 / 3; margin-top: 0; }
+  [data-project="fasttalk"].opens .made { margin-top: 0.2em; }
   /* The sentence stands in what the price has under it. */
   [data-project="alertz"].opens { grid-template-columns: 38% minmax(0, 1fr); }
   [data-project="alertz"].opens .view { grid-column: 1 / -1; }

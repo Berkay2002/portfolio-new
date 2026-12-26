@@ -32,10 +32,6 @@
 .scene .block text { fill: #fff; font-size: 222px; font-stretch: 76%; }
 .scene .block .free path { fill: #f4f3ef; }
 .scene .block .free text { fill: #141212; }
-.scene .lips { fill: #ff8f7a; }
-.scene .dark { fill: #04201f; }
-.scene .teeth { fill: #fff; }
-.scene .tongue { fill: #c9433f; }
 
 @media (orientation: portrait) { .scene > .whole { top: 50px; height: calc(100% - 50px - clamp(30px, 7vw, 56px)); } }
 @media (orientation: portrait) { .scene .runs.side { display: none; } }
@@ -54,7 +50,7 @@
 @media (prefers-reduced-motion: no-preference) {
   [data-on] .engine { animation: idle 170ms linear 700ms infinite alternate; }
   /* What it goes on doing. Only the chosen one moves, and nothing does when the list is off the screen (pouring.tsx). */
-  .scene :is(.tied, .lips, .inside, .trod, .runs) { transform-box: fill-box; }
+  .scene :is(.tied, .trod, .runs) { transform-box: fill-box; }
   [data-on] .tied { transform-origin: 0 0; animation: sway 2.6s ease-in-out infinite alternate; }
   [data-on] .tied.left { transform-origin: 100% 0; animation-delay: -1.1s; }
   [data-on] .trod { animation: tread 6.4s linear calc(700ms + (8 - var(--n)) * 420ms) infinite; }
@@ -62,8 +58,6 @@
   [data-on] .reader { transform-origin: 50% 100%; animation: nod 3.4s ease-in-out 620ms infinite alternate; }
   [data-on] .runs { animation: runs 11s cubic-bezier(0.5, 0, 0.5, 1) calc(500ms + var(--n) * 900ms) infinite; }
   [data-on] .free { animation: free 6s var(--ease-in-out) 1100ms infinite; }
-  [data-on] .lips { transform-origin: 50% 45%; animation: lips 8.5s ease-in-out infinite; }
-  [data-on] .inside { transform-origin: 50% 41%; animation: talk 8.5s ease-in-out infinite; }
   [data-on] picture img { transform-origin: 60% 40%; animation: closer 16s ease-in-out infinite alternate; }
   .names[data-away] * { animation-play-state: paused !important; }
 }
@@ -74,6 +68,4 @@
 @keyframes nod { to { transform: rotate(-1.6deg); } }
 @keyframes runs { from { stroke-dashoffset: var(--from); } 70%, to { stroke-dashoffset: var(--to); } }
 @keyframes free { 0%, 6%, 74%, 100% { transform: none; } 20%, 60% { transform: translateX(-210px); } }
-@keyframes talk { 0%, 100% { transform: scaleY(0.12); } 7% { transform: scaleY(0.9); } 14% { transform: scaleY(0.35); } 22% { transform: scaleY(1); } 30% { transform: scaleY(0.2); } 38% { transform: scaleY(0.7); } 46% { transform: scaleY(0.3); } 55% { transform: scaleY(1); } 64%, 82% { transform: scaleY(0.12); } 91% { transform: scaleY(0.55); } }
-@keyframes lips { 0%, 100% { transform: scale(1.03, 0.62); } 7% { transform: scaleY(0.95); } 14% { transform: scaleY(0.72); } 22% { transform: scale(0.97, 1); } 30% { transform: scale(1.02, 0.66); } 38% { transform: scaleY(0.86); } 46% { transform: scaleY(0.7); } 55% { transform: scale(0.95, 1); } 64%, 82% { transform: scale(1.03, 0.62); } 91% { transform: scaleY(0.8); } }
 @keyframes closer { to { transform: scale(1.07); } }

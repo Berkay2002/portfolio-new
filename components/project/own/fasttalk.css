@@ -52,6 +52,9 @@
 .ftlk-app > div::before { content: ""; position: absolute; left: calc(var(--way) - 7px); top: 0; height: calc(24vw + 3.9em); width: 14px; border-radius: 0 0 9px 9px; background: #0a7f7e; }
 .own .ftlk-app .title { font-size: 1em; }
 .ftlk-app p { max-width: 30em; margin-top: 12vw; font-weight: 550; font-size: 1.08em; }
+/* The app itself, in use. On a phone the film goes edge to edge and ends at the line over the buttons, never through them. */
+.ftlk-one.band > .shot { margin-top: 14vw; }
+.ftlk-one .if-narrow :is(img, video) { aspect-ratio: 1 / 0.89; object-fit: cover; object-position: 50% 0; }
 .ftlk-one > section { padding: 22vw var(--m) 0; }
 .ftlk-turns { display: grid; justify-items: center; gap: 1.5vw; margin-top: 16vw; padding: 0 var(--m); }
 .ftlk-turns i { height: 3.4vw; border-radius: 9vw; background: #0a7f7e; }
@@ -82,8 +85,9 @@
   .ftlk-app > div::before { left: calc(var(--way) - 0.75vw); width: 1.5vw; height: calc(100% - 0.1em); border-radius: 0 0 1vw 1vw; }
   .ftlk-app p { margin: 0; }
   .ftlk-one > section { padding: 11vw var(--m) 0; }
-  .ftlk-one figure { display: grid; grid-template-columns: 3fr 8fr; gap: 4vw; align-items: end; margin-top: 7vw; padding: 0 var(--m); }
-  .ftlk-turns { order: 1; gap: 0.7vw; margin: 0; padding: 0; } .ftlk-turns i { height: 1.35vw; } .ftlk-one figcaption { padding: 0; }
+  .ftlk-one.band > .shot { margin: 7vw var(--m) 0; } .ftlk .ftlk-one > .shot :is(img, video) { border-radius: 1.4vw; } .ftlk-one .shot figcaption { padding: 0; margin-top: -2em; }
+  .ftlk-one figure:not(.shot) { display: grid; grid-template-columns: 3fr 8fr; gap: 4vw; align-items: end; margin-top: 7vw; padding: 0 var(--m); }
+  .ftlk-turns { order: 1; gap: 0.7vw; margin: 0; padding: 0; } .ftlk-turns i { height: 1.35vw; } .ftlk-one figure:not(.shot) figcaption { padding: 0; }
   .ftlk-one > .fin { margin-top: 9vw; }
 }
 @supports (animation-timeline: view()) {
@@ -94,11 +98,3 @@
 }
 @keyframes ftlk-say { from { clip-path: inset(0 40% round 99vw); } to { clip-path: inset(0 0% round 99vw); } }
 @keyframes ftlk-goes { from { clip-path: inset(0 0 100%); } to { clip-path: inset(0); } }
-
-/* The first screen's film (lead.tsx). On a phone the film ends between two lines, never through one. */
-@media (max-width: 599px) and (orientation: portrait) {
-  [data-project="fasttalk"].fit { grid-template-rows: auto minmax(calc(52vw + 46px), 1fr) auto; min-height: min(100svh, 174vw); }
-  [data-project="fasttalk"].fit .view.tall { background: #0c120f; }
-  [data-project="fasttalk"].fit .film { padding: 0; }
-  [data-project="fasttalk"].lead.screen.fit .film :is(picture, img, video) { height: 52vw; object-position: 50% 0; }
-}

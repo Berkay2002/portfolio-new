@@ -1,8 +1,10 @@
+import Link from "next/link";
 import { Took } from "./lazy";
 import { Fragment } from "react";
 import { look } from "@/lib/site/fields";
+import { to } from "@/lib/site/i18n";
 import type { texts } from "../story";
-import { Band, css } from "./parts";
+import { Band, css, type Find, Near } from "./parts";
 import "./fasttalk.css";
 
 // FastTalk: one long voice from top to bottom. His own sentence is spoken, it goes quiet, and the wait lies there at one length per millisecond.
@@ -21,6 +23,7 @@ const copy = {
     answer: "Then it answers.",
     real: "0.28 seconds. That was the usual wait in the first version, with the fastest of the three language models I measured in December 2025.",
     took: ["You needed one second for the same stretch.", "You needed {n} seconds for the same stretch."],
+    timed: "See the answers I timed, and which of the three models is best to talk to",
     twenty: "Twenty answers in my test of the new version, one bar each. Nineteen began within half a second. The last one took almost a whole second.",
     apart: "The two versions were measured in different ways, so their times can’t be compared.",
   },
@@ -32,6 +35,7 @@ const copy = {
     answer: "Sedan svarar den.",
     real: "0,28 sekunder. Så lång var väntan för det mesta i den första versionen, med den snabbaste av de tre språkmodeller jag mätte i december 2025.",
     took: ["Du behövde en sekund för samma sträcka.", "Du behövde {n} sekunder för samma sträcka."],
+    timed: "Se svaren jag tog tid på, och vilken av de tre modellerna som är bäst att prata med",
     twenty: "Tjugo svar i mitt test av den nya versionen, en stapel för varje. Nitton började inom en halv sekund. Det sista tog nästan en hel sekund.",
     apart: "De två versionerna mättes på olika sätt, så deras tider går inte att jämföra.",
   },
@@ -41,7 +45,7 @@ export const last = "#bfe9cb";
 const wide = [74, 58, 88, 70, 60, 66, 76, 90, 64, 80]; // how loud each part of the sentence is, in hundredths of the line
 const breaths = [16, 9, 24, 12, 7, 20, 10, 26, 13];
 
-export function Fasttalk({ t, lang }: { t: ReturnType<typeof texts>; lang: "en" | "sv" }) {
+export function Fasttalk({ t, lang, find }: { t: ReturnType<typeof texts>; find: Find; lang: "en" | "sv" }) {
   const s = copy[lang];
   return (
     <div className="own ftlk">
@@ -53,7 +57,7 @@ export function Fasttalk({ t, lang }: { t: ReturnType<typeof texts>; lang: "en" 
           <div aria-hidden="true" className="ftlk-now"><b className="title"><span>{Math.round(SOUND)}</span> ms</b></div>
           <ol>{s.steps.map(([name, what]) => <li key={name}><div><h3 className="title">{name}</h3><p>{what}</p></div></li>)}</ol>
         </div>
-        <div className="ftlk-real"><h2 className="title">{s.answer}</h2><div><p>{s.real}</p><Took ms={SOUND} words={s.took} /></div></div>
+        <div className="ftlk-real"><h2 className="title">{s.answer}</h2><div><p>{s.real}</p><Took ms={SOUND} words={s.took} /><p><Link className="link" href={to(lang, "/playground/tdde19")} prefetch={false}>{s.timed}</Link></p></div></div>
         <div className="ftlk-way">
           <div className="ftlk-told">{t.title}{t.problem}</div>
           <div aria-hidden="true" className="ftlk-over">
@@ -65,6 +69,7 @@ export function Fasttalk({ t, lang }: { t: ReturnType<typeof texts>; lang: "en" 
       </Band>
       <Band className="ftlk-one last" field={last} ink="#0c2415">
         <div className="ftlk-app"><div aria-hidden="true">{s.steps.map(([name]) => <span className="title" key={name}>{name}</span>)}</div>{t.choice}</div>
+        <Near find={find} kind="film" lang={lang} name="conversation" say />
         <section className="when">{t.now}</section>
         <figure>
           <div aria-hidden="true" className="ftlk-turns">{turns.map((ms, i) => <i key={i} style={{ width: `${((ms / SLOWEST) * 100).toFixed(1)}%` }} />)}</div>
