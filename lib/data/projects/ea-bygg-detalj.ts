@@ -1,8 +1,6 @@
 import type { Project } from "@/types";
 import { film } from "../media";
 
-const needsPermission = "EA Bygg & Detalj";
-
 export const eaByggDetalj: Project = {
   id: "ea-bygg-detalj",
   name: "EA Bygg & Detalj",
@@ -54,10 +52,10 @@ export const eaByggDetalj: Project = {
   ],
   repos: ["Berkay2002/Elia"],
   media: [
-    film("ea-bygg-detalj/start", { en: "The start page: from the first view down to the finished jobs, with a deck of wide wooden steps", sv: "Startsidan: från första vyn ner till de färdiga jobben, med en altan i breda trappsteg" }, { screen: "desktop", needsPermission }),
-    film("ea-bygg-detalj/start-phone", { en: "The start page on a phone, down to the new deck", sv: "Startsidan på en mobil, ner till den nya altanen" }, { screen: "phone", needsPermission }),
-    film("ea-bygg-detalj/quote", { en: "A customer asks for a quote: a deck is chosen, and the job is described in the form. The request is made up.", sv: "En kund begär offert: altan väljs och jobbet beskrivs i formuläret. Förfrågan är påhittad." }, { screen: "desktop", needsPermission }),
-    film("ea-bygg-detalj/quote-close", { en: "The quote form on a phone, while the made-up request is written", sv: "Offertformuläret på en mobil, medan den påhittade förfrågan skrivs" }, { needsPermission }),
+    film("ea-bygg-detalj/start", { en: "The start page: from the first view down to the finished jobs, with a deck of wide wooden steps", sv: "Startsidan: från första vyn ner till de färdiga jobben, med en altan i breda trappsteg" }, { screen: "desktop" }),
+    film("ea-bygg-detalj/start-phone", { en: "The start page on a phone, down to the new deck", sv: "Startsidan på en mobil, ner till den nya altanen" }, { screen: "phone" }),
+    film("ea-bygg-detalj/quote", { en: "A customer asks for a quote: a deck is chosen, and the job is described in the form. The request is made up.", sv: "En kund begär offert: altan väljs och jobbet beskrivs i formuläret. Förfrågan är påhittad." }, { screen: "desktop" }),
+    film("ea-bygg-detalj/quote-close", { en: "The quote form on a phone, while the made-up request is written", sv: "Offertformuläret på en mobil, medan den påhittade förfrågan skrivs" }),
   ],
   title: "EA Bygg & Detalj: A Website for a Building Company",
   description:
