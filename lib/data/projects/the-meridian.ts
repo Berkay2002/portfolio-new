@@ -7,18 +7,7 @@ export const theMeridian: Project = {
     "Animated fan film of Coruscant, the city planet from Star Wars: one flight without a cut, from space down to a night market and back. The city, the light, the sound and the music all come from code, and the picture is drawn by a ray-tracing renderer built on NVIDIA OptiX.",
   descriptionSv:
     "Animerad fanfilm om Coruscant, stadsplaneten från Star Wars: en enda flygning utan klipp, från rymden ner till en nattmarknad och tillbaka. Staden, ljuset, ljudet och musiken kommer från kod, och bilden ritas av en egen renderare med ray tracing i NVIDIA OptiX.",
-  technologies: [
-    "C++17",
-    "CUDA",
-    "NVIDIA OptiX",
-    "Python",
-    "NumPy",
-    "SciPy",
-    "NanoVDB",
-    "OpenEXR",
-    "FFmpeg",
-    "PowerShell",
-  ],
+  technologies: ["C++", "CUDA", "NVIDIA OptiX", "Python"],
   projectInfo: [
     {
       label: "Type",
@@ -97,9 +86,9 @@ export const theMeridian: Project = {
   solutionSv:
     "Allt är en funktion av tiden: fråga koden om vilket ögonblick som helst så svarar den var kameran, skeppen och solen är. Därför kan varje bild renderas för sig, och ljudprogrammen läser samma positioner som bilden. På långt håll är planeten en detaljerad karta på en glob, och på nära håll är staden riktig geometri, där det ena övergår i det andra när kameran rör sig. Filmen renderas i avsnitt på fyra sekunder som vart och ett sparas med en kontrollsumma, så en avbruten rendering fortsätter från det avsnitt den var på. Separata kontroller testar kamerans väg, avstånden och geometrin efter en ändring.",
   outcome:
-    "The finished film is on YouTube in 4K, and the code is open source under the MIT licence. Rendering it yourself takes Windows and an NVIDIA RTX card. It is an unofficial fan interpretation that uses no film footage, models or music from Star Wars, and the licence gives no rights to the setting or its names.",
+    "The final render finished on 25 December 2026. The film is on YouTube in 4K, and the code is open source under the MIT licence. Rendering it yourself takes Windows and an NVIDIA RTX card. It is an unofficial fan interpretation that uses no film footage, models or music from Star Wars, and the licence gives no rights to the setting or its names.",
   outcomeSv:
-    "Den färdiga filmen finns på YouTube i 4K, och koden är öppen under MIT-licensen. För att rendera den själv behövs Windows och ett NVIDIA RTX-kort. Det är en inofficiell fantolkning som inte använder filmklipp, modeller eller musik från Star Wars, och licensen ger inga rättigheter till miljön eller dess namn.",
+    "Den slutliga renderingen blev klar den 25 december 2026. Filmen finns på YouTube i 4K, och koden är öppen under MIT-licensen. För att rendera den själv behövs Windows och ett NVIDIA RTX-kort. Det är en inofficiell fantolkning som inte använder filmklipp, modeller eller musik från Star Wars, och licensen ger inga rättigheter till miljön eller dess namn.",
   gallery: [
     {
       image: "/images/projects/the-meridian/orbit.webp",

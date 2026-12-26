@@ -42,9 +42,9 @@ export const personalInfo: PersonalInfo = {
 };
 
 export const projects: Project[] = [
+  theMeridian,
   agentTooling,
   vokko,
-  theMeridian,
   inkwell,
   spotifast,
   genomlyst,
