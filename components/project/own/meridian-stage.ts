@@ -95,6 +95,9 @@ export async function start(el: HTMLElement, lang: Locale) {
   }
 
   // ---- the words ----
+  // Behind the bar and the row at the foot: a veil of the other colour, as thick as the picture there asks for (design/tools/meridian_page.py ink).
+  const veils = ["", "pale", "low", "low pale"].map((c) => { const v = Object.assign(document.createElement("i"), { className: `mfl-veil ${c}` }); air.append(v); return { v, o: 0 }; });
+  const written = (where: "bar" | "hand", second: number) => { const c = data[`${where}-${kind()}` as const].charCodeAt(second); return { dark: c < 97, veil: (c < 97 ? c - 65 : c - 97) / 10 }; };
   const said = lines.map((l) => {
     const p = Object.assign(document.createElement("p"), { className: `mfl-line ${l.size ?? ""} ${l.ink ?? ""}`, textContent: l.text[lang] });
     air.append(p);
@@ -439,8 +442,12 @@ export async function start(el: HTMLElement, lang: Locale) {
     dusk.style.opacity = `${low}`;
     const spoken = 1 - step(0.12, 0.34, y); // the sentence is gone before it reaches the name
     if (spoken !== says) { says = spoken; say.style.opacity = `${spoken}`; say.style.visibility = spoken ? "" : "hidden"; }
-    const i = Math.round(k / 24) * 6, sky = shut > 0.6 ? NIGHT : `#${data.sky.slice(i, i + 6)}`, l = [1, 3, 5].reduce((s, n, j) => s + parseInt(sky.slice(n, n + 2), 16) * [0.3, 0.59, 0.11][j]!, 0);
-    const tone = l > 150 && y > 0.5 && y < LONG - 0.6 ? DARK : LIGHT;
+    const i = Math.round(k / 24) * 6, sky = shut > 0.6 ? NIGHT : `#${data.sky.slice(i, i + 6)}`, bar = written("bar", i / 6), hand = written("hand", i / 6);
+    const tone = bar.dark && shut <= 0.6 ? DARK : LIGHT, deep = hand.dark && low < 0.5;
+    [bar.dark ? 0 : bar.veil, bar.dark ? bar.veil : 0, deep ? 0 : hand.dark ? 0.5 : hand.veil, deep ? Math.max(hand.veil, low) : 0].forEach((want, j) => {
+      const v = veils[j]!, o = shut > 0.6 ? 0 : v.o + (want - v.o) * (1 - Math.exp(-dt / 120));
+      if (Math.abs(o - v.o) > 0.002) v.v.style.opacity = `${(v.o = o)}`;
+    });
     const field = y > LONG - 0.05 ? DUSK : y < 0.1 ? DAWN : sky;
     if (tone + field !== ink) { ink = tone + field; el.dataset.ink = tone; el.dataset.field = field; dispatchEvent(new Event("ground")); }
     // An iPhone never draws the film under its address bar, but it does show what the section itself is painted in.
@@ -449,8 +456,7 @@ export async function start(el: HTMLElement, lang: Locale) {
     el.classList.toggle("away", y > 0.16);
     el.classList.toggle("ends", y > LONG - 0.12);
     el.classList.toggle("shut", shut > 0.5);
-    el.classList.toggle("dark", tone === DARK && !flying);
-    el.classList.toggle("bright", data.feet[i / 6] === "1" && !low);
+    el.classList.toggle("bright", deep);
     el.classList.toggle("timed", y > DIAL[0] - 0.1 && y < DIAL[1] + 0.1);
   }
   const run = (go: boolean) => { if (dead || go === running) return; running = go; if (go) { last = performance.now(); requestAnimationFrame(tick); } };

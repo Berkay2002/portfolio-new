@@ -1,0 +1,70 @@
+/* Stackkit: the project as a tower of its own files. */
+.stk .stk-all { padding: clamp(40px, 5vw, 100px) 0 0; overflow: visible; }
+.stk .stk-all > * + * { margin-top: clamp(48px, 6vw, 120px); }
+.stk-say { padding: 0 var(--m); }
+.own .stk-command { max-width: none; margin-top: clamp(28px, 3vw, 60px); font: 900 clamp(2.1rem, 9.6vw, 3.4rem)/1.02 var(--font-display), "Arial Black", sans-serif; font-stretch: 78%; color: #a9cfc0; }
+.stk-command span { display: inline-block; margin-right: 0.28em; }
+.stk-tower { position: relative; }
+.stk-tower > ul { position: relative; display: grid; gap: 6px; margin-bottom: 6px; }
+.stk-tower li { --c: #eaf0ec; pointer-events: none; } /* the empty place of a part lies over the one that fell into it */
+.stk-tower li:nth-child(1) { --c: #62c09c; }
+.stk-tower li:nth-child(2) { --c: #8fd3b6; }
+.stk-tower li:nth-child(3) { --c: #f5c53b; }
+.stk-block { display: block; pointer-events: auto; width: 91%; padding: 10px 14px 14px; text-align: left; background: var(--c); color: #0d2b22; box-shadow: inset 0 0 0 3px var(--c); transition: translate 560ms var(--ease-in-out), background-color 240ms ease, color 240ms ease; }
+.stk-tower li:nth-child(1) .stk-block { margin-left: 5%; }
+.stk-tower li:nth-child(2) .stk-block { margin-left: 9%; }
+.stk-tower li:nth-child(3) .stk-block { margin-left: 2%; }
+.stk-tower li:nth-child(4) .stk-block { margin-left: 7%; }
+.stk-tower :is(.stk-block, .stk-floor) > b { display: block; font: 900 min(clamp(2.9rem, 6.4vw, 8rem), 16vw)/0.96 var(--font-display), "Arial Black", sans-serif; font-stretch: 84%; }
+.stk-block > b { transition: transform 160ms var(--ease-out); transform-origin: 0 50%; }
+.stk-block:active > b { transform: scale(0.97); }
+.stk-block[aria-pressed="false"] { z-index: 1; position: relative; background: transparent; color: var(--c); }
+.stk-files { display: flex; flex-wrap: wrap; gap: 0 0.8em; margin-top: 0.35em; font-size: 15px; line-height: 1.34; font-weight: 600; }
+.stk-files i { font-style: normal; overflow-wrap: anywhere; transition: opacity 240ms ease; }
+.stk-block[aria-pressed="false"] .stk-files i, .stk-files .gone { opacity: 0; }
+.stk-files .mine { padding: 0 0.35em; margin: 0 -0.35em; background: #0d2b22; color: #f5c53b; border-radius: 0.2em; }
+.stk-floor { padding: 14px var(--m) 20px; background: #0d2b22; }
+.stk-floor .stk-files { color: #a9cfc0; }
+/* What happened stands at the foot of the screen as long as the tower is there. */
+.stk-says { position: sticky; z-index: 2; bottom: 0; display: grid; align-content: start; gap: 4px; min-height: 132px; padding: 12px var(--m) max(12px, env(safe-area-inset-bottom)); background: #0d2b22; }
+.own .stk-says p { max-width: none; font-weight: 600; line-height: 1.32; }
+.stk-says b { font: 900 1.75em/1 var(--font-display), "Arial Black", sans-serif; font-stretch: 84%; color: #f5c53b; margin-right: 0.25em; font-variant-numeric: tabular-nums; }
+.stk-says button { justify-self: start; align-self: end; min-height: 44px; font-weight: 700; text-align: left; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.24em; transition: opacity 160ms ease; }
+.stk-says button:disabled { opacity: 0; }
+.stk .stk-ground { padding-top: clamp(48px, 6vw, 120px); }
+.stk-end { display: grid; gap: clamp(32px, 4vw, 80px) 5vw; padding: 0 var(--m); }
+.stk-end .more { padding: 0; }
+.stk-tail { display: flex; align-items: flex-end; margin-top: clamp(40px, 5vw, 100px); --up: 15vw; --up-phone: 34vw; position: relative; }
+.stk-tail i { position: absolute; left: calc(var(--n) * 11% - 4%); bottom: calc(var(--n) * -1 * 4vw); width: 82%; height: calc(var(--sink) + 15vw); translate: 0 calc(var(--n) * 5vw); background: var(--c); }
+@media (min-width: 900px) {
+  .stk .stk-all { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .stk .stk-all > * + * { margin-top: 0; }
+  .stk-say { padding: 0 2vw 4vw var(--m); }
+  .stk-tower > ul { align-self: end; }
+  .own .stk-say .large { font-size: clamp(1.625rem, 2.5vw, 3.2rem); }
+  .own .stk-command { font-size: clamp(2rem, 3.6vw, 5rem); }
+  .stk-tower { display: contents; }
+  .stk-tower > ul { grid-column: 2; }
+  .stk-block { padding: 1vw 1.4vw 1.3vw; }
+  .stk-files { font-size: clamp(15px, 1.1vw, 21px); }
+  .stk-floor, .stk-says { grid-column: 1 / -1; }
+  .stk-floor { padding-top: 1.4vw; }
+  .stk-says { grid-template-columns: 1fr auto; align-items: baseline; min-height: 84px; }
+  .stk-end { grid-template-columns: 7fr 5fr; }
+  .stk-end .more { grid-column: 1 / -1; }
+}
+/* A phone on its side: the line at the foot takes less of the screen. Very large text: it stands under the tower instead. */
+@media (max-height: 520px) { .stk-says { grid-template-columns: 1fr auto; align-items: baseline; gap: 1.5em; min-height: 0; padding-block: 6px; } }
+@media (max-width: 19em) { .stk-says { position: static; } }
+@media (hover: hover) and (pointer: fine) { .stk-block:hover > b { transform: translateX(0.12em); } }
+@media (prefers-reduced-motion: reduce) { .stk-block { transition: background-color 240ms ease, color 240ms ease; } }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    /* The first minute: the parts slide into the tower one after another. */
+    .stk-tower > ul { view-timeline: --stk-tower block; }
+    .stk-tower li { animation: stk-slides linear both; animation-timeline: --stk-tower; animation-range: entry var(--in) entry calc(var(--in) + 42%); }
+    .stk-tower li:nth-child(1) { animation: none; } .stk-tower li:nth-child(2) { --in: 8%; --side: 100vw; } .stk-tower li:nth-child(3) { --in: 28%; --side: -100vw; } .stk-tower li:nth-child(4) { --in: 50%; --side: 100vw; }
+    @media (min-width: 900px) { .stk-tower li:nth-child(3) { --side: 70vw; } }
+  }
+}
+@keyframes stk-slides { from { transform: translateX(var(--side)); } }

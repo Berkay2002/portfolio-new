@@ -43,10 +43,10 @@
   .ovs-told { display: grid; grid-template-columns: 3fr 2fr; padding-top: 1vw; }
   .own .ovs-says { padding-top: 0; }
   .own .ovs-rule { padding: 0.4em var(--m) 0 1.5vw; }
-  .ovs-end { display: grid; grid-template-columns: 3fr 2fr; padding-right: 0; }
+  .ovs-end { display: grid; grid-template-columns: 3fr 2fr; padding-inline: 0; } /* the same columns as .ovs-told */
   .ovs-end > * { margin: 0; }
-  .ovs-end .when { grid-row: 1 / 3; padding-right: 4vw; }
-  .ovs-end > :is(.facts, .more) { margin: 0 0 1em; padding-left: 1.5vw; }
+  .ovs-end .when { grid-row: 1 / 3; padding: 0 4vw 0 var(--m); }
+  .ovs-end > .facts, .ovs-end > details.more { margin: 0 0 1em; padding: 0 var(--m) 0 1.5vw; }
   .ovs-out > div { width: 54vw; margin-left: 23vw; }
 }
 @media (hover: hover) and (pointer: fine) { .ovs-car:not(.held):hover svg { transform: translateY(-2%); } }

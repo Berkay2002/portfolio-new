@@ -1,0 +1,82 @@
+/* Ignition Lab: every edge is the engine's own wave. */
+.iglb { --edge: clamp(56px, 11vw, 200px); }
+.iglb .band { padding: 0; } .iglb .band > * { margin-top: 0; }
+.iglb .band + .band { margin-top: -2px; }
+.iglb .band { background: linear-gradient(var(--from) 0 0) 0 0 / 100% 5px no-repeat, var(--field); } /* no hairline above a wave */
+.iglb-crank { --from: #f58a1f; } .iglb-dark { --from: #f7f8fa; } .iglb-lab { --from: #22323a; } .iglb-end { --from: #f7f8fa; }
+.iglb-edge { width: 100%; height: var(--edge); transform: scaleY(-1); }
+
+/* The film is wider than the page: Pause stands at the page's margin. */
+.iglb .iglb-crank .film button { right: 18vw; }
+
+/* The crank, and the words where it turns. */
+.iglb-crank { padding-bottom: clamp(36px, 5vw, 96px) !important; }
+.iglb-crank .shot { width: 128vw; margin-left: -10vw; }
+.iglb-crank > div { padding: 0 var(--m); margin-top: -4vw; }
+
+/* The eight, one below the other, each a quarter of a turn after the one before. */
+.iglb-dark { overflow: visible; --row: 54px; }
+.iglb-pin { display: grid; gap: 28px; padding: 24px 0 48px; }
+.iglb-said, .iglb-hands { padding: 0 var(--m); }
+.iglb-said p { margin-top: 0.7em; line-height: 1.42; }
+.iglb-play { position: relative; padding: 0 2px; }
+.iglb-play li { position: relative; height: var(--row); pointer-events: none; } .iglb-play button { pointer-events: auto; } /* fallen, the rows lie on each other */
+.iglb-play li svg { position: absolute; left: calc(var(--i) * 12.5% + 11%); top: 0; width: 50%; height: 100%; overflow: visible; }
+.iglb-play path { fill: #f58a1f; stroke: #f58a1f; stroke-width: 3px; stroke-linejoin: round; vector-effect: non-scaling-stroke; transform-origin: 50% 50%; transform-box: view-box; }
+.iglb-play li[data-side="1"] path { fill: #ffd9ae; stroke: #ffd9ae; }
+.iglb-play li[data-off] svg { visibility: hidden; }
+.iglb-play button { position: absolute; left: calc(var(--i) * 12.5%); top: calc(50% - max(50%, 24px)); width: 12.5%; height: max(100%, 48px); display: grid; place-items: center; }
+.iglb-play b { display: grid; place-items: center; width: min(100% - 4px, 84px); aspect-ratio: 1; border-radius: 50%; background: #f58a1f; color: #2b1500; font: 900 clamp(1.5rem, 3.4vw, 3rem)/1 var(--font-display), "Arial Black", sans-serif; transition: transform 160ms var(--ease-out), background-color 160ms ease; }
+.iglb-play li[data-side="1"] b { background: #ffd9ae; }
+.iglb-play li[data-off] b { background: transparent; color: #ffffff; box-shadow: inset 0 0 0 3px #ffffff; }
+.iglb-play button:active b { transform: scale(0.92); }
+.iglb-play button:focus-visible { outline: none; } .iglb-play button:focus-visible b { outline: 3px solid #fff; outline-offset: 3px; }
+.iglb-wave { overflow: visible; width: 100%; height: clamp(120px, 24vw, 300px); margin-top: 20px; }
+.iglb-hands { display: grid; gap: 14px; }
+.iglb-hands > p > span, .iglb-hands > button > span { grid-area: 1 / 1; } .iglb-hands > p, .iglb-hands > button { display: grid; }
+.iglb-hands [aria-hidden="true"] { visibility: hidden; }
+.iglb-hands > p { font-weight: 600; }
+.iglb-hands > button { justify-self: start; white-space: nowrap; min-height: 56px; padding: 0 1.3em; align-items: center; border-radius: var(--soft); background: #fff; color: #22323a; font-weight: 750; font-size: 1.1em; transition: transform 160ms var(--ease-out); }
+.iglb-hands > button:active { transform: scale(0.97); }
+.iglb-hands label { display: grid; font-weight: 600; } .iglb-hands output { font-weight: 450; font-variant-numeric: tabular-nums; }
+.iglb-hands input { appearance: none; width: 100%; height: 48px; margin: 0; background: linear-gradient(#ffffff 0 0) 50% / 100% 4px no-repeat; cursor: pointer; touch-action: pan-y; }
+.iglb-hands input::-webkit-slider-thumb { appearance: none; width: 38px; height: 38px; border-radius: 50%; background: #f58a1f; border: 0; }
+.iglb-hands input::-moz-range-thumb { width: 38px; height: 38px; border-radius: 50%; background: #f58a1f; border: 0; }
+
+/* The lab stands on its own colour. */
+.iglb-lab { padding-bottom: clamp(20px, 4vw, 72px) !important; }
+
+/* The end stands in a piston: its crown, its three grooves, and the skirt that goes on down. */
+.iglb-piston { display: grid; gap: clamp(36px, 4vw, 80px); position: relative; margin: 2vw var(--m) 0; padding: 0 6vw calc(var(--sink) + 24px); border-radius: 5vw 5vw 0 0; background: #22323a; color: #fff; }
+.iglb-piston > i { display: block; height: 27vw; margin: 0 -6vw; background: linear-gradient(var(--field) 0 0) 0 38% / 100% 2vw no-repeat, linear-gradient(var(--field) 0 0) 0 66% / 100% 2vw no-repeat, linear-gradient(var(--field) 0 0) 0 100% / 100% 2vw no-repeat; }
+.iglb-piston .more { padding: 0; }
+@media (min-width: 760px) {
+  .iglb-crank { display: grid; grid-template-columns: 5fr 8fr; align-items: center; } .iglb-crank .iglb-edge { grid-column: 1 / -1; }
+  .iglb .iglb-crank .film button { right: 6vw; }
+  .iglb-crank .shot { grid-area: 2 / 2; width: 70vw; margin: -5vw -6vw 0 0; } .iglb-crank > div { grid-area: 2 / 1; margin: 0; padding-right: 0; z-index: 1; }
+  .iglb-said { display: grid; grid-template-columns: max-content 1fr; gap: 0 5vw; align-items: center; } .own .iglb-said .title { font-size: 4.2vw; } .iglb-said p { margin: 0; font-size: 1.12em; } .iglb-said p + p { margin-top: 0.8em; } .own .iglb-said p { max-width: 42em; }
+  .iglb-play { padding: 0; } .iglb-dark { --row: 74px; }
+  .iglb-hands { grid-template-columns: auto minmax(0, 1fr) minmax(0, 1.3fr); align-items: center; gap: 0 3vw; } .iglb-hands > button { order: -1; }
+  .iglb-piston { width: 72vw; margin: 1vw auto 0; padding: 0 5vw calc(var(--sink) + 24px); border-radius: 2vw 2vw 0 0; } .iglb-piston > i { height: 10vw; margin: 0 -5vw; background-size: 100% 0.8vw; }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (min-height: 38em) { /* in em: with doubled text there is no room to stand still */
+    /* The stage stands still while the eight fall into one line; then their waves are one. */
+    .iglb-stage { height: 215svh; view-timeline: --iglb block; }
+    .iglb-pin { position: sticky; top: 0; height: 100svh; min-height: 0; grid-template-rows: auto minmax(0, 1fr) auto; gap: 16px; padding: calc(var(--bar) + 4px) 0 18px; }
+    .iglb-said > div { display: grid; } .iglb-said > div > p { grid-area: 1 / 1; margin-top: 0.5em; }
+    .iglb-play ol { height: 100%; } .iglb-play li { height: 12.5%; }
+    .iglb-wave { position: absolute; left: 0; top: 0; height: 84%; margin: 0; transform-origin: 50% 100%; }
+    .iglb-stage :is(li, li svg, .iglb-wave, .iglb-said p) { animation-duration: auto; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --iglb; }
+    .iglb-stage li { animation-name: iglb-fall; animation-timing-function: var(--ease-in-out); animation-range: contain calc(12% + var(--i) * 3%) contain calc(42% + var(--i) * 3%); }
+    .iglb-stage li svg { animation-name: iglb-out; animation-range: contain 50% contain 62%; }
+    .iglb-stage .iglb-wave { animation-name: iglb-rise; animation-range: contain 54% contain 76%; }
+    .iglb-stage .iglb-said p:first-child { animation-name: iglb-out; animation-range: contain 40% contain 50%; }
+    .iglb-stage .iglb-said p:last-child { animation-name: iglb-in; animation-range: contain 50% contain 60%; }
+  }
+}
+@keyframes iglb-fall { to { transform: translateY(calc((7 - var(--i)) * 100%)); } }
+@keyframes iglb-out { to { opacity: 0; } }
+@keyframes iglb-in { from { opacity: 0; } }
+@keyframes iglb-rise { from { opacity: 0; transform: scaleY(0.12); } }
+@media (prefers-reduced-motion: reduce) { .iglb-play b, .iglb-hands > button { transition: none; } }

@@ -1,0 +1,98 @@
+/* Upstage: one pink line from top to bottom. --hole is how broad it is where the lists stop, and how broad the days without one are. */
+.own.ups { --hole: 36vw; --thin: #f599b4; }
+.own.ups .band { padding: 0; overflow: clip; }
+.own.ups .band > * { margin: 0; }
+.ups-line { width: 100%; height: auto; overflow: visible; }
+.own.ups .ups-say { max-width: 17em; padding: 0 var(--m); font-size: clamp(1.75rem, 1rem + 2.7vw, 4.2rem); font-weight: 650; line-height: 1.1; letter-spacing: -0.015em; text-wrap: balance; }
+
+/* Now, and then back in time: the line is drawn from the one place Spotify shows to where it once was. */
+.own.ups .ups-why { padding-top: 0; }
+.own.ups .ups-now { padding-top: clamp(28px, 7vw, 130px); }
+.ups-climb { position: relative; }
+.ups-n { position: absolute; color: #3a0a18; font-weight: 700; font-size: clamp(2rem, 5.4vw, 7rem); line-height: 1; translate: 0 -50%; }
+.ups-one { top: 16%; right: var(--m); }
+.ups-nine { bottom: 16%; left: var(--m); translate: 0 50%; }
+.ups-nine::before { content: "9"; }
+.own.ups .ups-why .shot { margin-top: clamp(28px, 4vw, 80px); }
+.own.ups .ups-swell { margin-top: -1px; }
+/* The pictures end under the chart: the app's menu bar and the songs below it are left out. A picture that is cut through the line fades instead. */
+.own.ups .melt.tall > a { display: block; max-height: 182vw; overflow: clip; }
+.own.ups .melt.tall img { aspect-ratio: auto; height: auto; }
+.ups-short > a { display: block; position: relative; }
+.ups-short > a::after { content: ""; position: absolute; inset: auto 0 0; height: 9vw; background: linear-gradient(transparent, #3a0a18); }
+
+/* Inside the line. */
+.own.ups .ups-inside { padding: clamp(20px, 3vw, 60px) 0 clamp(28px, 4vw, 80px); }
+.ups-cross { margin-top: clamp(28px, 3vw, 60px) !important; }
+
+/* Three days without a list: the line is not there. */
+.ups-hole .title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.own.ups .ups-days { width: var(--hole); max-width: none; margin: clamp(10px, 0.9vw, 18px) auto; display: grid; gap: clamp(10px, 0.9vw, 18px); font-size: min(clamp(1.75rem, 1rem + 2.1vw, 3.6rem), 7.4vw); font-weight: 650; line-height: 1.08; letter-spacing: -0.015em; }
+.ups-days span { display: grid; place-content: center start; min-height: clamp(104px, 11vw, 220px); padding: 0.5em 0.7em; outline: dashed clamp(2px, 0.22vw, 4px) var(--thin); outline-offset: calc(-1 * clamp(2px, 0.22vw, 4px)); text-wrap: balance; }
+.own.ups .ups-across { padding-top: clamp(28px, 4vw, 60px); }
+
+/* Two people's lists, one a week. */
+.ups-first { padding: clamp(36px, 4.5vw, 90px) 0 0; }
+.ups-first fieldset { position: relative; display: grid; grid-template-columns: repeat(8, 1fr); min-width: 0; margin: 0 0 clamp(14px, 1.4vw, 28px); padding: 0; border: 0; }
+.ups-first legend { padding: 0 var(--m) 8px; font-weight: 650; font-size: 1.125rem; }
+.ups-first label { grid-row: 1; position: relative; height: clamp(64px, 7vw, 140px); cursor: pointer; touch-action: manipulation; }
+.ups-first label input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
+.ups-first label i { position: absolute; inset: 0 -0.5px; background: #66213a; pointer-events: none; transition: opacity 160ms ease; }
+.ups-first label.on i { background: #f599b4; }
+.ups-first label:has(input:not(:checked)) i { background: none; inset: 0 4px; outline: dashed 2px var(--thin); outline-offset: -2px; }
+.ups-first label:has(:focus-visible) { z-index: 2; outline: 3px solid #fff; outline-offset: -5px; }
+.ups-name { grid-row: 1; align-self: center; z-index: 3; padding-left: min(14px, 2.6vw); color: #3a0a18; font-weight: 700; font-size: min(clamp(1.125rem, 0.9rem + 1vw, 2.2rem), 4.7vw); white-space: nowrap; pointer-events: none; }
+.own.ups .ups-when { display: flex; justify-content: space-between; margin: 0; padding: 0 var(--m); max-width: none; }
+.own.ups .ups-hint { max-width: 34em; margin: 1.4em 0 0; padding: 0 var(--m); }
+.ups-hint button { display: block; text-align: left; min-height: 44px; padding: 10px 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 700; cursor: pointer; touch-action: manipulation; }
+.ups-hint button span { border-bottom: 2px solid; padding-bottom: 2px; }
+.ups-hint button:active { opacity: 0.7; }
+.ups-said { margin: clamp(28px, 3vw, 60px) 0 0; }
+.ups-said > div { padding: clamp(16px, 1.8vw, 34px) var(--m); }
+.ups-said dt { font-weight: 650; }
+.ups-said dd { margin: 0.1em 0 0; min-height: 2.16em; font-size: clamp(1.75rem, 1rem + 3.2vw, 4.6rem); font-weight: 700; line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance; }
+.ups-said > div:first-child { color: #d9a5b5; }
+.ups-said > div:last-child { background: #eea137; color: #3a0a18; }
+/* What it doesn't know it leaves empty. */
+.ups-said > .none:last-child { background: none; color: inherit; outline: dashed 2px var(--thin); outline-offset: -2px; margin: 0 4px; }
+.ups-choice { padding: clamp(28px, 3.4vw, 64px) var(--m) 0; }
+.own.ups .ups-choice > p { max-width: 24em; margin: 0; font-size: clamp(1.375rem, 1rem + 1.5vw, 2.6rem); font-weight: 600; line-height: 1.22; letter-spacing: -0.01em; text-wrap: pretty; }
+.own.ups .ups-choice > p + p { margin-top: 1em; max-width: 34em; font-size: inherit; font-weight: 400; letter-spacing: 0; }
+
+.own.ups .ups-beside { padding-top: clamp(72px, 9vw, 180px); }
+.own.ups .ups-beside .shot { margin-top: clamp(24px, 3vw, 60px); }
+
+/* One line for the owner and five for the others: they run on out of the page. */
+.own.ups .ups-end { padding-top: clamp(56px, 7vw, 140px); }
+.own.ups .ups-six { display: grid; grid-template-rows: auto 1fr; height: calc(var(--sink) + 104vw); }
+.ups-six svg { display: block; width: 100%; height: 100%; min-height: 0; }
+
+@media (max-width: 759px) { .own.ups { --hole: 72vw; } .own.ups .ups-line.if-wide { display: none; } .ups-nine::before { content: "3"; } }
+@media (min-width: 760px) {
+  .own.ups .ups-line.if-narrow { display: none; }
+  .ups-climb { margin-top: -4vw; }
+  .own.ups .ups-then { width: 46vw; margin: -15vw 0 0 auto; }
+  .own.ups .ups-across { width: 45vw; padding-right: 0; margin-top: -15vw; }
+  .ups-choice { display: grid; grid-template-columns: 8fr 4fr; gap: 4vw; align-items: end; }
+}
+@media (min-width: 900px) {
+  .ups-said { display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; }
+  .own.ups .ups-end { position: relative; }
+  .own.ups .ups-end .fin { width: 58vw; grid-template-columns: 1fr; padding-bottom: calc(var(--sink) + 40px); }
+  .own.ups .ups-end .ups-six { position: absolute; margin: 0; inset: 0 0 0 auto; width: 36vw; height: auto; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .ups-climb { view-timeline: --ups-climb block; }
+    .ups-climb .ups-line { animation: ups-back linear both; animation-timeline: --ups-climb; animation-range: entry 60% cover 58%; }
+    .ups-nine { animation: ups-seen linear both; animation-timeline: --ups-climb; animation-range: cover 48% cover 56%; }
+    .ups-cross { view-timeline: --ups-cross block; }
+    .ups-cross path { animation: ups-drift linear both; animation-timeline: --ups-cross; }
+    .ups-cross path:first-child { animation-name: ups-drift-back; }
+  }
+}
+/* The end of the line is cut across it, as it goes. */
+@keyframes ups-back { from { clip-path: polygon(72% 0, 100% 0, 100% 100%, 132% 100%); } to { clip-path: polygon(-62% 0, 100% 0, 100% 100%, -2% 100%); } }
+@keyframes ups-seen { from { opacity: 0; } }
+@keyframes ups-drift { from { transform: translateX(-120px); } to { transform: translateX(120px); } }
+@keyframes ups-drift-back { from { transform: translateX(120px); } to { transform: translateX(-120px); } }

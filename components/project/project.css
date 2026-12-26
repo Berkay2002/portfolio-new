@@ -39,6 +39,7 @@
   .fit { display: grid; grid-template: auto minmax(52vw, 1fr) auto / minmax(0, 1fr); min-height: min(100svh, var(--most)); }
   .fit .view { contain: size; }
   .fit .view :is(.film, picture, img, video, svg) { display: block; height: 100%; object-fit: cover; }
+  .screen.fit .view .film video { height: calc(100% - 44px); }
   .fit .view .film video { clip-path: inset(0 0 1px); } /* its still, which is there long before it, counts as the largest picture */
   .fit.vista .view { margin-bottom: -1px; }
   .fit.thing .view { width: 100%; margin: -4vw 0 -8vw; }
@@ -49,10 +50,11 @@
   .fit.disc .film { aspect-ratio: 1; max-width: 88%; margin-inline: auto; }
   /* "Play" has the picture's own ground to itself. The film ends where it wants to, or sooner on a low screen. */
   [data-project="statsforspotify"].fit .view { --free: (100cqh - 48px); --film: min(var(--free), 93vw); container-type: size; background: #3a0a18; }
-  [data-project="statsforspotify"].fit .view.tall .film :is(img, video) { height: var(--film); object-position: 50% 0; }
+  [data-project="statsforspotify"].screen.fit .view.tall .film :is(img, video) { height: var(--film); object-position: 50% 0; }
   /* The chart scrolls by, so its last row fades into the ground instead of being sliced. */
   [data-project="statsforspotify"].fit .film::after { content: ""; position: absolute; inset: calc(var(--film) - 26px) 0 auto; height: 27px; background: linear-gradient(transparent, #3a0a18); pointer-events: none; }
-  [data-project="statsforspotify"].fit .film button { bottom: calc((100cqh - var(--film) - 48px) / 2); }
+  [data-project="statsforspotify"].fit .view.tall .film { padding: 0; }
+  [data-project="statsforspotify"].fit .film button { color: #fff; bottom: calc((100cqh - var(--film) - 48px) / 2); }
   /* The text comes up over the clouds as far as it must. */
   .through { --up: clamp(0px, 150vw + 196px - 100svh, 28vw); }
   .through .spoken { margin-top: calc(-1 * var(--up)); }
@@ -67,6 +69,7 @@
 .screen.has-tall .view.wide { display: none; }
 /* The club's own week and FastTalk's own window go edge to edge, at the size they have on a phone. */
 :is([data-project="kliv"], [data-project="fasttalk"]) .view.tall { width: 100%; }
+@media (max-width: 599px) { [data-project="kliv"].screen .view.tall { width: 79%; margin-right: 0; } } /* its three lines, and its week, whole */
 :is([data-project="kliv"], [data-project="fasttalk"]) .view.tall :is(img, video) { border-radius: 0; }
 @media (max-width: 599px) {
   .fit .view.tall :is(img, video) { object-position: 50% 0; }
@@ -75,7 +78,7 @@
   [data-project="vokko"].fit .view.tall { width: 100%; container-type: size; }
   [data-project="vokko"].fit .view.tall :is(img, video) { width: min(100%, max(62%, 70.26cqh)); margin-inline: auto; object-position: 50% 36%; }
 }
-[data-project="kliv"] .view.tall { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - 4vw)); }
+[data-project="kliv"] .view.tall :is(img, video) { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 3vw), 0 calc(100% - 6.5vw)); }
 
 /* Phones: no two first screens are put together alike. The sentence first and then the screen, cut by the next colour, or edge to edge under the word. */
 @media (max-width: 599px) {
@@ -194,6 +197,13 @@
 /* A film's button can be read on any picture: a dark strip behind the word, inside a full-size target. */
 .film button:focus-visible { outline-offset: -5px; } /* whole at the edge of the page too */
 :is(.shot, .screen, .vista, .disc) .film button { padding: 0 0.7em; background: linear-gradient(#111 0 0) 50% / 100% 30px no-repeat; text-shadow: none; }
+/* Upstage's chart scrolls by on wide screens too. */
+[data-project="statsforspotify"] .view.wide .film::after { content: ""; position: absolute; inset: auto 0 44px; height: 9%; background: linear-gradient(transparent, #3a0a18 90%); pointer-events: none; }
+/* A film of a screen has something in every corner, so there the button has a strip of its own under the film. */
+:is(.shot, .screen) .film { box-sizing: border-box; padding-bottom: 44px; }
+:is(.shot, .screen) .film video { bottom: 44px; height: calc(100% - 44px); }
+:is(.shot, .screen) .film button { min-height: 44px; padding: 0 var(--m); color: inherit; background: none; }
+:is(.atom, .voxl) .shot .film { padding: 0; } :is(.atom, .voxl) .shot .film video { height: 100%; } :is(.atom, .voxl) .shot .film button { padding: 0 0.7em; color: #fff; background: linear-gradient(#111 0 0) 50% / 100% 30px no-repeat; } /* sky, ground and black */
 .vista .film button { padding: 0 0.7em !important; }
 
 /* No picture */
@@ -439,7 +449,6 @@
   .lead.thing .view { margin-top: 0; }
   .lead .sum { font-size: 1.0625rem; line-height: 1.32; }
   .lead .ways { margin-top: 0.6em; gap: 0.2em 1.2em; }
-  [data-project="kliv"] .film button { right: auto; left: 0; } /* on the empty red of its Monday, not on the words */
   /* What is left of the screen is the drawing's. */
   .lead.opens.opens { min-height: 100svh !important; grid-template: auto minmax(200px, 1fr) / 44% minmax(0, 1fr); }
   .lead.opens.opens .view { grid-area: 2 / 2; min-height: 0; margin: 0; align-self: stretch; }

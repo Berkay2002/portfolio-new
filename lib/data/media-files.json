@@ -1397,17 +1397,17 @@
  "/images/projects/spotifast/dj-chat-close-1290.avif": {
   "width": 1290,
   "height": 1275,
-  "bytes": 26498
+  "bytes": 33490
  },
  "/images/projects/spotifast/dj-chat-close-860.avif": {
   "width": 860,
   "height": 850,
-  "bytes": 17510
+  "bytes": 21127
  },
  "/images/projects/spotifast/dj-chat-close.avif": {
   "width": 1506,
   "height": 1488,
-  "bytes": 27067
+  "bytes": 28609
  },
  "/images/projects/spotifast/dj-chat.avif": {
   "width": 2880,
@@ -3049,41 +3049,6 @@
   "height": 1600,
   "bytes": 63980
  },
- "/images/projects/vokko/call-1290.avif": {
-  "width": 1290,
-  "height": 686,
-  "bytes": 36777
- },
- "/images/projects/vokko/call-1720.avif": {
-  "width": 1720,
-  "height": 915,
-  "bytes": 51220
- },
- "/images/projects/vokko/call-2560.avif": {
-  "width": 2560,
-  "height": 1361,
-  "bytes": 78318
- },
- "/images/projects/vokko/call-860.avif": {
-  "width": 860,
-  "height": 457,
-  "bytes": 22772
- },
- "/images/projects/vokko/call-phone-860.avif": {
-  "width": 860,
-  "height": 1224,
-  "bytes": 29502
- },
- "/images/projects/vokko/call-phone.avif": {
-  "width": 1290,
-  "height": 1836,
-  "bytes": 37213
- },
- "/images/projects/vokko/call.avif": {
-  "width": 3024,
-  "height": 1608,
-  "bytes": 84646
- },
  "/images/projects/vokko/chat-1290.avif": {
   "width": 1290,
   "height": 778,
@@ -3163,6 +3128,36 @@
   "width": 1290,
   "height": 2700,
   "bytes": 59232
+ },
+ "/images/projects/vokko/game-phone-poster-860.avif": {
+  "width": 860,
+  "height": 1224,
+  "bytes": 31751
+ },
+ "/images/projects/vokko/game-phone-poster.avif": {
+  "width": 1290,
+  "height": 1836,
+  "bytes": 46742
+ },
+ "/images/projects/vokko/game-poster-1290.avif": {
+  "width": 1290,
+  "height": 686,
+  "bytes": 38687
+ },
+ "/images/projects/vokko/game-poster-1720.avif": {
+  "width": 1720,
+  "height": 914,
+  "bytes": 54278
+ },
+ "/images/projects/vokko/game-poster-860.avif": {
+  "width": 860,
+  "height": 457,
+  "bytes": 23068
+ },
+ "/images/projects/vokko/game-poster.avif": {
+  "width": 2560,
+  "height": 1361,
+  "bytes": 75837
  },
  "/images/projects/vokko/phone-860.avif": {
   "width": 860,
@@ -3909,6 +3904,42 @@
   "height": 1600,
   "bytes": 8927693,
   "seconds": 10.8
+ },
+ "/videos/vokko/game-1290.mp4": {
+  "width": 1290,
+  "height": 686,
+  "bytes": 690121,
+  "seconds": 11.6
+ },
+ "/videos/vokko/game-1720.mp4": {
+  "width": 1720,
+  "height": 914,
+  "bytes": 934155,
+  "seconds": 11.6
+ },
+ "/videos/vokko/game-860.mp4": {
+  "width": 860,
+  "height": 458,
+  "bytes": 352728,
+  "seconds": 11.6
+ },
+ "/videos/vokko/game-phone-860.mp4": {
+  "width": 860,
+  "height": 1224,
+  "bytes": 474285,
+  "seconds": 11.6
+ },
+ "/videos/vokko/game-phone.mp4": {
+  "width": 1290,
+  "height": 1836,
+  "bytes": 996277,
+  "seconds": 11.6
+ },
+ "/videos/vokko/game.mp4": {
+  "width": 2560,
+  "height": 1362,
+  "bytes": 1476129,
+  "seconds": 11.6
  },
  "/videos/voxel-project/caves-1290.mp4": {
   "width": 1290,

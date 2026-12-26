@@ -5,18 +5,26 @@ import { Alertz, last as alrt } from "./alertz";
 import { Clairvoyant, last as clai } from "./clairvoyant";
 import * as drawn from "./drawn";
 import { Eabygg, last as eab } from "./ea-bygg";
+import { Fasttalk, last as ftlk } from "./fasttalk";
+import { Finly, last as finl } from "./finly";
 import { FreeTv, last as ftv } from "./free-tv-addon";
 import { Genomlyst, last as geno } from "./genomlyst";
+import { Ignition, last as iglb } from "./ignition-lab";
 import { Inkwell, last as inkw } from "./inkwell";
 import { Kliv, last as kliv } from "./kliv";
 import { Litheplan, last as lithe } from "./litheplan";
+import { last as mtk, Medieteknik } from "./medieteknik";
 import { last as meri, MeridianEnd } from "./meridian";
 import { Chatbot, last as kom } from "./municipality-chatbot";
 import { last as ovs, Oversee } from "./oversee";
 import type { Find } from "./parts";
+import { last as pfs, PerfectSix } from "./perfect-six";
 import { last as pan, Pantry } from "./rust-pantry";
+import { last as spf, Spotifast } from "./spotifast";
+import { last as stk, Stackkit } from "./stackkit";
 import { last as syng, Syngraph } from "./syngraph";
 import { last as knif, Tooling } from "./tooling";
+import { last as ups, Upstage } from "./upstage";
 import { last as vok, Vokko } from "./vokko";
 
 type Said = Parameters<typeof texts>[0];
@@ -32,21 +40,21 @@ export const owns: Record<string, Own | undefined> = {
   litheplan: own(Litheplan, lithe),
   vokko: own(Vokko, vok),
   inkwell: own(Inkwell, inkw),
-  statsforspotify: own(drawn.Upstage, "#3a0a18"),
+  statsforspotify: own(Upstage, ups),
   "ea-bygg-detalj": own(Eabygg, eab),
-  finly: own(drawn.Finly, "#f5c53b"),
-  stackkit: own(drawn.Stackkit, "#f5c53b"),
-  spotifast: own(drawn.Spotifast, "#0f1014"),
-  "perfect-six": own(drawn.Perfectsix, "#151812"),
-  fasttalk: own(drawn.Fasttalk, "#bfe9cb"),
+  finly: own(Finly, finl),
+  stackkit: own(Stackkit, stk),
+  spotifast: own(Spotifast, spf),
+  "perfect-six": own(PerfectSix, pfs),
+  fasttalk: own(Fasttalk, ftlk),
   "formula-racing": own(drawn.Formula, "#25282b"),
   "fractured-crown": own(drawn.Crown, "#0e0d09"),
   "primitive-ui": own(drawn.Primitive, "#111111"),
-  medieteknik: own(drawn.Medieteknik, "#465a66"),
+  medieteknik: own(Medieteknik, mtk),
   "voxel-project": own(drawn.Voxel, "#0b0c0e"),
   atom: own(drawn.Atom, "#f5c53b"),
   "solar-system": own(drawn.Solar, "#ffc94a"),
-  "ignition-lab": own(drawn.Ignition, "#f58a1f"),
+  "ignition-lab": own(Ignition, iglb),
   "rust-pantry": own(Pantry, pan),
   alertz: own(Alertz, alrt),
   oversee: own(Oversee, ovs),

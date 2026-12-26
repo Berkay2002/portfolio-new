@@ -1,0 +1,109 @@
+/* LiTHePlan: one timetable on one grey ground. */
+.ltp-ground.band { --red: #bf2f18; --black: #1e1e1e; --dim: #cdcec9; padding: 0; overflow: clip; }
+.ltp-ground.band > * { margin: 0; }
+.ltp .title { max-width: none; font-size: min(10.4vw, 3.4rem); line-height: 1.02; }
+.ltp-ground > :is(.title, .large, .ltp-two, .ltp-all, .ltp-ways) { padding-inline: var(--m); }
+
+/* The red of the first screen, and at the end the red of the last one, stands in columns. */
+.ltp-columns { display: grid; grid-template-columns: repeat(7, 1fr); height: 34vw; } .ltp-columns i { margin-right: -3px; height: calc(var(--h) * 33.4%); background: var(--red); }
+.ltp-rise { align-items: end; margin-bottom: -1px !important; }
+
+.ltp-ground > .ltp-spread { margin-top: 6vw; }
+.ltp-board { padding: 9vw var(--m) 0; }
+.ltp-plan { --cell: max(2.1rem, 4.5svh); display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1.7rem repeat(4, var(--cell)) 1.7rem repeat(4, var(--cell)) 1.7rem repeat(4, var(--cell)); gap: 3px 6px; }
+.ltp-term { grid-column: 1 / -1; grid-row: calc(var(--t) * 5 + 1); display: grid; align-content: end; font-size: 0.9375rem; line-height: 1.2; margin: 0; } .ltp-term span { display: none; }
+.ltp-place, .ltp-block { grid-column: calc(var(--p) + 1); grid-row: calc(var(--t) * 5 + 1 + var(--b)); }
+.ltp-place { border-bottom: 1.5px solid #aeb0aa; }
+.ltp-block { position: relative; z-index: 1; display: grid; align-content: center; overflow: clip; min-width: 0; padding: 0 0.6em; border-radius: 4px; background: var(--black); color: #fff; }
+.ltp-block b { font: 900 min(clamp(1.0625rem, 2.6svh, 1.7rem), 7.4vw)/1 var(--font-display), "Arial Black", sans-serif; font-stretch: 90%; } .ltp-block span:not(.vh) { display: none; }
+.ltp-loose { z-index: 2; }
+.ltp-block[data-clash] { width: 76%; height: calc(50% - 1px); padding: 0 0.5em; background: var(--red); animation: ltp-push 380ms var(--ease-out); } .ltp-block[data-clash] b { font-size: 0.9375rem; line-height: 1; }
+.ltp-block[data-clash="second"] { align-self: end; justify-self: end; }
+.ltp-block[data-pair] { box-shadow: inset 0 0 0 4px var(--red); } .ltp-block[data-out] { background: #fff; color: var(--red); }
+@keyframes ltp-push { 30% { transform: translateX(-7%); } 60% { transform: translateX(3%); } }
+.ltp-put { display: grid; gap: 12px; margin-top: 18px; }
+.ltp-hp { font-weight: 650; font-variant-numeric: tabular-nums; } .ltp-hp b { font: 900 2.6rem/0.9 var(--font-display), "Arial Black", sans-serif; }
+.ltp-tray { display: grid; grid-template-columns: repeat(auto-fit, minmax(5.2rem, 1fr)); gap: 8px; }
+.ltp-put button { min-height: 50px; border-radius: 4px; transition: transform 140ms var(--ease-out); } .ltp-put button:active { transform: scale(0.96); }
+.ltp-tray button { white-space: nowrap; background: var(--black); color: #fff; font: 900 1.25rem/1 var(--font-display), "Arial Black", sans-serif; font-stretch: 86%; rotate: -2.5deg; } .ltp-tray button:nth-child(2) { rotate: 1.5deg; } .ltp-tray button:nth-child(3) { rotate: -1deg; }
+.ltp-tray button[aria-pressed="true"] { background: none; color: var(--black); box-shadow: inset 0 0 0 2px var(--black); rotate: 0deg; }
+.ltp-say { display: grid; align-content: start; gap: 12px; min-height: calc(5.4em + 62px); font-weight: 650; line-height: 1.35; } .ltp-say button { padding: 0 1.1em; background: var(--red); color: #fff; font-weight: 750; justify-self: start; }
+.ltp-ground > .ltp-one { margin-top: 4vw; }
+
+/* Two pages, and only one of them says it. */
+.ltp-ground > .ltp-same { margin-top: 26vw; }
+.ltp-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 6px; margin-top: 8vw !important; font-weight: 650; line-height: 1.3; }
+.ltp-page { position: relative; display: flex; flex-direction: column; min-height: min(82vw, 26rem, max(15rem, 80svh)); padding: 14px 14px 18px; border-radius: 4px; background: var(--black); color: #fff; hyphens: auto; } .ltp-page > * { position: relative; }
+.ltp-page b { font: 900 min(8.8vw, 2.6rem)/1 var(--font-display), "Arial Black", sans-serif; font-stretch: 84%; white-space: nowrap; } .ltp-page span { margin-top: 0.5em; }
+.ltp-page q { quotes: none; margin: auto -14px -18px; padding: 14px; border-radius: 0 0 4px 4px; background: var(--red); font-size: min(1.125rem, 7.6vw); font-weight: 750; line-height: 1.25; }
+.ltp-quiet::before { content: ""; position: absolute; inset: 0; border-radius: 4px; background: #8e2313; clip-path: inset(0 0 0 0); }
+.ltp-ground > .ltp-often { margin-top: 9vw; }
+
+/* All the pairs. Red where the page says it; then a darker red goes over to the one that is quiet, so one still sees which it was. */
+.ltp-all { padding-top: 26vw !important; } .ltp-all .large { margin-top: 0.7em; }
+.ltp-all ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.2rem, 1fr)); gap: 5px 8px; margin: 9vw 0 0; padding: 0; list-style: none; }
+.ltp-pair { display: grid; grid-template-columns: 1fr 1fr; border-radius: 4px; overflow: clip; font: 900 1.0625rem/1 var(--font-display), "Arial Black", sans-serif; font-stretch: 80%; text-align: center; }
+.ltp-pair b { position: relative; padding: 0.62em 0 0.66em; background: var(--red); color: #fff; } .ltp-pair b + b { border-left: 2px solid #e4e5e2; }
+.ltp-pair[data-by="first"] b:nth-child(2), .ltp-pair[data-by="second"] b:nth-child(1) { background: var(--black); isolation: isolate; }
+.ltp-pair[data-by="first"] b:nth-child(2)::before, .ltp-pair[data-by="second"] b:nth-child(1)::before { content: ""; position: absolute; z-index: -1; inset: 0; background: #8e2313; transform-origin: 0 50%; }
+.ltp-pair[data-by="second"] b:nth-child(1)::before { transform-origin: 100% 50%; }
+
+/* The same rule in many words, until one line is unknown. */
+.ltp-ways { padding-top: 26vw !important; } .ltp-ways ul { display: grid; gap: 5px; margin: 0; padding: 0; list-style: none; }
+.ltp-ways li { padding: 0.55em 0.7em 0.62em; border-radius: 4px; background: var(--black); color: #fff; font-size: 1.125rem; font-weight: 700; line-height: 1.2; width: fit-content; max-width: 94%; } .ltp-ways li:nth-child(even) { justify-self: end; }
+.ltp-unknown { height: 3.4rem; margin: 5px calc(-1 * var(--m)) 0 34%; border-radius: 4px 0 0 4px; background: repeating-linear-gradient(90deg, #fff 0 46px, transparent 46px 56px) 18px 50% / 100% 9px no-repeat, var(--red); }
+.ltp-note { margin-top: 14px; font-weight: 600; } .ltp-ways .title { margin-top: 9vw; }
+
+.ltp-now { padding-top: 26vw; } .ltp-now .title { padding: 0 var(--m); } .ltp-now .shot, .ltp-now .near { margin-top: 9vw; }
+.ltp .planner { --z: 100%; --x: 0%; --y: -5%; --ar: 2.95; }
+.ltp-ground > .ltp-rise { margin-top: 8vw; }
+.ltp-end.band { padding-top: 12vw; } .ltp-end > :is(.title, .facts, .more) { padding-inline: var(--m); } .ltp-end .facts { margin-top: 8vw; } .ltp-end .facts .title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .ltp-end .facts > div { margin: 0; } .ltp-end .facts p:first-child { font-size: 1.5rem; font-weight: 650; line-height: 1.22; } .ltp-end .tail { margin-top: 12vw; }
+
+@media (min-width: 900px) {
+  .ltp .title { font-size: clamp(3rem, 5.6vw, 9rem); }
+  .ltp-columns { height: 15vw; }
+  .ltp-hang i:nth-child(n + 3) { background: #fff; } /* below the picture of the first screen, which is white */
+  .ltp-ground > .ltp-spread { margin-top: 3vw; max-width: 82vw; }
+  .ltp-board { padding-top: 5vw; }
+  .ltp-plan { --cell: clamp(48px, 10.6svh, 190px); grid-template-columns: 1fr 1fr 1.2vw 1fr 1fr 1.2vw 1fr 1fr; grid-template-rows: auto repeat(4, var(--cell)); gap: 6px; }
+  .ltp-term { grid-column: calc(var(--t) * 3 + 1) / span 2; grid-row: 1; font-size: clamp(1rem, 1.2vw, 1.8rem); padding-bottom: 6px; } .ltp-term span { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; } .ltp-term i { font-style: normal; }
+  .ltp-place, .ltp-block { grid-column: calc(var(--t) * 3 + var(--p) + 1); grid-row: calc(1 + var(--b)); }
+  .ltp-block b { font-size: clamp(1.4rem, 2vw, 3.4rem); }
+  .ltp-block[data-clash] b { font-size: clamp(1.2rem, 1.7vw, 2.8rem); }
+  .ltp-put { grid-template-columns: auto auto 1fr; align-items: center; gap: 3vw; margin-top: 24px; } .ltp-hp b { font-size: clamp(3rem, 5vw, 8rem); } .ltp-tray { grid-template-columns: repeat(3, max(6.2rem, 9.4vw)); } .ltp-tray button { min-height: 64px; font-size: clamp(1.4rem, 1.9vw, 3.2rem); } .ltp-say { min-height: 7.6rem; align-content: center; font-size: clamp(1.0625rem, 1.3vw, 2rem); }
+  .ltp-ground > .ltp-one { margin-top: 4vw; }
+  .ltp-ground > .ltp-same { margin-top: 13vw; }
+  .ltp-two { gap: 14px 6px; margin-top: 4vw !important; font-size: clamp(1.125rem, 1.5vw, 2.2rem); } .ltp-page { min-height: 27vw; padding: 1.8vw; } .ltp-page b { font-size: 6.4vw; } .ltp-page q { margin: auto -1.8vw -1.8vw; padding: 1.6vw 1.8vw; font-size: clamp(1.4rem, 2.2vw, 3.6rem); }
+  .ltp-ground > .ltp-often { margin-top: 4vw; }
+  .ltp-all { display: grid; grid-template-columns: 1fr 1fr; gap: 4vw; padding-top: 13vw !important; align-items: center; } .ltp-all ul { grid-template-columns: repeat(3, 1fr); gap: 6px 10px; margin: 0; } .ltp-pair { font-size: clamp(0.9375rem, 1.3vw, 2.2rem); }
+  .ltp-ways { display: grid; grid-template-columns: 5fr 4fr; column-gap: 5vw; align-items: center; padding-top: 13vw !important; } .ltp-ways > * { grid-column: 1; } .ltp-ways li { font-size: clamp(1.2rem, 1.9vw, 3rem); } .ltp-unknown { height: 4.6vw; margin-left: 20%; margin-right: 0; border-radius: 4px; } .ltp-ways .title { grid-area: 1 / 2 / 4; margin: 0; } .ltp-note { font-size: clamp(1rem, 1.2vw, 1.8rem); }
+  .ltp-now { padding-top: 12vw; } .ltp-now .title { max-width: 90vw; } .ltp-now .shot { margin-top: 4vw; }
+  .ltp-ground > .ltp-rise { margin-top: 2vw; }
+  .ltp-end.band { padding-top: 4vw; } .ltp-end .facts { margin-top: 3vw; } .ltp-end .facts p:first-child { font-size: clamp(1.5rem, 2.2vw, 3rem); } .ltp-end .tail { margin-top: 5vw; }
+}
+@media (min-width: 1100px) { /* room for the names */
+  .ltp-plan { --cell: max(5.6rem, 5vw + 1.1rem, min(10.6svh, 190px)); }
+  .ltp-block { align-content: start; padding: 0.5em 0.7em; } .ltp-block:not([data-clash]) span:not(.vh) { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; margin-top: 0.3em; font-size: clamp(0.9375rem, 1vw, 1.5rem); font-weight: 550; line-height: 1.2; }
+  .ltp-block[data-clash] { align-content: center; }
+}
+@media (max-width: 899px) { .ltp-hang i { background: #fff; } }
+
+@media (prefers-reduced-motion: no-preference) { @supports (animation-timeline: view()) {
+  .ltp-plan { view-timeline: --ltp-plan block; }
+  .ltp-block:not(.ltp-loose, [data-clash]) { animation: ltp-strewn var(--ease-in-out) both; animation-timeline: --ltp-plan; animation-range: entry 30% entry 104%; }
+  .ltp-hang i { transform-origin: 50% 0; animation: ltp-column linear both; animation-timeline: view(); animation-range: exit 0% exit 90%; animation-direction: reverse; }
+  .ltp-rise i { transform-origin: 50% 100%; animation: ltp-column linear both; animation-timeline: view(); animation-range: entry 0% cover calc(36% + var(--n) * 2%); }
+  .ltp-two { view-timeline: --ltp-two block; }
+  .ltp-quiet::before { animation: ltp-over linear both; animation-timeline: --ltp-two; animation-range: contain 40% contain 90%; }
+  .ltp-pair { view-timeline: --ltp-pair block; }
+  .ltp-pair b::before { animation: ltp-across linear both; animation-timeline: --ltp-pair; animation-range: cover 34% cover 50%; }
+  .ltp-ways li { animation: ltp-in linear both; animation-timeline: view(); animation-range: entry 0% cover 30%; } 
+  @media (max-width: 899px) { .ltp-ways li:nth-child(even) { --side: 1; } } /* wide: the words stand at the right */
+  .ltp-unknown { animation: ltp-halt linear both; animation-timeline: view(); animation-range: entry 0% cover 34%; }
+} }
+@keyframes ltp-strewn { from { transform: translate(calc(var(--x) * 1%), calc(var(--y) * 1%)) rotate(var(--r)) scale(1.12); } }
+@keyframes ltp-column { from { transform: scaleY(0.25); } }
+@keyframes ltp-over { from { clip-path: inset(0 100% 0 0); } }
+@keyframes ltp-across { from { transform: scaleX(0); } }
+@keyframes ltp-in { from { transform: translateX(calc((var(--side, 0) * 2 - 1) * 70%)); } }
+@keyframes ltp-halt { from { opacity: 0; transform: translateX(30%); } }

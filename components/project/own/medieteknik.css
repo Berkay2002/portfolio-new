@@ -1,0 +1,68 @@
+/* medieteknik.nu: one orange overall from top to bottom, with patches sewn on */
+.own .mtk-cloth { padding-top: clamp(56px, 6vw, 120px); --thread: #1d1006; }
+.own.mtk .mtk-cloth > * { position: relative; }
+/* The seam under the waist, and the stripe down the side of the leg */
+.mtk-cloth::before { content: ""; position: absolute; inset: 0 0 auto; height: 22px; background: repeating-linear-gradient(90deg, #7d3300 0 12px, transparent 12px 20px) 0 0 / 100% 3px no-repeat, repeating-linear-gradient(90deg, #7d3300 0 12px, transparent 12px 20px) 8px 100% / 100% 3px no-repeat, #d95a08; }
+.own.mtk .mtk-stripe { position: absolute; top: 22px; bottom: 0; right: 0; width: 2vw; margin: 0; background: linear-gradient(90deg, #f7b733 0 34%, #1d1006 34% 66%, #f7b733 66%); }
+
+.mtk-word { width: fit-content; max-width: calc(100% - 2 * var(--m)); margin: 0 var(--m); padding: clamp(30px, 4vw, 84px) clamp(28px, 4.4vw, 92px); border-radius: 10px; background: #fff; color: #1d2a33; }
+.mtk-word p { margin: 0; font-size: min(clamp(1.9rem, 1rem + 3.4vw, 5.4rem), 10.4vw); font-weight: 650; line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance; }
+.own .mtk-why { rotate: -2deg; } .mtk-why p { max-width: 15em; }
+.own .mtk-run { rotate: 3deg; max-width: none; margin: 0 0 0 auto; background: #1f2c35; color: #fff; --thread: #f7b733; }
+.mtk-seam { position: absolute; inset: clamp(9px, 1vw, 20px); border: max(3px, 0.24vw) dashed var(--thread); border-radius: 5px; }
+.mtk-word > .mtk-needle { inset: clamp(9px, 1vw, 20px); }
+
+.own .mtk-sew { padding: 0 var(--m); }
+.own .mtk-found { max-width: 17em; margin: 0; font-size: clamp(1.9rem, 1rem + 3.4vw, 5.4rem); font-weight: 650; line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance; }
+.own .mtk-said { min-height: 2.6em; max-width: 22em; margin: clamp(24px, 2.6vw, 56px) 0 0; font-size: clamp(1.1875rem, 1rem + 0.6vw, 1.75rem); font-weight: 650; line-height: 1.3; }
+.mtk-patches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 3.4vw, 72px) clamp(16px, 2.4vw, 56px); margin: clamp(12px, 1.4vw, 30px) 0 0; padding: 0; list-style: none; }
+.mtk-patches button { display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-size: clamp(1rem, 0.9rem + 0.3vw, 1.375rem); line-height: 1.3; text-align: center; cursor: pointer; touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+.mtk-patches button > :is(b, span) { position: relative; display: block; }
+.mtk-patches b { margin-top: 12px; font: 900 clamp(1.125rem, 0.9rem + 0.9vw, 2rem)/1.1 var(--font-display), "Arial Black", sans-serif; font-stretch: 84%; hyphens: manual; }
+.mtk-patches .mtk-place { width: 84%; aspect-ratio: 1; margin: 0 auto; rotate: var(--turn); transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1); }
+.mtk-patches button:active .mtk-place { transform: scale(0.96); }
+.mtk-patches button:focus-visible { outline: none; } .mtk-patches button:focus-visible .mtk-place { outline: 3px solid #1d1006; outline-offset: 5px; border-radius: 8px; }
+.mtk-place svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.mtk-holes { fill: #d95a08; stroke: #7d3300; stroke-width: 1.6; stroke-dasharray: 0.1 5; stroke-linecap: round; }
+.mtk-bit { transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1), opacity 120ms; }
+.mtk-thread { fill: none; stroke-width: 2.2; stroke-dasharray: 5.4 3.4; transform: scale(0.87); transition: opacity 120ms; }
+[aria-pressed="false"] .mtk-bit { opacity: 0; transform: translateY(38%) rotate(24deg); transition: transform 320ms cubic-bezier(0.55, 0.06, 0.68, 0.4), opacity 200ms 120ms; }
+[aria-pressed="false"] .mtk-thread { opacity: 0; }
+@media (hover: hover) and (pointer: fine) { .mtk-patches button[aria-pressed="false"]:hover .mtk-holes { fill: #c65106; } }
+
+/* The needle stands at the corner of an empty box as large as the patch, and the box moves along the edge */
+.mtk-needle { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+.mtk-place > .mtk-needle { inset: 6.5%; }
+.mtk-needle i { position: absolute; left: 0; top: 0; width: clamp(54px, 6vw, 120px); height: 7px; margin-top: -3.5px; border-radius: 0 7px 7px 0 / 0 4px 4px 0; background: linear-gradient(90deg, #7f8b93, #f4f7f8 60%, #aeb9c0); clip-path: polygon(0 50%, 30% 12%, 88% 0, 100% 50%, 88% 100%, 30% 88%); transform: rotate(-52deg); transform-origin: 0 50%; }
+.own .mtk-from { margin: clamp(28px, 3vw, 64px) 0 0; max-width: 34em; }
+.own.mtk .mtk-legs { --up: 32vw; --up-phone: 74vw; }
+@media (min-width: 760px) {
+  .mtk-patches { grid-template-columns: repeat(5, minmax(0, 1fr)); padding-right: 2vw; }
+  .mtk-patches b { font-size: clamp(1.0625rem, 1.5vw, 2.5rem); }
+  .own.mtk .mtk-cloth .fin { grid-template-columns: 4fr 8fr; align-items: center; padding-right: 5vw; }
+}
+@media (max-width: 759px) { .own.mtk .mtk-stripe { width: 4vw; } .own.mtk .mtk-legs { width: 200vw; max-width: none; margin-left: -50vw; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  [aria-pressed="true"][data-new] .mtk-thread { animation: mtk-sew 900ms linear 90ms both; }
+  [aria-pressed="true"][data-new] .mtk-needle { animation: mtk-round 900ms linear 90ms, mtk-held 990ms; }
+  [aria-pressed="true"][data-new] .mtk-round .mtk-needle { animation-name: mtk-circle, mtk-held; }
+  @supports (animation-timeline: view()) {
+    .mtk-word { view-timeline: --mtk-word block; }
+    .mtk-word > .mtk-seam { animation: mtk-sew linear both; animation-timeline: --mtk-word; animation-range: entry 70% cover 58%; }
+    .mtk-word > .mtk-needle { animation: mtk-along linear both; animation-timeline: --mtk-word; animation-range: entry 70% cover 58%; }
+  }
+}
+@media (prefers-reduced-motion: reduce) { .mtk-bit, [aria-pressed="false"] .mtk-bit { transition: opacity 160ms; transform: none; } }
+@keyframes mtk-sew {
+  0% { clip-path: polygon(50% 50%, 50% -9%, 50% -9%, 50% -9%, 50% -9%, 50% -9%, 50% -9%); }
+  12.5% { clip-path: polygon(50% 50%, 50% -9%, 109% -9%, 109% -9%, 109% -9%, 109% -9%, 109% -9%); }
+  37.5% { clip-path: polygon(50% 50%, 50% -9%, 109% -9%, 109% 109%, 109% 109%, 109% 109%, 109% 109%); }
+  62.5% { clip-path: polygon(50% 50%, 50% -9%, 109% -9%, 109% 109%, -9% 109%, -9% 109%, -9% 109%); }
+  87.5% { clip-path: polygon(50% 50%, 50% -9%, 109% -9%, 109% 109%, -9% 109%, -9% -9%, -9% -9%); }
+  100% { clip-path: polygon(50% 50%, 50% -9%, 109% -9%, 109% 109%, -9% 109%, -9% -9%, 50% -9%); }
+}
+@keyframes mtk-round { 0%, 100% { transform: translate(50%, 0); } 12.5% { transform: translate(100%, 0); } 37.5% { transform: translate(100%, 100%); } 62.5% { transform: translate(0, 100%); } 87.5% { transform: translate(0, 0); } }
+@keyframes mtk-along { 0%, 100% { transform: translate(50%, 0); opacity: 0; } 2%, 98% { opacity: 1; } 12.5% { transform: translate(100%, 0); } 37.5% { transform: translate(100%, 100%); } 62.5% { transform: translate(0, 100%); } 87.5% { transform: translate(0, 0); } }
+@keyframes mtk-circle { from { transform: rotate(0deg) translate(50%, 0); } to { transform: rotate(360deg) translate(50%, 0); } }
+@keyframes mtk-held { 0%, 100% { opacity: 0; } 4%, 94% { opacity: 1; } }
