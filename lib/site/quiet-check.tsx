@@ -23,12 +23,10 @@ for (const r of mainResults) {
   s[1]++;
 }
 const chart = renderToStaticMarkup(<Slope label="" left="" note="" right="" rows={changes(mainResults)} />);
-const drawn = [...chart.matchAll(/<p[^>]*><b>(\d+) %<\/b> ([^<]+)<\/p>/g)].map((m) => [m[2], +m[1]!] as const);
-const starts = [...chart.matchAll(/class="slope-from"[^>]*>(\d+) %</g)].map((m) => +m[1]!);
+const drawn = [...chart.matchAll(/class="slope-from">(\d+) .*?class="slope-to">(\d+) .*?<p>([^<]+)<\/p>/g)].map((m) => [m[3]!, +m[1]!, +m[2]!] as const);
 assert.equal(drawn.length, 3);
 const average = (model: string, strategy: string) => { const [sum, n] = sums[model]![strategy]!; assert.equal(n, 3); return Math.round(sum / n); };
-for (const [model, shown] of drawn) assert.equal(shown, average(model!, "P&E"), `${model}, several agents`);
-assert.deepEqual(starts.toSorted(), drawn.map(([model]) => average(model!, "ReAct")).toSorted(), "one agent");
+for (const [model, one, several] of drawn) assert.deepEqual([one, several], [average(model, "ReAct"), average(model, "P&E")], model);
 
 // The kinds of task come from the thesis's own table, which is not in the data: together they must give the same total.
 const total = mainResults.reduce((a, r) => a + r.passRate, 0) / mainResults.length;
@@ -60,7 +58,7 @@ for (const { ask, first } of questions)
     assert.ok(hits.length < 8 && first.split(" ").includes(hits[0]!), `${text} finds ${hits}`);
   }
 
-console.log("quiet: ok", drawn, starts);
+console.log("quiet: ok", drawn);
 // Half a word finds what begins with it, and a word that is already whole in a name or a technology is left alone.
 const ids = (q: string) => find(docs, q).hits.map((h) => h.doc.id);
 for (const [half, id] of [["ru", "vokko"], ["rus", "vokko"], ["fa", "fasttalk"], ["fast", "fasttalk"], ["vo", "vokko"], ["kl", "kliv"], ["geno", "genomlyst"], ["kommunc", "municipality-chatbot"], ["solsys", "solar-system"], ["made with rus", "vokko"]] as const) {

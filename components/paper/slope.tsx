@@ -9,44 +9,29 @@ export function changes(results: ThesisBenchmarkData["mainResults"]) {
   return [...new Set(results.map((r) => r.model))].map((model) => ({ model, from: pass(model, "ReAct"), to: pass(model, "P&E") })).sort((a, b) => b.to - a.to);
 }
 
-// What the thesis found, as three lines: the share of tasks each model solved alone, and with the work split between agents.
+// What the thesis found, as a broad band for each model: the share of tasks it solved alone, and with the work split between agents.
+// The middle of a band is true to one scale from edge to edge. All three have equally long slopes, so the steepness can be compared too.
+const [LO, HI] = [63.6, 91.4];
+const y = (v: number) => (((HI - v) / (HI - LO)) * 100).toFixed(2);
+
 export function Slope({ rows, left, right, label, note }: { rows: { model: string; from: number; to: number }[]; left: string; right: string; label: string; note: string }) {
-  const [lo, hi] = [66, 90];
-  const y = (v: number) => 100 - ((v - lo) / (hi - lo)) * 100;
-  // Where the numbers on the left stand: beside their line, but never on top of each other.
-  const starts = [...rows].sort((a, b) => b.from - a.from).map((r) => ({ ...r, at: y(r.from) }));
-  for (let i = 1; i < starts.length; i++) starts[i]!.at = Math.max(starts[i]!.at, starts[i - 1]!.at + 11);
-  // The same on the right, where a name stands under each number: two that are too close give way half each.
-  const ends = rows.map((r) => ({ ...r, at: y(r.to) }));
-  for (let i = 1; i < ends.length; i++) {
-    const [a, b] = [ends[i - 1]!, ends[i]!];
-    const more = Math.max(0, 23 - (b.at - a.at)) / 2;
-    a.at -= more;
-    b.at += more;
-  }
   return (
     <figure className="slope">
-      <div aria-label={label} className="slope-plot" role="img">
-        <svg aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 100 100">
-          {rows.map((r, i) => (
-            <line key={r.model} strokeWidth={i ? 5 : 14} vectorEffect="non-scaling-stroke" x1="0" x2="100" y1={y(r.from)} y2={y(r.to)} />
-          ))}
-        </svg>
-        {ends.map((r) => (
-          <p key={r.model} style={{ "--y": `${r.at}%` } as React.CSSProperties}>
-            <b>{Math.round(r.to)} %</b> {r.model}
-          </p>
-        ))}
-        {starts.map((r) => (
-          <b className="slope-from" key={r.model} style={{ "--y": `${r.at - 2}%` } as React.CSSProperties}>
-            {Math.round(r.from)} %
-          </b>
-        ))}
-      </div>
       <p aria-hidden="true" className="slope-ends">
         <span>{left}</span>
         <span>{right}</span>
       </p>
+      <div aria-label={label} className="slope-plot" role="img">
+        {rows.map((r) => (
+          <div className="slope-row" key={r.model} style={{ "--a": y(r.from), "--b": y(r.to) } as React.CSSProperties}>
+            <div className="slope-band">
+              <b className="slope-from">{Math.round(r.from)} <i>%</i></b>
+              <b className="slope-to">{Math.round(r.to)} <i>%</i></b>
+            </div>
+            <p>{r.model}</p>
+          </div>
+        ))}
+      </div>
       <figcaption>{note}</figcaption>
     </figure>
   );

@@ -6,24 +6,53 @@
 .pp-more { max-width: 34em; margin-top: 0.9em; text-wrap: pretty; }
 .pp-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6em 1.6em; margin-top: 1.5em; }
 
-/* Three lines from one agent to several. The numbers stand where the lines begin and end. */
-.slope { overflow: auto hidden; margin-top: clamp(30px, 4vw, 64px); padding-top: 14px; font-size: min(1em, 5.4vw); } /* larger text must not push the names off a phone */
-.slope-plot { position: relative; margin: 0 8.4em 0 3.1em; }
-.slope svg { width: 100%; min-width: 5em; height: clamp(max(230px, 13.6em), 21vw, 460px); overflow: visible; stroke: var(--ink); }
-.slope line { stroke-linecap: round; }
-.slope line:first-child { stroke: var(--word); }
-.slope-plot > p, .slope-from { position: absolute; top: var(--y); transform: translateY(-50%); line-height: 1.15; }
-.slope-plot > p { left: calc(100% + 0.8em); width: 7.6em; }
-.slope-plot > p b { display: block; font-size: 1.3em; }
-.slope-from { right: calc(100% + 11px); white-space: nowrap; }
-.slope-ends { display: flex; justify-content: space-between; margin: 1.4em 0 0; font-weight: 700; }
-.slope-ends span:last-child { width: 7.6em; }
-.slope figcaption { margin-top: 0.5em; font-size: max(15px, 0.86em); }
+/* A broad band for each model, from one agent to several, on the thesis's own colour. --a and --b are its heights in the picture, --at is where it bends
+   and --run how long it slopes. --t keeps it equally broad through the bends. */
+.pp-chart.pp-chart { padding-inline: 0; }
+.slope-plot { --run: 24; --w: 13.4cqh; position: relative; height: clamp(400px, 80svh, 150vw); container-type: size; overflow: clip; }
+.slope-row, .slope-band { position: absolute; inset: 0; }
+.slope-row { --at: 22; --bg: #ff8f3a; --up: calc((var(--a) - var(--b)) * 1cqh); --t: calc(var(--w) / 2 * tan(atan2(var(--up), var(--run) * 1cqw) / 2)); z-index: 1; color: var(--bg); }
+.slope-row:nth-child(2) { --at: 34; --bg: #ffe0b5; z-index: 0; }
+.slope-row:nth-child(3) { --at: 53; --bg: #f24a70; z-index: 0; }
+.slope-band {
+  --x: calc(var(--at) * 1cqw); --x2: calc((var(--at) + var(--run)) * 1cqw); --y: calc(var(--a) * 1cqh); --y2: calc(var(--b) * 1cqh); --h: calc(var(--w) / 2);
+  background: var(--bg); color: #35091d;
+  clip-path: polygon(0 calc(var(--y) - var(--h)), calc(var(--x) - var(--t)) calc(var(--y) - var(--h)), calc(var(--x2) - var(--t)) calc(var(--y2) - var(--h)), 100% calc(var(--y2) - var(--h)), 100% calc(var(--y2) + var(--h)), calc(var(--x2) + var(--t)) calc(var(--y2) + var(--h)), calc(var(--x) + var(--t)) calc(var(--y) + var(--h)), 0 calc(var(--y) + var(--h)));
+}
+.slope-row :is(b, p) { position: absolute; white-space: nowrap; }
+.slope-band b { top: calc(var(--a) * 1cqh); left: var(--m); translate: 0 -50%; font: 900 min(12.4cqh, 14.8cqw)/1 var(--font-display), "Arial Black", sans-serif; font-stretch: 74%; }
+.slope-band i { margin-left: -0.3em; font-style: normal; font-size: 0.5em; }
+.slope-band .slope-to { top: calc(var(--b) * 1cqh); left: auto; right: var(--m); }
+.slope-row:nth-child(3) .slope-from { left: 36cqw; } /* beside 72, where its own band comes out from under the other */
+.slope-row > p { top: calc(var(--b) * 1cqh + var(--w) / 2); right: var(--m); padding-top: 0.3em; font-size: max(19px, min(1.25rem, 5cqw)); font-weight: 750; line-height: 1.1; }
+.slope-row:first-child > p { translate: 0 calc(-100% - var(--w)); padding: 0 0 0.35em; }
+.slope-ends { display: flex; justify-content: space-between; gap: 0.6em; padding: 0 var(--m); font: 900 min(clamp(1.7rem, 3.4vw, 6rem), 6.7vw)/1.05 var(--font-display), "Arial Black", sans-serif; font-stretch: 78%; }
+.slope-ends span:last-child { text-align: right; }
+.slope figcaption { margin-top: 0.4em; padding: 0 var(--m); text-wrap: pretty; }
+@media (min-width: 760px) {
+  .slope-plot { --run: 34; height: clamp(400px, 84svh, 66vw); }
+  .slope-row { --at: 19; }
+  .slope-row:nth-child(2) { --at: 30; }
+  .slope-row:nth-child(3) { --at: 43; }
+  .slope-row:nth-child(3) .slope-from { left: 31cqw; }
+  .slope-row > p { font-size: clamp(1.3rem, 2.4vw, 4.4rem); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .slope-plot { view-timeline: --slope block; }
+    .slope-band { animation: slope-go linear both; animation-timeline: --slope; animation-range: entry 24% entry 64%; }
+    .slope-row:first-child .slope-band { animation-range: entry 38% cover 41%; } /* the climb last and longest */
+    .slope-row > p, .slope-to { animation: slope-name linear both; animation-timeline: --slope; animation-range: entry 62% entry 72%; }
+    .slope-row:first-child :is(p, .slope-to) { animation-range: cover 40% cover 44%; }
+  }
+}
+/* The head of the band goes along its own slope, level all the way. */
+@keyframes slope-go {
+  from { clip-path: polygon(0 calc(var(--y) - var(--h)), calc(var(--x) - var(--t)) calc(var(--y) - var(--h)), calc(var(--x) - var(--t)) calc(var(--y) - var(--h)), calc(var(--x) + var(--t) + 9cqw) calc(var(--y) - var(--h)), calc(var(--x) + var(--t) + 9cqw) calc(var(--y) + var(--h)), calc(var(--x) + var(--t)) calc(var(--y) + var(--h)), calc(var(--x) + var(--t)) calc(var(--y) + var(--h)), 0 calc(var(--y) + var(--h))); }
+}
+@keyframes slope-name { from { opacity: 0; } }
 @media (min-width: 900px) {
-  .pp-first { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(40px, 7vw, 160px); align-items: start; }
-  .pp-first > .word { grid-column: 1 / -1; }
-  .slope { font-size: min(1em, 2.2vw); } /* half as wide a place, so the text gives way sooner */
-  .pp-next .pp-text { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); gap: 0 clamp(40px, 7vw, 160px); }
-  .pp-next .pp-found { margin-top: -0.1em; }
-  .pp-next .pp-links { grid-column: 2; margin-top: 0.9em; }
+  .pp-text { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); gap: 0 clamp(40px, 7vw, 160px); }
+  .pp-found { margin-top: -0.1em; }
+  .pp-links { grid-column: 2; margin-top: 0.9em; }
 }

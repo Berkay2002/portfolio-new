@@ -13,7 +13,7 @@ const parts = ["servers", "thread", "roles", "people", "bot"];
 
 const words: Record<"en" | "sv", ChangeWords & { said: string; parts: string[]; server: string }> = {
   en: {
-    said: "On Discord some features cost extra, and the server is never yours. In Vokko everything is included.",
+    said: "On Discord some features cost extra, and the server is never yours. In Vokko nothing costs extra.",
     parts: ["Servers and channels", "Threads and polls", "Roles", "Voice and video", "Bots"],
     server: "Your own server, written in Rust",
     pick: "Change channel",
@@ -26,7 +26,7 @@ const words: Record<"en" | "sv", ChangeWords & { said: string; parts: string[]; 
     pace: "Both columns keep the times that were measured.",
   },
   sv: {
-    said: "På Discord kostar vissa funktioner extra, och servern är aldrig din. I Vokko ingår allt.",
+    said: "På Discord kostar vissa funktioner extra, och servern är aldrig din. I Vokko kostar inget extra.",
     parts: ["Servrar och kanaler", "Trådar och omröstningar", "Roller", "Röst och video", "Botar"],
     server: "Din egen server, skriven i Rust",
     pick: "Byt kanal",
