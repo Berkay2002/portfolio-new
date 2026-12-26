@@ -5,11 +5,11 @@ import { css } from "./parts";
 
 type ByPrice = { free: string; paid: string };
 export type ClubWords = Record<"short" | "days" | "sports", readonly string[]> & Record<"costs" | "heads" | "titles", ByPrice> &
-  Record<"month" | "mon" | "free" | "paid" | "pick" | "other" | "price" | "how" | "second" | "differs" | "agrees" | "says" | "home" | "next" | "hours" | "list" | "search" | "shared" | "mail" | "subject" | "yes" | "back" | "sent" | "example", string>;
+  Record<"month" | "mon" | "free" | "paid" | "pick" | "other" | "price" | "how" | "second" | "differs" | "agrees" | "says" | "home" | "next" | "place" | "list" | "search" | "shared" | "mail" | "subject" | "yes" | "back" | "sent" | "example", string>;
 type Entry = { day: number; sport: number; price: "free" | "paid" };
 
 // The club's calendar, a week in March 2027. It stays in sight, and every place under it reads the same entry.
-export function Calendar({ t, why, problem, only, mail }: { t: ClubWords; why: React.ReactNode; problem: React.ReactNode; only: React.ReactNode; mail: React.ReactNode }) {
+export function Calendar({ t, why, film, problem, only, mail }: { t: ClubWords; why: React.ReactNode; film: React.ReactNode; problem: React.ReactNode; only: React.ReactNode; mail: React.ReactNode }) {
   const [now, setNow] = useState<Entry>({ day: 2, sport: 0, price: "free" });
   const [sent, setSent] = useState(false);
   const [how, setHow] = useState<"" | "moved" | "still">(""); // nothing moves before the first change, or for the keys
@@ -56,16 +56,18 @@ export function Calendar({ t, why, problem, only, mail }: { t: ClubWords; why: R
           ))}
         </fieldset>
         <p className="klv-entry">
-          <button onClick={() => change({ sport: (now.sport + 1) % 3 })} type="button"><span key={now.sport}>{t.sports[now.sport]}</span><span className="vh">. {t.other}</span></button>
+          <button onClick={() => change({ sport: (now.sport + 1) % t.sports.length })} type="button"><span key={now.sport}>{t.sports[now.sport]}</span><span className="vh">. {t.other}</span></button>
           <button onClick={() => change({ price: now.price === "free" ? "paid" : "free" })} type="button"><span key={now.price}>{t[now.price]}</span><span className="vh">. {t.price}</span></button>
         </p>
       </div>
 
-      <div className="klv-why">{why}<p className="klv-how">{t.how}</p></div>
-
-      <div className="klv-second">
-        <div aria-hidden="true" className="klv-old">{t.short.map((n) => <i key={n} />)}</div>
-        <div>{problem}<p className="klv-still"><span key={String(same)}>{same ? t.agrees : t.differs.replace("{d}", `${t.days[0]} 1 ${t.month}`)}</span></p></div>
+      <div className="klv-top">
+        <div className="klv-why">{why}<p className="klv-how">{t.how}</p></div>
+        {film}
+        <div className="klv-second">
+          <div aria-hidden="true" className="klv-old">{t.short.map((n) => <i key={n} />)}</div>
+          <div>{problem}<p className="klv-still"><span key={String(same)}>{same ? t.agrees : t.differs.replace("{d}", `${t.days[0]} 1 ${t.month}`)}</span></p></div>
+        </div>
       </div>
 
       <div className="klv-only">{only}</div>
@@ -74,7 +76,7 @@ export function Calendar({ t, why, problem, only, mail }: { t: ClubWords; why: R
           <h3>{t.home}</h3>
           <p className="klv-big">{t.next} <em key={now.day}>{date(now)}</em></p>
           <p><b key={now.sport}>{t.sports[now.sport]}</b></p>
-          <p>{t.hours}</p>
+          <p>{t.place}</p>
           <p><b key={now.price}>{t.costs[now.price]}</b></p>
         </section>
         <section style={css({ "--n": 1 })}>
@@ -99,7 +101,7 @@ export function Calendar({ t, why, problem, only, mail }: { t: ClubWords; why: R
         <div className="klv-letter">
           <h3>{t.mail}</h3>
           <p className="klv-big">{t.subject.replace("{s}", t.sports[now.sport]!)}</p>
-          <p>{date(now)}<br />{t.hours}<br />{t.costs[now.price]}</p>
+          <p>{date(now)}<br />{t.place}<br />{t.costs[now.price]}</p>
         </div>
         <p aria-live="polite" className="klv-big klv-gone">{sent ? t.sent : ""}</p>
         <div className="klv-ask">
