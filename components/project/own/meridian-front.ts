@@ -1,4 +1,4 @@
-import type { Film } from "./meridian-film";
+import type { Film } from "@/components/site/flight";
 
 type Box = { x: number; y: number; w: number; h: number };
 const VERTEX = "attribute vec2 p;varying vec2 u;uniform vec4 b;void main(){u=p;vec2 q=b.xy+p*b.zw;gl_Position=vec4(q.x*2.-1.,1.-q.y*2.,0.,1.);}";

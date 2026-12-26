@@ -22,18 +22,28 @@ in vec2 px; out vec4 o; uniform vec3 ink; uniform float alpha,sa; void main(){ o
 
 // One moment of the film, blended between two frames. The matte sits under the picture. Beyond its sides the film is mirrored: only a glass
 // sees that far. `sharp` is the frame one rests at, cut straight from the 4K master, and `there` is how far it has come.
+// `crisp`: on a large screen, how many pixels it has to a point. There the picture is laid on the screen with nothing lost: where it has more pixels
+// than the screen each of the screen's is the middle of four places, and where it has as many they are read with a curve and not a straight line.
 const FILM = `
-uniform sampler2D fa,fb,sharp; uniform float ft,there; uniform vec4 fbox,sbox;
-vec3 pic(sampler2D s,vec2 uv){ return texture(s,vec2(uv.x,clamp(uv.y,.002,.998)*2./3.)).rgb; }
+uniform sampler2D fa,fb,sharp; uniform float ft,there,crisp; uniform vec4 fbox,sbox;
+vec3 look(sampler2D s,vec2 uv,vec2 one){ vec2 n=vec2(textureSize(s,0)); if(crisp==0.) return texture(s,uv).rgb;
+  if(one.x*n.x>1.2){ vec2 d=one*.27; return (texture(s,uv+vec2(d.x,d.y)).rgb+texture(s,uv+vec2(-d.x,d.y)).rgb+texture(s,uv+vec2(d.x,-d.y)).rgb+texture(s,uv-vec2(d.x,d.y)).rgb)*.25; }
+  vec2 p=uv*n, c=floor(p-.5)+.5, f=p-c, a=f*(-.5+f*(1.-.5*f)), b=1.+f*f*(-2.5+1.5*f), e=f*(.5+f*(2.-1.5*f)), g=f*f*(-.5+.5*f), m=b+e; vec2 q=(c+e/m)/n, u=(c-1.)/n, v=(c+2.)/n;
+  vec4 r=vec4(texture(s,vec2(q.x,u.y)).rgb,1)*m.x*a.y+vec4(texture(s,vec2(u.x,q.y)).rgb,1)*a.x*m.y+vec4(texture(s,q).rgb,1)*m.x*m.y+vec4(texture(s,vec2(v.x,q.y)).rgb,1)*g.x*m.y+vec4(texture(s,vec2(q.x,v.y)).rgb,1)*m.x*g.y;
+  return clamp(r.rgb/r.a,0.,1.); }
+vec3 pic(sampler2D s,vec2 uv,vec2 one){ return look(s,vec2(uv.x,clamp(uv.y,.002,.998)*2./3.),one*vec2(1.,2./3.)); }
 float mat(sampler2D s,vec2 uv){ return texture(s,vec2(clamp(uv.x,.002,.997)*.5,2./3.+clamp(uv.y,.003,.997)/3.)).r; }
 vec2 fuv(vec2 px){ vec2 u=(px-fbox.xy)/fbox.zw; u.x=abs(mod(u.x+1.,2.)-1.); return u; }
-vec3 airAt(vec2 px){ vec2 u=fuv(px); vec3 c=mix(pic(fa,u),pic(fb,u),ft); return there>0.?mix(c,pic(sharp,(px-sbox.xy)/sbox.zw),there):c; }
-float inFront(vec2 px){ vec2 u=fuv(px); float m=mix(mat(fa,u),mat(fb,u),ft); return there>0.?mix(m,mat(sharp,(px-sbox.xy)/sbox.zw),there):m; }`
+vec3 airAt(vec2 px){ vec2 u=fuv(px), k=vec2(1.)/max(crisp,1.); if(there>=1.) return pic(sharp,(px-sbox.xy)/sbox.zw,k/sbox.zw);
+  vec3 c=pic(fa,u,k/fbox.zw); if(ft>0.) c=mix(c,pic(fb,u,k/fbox.zw),ft); return there>0.?mix(c,pic(sharp,(px-sbox.xy)/sbox.zw,k/sbox.zw),there):c; }
+float inFront(vec2 px){ vec2 u=fuv(px); float m=mix(mat(fa,u),mat(fb,u),ft); return there>0.?mix(m,mat(sharp,(px-sbox.xy)/sbox.zw),there):m; }
+// Less than one step of the screen's own colours, so that a sky has none.
+vec3 grain(vec3 c){ uvec2 v=uvec2(gl_FragCoord.xy)*1664525u+1013904223u; v.x+=v.y*1664525u; v.y+=v.x*1664525u; v^=v>>16u; v.x+=v.y*1664525u; v.y+=v.x*1664525u; return c+(float(v.x>>24u)+float(v.y>>24u)-255.)/255./255.; }`
 export const FILM_FS = `in vec2 px; out vec4 o; uniform vec3 floorInk; uniform vec2 rise,size; uniform float lift; ${FILM} // lift: on a phone on its side the ground stands higher on the left, under the links
-void main(){ vec3 c=airAt(px); c=mix(vec3(dot(c,vec3(.3,.59,.11))),c,1.16); c=mix(c,floorInk,smoothstep(rise.x,rise.y,px.y+lift*(1.-smoothstep(.2,.42,px.x/size.x)))); o=vec4(c,smoothstep(.15,.85,inFront(px))); }`
+void main(){ vec3 c=airAt(px); c=mix(vec3(dot(c,vec3(.3,.59,.11))),c,1.16); c=mix(c,floorInk,smoothstep(rise.x,rise.y,px.y+lift*(1.-smoothstep(.2,.42,px.x/size.x)))); o=vec4(grain(c),smoothstep(.15,.85,inFront(px))); }`
 // A letter standing in the film: whatever is nearer than the letter covers it.
 export const FILM_LETTER_FS = `in vec2 px; out vec4 o; uniform vec3 ink; uniform float alpha; uniform vec2 foot; ${FILM}
-void main(){ float far=smoothstep(foot.x,foot.y,px.y); vec3 c=mix(ink,airAt(px),.02+.10*far); o=vec4(c,(1.-smoothstep(.15,.85,inFront(px)))*alpha); }`
+void main(){ float far=smoothstep(foot.x,foot.y,px.y); vec3 c=mix(ink,airAt(px),.02+.10*far); o=vec4(grain(c),(1.-smoothstep(.15,.85,inFront(px)))*alpha); }`
 
 // The engine. Steel and brass in a room the colour of its own field.
 export const ENGINE_VS = `

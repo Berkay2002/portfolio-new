@@ -1,5 +1,5 @@
 import type { Locale } from "@/types";
-import { type Cut, type Film, openFilm, readable } from "./meridian-film";
+import { type Cut, type Film, openFilm, readable } from "@/components/site/flight";
 import data from "./meridian-flight.json";
 import { front } from "./meridian-front";
 import { DIAL, EYE, FIRST, lines, LONG, placeOf, RING, ringAt, screenAt, secondOf } from "./meridian-map";
