@@ -25,17 +25,10 @@
 .scene .runs { fill: none; stroke: #fff; stroke-width: 10; stroke-linecap: round; stroke-dasharray: 90 3000; stroke-dashoffset: 110; --from: 110; --to: -1200; }
 .scene .runs.back { --from: -380; --to: -2060; }
 .scene.statsforspotify text { fill: #ffc8d2; font-size: 116px; font-stretch: 80%; }
-.scene .block path { fill: #141212; }
-.scene .block text { fill: #fff; font-size: 222px; font-stretch: 76%; }
-.scene .block .free path { fill: #f4f3ef; }
-.scene .block .free text { fill: #141212; }
 
 @media (orientation: portrait) { .scene > .whole { top: 50px; height: calc(100% - 50px - clamp(30px, 7vw, 56px)); } }
 @media (orientation: portrait) { .scene .runs.side { display: none; } }
 @media (orientation: landscape) { .scene .back { display: none; } .scene { inset: 0 0 0 50%; } .scene.thesis { inset: 0 0 0 44%; } }
-
-/* The plan climbs out over the top of the screen. */
-@media (orientation: portrait) { .scene.litheplan > svg { scale: 1.26; transform-origin: 100% 100%; } }
 
 
 /* On an upright screen the engine, and on a tablet the reader too, end above the wave. */
@@ -53,7 +46,6 @@
   [data-on] .pull { animation: stroke 9s var(--ease-out) calc(120ms + var(--n) * 260ms) infinite backwards; }
   [data-on] .reader { transform-origin: 50% 100%; animation: nod 3.4s ease-in-out 620ms infinite alternate; }
   [data-on] .runs { animation: runs 11s cubic-bezier(0.5, 0, 0.5, 1) calc(500ms + var(--n) * 900ms) infinite; }
-  [data-on] .free { animation: free 6s var(--ease-in-out) 1100ms infinite; }
   [data-on] picture img { transform-origin: 60% 40%; animation: closer 16s ease-in-out infinite alternate; }
   .names[data-away] * { animation-play-state: paused !important; }
 }
@@ -62,5 +54,4 @@
 @keyframes stroke { 0% { transform: scaleX(0); } 6%, 94% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
 @keyframes nod { to { transform: rotate(-1.6deg); } }
 @keyframes runs { from { stroke-dashoffset: var(--from); } 70%, to { stroke-dashoffset: var(--to); } }
-@keyframes free { 0%, 6%, 74%, 100% { transform: none; } 20%, 60% { transform: translateX(-210px); } }
 @keyframes closer { to { transform: scale(1.07); } }

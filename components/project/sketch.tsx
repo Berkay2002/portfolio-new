@@ -1,4 +1,5 @@
 import { Talk } from "@/components/list/scenes/fasttalk";
+import { Terms } from "@/components/list/scenes/litheplan";
 import { Tests } from "@/components/list/scenes/thesis";
 import type { Locale } from "@/types";
 import { css } from "./own/parts";
@@ -192,6 +193,7 @@ const bell = (c: Colours, k: number, h: number, at: string, fit?: string) => boa
 // The thesis: the card index, wide (components/list/scenes/thesis.tsx).
 const Index: Draw = (_, lang) => <Tests lang={lang} page />;
 const Line: Draw = (_, lang) => <Talk lang={lang} page />;
+const Plan: Draw = (_, lang) => <Terms lang={lang} page />;
 
 // Snapgredient: the six things in the example photo (snapgredient/ingredients), large and flat.
 const Tomato = () => <><circle fill="#d92d20" r="104" /><circle fill="#f4685a" r="84" />{[0, 120, 240].map((a) => <path d="M0 -14C34 -22 46 -56 24 -70Q0 -80 -24 -70C-46 -56 -34 -22 0 -14Z" fill="#ffd9a0" key={a} transform={`rotate(${a})`} />)}</>;
@@ -234,10 +236,11 @@ const drawings: Record<string, { draw: Draw; first?: boolean; floor?: (c: Colour
   snapgredient: { draw: Pan },
 };
 // The pages without any picture have theirs on the first screen (lead.tsx).
-export const opens: Record<string, Draw | undefined> = { "agent-tooling": Knife, "municipality-chatbot": Hall, animatch: Alike, oversee: Board, alertz: Bell, thesis: Index, fasttalk: Line };
+export const opens: Record<string, Draw | undefined> = { "agent-tooling": Knife, "municipality-chatbot": Hall, animatch: Alike, oversee: Board, alertz: Bell, thesis: Index, fasttalk: Line, litheplan: Plan };
 // What the reader should know about such a drawing.
 export const notes: Record<string, Record<Locale, string> | undefined> = {
   fasttalk: { en: "A made-up conversation. The wait is 0.49 seconds, and both voices come from a speech model that is part of FastTalk.", sv: "Ett påhittat samtal. Väntan är 0,49 sekunder, och båda rösterna kommer från en talmodell som ingår i FastTalk." },
+  litheplan: { en: "The example plan on LiTHePlan’s start page. Press a term to move Software Testing there.", sv: "Exempelplanen på LiTHePlans startsida. Tryck på en termin för att flytta Programvarutestning dit." },
 };
 export const isDrawn = (id: string) => id in drawings || id in opens;
 export const sketch = (id: string, c: Colours, lang: Locale) => { const d = drawings[id]; return d ? { first: d.first, floor: d.floor?.(c) ?? c.field, picture: d.draw(c, lang) } : undefined; };

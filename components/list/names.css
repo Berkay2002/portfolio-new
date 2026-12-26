@@ -28,7 +28,7 @@
 .covers figure { color: var(--ink); }
 .covers picture { position: absolute; inset: 0; }
 /* A name that has just come stands low: a picture that ends at the top of the screen goes on that far, and a thing that stands free grows a little into the room (pouring.tsx). */
-@media (orientation: portrait) { .covers :is(.scene, picture) { top: auto; bottom: 3px; clip-path: inset(-100svh -100vw 0); height: 49svh; transform-origin: 50% 100%; } .covers picture { height: 84svh; } .covers .low { height: 53svh; } .covers :is(.litheplan, .statsforspotify) { transform-origin: 100% 100%; } }
+@media (orientation: portrait) { .covers :is(.scene, picture) { top: auto; bottom: 3px; clip-path: inset(-100svh -100vw 0); height: 49svh; transform-origin: 50% 100%; } .covers picture { height: 84svh; } .covers .low { height: 53svh; } .covers .statsforspotify { transform-origin: 100% 100%; } }
 .covers img { max-width: none; }
 .covers picture img { width: 100%; height: 100%; object-fit: cover; }
 

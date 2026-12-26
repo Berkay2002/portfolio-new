@@ -1,0 +1,43 @@
+/* LiTHePlan: three terms with a place for every course. --gap between two places, --name how large the names are. */
+.ltl { --gap: 1.1cqw; --name: max(15px, min(4cqw, 3.1cqh)); --hole: #8f200d; --black: #171313; --loose: #fecd58; position: absolute; inset: 0; touch-action: pan-y pinch-zoom; }
+.ltl-board { position: absolute; left: 0; right: 3cqw; top: 7cqh; bottom: 17cqh; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto repeat(5, minmax(0, 1fr)); gap: var(--gap); rotate: -3.5deg; }
+.ltl p { margin: 0; max-width: none; min-height: 0; opacity: 1; line-height: 1; color: #fff; }
+.ltl :is(b, em) { font: 900 var(--name)/1.04 var(--font-display), "Arial Black", sans-serif; font-stretch: 76%; }
+.ltl .ltl-term { grid-area: 1 / var(--t); display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.5em; padding: 0 0.2em 0.25em; color: #fff; text-align: left; white-space: nowrap; } .ltl-term b { font-size: calc(var(--name) * 1.25); } .ltl-term span { font-size: max(15px, var(--name) * 0.62); font-weight: 650; }
+.ltl-hole, .ltl .ltl-course { grid-area: var(--r) / var(--t); border-radius: 0.5cqw; }
+.ltl-hole { background: var(--hole); box-shadow: inset 0 0.5cqw 0 #741706; }
+.ltl .ltl-course { position: relative; display: flex; flex-direction: column; justify-content: space-between; min-width: 0; padding: calc(var(--name) * 0.36) calc(var(--name) * 0.42); background: var(--black); box-shadow: 0 0.55cqw 0 #000; transition: transform 200ms var(--ease-out), background 90ms linear, color 90ms linear, box-shadow 90ms linear; }
+.ltl-course b { text-wrap: balance; }
+.ltl-course small { font-size: max(15px, var(--name) * 0.5); font-weight: 650; letter-spacing: 0.02em; opacity: 0.72; }
+.ltl .ltl-last { z-index: 2; background: var(--loose); color: var(--black); box-shadow: 0 0.55cqw 0 #a87510; transition: background 90ms linear, box-shadow 90ms linear; transform: translate(7%, 62%) rotate(5deg); }
+/* What the plan says about it hangs on the course itself. */
+.ltl .ltl-last em { font-size: calc(var(--name) * 1.2); position: absolute; right: -0.5em; bottom: -0.75em; padding: 0.24em 0.5em 0.28em; border-radius: 0.24em; background: #fff; color: #bf2f18; font-style: normal; white-space: nowrap; transition: opacity 120ms linear; }
+.ltl[data-at=""] .ltl-last em { opacity: 0; }
+.ltl[data-at="2"] .ltl-last em { background: var(--black); color: #fff; }
+@media (orientation: landscape) { .ltl[data-at="2"] .ltl-last em { right: 0.35em; bottom: -0.1em; } .on-page.ltl[data-at="2"] .ltl-last em { bottom: calc(50% - 0.78em); } }
+/* Two that want the same time: the one that was there is pushed aside, and both turn white. */
+.ltl[data-at="0"] :is([data-rival], .ltl-last) { background: #fff; color: #bf2f18; box-shadow: 0 0.55cqw 0 #f0b7a8; }
+.ltl[data-at="0"] :is([data-rival], .ltl-last) small { opacity: 1; }
+.ltl[data-at="0"] [data-rival] { z-index: 1; transform: translate(-4%, -30%) rotate(-4deg); }
+.ltl[data-at="0"] .ltl-last em { background: var(--black); color: #fff; }
+.ltl .ltl-sum { position: absolute; left: 1cqw; right: 3cqw; bottom: 3.5cqh; display: flex; align-items: baseline; gap: 0.7em; font-weight: 700; font-size: max(17px, 2.6cqw); font-variant-numeric: tabular-nums; }
+.ltl-sum b { font-size: 10cqh; line-height: 0.8; } .ltl-sum > i { flex: 1; align-self: center; display: flex; gap: 0.5cqw; height: 3.4cqh; } .ltl-sum i i { flex: 1; border-radius: 0.3cqw; background: var(--hole); } .ltl-sum i i[data-full] { background: var(--loose); }
+
+/* Upright, or low: narrow names on two lines, and no codes. */
+@media (orientation: portrait) { .ltl .ltl-course { justify-content: center; padding: 0 6px; } .ltl-course b { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-stretch: 60%; line-height: 1; } .ltl-course small { display: none; } }
+@container (max-height: 420px) { .ltl .ltl-course { justify-content: center; padding: 0 6px; } .ltl .ltl-course b { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-stretch: 60%; line-height: 1; } .ltl .ltl-course small { display: none; } .ltl[data-at="0"] .ltl-last em { bottom: -1.05em; } }
+/* Upright: all of it above the wave at the lower edge. */
+@media (orientation: portrait) {
+  .ltl { --gap: 5px; --name: max(15px, min(3.6cqw, 4.2cqh)); }
+  .ltl-board { left: 2cqw; right: 2cqw; top: 46px; bottom: calc(68px + 2.4cqw); rotate: -2deg; } .ltl .ltl-term { flex-wrap: nowrap; padding-bottom: 5px; }
+ 
+  .ltl .ltl-sum { left: 4cqw; right: 4cqw; bottom: 42px; } .ltl-sum b { font-size: 32px; } .ltl-sum > i { height: 12px; }
+  .ltl .ltl-last em { bottom: -1.05em; }
+  @container (max-width: 380px) { .ltl-term span { display: none; } .scene .ltl-board { top: 40px; gap: 4px; } .ltl .ltl-last em { bottom: -1.5em; } .on-page .ltl-course b { -webkit-line-clamp: 3; } }
+  @container (max-height: 300px) { .scene .ltl-sum { display: none; } .scene .ltl-board { bottom: 44px; } }
+}
+/* The top of the project's own page, where the headings can be pressed. */
+.on-page.ltl { container-type: size; }
+.on-page .ltl-term { min-height: 44px; align-items: end; }
+@media (orientation: portrait) { .on-page .ltl-board { top: 6px; bottom: calc(40px + 2.4cqw); } .on-page .ltl-sum { bottom: 6px; } }
+@media (orientation: landscape) { .on-page.ltl { --gap: 0.8cqw; --name: max(15px, min(2.5cqw, 4.8cqh)); } .on-page[data-at="0"] [data-rival] { transform: translate(-3%, -44%) rotate(-3deg); } .on-page .ltl-board { left: 2.4cqw; right: var(--m); top: 1.6cqw; bottom: 17cqh; rotate: -1.6deg; } .on-page.ltl .ltl-course { flex-direction: row; align-items: center; justify-content: space-between; gap: 0.8em; } .on-page .ltl-course b { font-stretch: 68%; } }
