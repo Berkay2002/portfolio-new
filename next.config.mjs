@@ -10,8 +10,11 @@ const nextConfig = {
       { source: "/en/:path*", destination: "/:path*", permanent: true },
       { source: "/cv", destination: "/Resume.pdf", permanent: false },
       { source: "/sv/cv", destination: "/Resume.pdf", permanent: false },
-      { source: "/projects/wikillm", destination: "/projects/agent-tooling", permanent: true },
-      { source: "/sv/projects/wikillm", destination: "/sv/projects/agent-tooling", permanent: true },
+      // Left out of the site; not permanent, in case one comes back.
+      ...["atom", "free-tv-addon", "agent-tooling", "spotifast", "perfect-six", "clairvoyant", "snapgredient", "primitive-ui", "wikillm"].flatMap((id) => [
+        { source: `/projects/${id}`, destination: "/projects", permanent: false },
+        { source: `/sv/projects/${id}`, destination: "/sv/projects", permanent: false },
+      ]),
     ];
   },
   // Pages live in app/[lang]. English has the plain addresses it always had, Swedish the same ones under /sv.

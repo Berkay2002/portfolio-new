@@ -1,12 +1,4 @@
 {
-  "agent-tooling": {
-    "Berkay2002/babysit-pr": "816341c094ea1fb13fc69be61f7d77984ed71a85",
-    "Berkay2002/berkays-mods": "f7ce92d28cf300e1c9f2513ee651c00e056ee323",
-    "Berkay2002/claude-config": "56b5f2701fca677dd9af1479c869c0bc9987ec0e",
-    "Berkay2002/htmlpub": "92134bc1dc99d6d09a1ea589d29b5de48da82580",
-    "Berkay2002/wikillm": "2c5c94e22eb34c26cebfb6c49eae2794e45fc092",
-    "Berkay2002/yt-scribe": "6a1221d13a258133242a6bb02cd0bb483b0d38c0"
-  },
   "retrofy": {
     "Berkay2002/image-editor": "beefc1b7db6b021a1a0fcf9f2207f977d8a92621"
   },
@@ -15,9 +7,6 @@
   },
   "animatch": {
     "Berkay2002/anime-recommendation": "38a057bb098de3d014de8952bc7ef5145099a57f"
-  },
-  "clairvoyant": {
-    "Berkay2002/Clairvoyant": "dd212931035fc5bbaf2b0279b48c08ff4ac4ea80"
   },
   "fasttalk": {
     "Berkay2002/fasttalk-frontend": "1816178a0eaafa4d470cf98200a19f694b6dc730",
@@ -49,22 +38,11 @@
   "medieteknik": {
     "webbchef/medieteknik": "97f16fbc89d0c6e7c8283283e0d0eb420d14cbe5"
   },
-  "primitive-ui": {
-    "Berkay2002/tddc73": "3239a99167e8a0c4e9f598ff885818a609af7245"
-  },
   "researcher": {
     "Berkay2002/researcher": "0fd6df33a20afac5720bb26ee7eb838b6417feb1"
   },
-  "snapgredient": {
-    "Berkay2002/tdde02": "1c16d3c0745580a508531853b1d3b7aa48d506ea"
-  },
   "solar-system": {
     "Sahriz/BlenderSolarsystemSim": "78b70c24d6c14a33862e646d4345a42fbf1292c3"
-  },
-  "spotifast": {
-    "Berkay2002/spotifast": "ee2c31188d58557527d2d6c3e0202ca6038b9244",
-    "crmne/spotifast": "2463f0208de7d80ff35203d95e1f795bebedb42a",
-    "librespot-org/librespot": "15e02e86c72d96dd39d548e3749f00abe39ffdde"
   },
   "stackkit": {
     "Berkay2002/stackkit": "cdd6ea3686f5be9d6712a04a52b9995f5b8772eb"

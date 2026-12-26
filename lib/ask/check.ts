@@ -16,7 +16,6 @@ assert.deepEqual(ids("has he the and"), []);
 assert.ok(ids("trådsäker").includes("voxel-project")); // a word only in a project's Swedish challenges
 assert.ok(ids("renderingspass").includes("voxel-project")); // a station on the project's trace
 assert.ok(ids("kanallistan").includes("vokko")); // a word only in a cover's caption
-assert.ok(ids("reload-plugins").includes("agent-tooling")); // an install command under a project link
 assert.deepEqual(ids("Which projects use Java?"), []); // "java" is not "javascript"
 assert.ok(ids("berkayorhan@hotmail.se").includes("contact")); // the address itself finds the contact page
 assert.ok(profile.includes("(2025;")); // every project's year, for list questions
@@ -26,7 +25,6 @@ assert.ok(ids("Which projects are from 2025?").every((id) => askDocs.find((d) =>
 assert.ok(ids("Which papers are from 2025?").every((id) => id.startsWith("paper"))); // and "papers" for papers
 assert.equal(ids("What projects has he made?").length, askDocs.filter((d) => d.kind === "project").length); // every project
 assert.ok(excerpt("statsforspotify").includes("github.com/Berkay2002/statsforspotify")); // the source link, always
-assert.ok(excerpt("agent-tooling").includes("npmjs.com/package/wikillm")); // a project link's address, not just its label
 assert.ok(excerpt("fasttalk").includes("github.com/Berkay2002/fasttalk-stt-microservice")); // a service's repository
 assert.ok(askDocs.filter((d) => d.kind === "paper").every((d) => excerpt(d.id).includes("PDF: "))); // where to download it
 // Its own PDF path finds it (a project that links the same PDF may rank first).
@@ -38,7 +36,6 @@ assert.equal(ids("https://github.com/Berkay2002/statsforspotify")[0], "statsfors
 assert.ok(ids("Graph Theory metadata").includes("litheplan")); // a screenshot's alt text
 assert.ok(ids("download add-on").includes("solar-system")); // the main link's own label
 assert.ok(!ids("Vilka projekt använder LangGraph?").includes("statsforspotify")); // "använder" is a stop word
-assert.ok(!ids("Which projects use Bun?").includes("agent-tooling")); // "Bun" is not "bundle"
 assert.ok(profile.includes("Next.js")); // every project's stack, for list questions
 assert.equal(ids("Where is he working?")[0], "now"); // an inflected question finds the base word
 assert.ok(ids("What did he study?").includes("education")); // "study" finds "studied"
@@ -113,7 +110,7 @@ assert.ok(ids("Does he know machine learning?").includes("experience"));
 assert.equal(ids("Is he available for hire?")[0], "contact");
 assert.equal(ids("Where did he work before?")[0], "experience");
 // Typed without its accents, a word finds the same pages.
-for (const [plain, accented] of [["pokemon", "pokémon"], ["albyradet", "albyrådet"], ["tradsaker", "trådsäker"], ["Vilka projekt anvander Rust?", "Vilka projekt använder Rust?"]]) {
+for (const [plain, accented] of [["albyradet", "albyrådet"], ["tradsaker", "trådsäker"], ["Vilka projekt anvander Rust?", "Vilka projekt använder Rust?"]]) {
   assert.ok(ids(accented!).length > 0, accented);
   assert.deepEqual(ids(plain!), ids(accented!), plain);
 }
@@ -125,8 +122,9 @@ for (const q of ["What have you built with voice?", "Vad har du byggt med röst?
   assert.ok(!ids(q).includes("fractured-crown"), `${q}: Fractured Crown is about votes`);
 }
 for (const q of ["Which projects use Rust?", "Vilka projekt använder Rust?"]) for (const h of search(askDocs, q, 99)) assert.match(h.note?.sv ?? "", /Rust/, h.doc.id);
-// A long question that shares only ordinary words with the pages doesn't list them.
-assert.deepEqual(ids("I am looking for a developer who can work with our team on a large web application and I wonder when you would be able to start working with us, and what kind of work you like best of all"), ["experience"]);
+// Someone who looks for a developer gets the way to him, not the pages that share ordinary words.
+assert.deepEqual(ids("I am looking for a developer who can work with our team on a large web application and I wonder when you would be able to start working with us, and what kind of work you like best of all"), ["contact"]);
+assert.equal(ids("Vi söker en erfaren utvecklare till vårt team")[0], "contact");
 
 // Everything that leaves the server: the browser's index, and the profile and excerpts the model reads. None of
 // the benchmark's measured values (the non-integer numbers, like a pass rate of 71.2) may appear in it.

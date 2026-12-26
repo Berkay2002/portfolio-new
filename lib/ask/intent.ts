@@ -30,6 +30,8 @@ export const plain = (text: string) => text.toLowerCase().normalize("NFD").repla
 // `terms`: the words of the question that carry meaning, "work" too.
 export function intentOf(question: string, terms: string[]) {
   const q = plain(question);
+  // "We are looking for a developer who..." is someone to answer, however long it goes on.
+  if (/^(hi |hello |hej )?(i m|i am|we re|we are|jag|vi) (looking for|soker|letar efter) (an? |en )?([\w-]+ ){0,3}(developer|engineer|utvecklare|ingenjor)\b/.test(q)) return intents.find((i) => i.first === "contact");
   const left = terms.map(plain).filter((t) => t && !BESIDE.test(t));
   return intents.find((i) => left.every((t) => i.says.test(t)) && i.when(q, left));
 }
