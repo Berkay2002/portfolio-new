@@ -33,6 +33,7 @@
 
 @media (max-width: 599px) { .spoken { padding-bottom: clamp(22px, 15.5svh - 79px, 52px); } } /* room for the way down on load */
 
+@media (max-width: 599px) { .lead .view :is(.film, .cut) video { clip-path: inset(0 1px 1px 0); } } /* never larger than its poster, which shows the same picture sooner: the film was counted as the page's largest thing, and first seen when it was fetched */
 /* Phones: name, picture, sentence and button in what is seen when the visit begins (lead.tsx). The picture takes what is left,
    and with doubled text the page grows instead. */
 @media (max-width: 599px) and (orientation: portrait) {
@@ -40,7 +41,6 @@
   .fit .view { contain: size; }
   .fit .view :is(.film, picture, img, video, svg) { display: block; height: 100%; object-fit: cover; }
   .screen.fit .view .film video { height: calc(100% - 44px); }
-  .fit .view .film video { clip-path: inset(0 0 1px); } /* its still, which is there long before it, counts as the largest picture */
   .fit.vista .view { margin-bottom: -1px; }
   .fit.thing .view { width: 100%; margin: -4vw 0 -8vw; }
   .fit.thing :is(.cut, .view > img) { position: absolute; top: 0; left: 50%; translate: -50%; width: auto; max-width: none; height: 100%; }
@@ -73,6 +73,7 @@
 :is([data-project="kliv"], [data-project="fasttalk"]) .view.tall :is(img, video) { border-radius: 0; }
 @media (max-width: 599px) {
   .fit .view.tall :is(img, video) { object-position: 50% 0; }
+  [data-project="fasttalk"].fit .view.tall :is(img, video) { object-position: 50% 40%; } /* from the sound wave to the end of the answer */
   [data-project="primitive-ui"].fit .view.tall img { object-position: 50% 50%; } /* the card is in the middle, and whole */
   /* The whole call, as large as the room under the word allows. On a low screen it keeps 62% of the width, and shows the game and who is there. */
   [data-project="vokko"].fit .view.tall { width: 100%; container-type: size; }

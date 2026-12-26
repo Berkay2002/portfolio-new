@@ -1,7 +1,7 @@
+import { Bridge } from "./lazy";
 import { cloneElement } from "react";
 import { look } from "@/lib/site/fields";
 import type { texts } from "../story";
-import { Bridge } from "./ea-bygg-bridge";
 import { Band, type Find, Near } from "./parts";
 import "./ea-bygg.css";
 

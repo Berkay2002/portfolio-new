@@ -116,12 +116,13 @@ export function Formula({ t, lang, find }: Props) {
     <div className="own form">
       <Band className="road" field="#25282b" ink="#ffffff">
         <Why t={t} />
-        <Pic className="photo" lang={lang} m={find("silverstone-aerial")} />
+        <Pic className="photo" lang={lang} m={find("silverstone-aerial")} sizes="(max-width: 759px) 100vw, 50vw" />
       </Band>
       <Band className="road" field="#e10600" ink="#ffffff">
         <svg aria-hidden="true" className="ticks" fill="#fff" viewBox="0 0 400 80"><path d={ticks} /></svg>
         <Told t={t} />
-        <Pic className="photo" lang={lang} m={find("silverstone-straight")} />
+        <Pic className="photo if-wide" lang={lang} m={find("corner")} sizes="72vw" />
+        <Pic className="photo if-narrow" lang={lang} m={find("corner-close")} sizes="100vw" />
       </Band>
       <Band className="road last" field="#25282b" ink="#ffffff"><Fin kind="turned" t={t}><Kerb /></Fin></Band>
     </div>

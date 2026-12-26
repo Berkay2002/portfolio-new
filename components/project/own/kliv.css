@@ -115,6 +115,8 @@
   /* What the calendar changes comes down from above, as the bars do, the nearest place first. */
   .moved :is(.klv-entry span:not(.vh), .klv-still span, .klv-places em, .klv-places b, .klv-date) { animation: klv-drops 300ms var(--ease-out) calc(var(--n, 0) * 45ms) both; }
   @supports (animation-timeline: view()) {
+    /* The week and what stands under it have the same ground, so a line fades just before it goes in under the edge. */
+    .own .klv-why p, .own .klv-second p, .own .klv-only p { -webkit-mask-image: linear-gradient(transparent var(--klv-in), #000 calc(var(--klv-in) + 40px)); mask-image: linear-gradient(transparent var(--klv-in), #000 calc(var(--klv-in) + 40px)); animation: klv-under linear both; animation-timeline: view(block calc(204px + 6vw) 0px); animation-range: exit 0% exit 100%; }
     .klv-second { view-timeline: --klv-second block; }
     .klv-old i { animation: klv-hangs linear both; animation-timeline: --klv-second; animation-range: entry 0% entry 60%; }
     .klv-old i:nth-child(1) { animation-range: entry 10% cover 40%; }
@@ -124,5 +126,7 @@
   }
 }
 @keyframes klv-drops { from { clip-path: inset(0 0 100%); transform: translateY(-45%); } to { clip-path: inset(-20% -20% -20%); } }
+@property --klv-in { syntax: "<length-percentage>"; inherits: false; initial-value: -40px; }
+@keyframes klv-under { from { --klv-in: -40px; } to { --klv-in: 100%; } }
 @keyframes klv-hangs { from { transform: translateY(-101%); } }
 @keyframes klv-long { from { clip-path: polygon(0 0, 100% var(--slope), 100% 50%, 0 calc(50% - var(--slope))); } }

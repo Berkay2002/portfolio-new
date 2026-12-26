@@ -3,10 +3,12 @@
 .albp-wall.band > * + * { margin-top: 0; }
 
 /* The coat that runs down from the first screen: nine pulls on a wide screen, five on a phone. */
-.albp-down { --n: 9; --most: 62vw; position: relative; height: calc(var(--most) * 0.92); overflow: clip; overflow-clip-margin: 60px; }
+.albp-down { --n: 9; --tall: 62; --most: calc(var(--tall) * 1vw); position: relative; height: calc(var(--most) * 0.92); overflow: clip; overflow-clip-margin: 60px; }
 .albp-down > div { position: absolute; inset: 0; } .albp-down > div + div { -webkit-mask: linear-gradient(transparent 1%, #000 62%); mask: linear-gradient(transparent 1%, #000 62%); }
 .albp-down i { background: #fcc107; -webkit-mask: var(--shape) 0 0 / 100% 100% no-repeat; mask: var(--shape) 0 0 / 100% 100% no-repeat; }
 .albp-down :is(i, img) { position: absolute; top: -2px; left: calc(100vw / var(--n) * var(--i) - 100vw / var(--n) * 0.24); width: calc(100vw / var(--n) * 1.48); height: calc(var(--most) * var(--long)); max-width: none; }
+/* The picture of a pull keeps its shape, 380 by 1150, and is stretched to the length of its mask. */
+.albp-down img { height: auto; transform-origin: 0 0; scale: 1 calc(var(--tall) * var(--long) * var(--n) / 148 * 380 / 1150); }
 .albp-down :is(i, img):nth-child(odd) { z-index: 1; }
 
 .own .albp-run.title { position: relative; z-index: 2; padding: 0 var(--m); font-size: 11.6vw; line-height: 1.32; margin-top: -6vw; }
@@ -69,7 +71,7 @@
   .albp-phone { grid-area: 1 / 2 / 3 / 3; width: 100%; margin: 0; } .albp-phone img { aspect-ratio: 780 / 1688; }
   .albp-mine { align-self: end; } .own .albp-mine .title { font-size: 4.4vw; }
 }
-@media (max-width: 759px) { .albp-down { --n: 5; --most: 128vw; } .albp-down :is(i, img):nth-child(n + 6) { display: none; } }
+@media (max-width: 759px) { .albp-down { --n: 5; --tall: 128; } .albp-down :is(i, img):nth-child(n + 6) { display: none; } }
 
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {

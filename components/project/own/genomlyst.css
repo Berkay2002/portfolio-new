@@ -29,7 +29,7 @@
 .gnl-row { position: relative; display: grid; grid-template-columns: var(--cols); align-items: center; height: var(--row); padding: 0; background: var(--okay); color: var(--dark); text-decoration: none; font-size: 1rem; line-height: 1; pointer-events: auto; white-space: nowrap; }
 .gnl-row > * { grid-row: 1; } .gnl-row > i { height: 100%; background: #f8d3c4; border-top: 1.5px solid var(--paper); } .gnl-row > i:nth-of-type(2) { grid-column: 3; background: #fdebc4; } .gnl-row > i:nth-of-type(3) { grid-column: 4; background: #d7e8d8; } .gnl-row > i:nth-of-type(1) { grid-column: 2; }
 .gnl-row::before { content: ""; grid-area: 1 / 1; height: 100%; background: var(--paper); border-top: 1.5px solid #d9cfbb; }
-.gnl-name { position: relative; grid-column: 1; overflow: clip; padding-left: 12px; font-weight: 700; } .gnl-name small { font-size: 0.9375rem; font-weight: 500; color: #514a3f; }
+.gnl-name { position: relative; grid-column: 1; overflow: clip; padding-left: 12px; font-weight: 700; line-height: 1.4; } .gnl-name small { font-size: 0.9375rem; font-weight: 500; color: #514a3f; }
 .gnl-value { position: relative; grid-column: 2; display: grid; place-items: center; height: calc(100% - 1.5px); margin-top: 1.5px; background: var(--weak); font-weight: 750; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
 .gnl-value[data-level="1"] { grid-column: 3; background: var(--okay); } .gnl-value[data-level="2"] { grid-column: 4; background: var(--good); }
 .gnl-scale { z-index: 1; background: var(--dark); color: #fff; } .gnl-scale::before { background: none; border: 0; } .gnl-scale b { text-align: center; } .gnl-scale .gnl-none { display: none; }
@@ -96,7 +96,7 @@ a.gnl-row:focus-visible { z-index: 3; outline: 3px solid var(--dark); outline-of
 @keyframes gnl-caught { from { opacity: 0; } }
 @keyframes gnl-fall { from { opacity: 0; transform: scale(1.7); } 60% { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .gnl-pad .gnl-stamp:not([data-first]) { animation-name: gnl-caught; } }
-@media (max-width: 359px) { .gnl-desk.band { --gap: 4px; } .gnl-row, .gnl-row small { font-size: 0.9375rem; letter-spacing: -0.03em; } .gnl-name { padding-left: 6px; } }
+@media (max-width: 359px) { .gnl-row .gnl-value { font-size: 0.8125rem; letter-spacing: -0.04em; } .gnl-desk.band { --gap: 4px; } .gnl-row, .gnl-row small { font-size: 0.9375rem; letter-spacing: -0.03em; } .gnl-name { padding-left: 6px; } }
 /* Text at twice the size on a phone: the name gets a line of its own over the three zones. */
 @media (max-width: 19em) {
   .gnl-desk.band { --row: 4.6rem; --cols: 0 repeat(3, 1fr); }

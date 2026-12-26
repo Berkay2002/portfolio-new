@@ -2,7 +2,7 @@ import { spotifast } from "@/lib/data/projects/spotifast";
 import { words as heads } from "../copy";
 import type { texts } from "../story";
 import { Fin, Label } from "./ends";
-import { SpfMix } from "./lazy";
+import { Mix } from "./lazy";
 import { Band, type Find, Near } from "./parts";
 import type { MixWords } from "./spotifast-mix";
 import "./spotifast.css";
@@ -67,7 +67,7 @@ export function Spotifast({ t, lang, find }: { t: ReturnType<typeof texts>; lang
         <Rim fill={BLACK} groove="#2f333b" />
         <h2 className="vh">{heads.result[lang]}</h2>
         <p className="spf-say">{told[0]}</p>
-        <SpfMix t={w} />
+        <Mix t={w} />
         <div className="spf-how"><p>{w.how}</p><p>{w.made}</p></div>
       </Band>
       <Band className="spf-end last" field={BLACK} ink="#f2f2f2">

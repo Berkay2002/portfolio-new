@@ -1,7 +1,7 @@
+import { Level, Phrase } from "./lazy";
 import type { texts } from "../story";
 import { Ring } from "./ends";
-import { Level } from "./finly-level";
-import { Phrase, type PhraseWords } from "./finly-phrase";
+import type { PhraseWords } from "./finly-phrase";
 import { Band, css, type Find, Near } from "./parts";
 import "./finly.css";
 

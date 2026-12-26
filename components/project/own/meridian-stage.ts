@@ -31,7 +31,8 @@ export async function start(el: HTMLElement, lang: Locale) {
   const say = one<HTMLElement>(".mfl-say"), moments = [...el.querySelectorAll<HTMLElement>(".mfl-moment")];
   const dusk = one<HTMLElement>(".mfl-dusk"), lids = one<SVGElement>(".mfl-lids");
   const ctx = canvas.getContext("2d", { alpha: false })!;
-  const before = front(one<HTMLCanvasElement>(".mfl-before")), beforeCanvas = one<HTMLCanvasElement>(".mfl-before");
+  const beforeCanvas = one<HTMLCanvasElement>(".mfl-before");
+  let before: ReturnType<typeof front>;
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const net = (navigator as { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
   const light = Boolean(net?.saveData) || /2g|3g/.test(net?.effectiveType ?? "");
@@ -42,21 +43,23 @@ export async function start(el: HTMLElement, lang: Locale) {
   const kind = () => (tall ? "t" : "w");
 
   // ---- the film ----
-  let film: Film | undefined, mattes: Film | undefined, sheet: HTMLImageElement | undefined, dirty = true, stills = calm || light;
+  let film: Film | undefined, mattes: Film | undefined, sheet: ImageBitmap | undefined, dirty = true, stills = calm || light;
   const again = () => { dirty = true; };
   async function open() {
     film?.stop();
     mattes?.stop();
-    film = mattes = undefined;
+    sheet?.close();
+    film = mattes = sheet = undefined;
     const k = kind();
-    sheet = Object.assign(new Image(), { src: `${FILES}small-${k}.webp`, onload: again });
+    // As a bitmap it is unpacked beside the page, not in the middle of the first scroll.
+    fetch(`${FILES}small-${k}.webp`).then((r) => r.blob()).then(createImageBitmap).then((b) => { if (dead || k !== kind()) return b.close(); sheet = b; again(); }).catch(console.error);
     if (calm || light) return;
     const cuts = data.cuts as Record<string, Omit<Cut, "dir">>, all = (what: string) => ["av1", "hevc"].flatMap((c) => (cuts[`${what}${c}-${k}`] ? [{ ...cuts[`${what}${c}-${k}`]!, dir: `${FILES}${what}${c}-${k}/` }] : []));
     const [cut, matte] = await Promise.all([readable(all("")), readable(all("matte-"))]);
     if (dead || k !== kind()) return;
     if (!cut) { stills = true; return again(); }
     film = openFilm(cut, RING, again);
-    if (matte && before) mattes = openFilm(matte, RING, again, (p) => p < EDGE[0] || p >= EDGE[1]);
+    if (matte && (before ??= front(beforeCanvas))) mattes = openFilm(matte, RING, again, (p) => p < EDGE[0] || p >= EDGE[1]);
   }
 
   // ---- the film's own camera ----
@@ -103,15 +106,18 @@ export async function start(el: HTMLElement, lang: Locale) {
     air.append(p);
     return { l, p, at: placeOf(l.at, l.at < 143), from: placeOf(l.from, l.from < 143), to: placeOf(l.to, l.to < 143), stood: undefined as Stood | undefined, x: 0, y: 0, w: 0, h: 0, o: 0 };
   });
-  let title: Stood | undefined;
-  function place() {
+  let title: Stood | undefined, room = { x: 0, y: 0, w: 0, h: 0 }, placed = false;
+  function place() { // first all that is written, then all that is measured: the page is laid out once
+    const spot = (s: (typeof said)[number]) => (tall ? s.l.tall : s.l.wide);
+    for (const s of said) s.p.style.maxWidth = `${spot(s)[2] * W}px`;
     for (const s of said) {
-      const [x, y, w] = tall ? s.l.tall : s.l.wide;
-      s.p.style.maxWidth = `${w * W}px`;
+      const [x, y] = spot(s);
       Object.assign(s, { x: x * W, y: Math.max(y * V, 70), w: s.p.offsetWidth, h: s.p.offsetHeight });
       s.stood = stand(s.at, s.x, s.y, s.l.far);
     }
-    title = stand(0, name.offsetLeft, name.offsetTop, 3300);
+    room = { x: name.offsetLeft, y: name.offsetTop, w: name.offsetWidth, h: name.offsetHeight };
+    title = stand(0, room.x, room.y, 3300);
+    placed = true;
   }
   const flat = () => calm || stills;
   function speak(k: number) {
@@ -126,8 +132,8 @@ export async function start(el: HTMLElement, lang: Locale) {
       if (o !== s.o) { s.p.style.opacity = `${(s.o = o)}`; s.p.style.visibility = o ? "visible" : ""; }
     }
     const p = pose(k), here = k < 190 || k > RING - 90;
-    const m = here && p && title && !flat() && k !== 0 ? seen(title, p, name.offsetWidth, name.offsetHeight) : undefined;
-    name.style.transform = m ? `translate(${-name.offsetLeft}px,${-name.offsetTop}px) ${m.css}` : "";
+    const m = here && p && title && !flat() && k !== 0 ? seen(title, p, room.w, room.h) : undefined;
+    name.style.transform = m ? `translate(${-room.x}px,${-room.y}px) ${m.css}` : "";
     name.style.visibility = here ? "" : "hidden";
     name.style.opacity = flat() ? `${Math.max(1 - step(0, 60, k), step(RING - 70, RING - 10, k))}` : k > RING - 90 && m ? `${step(-0.12 * W, 0, m.left)}` : "";
   }
@@ -149,8 +155,8 @@ export async function start(el: HTMLElement, lang: Locale) {
     const r = clamp(Math.round(k), 0, RING - 1), q = canvas.width / W;
     const put = (p: CanvasImageSource, grow = 1) => { const w = box.w * q * grow, h = box.h * q * grow; ctx.drawImage(p, box.x * q - (w - box.w * q) / 2, box.y * q - (h - box.h * q) / 2, w, h); };
     const small = () => {
-      if (!sheet?.complete || !sheet.naturalWidth) return false;
-      const i = Math.round(r / 24), sw = sheet.naturalWidth / 17, sh = sheet.naturalHeight / 10;
+      if (!sheet || (u < 0.1 && !el.classList.contains("on"))) return false; // the first picture of the page is sharper
+      const i = Math.round(r / 24), sw = sheet.width / 17, sh = sheet.height / 10;
       ctx.drawImage(sheet, (i % 17) * sw + 1, Math.floor(i / 17) * sh + 1, sw - 2, sh - 2, box.x * q, box.y * q, box.w * q, box.h * q);
       return true;
     };
@@ -201,14 +207,15 @@ export async function start(el: HTMLElement, lang: Locale) {
     box = { x: (W - h * r) / 2, y: (H - h) / 2, w: h * r, h };
     for (const c of [canvas, beforeCanvas]) { c.width = Math.round(W * d); c.height = Math.round(H * d); }
     dirty = true;
-    place();
+    if (placed) place();
     if (was !== tall) { leave(); kept.clear(); open(); }
   }
 
   // ---- the clock ----
   const height = (k: number) => { const p = pose(k); return p ? Math.hypot(p.at[0], p.at[1] + PLANET, p.at[2]) - PLANET : 0; };
-  const far = new Intl.NumberFormat(lang === "sv" ? "sv-SE" : "en-GB", { maximumFractionDigits: 0 });
+  let far: Intl.NumberFormat | undefined;
   const high = (k: number) => {
+    far ??= new Intl.NumberFormat(lang === "sv" ? "sv-SE" : "en-GB", { maximumFractionDigits: 0 });
     const m = height(k), a = Math.abs(m), n = a >= 1e4 ? `${far.format(a / 1000)}\u00a0km` : `${far.format(a)}\u00a0m`;
     return `${n} ${m < 0 ? words.down[lang] : words.up[lang]}`;
   };
@@ -469,9 +476,12 @@ export async function start(el: HTMLElement, lang: Locale) {
   on("resize", () => { if (view.clientWidth !== W || view.clientHeight !== H) layout(); });
   for (const k of ["touchstart", "touchend", "touchcancel"] as const) on(k, (e) => { touch = e.touches.length > 0; }, { passive: true });
 
+  await new Promise((r) => setTimeout(r)); // a breath for the page between the listening and the measuring
   layout();
   y = goal = top();
-  await Promise.all([open(), fetch(`${FILES}camera.bin`).then((r) => r.arrayBuffer()).then((b) => { camera = new Float32Array(b); place(); again(); }), document.fonts.ready.then(place)]).catch(console.error);
+  await Promise.all([open(), fetch(`${FILES}camera.bin`).then((r) => r.arrayBuffer()).then((b) => { camera = new Float32Array(b); }), document.fonts.ready]).catch(console.error);
+  if (!dead) place();
+  again();
   run(!document.hidden && near);
   Object.assign(globalThis, { meridian: { at: () => ({ y, k: drawn, second: secondOf(drawn), film: film?.loaded(), stills }) } });
   return () => {
@@ -482,6 +492,7 @@ export async function start(el: HTMLElement, lang: Locale) {
     io.disconnect();
     film?.stop();
     mattes?.stop();
+    sheet?.close();
     for (const f of off) f();
     air.replaceChildren();
   };

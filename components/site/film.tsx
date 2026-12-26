@@ -12,8 +12,11 @@ export function pick(v: HTMLVideoElement, sources: Source[], ratio: number) {
   return (sources.find((s) => s.width >= width) ?? sources.at(-1)!).src;
 }
 
+// Where the styles hide a picture it would still be fetched, as it can't be known when the page is written; there it gets this instead.
+export const EMPTY = "data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22/%3E";
+
 // A silent film that is fetched when it is about to be seen, runs while it is on the screen, and can always be stopped.
-export function Film({ sources, poster, posterSet, sizes, width, height, label, play, pause, eager = false, className = "" }: { sources: Source[]; poster?: string; posterSet?: string; sizes?: string; width: number; height: number; label: string; play: string; pause: string; eager?: boolean; className?: string }) {
+export function Film({ sources, poster, posterSet, sizes, width, height, label, play, pause, eager = false, hidden, className = "" }: { sources: Source[]; poster?: string; posterSet?: string; sizes?: string; width: number; height: number; label: string; play: string; pause: string; eager?: boolean; hidden?: string; className?: string }) {
   const video = useRef<HTMLVideoElement>(null);
   const stopped = useRef(false);
   const [running, setRunning] = useState(false);
@@ -54,6 +57,7 @@ export function Film({ sources, poster, posterSet, sizes, width, height, label, 
   return (
     <div className={`film ${there || shown ? "" : "bare"} ${className}`}>
       <picture>
+        {hidden ? <source media={hidden} srcSet={EMPTY} /> : null}
         <img alt={label} decoding={eager ? "sync" : "async"} fetchPriority={eager ? "high" : undefined} height={height} loading={eager ? "eager" : "lazy"} onLoad={() => setThere(true)} ref={img} sizes={sizes} src={poster} srcSet={posterSet} width={width} />
       </picture>
       <video aria-hidden="true" loop muted onPause={() => setRunning(false)} onPlaying={start} playsInline preload="none" ref={video} style={{ opacity: shown ? 1 : undefined }} tabIndex={-1} />

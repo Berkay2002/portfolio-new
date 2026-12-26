@@ -25,10 +25,11 @@ export const formulaRacing: Project = {
   ],
   repos: ["Berkay2002/formula-racing"],
   media: [
-    film("formula-racing/race", { en: "The start of a race, seen from behind the car", sv: "Starten på ett lopp, sedd bakifrån bilen" }, { screen: "desktop", caption: { en: "Shown at about three times the speed.", sv: "Visas i ungefär tre gånger så hög hastighet." } }),
-    image("formula-racing/race-hud", { en: "Six cars in a race at Silverstone", sv: "Sex bilar i ett lopp på Silverstone" }, { screen: "desktop" }),
-    image("formula-racing/silverstone-aerial", { en: "The rebuilt Silverstone from the air", sv: "Det återskapade Silverstone från luften" }, { screen: "desktop" }),
-    image("formula-racing/silverstone-straight", { en: "Hamilton Straight, seen from the track", sv: "Hamilton Straight, sedd från banan" }, { screen: "desktop" }),
+    film("formula-racing/race", { en: "The lights go out at Silverstone, and a red car climbs from sixth place to third on the way into the first corner", sv: "Lamporna släcks på Silverstone, och en röd bil tar sig från sjätte till tredje plats på väg in i första kurvan" }, { screen: "desktop" }),
+    film("formula-racing/race-close", { en: "The start seen from behind a red car, with the list of places to the left, where it climbs from sixth to third", sv: "Starten sedd bakifrån en röd bil, med placeringarna till vänster, där den klättrar från sjätte till tredje" }),
+    image("formula-racing/silverstone-aerial", { en: "The rebuilt Silverstone from the air, with the pit building between the straight and the first corners", sv: "Det återskapade Silverstone från luften, med depåbyggnaden mellan rakan och de första kurvorna" }, { screen: "desktop" }),
+    image("formula-racing/corner", { en: "Five cars close together on the way into a corner, half a minute into the race", sv: "Fem bilar tätt ihop på väg in i en kurva, en halv minut in i loppet" }, { screen: "desktop" }),
+    image("formula-racing/corner-close", { en: "Five cars close together on the way into a corner, two of them red and side by side", sv: "Fem bilar tätt ihop på väg in i en kurva, två av dem röda och sida vid sida" }),
   ],
   title: "FORMULA: Simcade Racing Prototype",
   description:
@@ -76,7 +77,7 @@ export const formulaRacing: Project = {
       valueSv: "Fri körning online via listen-server (under arbete)",
     },
   ],
-  image: "/images/projects/formula-racing/race-hud.webp",
+  image: "/images/projects/formula-racing/corner.avif",
   imageAlt: "Six-car race at Silverstone with the broadcast-style HUD: standings, minimap, tire state and speed cluster",
   imageAltSv: "Lopp med sex bilar på Silverstone med HUD i tv-stil: placeringar, minikarta, däckstatus och fartinstrument",
   detailedDescription:
@@ -122,16 +123,16 @@ export const formulaRacing: Project = {
   githubLink: "https://github.com/Berkay2002/formula-racing",
   gallery: [
     {
-      image: "/images/projects/formula-racing/silverstone-aerial.webp",
+      image: "/images/projects/formula-racing/silverstone-aerial.avif",
       alt: "Aerial view of the reconstructed Silverstone circuit",
       caption: "The Silverstone Grand Prix layout rebuilt from OpenStreetMap and LIDAR data",
       captionSv: "Silverstones Grand Prix-bana återskapad från OpenStreetMap- och LIDAR-data",
     },
     {
-      image: "/images/projects/formula-racing/silverstone-straight.webp",
-      alt: "Hamilton Straight at Silverstone from track level",
-      caption: "Hamilton Straight from track level",
-      captionSv: "Hamilton Straight sett från banan",
+      image: "/images/projects/formula-racing/corner.avif",
+      alt: "Five cars close together on the way into a corner",
+      caption: "Five cars half a minute into a race",
+      captionSv: "Fem bilar en halv minut in i ett lopp",
     },
   ],
 };

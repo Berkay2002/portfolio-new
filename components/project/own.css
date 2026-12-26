@@ -120,7 +120,8 @@
 .form .road:nth-child(2)::before { background: repeating-linear-gradient(118deg, #25282b 0 clamp(48px, 8vw, 160px), #fff 0 clamp(96px, 16vw, 320px)); }
 .form .road:not(:last-of-type) { padding-bottom: 0; }
 .form .ticks { padding: 0 var(--m); }
-@media (max-width: 759px) { .form .photo > a img { aspect-ratio: 1; object-fit: cover; } }
+/* As large as the game's own pictures are sharp. */
+@media (min-width: 760px) { .form .road:first-child { display: grid; grid-template-columns: minmax(0, 1fr) 50vw; } .form .road:nth-child(2) .photo { width: 72vw; margin-left: auto; } }
 
 /* Fractured Crown */
 .frac .top { padding-bottom: 0; }

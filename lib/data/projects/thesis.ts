@@ -29,8 +29,6 @@ export const thesis: Project = {
   ],
   media: [
     image("thesis/two-designs", { en: "The two designs, from the thesis: one agent in a loop, and a planner with three workers", sv: "De två uppläggen, ur uppsatsen: en agent i en slinga, och en planerare med tre arbetare" }),
-    image("thesis/two-designs-close", { en: "One of the two designs close up: a planner hands out the work to three workers", sv: "Ett av de två uppläggen på nära håll: en planerare delar ut arbetet till tre arbetare" }),
-    image("thesis/title-page", { en: "The title of the thesis, from its first page", sv: "Uppsatsens titel, från första sidan" }),
   ],
   repos: ["Berkay2002/agentic-rag-test-scope-analysis"],
   title: "When Agentic Workflows Help: Master’s Thesis",

@@ -1,5 +1,6 @@
+import { Hall } from "./lazy";
 import type { texts } from "../story";
-import { Hall, type HallWords } from "./chatbot-hall";
+import type { HallWords } from "./chatbot-hall";
 import { Band, css } from "./parts";
 import "./municipality-chatbot.css";
 

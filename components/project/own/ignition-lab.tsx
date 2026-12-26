@@ -1,6 +1,6 @@
+import { Bench } from "./lazy";
 import { look } from "@/lib/site/fields";
 import type { texts } from "../story";
-import { Bench } from "./ignition-bench";
 import { alone, edge } from "./ignition-sound";
 import { Band, type Find, Pic } from "./parts";
 import "./ignition-lab.css";

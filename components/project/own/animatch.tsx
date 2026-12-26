@@ -1,8 +1,8 @@
+import { Fan } from "./lazy";
 import { cloneElement } from "react";
 import { look } from "@/lib/site/fields";
 import type { texts } from "../story";
 import { like, names } from "./animatch-data";
-import { Fan } from "./animatch-fan";
 import { Same } from "./ends";
 import { Band } from "./parts";
 import "./animatch.css";

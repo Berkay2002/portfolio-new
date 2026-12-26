@@ -39,7 +39,8 @@
 .pfs-grown .pfs-block:not(.pfs-big) b { font-size: clamp(15px, 4.6vw, 1.25rem); } .pfs-grown .pfs-block:not(.pfs-big) > p { padding-right: 6px; padding-left: 10px; }
 .pfs-grown .pfs-big { height: 52vw; transform-origin: 0 100%; }
 .own.pfs .pfs-end .fin { padding-top: clamp(56px, 7vw, 150px); }
-.own .pfs-again { display: grid; align-content: start; margin-top: clamp(40px, 4.6vw, 96px); grid-template-columns: repeat(3, 1fr); --up-phone: 40vw; --up: 16vw; }
+.own.pfs .pfs-end .pfs-again { margin-top: clamp(40px, 4.6vw, 96px); }
+.own .pfs-again { display: grid; align-content: start; grid-template-columns: repeat(3, 1fr); --up-phone: 40vw; --up: 16vw; }
 .pfs-again .pfs-block { height: 28vw; }
 .pfs-again .pfs-block > p { display: none; }
 

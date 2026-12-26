@@ -1,8 +1,9 @@
+import { Wall } from "./lazy";
 import type { texts } from "../story";
 import check from "@/lib/data/free-tv-check.json";
 import { day } from "../copy";
 import { Band, css } from "./parts";
-import { Wall, type WallWords } from "./free-tv-wall";
+import type { WallWords } from "./free-tv-wall";
 import "./free-tv-addon.css";
 
 // Free TV: the test card loses its source and gets the next one, then the check of one day with its real result (design/tools/free_tv_check.py),

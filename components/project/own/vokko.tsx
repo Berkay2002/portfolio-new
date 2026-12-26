@@ -1,6 +1,6 @@
 import type { texts } from "../story";
 import { Fin } from "./ends";
-import { VokkoChange } from "./lazy";
+import { Change } from "./lazy";
 import { Band, css, type Find, Pic } from "./parts";
 import type { ChangeWords } from "./vokko-change";
 import "./vokko.css";
@@ -58,7 +58,7 @@ export function Vokko({ t, lang, find }: { t: ReturnType<typeof texts>; lang: "e
         <div className="vkk-in">
           {t.title}
           {t.problem}
-          <VokkoChange lang={lang} t={w} />
+          <Change lang={lang} t={w} />
           <div className="vkk-choice">{t.choice}<p className="vkk-pace">{w.pace}</p></div>
         </div>
       </Band>

@@ -2,7 +2,7 @@ import { perfectSix } from "@/lib/data/projects/perfect-six";
 import { words as heads } from "../copy";
 import type { texts } from "../story";
 import { Fin } from "./ends";
-import { PfsBuild } from "./lazy";
+import { Build } from "./lazy";
 import { Band, type Find, Near } from "./parts";
 import { Block } from "./perfect-six-block";
 import type { BuildWords } from "./perfect-six-build";
@@ -54,7 +54,7 @@ export function PerfectSix({ t, lang, find }: { t: ReturnType<typeof texts>; lan
       </Band>
       <Band className="pfs-team" field={DARK} ink="#dfeadf">
         {t.title}
-        <PfsBuild t={w}>{t.problem}</PfsBuild>
+        <Build t={w}>{t.problem}</Build>
         <div className="pfs-why">{t.choice}<p>{w.made}</p></div>
       </Band>
       <Band className="pfs-have" field={DARK} ink="#dfeadf">
@@ -64,7 +64,7 @@ export function PerfectSix({ t, lang, find }: { t: ReturnType<typeof texts>; lan
       </Band>
       <Band className="pfs-end last" field={PAPER} ink="#18271b">
         <Fin t={{ ...t, now: <><h2 className="vh">{heads.result[lang]}</h2><p className="now">{told[0]}</p></> }}>
-          <div aria-hidden="true" className="tail pfs-again">{[0, 1].map((r) => six("balanced").map((one, i) => <Block key={`${r}${i}`} n={i} of={one} />))}</div>
+          <div aria-hidden="true" className="tail pfs-again">{[0, 1, 2].map((r) => six("balanced").map((one, i) => <Block key={`${r}${i}`} n={i} of={one} />))}</div>
         </Fin>
       </Band>
     </div>

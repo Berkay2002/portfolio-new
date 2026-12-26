@@ -7,6 +7,7 @@ import * as drawn from "./drawn";
 import { Eabygg, last as eab } from "./ea-bygg";
 import { Fasttalk, last as ftlk } from "./fasttalk";
 import { Finly, last as finl } from "./finly";
+import { Formula, last as frm } from "./formula";
 import { FreeTv, last as ftv } from "./free-tv-addon";
 import { Genomlyst, last as geno } from "./genomlyst";
 import { Ignition, last as iglb } from "./ignition-lab";
@@ -20,9 +21,11 @@ import { last as ovs, Oversee } from "./oversee";
 import type { Find } from "./parts";
 import { last as pfs, PerfectSix } from "./perfect-six";
 import { last as pan, Pantry } from "./rust-pantry";
+import { last as snp, Snapgredient } from "./snapgredient";
 import { last as spf, Spotifast } from "./spotifast";
 import { last as stk, Stackkit } from "./stackkit";
 import { last as syng, Syngraph } from "./syngraph";
+import { last as thes, Thesis } from "./thesis";
 import { last as knif, Tooling } from "./tooling";
 import { last as ups, Upstage } from "./upstage";
 import { last as vok, Vokko } from "./vokko";
@@ -47,10 +50,11 @@ export const owns: Record<string, Own | undefined> = {
   spotifast: own(Spotifast, spf),
   "perfect-six": own(PerfectSix, pfs),
   fasttalk: own(Fasttalk, ftlk),
-  "formula-racing": own(drawn.Formula, "#25282b"),
+  "formula-racing": own(Formula, frm),
   "fractured-crown": own(drawn.Crown, "#0e0d09"),
   "primitive-ui": own(drawn.Primitive, "#111111"),
   medieteknik: own(Medieteknik, mtk),
+  snapgredient: own(Snapgredient, snp),
   "voxel-project": own(drawn.Voxel, "#0b0c0e"),
   atom: own(drawn.Atom, "#f5c53b"),
   "solar-system": own(drawn.Solar, "#ffc94a"),
@@ -64,5 +68,5 @@ export const owns: Record<string, Own | undefined> = {
   clairvoyant: own(Clairvoyant, clai),
   researcher: own(Syngraph, syng),
   "agent-tooling": own(Tooling, knif),
-  thesis: own(drawn.Thesis, "#f58a1f"),
+  thesis: own(Thesis, thes),
 };
