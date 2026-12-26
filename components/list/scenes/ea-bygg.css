@@ -1,0 +1,37 @@
+/* EA Bygg & Detalj: the real site edge to edge, its form that comes up over it, and the email that arrives. */
+.scene.ea-bygg-detalj > .eb { position: absolute; inset: 0; overflow: clip; --edge: max(8px, 1.3cqw); }
+.eb img { display: block; width: 100%; height: auto; opacity: 0; transition: opacity 220ms ease; } .eb img + img, .eb-ask img:not(:first-child) { position: absolute; inset: 0; } .eb .eb-now { opacity: 1; }
+.eb-site { position: absolute; top: 70px; left: 0; width: 100%; background: #fff; }
+.eb :is(.eb-ask, .eb-mail) { position: absolute; width: var(--w); outline: var(--edge) solid var(--field); background: #fff; }
+.eb-ask { --w: 48cqw; left: 3.5cqw; bottom: 0; transform: translateY(43%); }
+.eb-ask i[data-job] { position: absolute; width: 28%; height: 17%; }
+.eb-mail { --w: 50cqw; right: 3.5cqw; bottom: calc(3.5cqw + 6px); }
+.eb-mail p { display: flex; align-items: center; gap: 0.6em; margin: 0; padding: 0.62em 1.2em 0.66em; background: #f0a020; color: #0b0c0e; font-size: max(calc(var(--w) * 0.044), 0.75rem); font-weight: 750; line-height: 1.2; white-space: nowrap; }
+.eb-mail svg { flex: none; width: 1.7em; fill: none; stroke: #0b0c0e; stroke-width: 2.6; stroke-linejoin: round; }
+.eb-mail div { position: relative; }
+.eb-press { position: absolute; left: 71%; top: 0.8%; width: 15%; aspect-ratio: 1; margin-top: -0.6%; border: 0.9cqw solid #f0a020; border-radius: 50%; opacity: 0; }
+.eb-blank { position: absolute; left: 8%; top: 69%; width: 51%; height: 24%; background: #fff; }
+
+@media (orientation: portrait) {
+  .eb-site { top: 0; }
+  .eb-ask { --w: 88cqw; left: 6cqw; transform: translateY(110%); }
+  .eb-mail { --w: 66cqw; right: 4cqw; bottom: auto; top: calc(100% - 42cqw - 20px); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-on] .eb-press { animation: eb-press 460ms var(--ease-out) 260ms backwards; }
+  [data-on] .eb-ask { animation: eb-ask 1640ms 520ms backwards; }
+  [data-on] .eb:not([data-chosen]) .eb-ask img:nth-of-type(2) { animation: eb-write 860ms linear 820ms both; }
+  [data-on] .eb-blank { animation: eb-blank 1ms linear 820ms backwards; }
+  [data-on] .eb-mail { animation: eb-mail 480ms cubic-bezier(0.3, 1.3, 0.5, 1) 1760ms backwards; }
+}
+@keyframes eb-press { from { opacity: 1; transform: scale(0.3); } 60% { opacity: 1; } to { opacity: 0; transform: scale(1.15); } }
+@keyframes eb-ask { from { transform: translateY(110%); animation-timing-function: var(--ease-out); } 26%, 72% { transform: translateY(-3.5cqw); animation-timing-function: var(--ease-in-out); } }
+@keyframes eb-blank { from { opacity: 0; } }
+@keyframes eb-mail { from { transform: translateY(40cqh) scale(0.9); opacity: 0; } }
+@keyframes eb-write {
+  0% { clip-path: polygon(0 0, 100% 0, 100% 100%, 62% 100%, 62% 70%, 8% 70%, 8% 76.6%, 0 76.6%); } 24.9% { clip-path: polygon(0 0, 100% 0, 100% 100%, 62% 100%, 62% 70%, 62% 70%, 62% 76.6%, 0 76.6%); }
+  25% { clip-path: polygon(0 0, 100% 0, 100% 100%, 62% 100%, 62% 76.6%, 8% 76.6%, 8% 82.7%, 0 82.7%); } 49.9% { clip-path: polygon(0 0, 100% 0, 100% 100%, 62% 100%, 62% 76.6%, 62% 76.6%, 62% 82.7%, 0 82.7%); }
+  50% { clip-path: polygon(0 0, 100% 0, 100% 100%, 62% 100%, 62% 82.7%, 8% 82.7%, 8% 88.9%, 0 88.9%); } 74.9% { clip-path: polygon(0 0, 100% 0, 100% 100%, 62% 100%, 62% 82.7%, 62% 82.7%, 62% 88.9%, 0 88.9%); }
+  75% { clip-path: polygon(0 0, 100% 0, 100% 100%, 62% 100%, 62% 88.9%, 8% 88.9%, 8% 100%, 0 100%); } 100% { clip-path: polygon(0 0, 100% 0, 100% 100%, 62% 100%, 62% 88.9%, 62% 88.9%, 62% 100%, 0 100%); }
+}

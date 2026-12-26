@@ -1,20 +1,6 @@
 // Drawn once on the server. Everything is measured in the box 840 x 900 of a scene.
 const at = (...p: number[][]) => p.map(([x, y]) => `${x!.toFixed(0)} ${y!.toFixed(0)}`).join("L");
 
-// A flight of wooden steps seen from below: treads of three boards, fronts and the side.
-export const steps = (() => {
-  const point = (t: number, w: number, h: number) => [10 + 0.87 * t + 0.87 * w, 640 - 0.5 * t + 0.5 * w - h];
-  const n = 9, run = 150, rise = 84, wide = 560;
-  return Array.from({ length: n }, (_, i) => n - 1 - i).map((k) => {
-    const a = k * run, b = a + run, h = (k + 1) * rise, board = run / 3;
-    return {
-      side: `M${at(point(a, wide, 0), point(b, wide, 0), point(b, wide, h), point(a, wide, h))}Z`,
-      front: `M${at(point(a, 0, h - rise), point(a, wide, h - rise), point(a, wide, h), point(a, 0, h))}Z`,
-      boards: [0, 1, 2].map((j) => `M${at(point(a + j * board, 0, h), point(a + j * board, wide, h), point(a + (j + 1) * board - 7, wide, h), point(a + (j + 1) * board - 7, 0, h))}Z`),
-    };
-  });
-})();
-
 // One pull with a dry brush: a ragged band that thins out at its end.
 export function brush(x: number, y: number, long: number, high: number, seed: number) {
   let s = seed;
