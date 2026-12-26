@@ -45,7 +45,7 @@ export function front(c: HTMLCanvasElement) {
       empty = true;
     },
     // `next`: the picture after this one, and how much of it is seen already.
-    draw(picture: ImageBitmap, mattes: Film, k: number, box: Box, W: number, H: number, next?: { p: ImageBitmap; t: number }) {
+    draw(picture: ImageBitmap, mattes: Pick<Film, "get">, k: number, box: Box, W: number, H: number, next?: { p: ImageBitmap; t: number }) {
       const m = mattes.get(k), n = next && mattes.get(k + 1);
       if (!m || (next && !n)) return false;
       gl.viewport(0, 0, c.width, c.height);

@@ -15,7 +15,7 @@ export function Pouring({ children, ...rest }: React.ComponentProps<"div">) {
     const grounds = all("[data-ground]");
     const covers = all("[data-cover]");
     const sheets = all(".sheet");
-    const free = sheets.map((s) => s.querySelector<HTMLElement>(".scene:has(> .whole, > .reader, > .engine)")); // stands clear of every edge
+    const free = sheets.map((s) => s.querySelector<HTMLElement>(".scene:has(> .whole, > .engine)")); // stands clear of every edge
     // Where each project begins: at its name, or at the heading over the first of a group.
     const rows = names.map((n) => (n.closest("li")!.previousElementSibling ? n.closest("li")! : n.closest("section")!));
     const side = matchMedia("(orientation: landscape)"); // the picture stands beside the names (names.css)

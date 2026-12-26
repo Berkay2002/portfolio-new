@@ -3,6 +3,7 @@ import { Square } from "./albyradet";
 import { Site } from "./ea-bygg";
 import { Talk } from "./fasttalk";
 import { Engine } from "./engine";
+import { House } from "./genomlyst";
 import { belt, ribbons } from "./shapes";
 import { Paper } from "./inkwell";
 import { Terms } from "./litheplan";
@@ -34,10 +35,6 @@ const Kliv = () => (
     <Belt className="belt knot" of={belt.knot} />
   </Draw>
 );
-const Reader = () => (
-  // eslint-disable-next-line @next/next/no-img-element
-  <img alt="" className="reader" decoding="async" height={1046} loading="lazy" sizes="(min-width: 760px) 66vw, 100vw" src="/images/own/reader.webp" srcSet="/images/own/reader-640.avif 640w, /images/own/reader-740.avif 740w, /images/own/reader-860.avif 860w, /images/own/reader-1147.avif 1147w" width={1147} />
-);
 const Upstage = () => (
   <Draw from="xMaxYMin" view="0 0 800 968" whole>
     {/* On an upright screen the ribbons come in from its left edge. */}
@@ -50,6 +47,6 @@ const Upstage = () => (
   </Draw>
 );
 const scenes: Record<string, ((p: { lang: Locale }) => React.ReactNode) | undefined> = {
-  kliv: Kliv, "ea-bygg-detalj": Site, albyradet: () => <Square />, genomlyst: Reader, statsforspotify: Upstage, litheplan: Terms, vokko: App, inkwell: Paper, "ignition-lab": Engine, thesis: Tests, fasttalk: Talk, "voxel-project": () => <VoxelWorld />,
+  kliv: Kliv, "ea-bygg-detalj": Site, albyradet: () => <Square />, genomlyst: House, statsforspotify: Upstage, litheplan: Terms, vokko: App, inkwell: Paper, "ignition-lab": Engine, thesis: Tests, fasttalk: Talk, "voxel-project": () => <VoxelWorld />,
 };
 export const sceneOf = (p: Project) => scenes[p.id];

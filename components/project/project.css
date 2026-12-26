@@ -149,7 +149,6 @@
 .thing .cut button { pointer-events: auto; right: 9%; bottom: 9%; padding: 0; }
 .thing .spoken { margin-top: -8vw; }
 @media (min-width: 600px) and (max-width: 899px) {
-  .figure .spoken { margin-top: 0; } /* below the drawing, not over her papers */
   .thing .view { --w: min(116%, 64svh); } /* and the button on the first screen */
 }
 .disc .view { width: 88%; margin: calc(-1 * var(--lap)) auto 0; }

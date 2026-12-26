@@ -134,7 +134,7 @@ export async function start(stage: HTMLElement): Promise<Scene | null> {
   // Phones, slow nets and the first moments have the light set: small pictures, one for each frame. A large screen has the film cut from the 4K master,
   // unpacked by the browser's own decoder.
   const frames: Blob[] = [], bitmaps = new Map<number, ImageBitmap | null>(), slots: Slot[] = [0, 1, 2].map(() => ({ tex: texture(gl), i: -1, large: false }))
-  let drift: WebGLTexture | null = null // how everything moves between two frames of the whole film. Without it they are only faded into each other.
+  let drift: WebGLTexture | null = null // how everything moves between two frames, in the same cut as they have. Without it they are only faded into each other.
   let set = '', hurry = () => {}, engineCame = () => {}, flight: Flight | undefined, opening = false, able4k = true, plays4k = false, began = false
   const moved = new Promise<void>((r) => (hurry = () => { began = true; r() })), engine = new Promise<void>((r) => (engineCame = r))
   const wide4k = () => L.film[2]! * canvas.width / W // how many of the screen's pixels the film is wide
@@ -151,7 +151,7 @@ export async function start(stage: HTMLElement): Promise<Scene | null> {
   async function loadFilm() {
     const want = entire ? 'w' : 't'
     if (set === want) { if (began) await openFlight(); return } // a window made larger
-    set = want; frames.length = 0; slots.forEach((s) => { s.i = -1; s.large = false })
+    set = want; drift = null; frames.length = 0; slots.forEach((s) => { s.i = -1; s.large = false })
     for (const b of bitmaps.values()) b?.close()
     bitmaps.clear()
     const order: number[] = []
@@ -168,13 +168,15 @@ export async function start(stage: HTMLElement): Promise<Scene | null> {
       await Promise.all([openFlight(), ...order.filter((i) => i > 11 && i <= film.from).map((i) => { order.splice(order.indexOf(i), 1); return get(i).catch(() => {}) })])
     }
     await moved
-    if (entire && !drift) image('film/drift.avif').then((b) => { drift = upload(b); b.close() }).catch(() => {})
+    const slides = () => image(`film/drift${want === 't' ? '-t' : ''}.avif`).then((b) => { if (set === want) drift ??= upload(b); b.close() }).catch(() => {})
+    if (entire) slides()
     await Promise.all(order.splice(0, 9).map(get))
     // With the film one does not need the small pictures between these. On a slower net they come first, and then the film, however slow the start was.
     const need = () => order.length && set === want && !(flight && !flight.broken())
     const next = async () => { while (need()) await get(order.shift()!).catch(() => {}) }
     more = () => { if (need()) next().catch(console.error) }
     await Promise.all([next(), next(), engine.then(() => Promise.all([next(), next(), next(), next()]))]) // the engine first
+    if (!entire && !net?.saveData) await slides() // a phone has all its pictures first
     await openFlight()
   }
   let more = () => {}
@@ -231,7 +233,7 @@ export async function start(stage: HTMLElement): Promise<Scene | null> {
     for (const [k, bmp] of bitmaps) if (bmp && Math.abs(k - a) > 18) { bmp.close(); bitmaps.delete(k) }
     const A = frameTex(a), B = frameTex(b, A), at = film.track[a]!, to = film.track[b]!, t = A.i === a && B.i === b ? f - a : 0 // two frames far apart are never laid over each other
     const [sx, sy, hz] = at.map((v, i) => mix(v, to[i]!, t)) as Vec3, x = entire ? sx : (sx * 1920 - 420) / 1080, [bx, by, bw, bh] = fbox as [number, number, number, number]
-    const most = entire && drift && A.i === a ? film.drift.most[a - film.drift.from] ?? 0 : 0
+    const most = drift && A.i === a ? (film.drift.most[a - film.drift.from] ?? 0) * (entire ? 1 : 3840 / 2160) : 0
     return { fa: A.tex, fb: B.tex, ft: t, slide: [2 * (a - film.drift.from), most, sharp ? clamp(sharp.i - a - t, -1, 1) : 0], fbox, sun: [bx + x * bw, by + sy * bh], horizon: by + hz * bh }
   }
 
@@ -468,7 +470,7 @@ export async function start(stage: HTMLElement): Promise<Scene | null> {
     run: () => run(true),
     // in screens and screens a second; far away once the stage has left the window
     place: () => (running ? { y, speed } : { y: 99, speed: 0 }),
-    loaded: () => { ask(); return !!motor && !!shotTex.t && !!shotTex.w && (!entire || !!drift) && (frames.filter(Boolean).length === film.n || (flight?.loaded() ?? 0) >= (film.n - film.from) / film.group) },
+    loaded: () => { ask(); return !!motor && !!shotTex.t && !!shotTex.w && !!drift && (frames.filter(Boolean).length === film.n || (flight?.loaded() ?? 0) >= (film.n - film.from) / film.group) },
     async at(yy, time, pictures = 10) { // for recordings, frame by frame
       running = false; most = pictures
       const rest = yy >= POUR[1] && yy <= TURNS[1]![0]

@@ -83,11 +83,3 @@
 @keyframes rings { 0%, 100% { transform: none; } 14%, 58% { transform: rotate(13deg); } 36% { transform: rotate(-13deg); } 78% { transform: rotate(-7deg); } }
 @keyframes along { from { offset-distance: 0%; } to { offset-distance: 100%; } }
 @keyframes stamp { from { opacity: 0; transform: scale(1.35); } }
-
-/* Genomlyst's reader stands in front of the word */
-.figure .view img { width: 100%; }
-@media (min-width: 900px) {
-  /* On a wide, low screen she is smaller and further right, so she moves out from under the tail of the y. */
-  .lead.figure { --wide: min(62vw, 100svh); --aside: calc(62vw - 100svh); }
-  .figure .view { margin: calc(-4.5vw + clamp(0px, var(--aside), 1.5vw)) 0 0 calc(-1 * clamp(0px, var(--aside), 4vw)) !important; }
-}

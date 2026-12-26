@@ -14,6 +14,7 @@ const dot = (a: V3, b: V3) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 const FILES = "/videos/the-meridian/flight/", PICTURES = "/images/projects/the-meridian/flight/";
 const LIGHT = "#f3f0fe", DARK = "#1b0d45", DUSK = "#35245f", DAWN = "#7b6583", NIGHT = "#07040f";
 const SWING = 23; // half the way out: 46 places, which is less than the two groups of pictures the film keeps unpacked
+const NEAR = 48; // the places the first screen has in 2560 too, for wide screens
 const PLANET = 6e6; // metres, the planet's radius in the film's code
 const EDGE = [240, RING - 272] as const; // the places that have a matte: before the first and after the second
 const FIRST_S = 2, LAST_S = 166; // what the dial reaches
@@ -39,28 +40,29 @@ export async function start(el: HTMLElement, lang: Locale) {
   const light = Boolean(net?.saveData) || /2g|3g/.test(net?.effectiveType ?? "");
   const off: (() => void)[] = []; // what to undo in the end
   const on = <K extends keyof WindowEventMap>(k: K, f: (e: WindowEventMap[K]) => void, o?: AddEventListenerOptions) => { addEventListener(k, f, o); off.push(() => removeEventListener(k, f, o)); };
-  let W = 0, H = 0, V = 0, unit = 1, tall = true, dead = false, running = false;
+  let W = 0, H = 0, V = 0, unit = 1, tall = true, wide = false, dead = false, running = false;
   let box = { x: 0, y: 0, w: 1, h: 1 }; // where the whole picture lies on the screen, in its own points
   const kind = () => (tall ? "t" : "w");
 
   // ---- the film ----
-  let film: Film | undefined, mattes: Film | undefined, sheet: ImageBitmap | undefined, dirty = true, stills = calm || light;
+  // `tower`: the first screen once more at 2560, eight pictures at a time, with its own mattes. Only where the screen shows more points than the film has.
+  let film: Film | undefined, mattes: Film | undefined, tower: Film | undefined, edges: Film | undefined, sheet: ImageBitmap | undefined, dirty = true, stills = calm || light;
   const again = () => { dirty = true; };
   async function open() {
-    film?.stop();
-    mattes?.stop();
+    for (const f of [film, mattes, tower, edges]) f?.stop();
     sheet?.close();
-    film = mattes = sheet = undefined;
+    film = mattes = tower = edges = sheet = undefined;
     const k = kind();
     // As a bitmap it is unpacked beside the page, not in the middle of the first scroll.
     fetch(`${FILES}small-${k}.webp`).then((r) => r.blob()).then(createImageBitmap).then((b) => { if (dead || k !== kind()) return b.close(); sheet = b; again(); }).catch(console.error);
     if (calm || light) return;
     const cuts = data.cuts as Record<string, Omit<Cut, "dir">>, all = (what: string) => ["av1", "hevc"].flatMap((c) => (cuts[`${what}${c}-${k}`] ? [{ ...cuts[`${what}${c}-${k}`]!, dir: `${FILES}${what}${c}-${k}/` }] : []));
-    const [cut, matte] = await Promise.all([readable(all("")), readable(all("matte-"))]);
+    const [cut, matte, large, edge] = await Promise.all([readable(all("")), readable(all("matte-")), ...["tower-", "tower-matte-"].map((what) => (wide ? readable(all(what)) : undefined))]);
     if (dead || k !== kind()) return;
     if (!cut) { stills = true; return layout(); }
     film = openFilm(cut, RING, again);
     if (matte && (before ??= front(beforeCanvas))) mattes = openFilm(matte, RING, again, (p) => p < EDGE[0] || p >= EDGE[1]);
+    if (large && edge && mattes) [tower, edges] = [large, edge].map((c) => openFilm(c, NEAR, again, undefined, { piece: 8, key: 8 })) as [Film, Film];
   }
 
   // ---- the film's own camera ----
@@ -157,6 +159,7 @@ export async function start(el: HTMLElement, lang: Locale) {
     const i = kept.get(n)!;
     return i.complete && i.naturalWidth ? i : undefined;
   }
+  const pictures = (k: number) => (edges?.get(k) && tower?.get(k)) ?? film?.get(k), cutouts = { get: (k: number) => (tower?.get(k) && edges?.get(k)) ?? mattes?.get(k) };
   let hung: ImageBitmap | undefined; // the picture that hangs on the canvas
   const fading = (k: number) => said.some((s) => (k > s.from && k < s.from + 14) || (k > s.to - 14 && k < s.to)); // no rest where a line is half there
   const rests = [...data.rests.filter((k) => !fading(k)), RING].map((k) => ({ k, u: screenAt(k) }));
@@ -181,8 +184,8 @@ export async function start(el: HTMLElement, lang: Locale) {
       return true;
     }
     // The first screen moves so slowly that one would see it step from picture to picture beside the name, so there they flow into each other.
-    const a = Math.floor(k), t = k - a, pa = k > 0 && k < FIRST ? film?.get(a) : undefined, pb = pa && film?.get(a + 1);
-    if (pa && pb && before && mattes && before.draw(pa, mattes, a, box, W, H, { p: pb, t })) {
+    const a = Math.floor(k), t = k - a, pa = k > 0 && k < FIRST ? pictures(a) : undefined, pb = pa && pictures(a + 1);
+    if (pa && pb && before && mattes && before.draw(pa, cutouts, a, box, W, H, { p: pb, t })) {
       put(pa);
       ctx.globalAlpha = t;
       put(pb);
@@ -191,10 +194,11 @@ export async function start(el: HTMLElement, lang: Locale) {
       el.classList.add("stood");
       return true;
     }
-    const p = film?.get(r) ?? film?.near(r)?.[1];
+    if (tower && !(tower.get(r) && edges?.get(r)) && u < 0.02 && !el.classList.contains("on")) return false; // the page's own first picture is as sharp as the large film, so it waits for that
+    const p = pictures(r) ?? (film?.near(r) ?? tower?.near(r))?.[1];
     const edge = r < EDGE[0] || r >= EDGE[1];
     if (p && p === hung && (!edge || el.classList.contains("stood"))) return true;
-    const cut = edge && p && before && mattes?.has(r) && film?.get(r) ? before.draw(p, mattes, r, box, W, H) : (before?.clear(), false);
+    const cut = edge && p && before && mattes && p === pictures(r) ? before.draw(p, cutouts, r, box, W, H) : (before?.clear(), false);
     el.classList.toggle("stood", cut);
     if (p) { put(p); hung = p; return true; }
     return small();
@@ -228,12 +232,14 @@ export async function start(el: HTMLElement, lang: Locale) {
     const r = tall ? 640 / 1120 : 16 / 9, h = Math.max(H, W / r);
     box = { x: (W - h * r) / 2, y: (H - h) / 2, w: h * r, h };
     // Not finer than the film itself, unless it is the sharp pictures that are drawn.
-    const d = Math.min(devicePixelRatio || 1, tall ? 2 : 1.5, stills ? 9 : (tall ? 1120 : 900) / h);
+    const ratio = devicePixelRatio || 1, wasWide = wide;
+    wide = !tall && !stills && box.w * ratio > 1700;
+    const d = Math.min(ratio, tall || wide ? 2 : 1.5, stills ? 9 : (tall ? 1120 : wide ? 1440 : 900) / h);
     hung = undefined;
     for (const c of [canvas, beforeCanvas]) { c.width = Math.round(W * d); c.height = Math.round(H * d); }
     dirty = true;
     if (placed) place();
-    if (was !== tall) { leave(); kept.clear(); open(); }
+    if (was !== tall || wasWide !== wide) { leave(); kept.clear(); open(); }
   }
 
   // ---- the clock ----
@@ -408,7 +414,7 @@ export async function start(el: HTMLElement, lang: Locale) {
 
   // ---- time ----
   const iphone = CSS.supports("-webkit-touch-callout", "none");
-  let floor = "", says = 1, y = 0, away = 0, last = 0, goal = 0, quiet = 0, way = 1, touch = false, drawn = -1, ink = "", swing = 0, still0 = calm || light, amp = 0;
+  let floor = "", says = 1, y = 0, away = 0, last = 0, goal = 0, quiet = 0, way = 1, touch = false, drawn = -1, ink = "", swing = 0, still0 = calm || light, amp = 0, ready = false;
   let glide: { from: number; to: number; at: number; ms: number } | null = null;
   const top = () => clamp((scrollY - el.offsetTop) / unit, 0, LONG);
   const stays = (u: number) => (u > EYE[0] && u < EYE[1]) || (u > DIAL[0] && u < DIAL[1]);
@@ -449,7 +455,7 @@ export async function start(el: HTMLElement, lang: Locale) {
       y = calm ? aim : y + (aim - y) * (1 - Math.exp(-dt / 80));
       if (Math.abs(aim - y) < 0.0003) y = aim;
       // The first screen isn't quite still: the camera swings out from the tower and back.
-      const wants = still0 || !film ? 0 : 1 - step(0, 0.16, y);
+      const wants = still0 || !film || (tower && !el.classList.contains("on")) ? 0 : 1 - step(0, 0.16, y);
       amp += (wants - amp) * (1 - Math.exp(-dt / 500));
       if (wants) swing += dt / 1000;
       k = clamp(ringAt(y) + (amp > 0.002 ? SWING * amp * (1 - Math.cos((swing * Math.PI) / 9)) : 0), 0, RING - 1);
@@ -460,7 +466,15 @@ export async function start(el: HTMLElement, lang: Locale) {
     }
     const r = clamp(Math.round(k), 0, RING - 1);
     if (amp > 0.5 && r < 48 && now - quiet > 140) way = r < 24 ? 1 : -1; // the swing's two groups of pictures stay unpacked
-    film?.want(r, way, held !== undefined ? 1 : 3);
+    // While the large pictures of the first screen are there, the film only has to be ready for what comes after them.
+    if (tower?.broken() || edges?.broken()) { tower!.stop(); edges!.stop(); tower = edges = undefined; }
+    ready = Boolean(tower && r < NEAR && (ready || (tower.loaded() * 8 === NEAR && edges!.loaded() * 8 === NEAR && tower.has(r) && edges!.has(r))));
+    for (const t of [tower, edges]) {
+      if (r < NEAR + 24) t?.want(Math.min(Math.floor(k), NEAR - 1), r < 8 ? 1 : r >= NEAR - 8 || k < drawn ? -1 : 1, 5);
+      else t?.sleep();
+    }
+    if (ready && now - quiet > 2000) film?.sleep();
+    else film?.want(ready ? NEAR : r, ready ? 1 : way, held !== undefined ? 1 : 3);
     if (r < EDGE[0] + 24 || r >= EDGE[1] - 24) mattes?.want(r, way, 1);
     eye(y, dt);
     if (Math.abs(k - drawn) > 0.01 || dirty) {
@@ -516,8 +530,7 @@ export async function start(el: HTMLElement, lang: Locale) {
     run(false);
     dead = true;
     io.disconnect();
-    film?.stop();
-    mattes?.stop();
+    for (const f of [film, mattes, tower, edges]) f?.stop();
     sheet?.close();
     for (const f of off) f();
     air.replaceChildren();
