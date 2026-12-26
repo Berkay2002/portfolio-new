@@ -40,7 +40,7 @@ export function First({ t, lang, children }: { t: FirstWords; lang: "en" | "sv";
                 <i aria-hidden="true" />
               </label>
             ))}
-            {from[p]! >= 0 && from[p]! < WEEKS - 2 ? <span aria-hidden="true" className="ups-name" style={{ gridColumn: `${from[p]! + 1} / -1` }}>Ferro Norte</span> : null}
+            {from[p]! >= 0 && from[p]! < WEEKS - 2 ? <span aria-hidden="true" className="ups-name" style={{ gridColumn: `${from[p]! + 1} / -1` }}>Adele</span> : null}
           </fieldset>
         ))}
         <p aria-hidden="true" className="ups-when"><span>{day(0)}</span><span>{day(WEEKS - 1)}</span></p>

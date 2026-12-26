@@ -1187,22 +1187,22 @@
  "/images/projects/statsforspotify-friends.webp": {
   "width": 2560,
   "height": 1600,
-  "bytes": 102726
+  "bytes": 88912
  },
  "/images/projects/statsforspotify-overview.webp": {
   "width": 2560,
-  "height": 1642,
-  "bytes": 110464
+  "height": 1662,
+  "bytes": 105450
  },
  "/images/projects/statsforspotify-phone.webp": {
   "width": 1170,
   "height": 2532,
-  "bytes": 112110
+  "bytes": 107028
  },
  "/images/projects/statsforspotify-start.webp": {
   "width": 2560,
   "height": 1600,
-  "bytes": 125618
+  "bytes": 114064
  },
  "/images/projects/the-meridian/crown-poster-sm.webp": {
   "width": 800,
@@ -2571,133 +2571,148 @@
  },
  "/images/projects/upstage/artist-1290.avif": {
   "width": 1290,
-  "height": 1000,
-  "bytes": 33831
+  "height": 999,
+  "bytes": 33182
  },
  "/images/projects/upstage/artist-1720.avif": {
   "width": 1720,
-  "height": 1333,
-  "bytes": 45627
+  "height": 1332,
+  "bytes": 45178
  },
  "/images/projects/upstage/artist-2560.avif": {
   "width": 2560,
-  "height": 1984,
-  "bytes": 70835
+  "height": 1983,
+  "bytes": 68841
+ },
+ "/images/projects/upstage/artist-3024.avif": {
+  "width": 3024,
+  "height": 2342,
+  "bytes": 81829
  },
  "/images/projects/upstage/artist-860.avif": {
   "width": 860,
-  "height": 667,
-  "bytes": 20679
+  "height": 666,
+  "bytes": 19895
  },
  "/images/projects/upstage/artist-phone-860.avif": {
   "width": 860,
   "height": 1328,
-  "bytes": 28752
+  "bytes": 29129
  },
  "/images/projects/upstage/artist-phone.avif": {
   "width": 1290,
   "height": 1992,
-  "bytes": 40169
+  "bytes": 39501
  },
  "/images/projects/upstage/artist.avif": {
-  "width": 3024,
-  "height": 2344,
-  "bytes": 77804
+  "width": 3840,
+  "height": 2974,
+  "bytes": 98145
  },
  "/images/projects/upstage/friend-close-poster-860.avif": {
   "width": 860,
   "height": 1512,
-  "bytes": 42362
+  "bytes": 40910
  },
  "/images/projects/upstage/friend-close-poster.avif": {
   "width": 1290,
   "height": 2268,
-  "bytes": 53449
+  "bytes": 49430
  },
  "/images/projects/upstage/friend-poster-1290.avif": {
   "width": 1290,
   "height": 818,
-  "bytes": 35422
+  "bytes": 31342
  },
  "/images/projects/upstage/friend-poster-1720.avif": {
   "width": 1720,
   "height": 1091,
-  "bytes": 49413
+  "bytes": 42778
+ },
+ "/images/projects/upstage/friend-poster-2560.avif": {
+  "width": 2560,
+  "height": 1624,
+  "bytes": 59849
+ },
+ "/images/projects/upstage/friend-poster-3024.avif": {
+  "width": 3024,
+  "height": 1918,
+  "bytes": 71534
  },
  "/images/projects/upstage/friend-poster-860.avif": {
   "width": 860,
   "height": 546,
-  "bytes": 22043
+  "bytes": 19893
  },
  "/images/projects/upstage/friend-poster.avif": {
-  "width": 2560,
-  "height": 1624,
-  "bytes": 68843
+  "width": 3840,
+  "height": 2436,
+  "bytes": 75242
  },
  "/images/projects/upstage/overview-1290.avif": {
   "width": 1290,
-  "height": 828,
-  "bytes": 34399
+  "height": 837,
+  "bytes": 33021
  },
  "/images/projects/upstage/overview-1720.avif": {
   "width": 1720,
-  "height": 1103,
-  "bytes": 47951
+  "height": 1117,
+  "bytes": 44757
  },
  "/images/projects/upstage/overview-2560.avif": {
   "width": 2560,
-  "height": 1642,
-  "bytes": 68854
+  "height": 1662,
+  "bytes": 65363
  },
  "/images/projects/upstage/overview-860.avif": {
   "width": 860,
-  "height": 552,
-  "bytes": 22143
+  "height": 558,
+  "bytes": 21274
  },
  "/images/projects/upstage/overview-phone-860.avif": {
   "width": 860,
   "height": 1446,
-  "bytes": 41823
+  "bytes": 39489
  },
  "/images/projects/upstage/overview-phone.avif": {
   "width": 1290,
   "height": 2169,
-  "bytes": 57429
+  "bytes": 52857
  },
  "/images/projects/upstage/overview.avif": {
   "width": 3024,
-  "height": 1940,
-  "bytes": 74220
+  "height": 1963,
+  "bytes": 65219
  },
  "/images/projects/upstage/start-phone-poster-860.avif": {
   "width": 860,
-  "height": 800,
-  "bytes": 26684
+  "height": 828,
+  "bytes": 27060
  },
  "/images/projects/upstage/start-phone-poster.avif": {
   "width": 1290,
-  "height": 1200,
-  "bytes": 37620
+  "height": 1242,
+  "bytes": 37972
  },
  "/images/projects/upstage/start-poster-1290.avif": {
   "width": 1290,
   "height": 806,
-  "bytes": 38114
+  "bytes": 34373
  },
- "/images/projects/upstage/start-poster-1720.avif": {
-  "width": 1720,
-  "height": 1075,
-  "bytes": 50021
+ "/images/projects/upstage/start-poster-2080.avif": {
+  "width": 2080,
+  "height": 1300,
+  "bytes": 55991
  },
  "/images/projects/upstage/start-poster-860.avif": {
   "width": 860,
   "height": 538,
-  "bytes": 23699
+  "bytes": 21256
  },
  "/images/projects/upstage/start-poster.avif": {
-  "width": 2560,
-  "height": 1600,
-  "bytes": 63980
+  "width": 2880,
+  "height": 1800,
+  "bytes": 65653
  },
  "/images/projects/vokko/chat-1290.avif": {
   "width": 1290,
@@ -3465,73 +3480,85 @@
  "/videos/upstage/friend-1290.mp4": {
   "width": 1290,
   "height": 818,
-  "bytes": 1019038,
+  "bytes": 935155,
   "seconds": 9.3
  },
  "/videos/upstage/friend-1720.mp4": {
   "width": 1720,
   "height": 1092,
-  "bytes": 1390206,
+  "bytes": 1293435,
+  "seconds": 9.3
+ },
+ "/videos/upstage/friend-2560.mp4": {
+  "width": 2560,
+  "height": 1624,
+  "bytes": 1808606,
+  "seconds": 9.3
+ },
+ "/videos/upstage/friend-3024.mp4": {
+  "width": 3024,
+  "height": 1918,
+  "bytes": 2420216,
   "seconds": 9.3
  },
  "/videos/upstage/friend-860.mp4": {
   "width": 860,
   "height": 546,
-  "bytes": 466664,
+  "bytes": 445512,
   "seconds": 9.3
  },
  "/videos/upstage/friend-close-860.mp4": {
   "width": 860,
   "height": 1512,
-  "bytes": 912943,
+  "bytes": 829747,
   "seconds": 9.3
  },
  "/videos/upstage/friend-close.mp4": {
   "width": 1290,
   "height": 2268,
-  "bytes": 1787046,
+  "bytes": 1686786,
   "seconds": 9.3
  },
  "/videos/upstage/friend.mp4": {
-  "width": 2560,
-  "height": 1624,
-  "bytes": 2005021,
+  "width": 3840,
+  "height": 2436,
+  "bytes": 2728847,
   "seconds": 9.3
  },
  "/videos/upstage/start-1290.mp4": {
   "width": 1290,
   "height": 806,
-  "bytes": 3008981,
+  "bytes": 2388399,
   "seconds": 10.8
  },
- "/videos/upstage/start-1720.mp4": {
-  "width": 1720,
-  "height": 1076,
-  "bytes": 4777832,
+ "/videos/upstage/start-2080.mp4": {
+  "width": 2080,
+  "height": 1300,
+  "bytes": 2836067,
   "seconds": 10.8
  },
  "/videos/upstage/start-860.mp4": {
   "width": 860,
   "height": 538,
-  "bytes": 1087069,
+  "bytes": 935278,
   "seconds": 10.8
  },
  "/videos/upstage/start-phone-860.mp4": {
   "width": 860,
-  "height": 800,
-  "bytes": 295705,
+  "height": 828,
+  "bytes": 313126,
   "seconds": 8
  },
  "/videos/upstage/start-phone.mp4": {
   "width": 1290,
-  "height": 1200,
-  "bytes": 702684,
+  "height": 1242,
+  "bytes": 744825,
   "seconds": 8
  },
  "/videos/upstage/start.mp4": {
-  "width": 2560,
-  "height": 1600,
-  "bytes": 8927693,
+  "width": 2880,
+  "height": 1800,
+  "bytes": 3360065,
   "seconds": 10.8
  },
  "/videos/vokko/game-1290.mp4": {

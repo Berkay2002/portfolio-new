@@ -15,11 +15,11 @@
 .ups-nine::before { content: "9"; }
 .own.ups .ups-why .shot { margin-top: clamp(28px, 4vw, 80px); }
 .own.ups .ups-swell { margin-top: -1px; }
-/* The pictures end under the chart: the app's menu bar and the songs below it are left out. A picture that is cut through the line fades instead. */
+/* The pictures end under the chart: the app's menu bar and the songs below it are left out. */
 .own.ups .melt.tall > a { display: block; max-height: 182vw; overflow: clip; }
 .own.ups .melt.tall img { aspect-ratio: auto; height: auto; }
-.ups-short > a { display: block; position: relative; }
-.ups-short > a::after { content: ""; position: absolute; inset: auto 0 0; height: 9vw; background: linear-gradient(transparent, #3a0a18); }
+.own.ups .ups-link { margin: 6px 0 0; padding: 0 var(--m); }
+.ups-link a { display: inline-block; padding: 10px 0; font-weight: 700; text-underline-offset: 0.2em; }
 
 /* Inside the line. */
 .own.ups .ups-inside { padding: clamp(20px, 3vw, 60px) 0 clamp(28px, 4vw, 80px); }
@@ -51,6 +51,7 @@
 .ups-said > div { padding: clamp(16px, 1.8vw, 34px) var(--m); }
 .ups-said dt { font-weight: 650; }
 .ups-said dd { margin: 0.1em 0 0; min-height: 2.16em; font-size: clamp(1.75rem, 1rem + 3.2vw, 4.6rem); font-weight: 700; line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance; }
+@media (max-width: 379px) { .ups-said dd { min-height: 3.24em; } } /* the longest answer has three lines there, and nothing below it moves */
 .ups-said > div:first-child { color: #d9a5b5; }
 .ups-said > div:last-child { background: #eea137; color: #3a0a18; }
 /* What it doesn't know it leaves empty. */

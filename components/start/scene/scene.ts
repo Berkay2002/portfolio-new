@@ -15,7 +15,7 @@ type FilmNow = { fa: WebGLTexture; fb: WebGLTexture; ft: number; fbox: number[];
 type Sharp = { i: number; tex: WebGLTexture; set: string; came: number }
 type Part = { vao: WebGLVertexArrayObject; n: number; kind: string; id: number }
 type Place = { x?: number; y: number; cap: number }
-export type Scene = { stop(): void; place(): { y: number; speed: number }; run(): void; at(y: number, time: number): Promise<void>; loaded(): boolean }
+export type Scene = { stop(): void; place(): { y: number; speed: number }; run(): void; at(y: number, time: number, pictures?: number): Promise<void>; loaded(): boolean }
 
 const rgb = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255) as Vec3
 const GREEN = rgb('#0c4a3b'), GREEN_DEEP = rgb('#042b22'), BLUSH = rgb('#f6c3b2'), ROSE = rgb('#d98a86')
@@ -301,19 +301,24 @@ export async function start(stage: HTMLElement): Promise<Scene | null> {
     const now = performance.now()
     if (!parts.length) stillAt = now // it is on the screen, and fades when the engine has come
     const there = still && stillAt ? 1 - clamp((now - stillAt) / 250) : 0
-    if (there) { gl.disable(gl.DEPTH_TEST); const k = Math.max(W / still!.w, H / still!.h), w = still!.w * k; full(P.shot!, { shot: still!.tex, field: ORANGE, top: 0, drawn: 9, there, fade: [2 * H, 3 * H], box: [(W - w) / 2, 0, w, still!.h * k] }) }
+    if (there) { gl.disable(gl.DEPTH_TEST); const k = Math.max(W / still!.w, H / still!.h), w = still!.w * k; full(P.shot!, { shot: still!.tex, field: ORANGE, top: 0, drawn: 9, pics: [1, 1, 1, 1], there, fade: [2 * H, 3 * H], box: [(W - w) / 2, 0, w, still!.h * k] }) }
     gl.disable(gl.BLEND); gl.disable(gl.DEPTH_TEST); rt.engine.end()
     // where the near exhaust pipe ends, for the smoke
     const e = mul(vp, model), at = (z: number): Vec => { const q = [0.22 + 0.19 * open, -0.005, z], c = [0, 1, 3].map((i) => e[i]! * q[0]! + e[4 + i]! * q[1]! + e[8 + i]! * q[2]! + e[12 + i]!) as Vec3; return [(c[0] / c[2] * 0.5 + 0.5) * W, (0.5 - c[1] / c[2] * 0.5) * H] }
     L.pipe = at(0.275); const to = at(0.4), len = Math.hypot(to[0] - L.pipe[0], to[1] - L.pipe[1]); L.dir = [(to[0] - L.pipe[0]) / len, (to[1] - L.pipe[1]) / len]
   }
+  let most = 10 // rows with an artist's picture
   function drawShot(y: number) {
     rt.shot.begin(...pw()); clear(PINK)
     const cap = L.cap.Upstage!, k = tall ? W / 390 : W / 1440, base = (tall ? V * 0.1 : Math.max(58, V * 0.11)) + cap
     over()
     word(P.letter!, 'Upstage', { cap, y: base }, ORANGE, {}) // the smoke leaves it standing there
     const list = shotTex[L.cut]
-    if (list) full(P.shot!, { shot: list, there: 1, field: PINK, top: tall ? 0.39 : 0.388, drawn: calm ? 1.2 : 1.2 * ease(seg(y, [SMOKE[0] + 0.42, SMOKE[0] + 1.12])), fade: tall ? [L.say[3]! - 70, L.say[3]! - 4] : [Math.min(V - 100, L.say[3]! - 8) - Math.min(100, V * 0.12), Math.min(V - 100, L.say[3]! - 8)], box: [0, base + cap * (tall ? 0.52 : V <= 520 ? 0.38 : 0.5) - (tall ? 330 : 340) * k, (tall ? 390 : 1440) * k, (tall ? 844 : 900) * k] })
+    const fade = tall ? [L.say[3]! - 70, L.say[3]! - 4] : [Math.min(V - 100, L.say[3]! - 8) - Math.min(100, V * 0.12), Math.min(V - 100, L.say[3]! - 8)]
+    const [w, h] = tall ? [390, 844] : [1440, 900], at = base + cap * (tall ? 0.52 : V <= 520 ? 0.38 : 0.5) - (tall ? 330 : 340) * k
+    // In the screenshot's own points: a little before the artists' pictures on the first row and on the others, where the first row ends, and a row's height. The last picture is that of the last row that is whole.
+    const [big, small, first, row] = tall ? [292, 338, 422.2, 46.15] : [1335, 1385, 448.8, 49.35], whole = Math.min(most, Math.floor(((fade[0]! - at) / k - first) / row) + 1)
+    if (list) full(P.shot!, { shot: list, there: 1, field: PINK, top: tall ? 0.39 : 0.388, drawn: calm ? 1.2 : 1.2 * ease(seg(y, [SMOKE[0] + 0.42, SMOKE[0] + 1.12])), fade, pics: [big / w, small / w, first / h, whole < 1 ? 0 : (first + (whole - 1) * row) / h], box: [0, at, w * k, h * k] })
     gl.disable(gl.BLEND); rt.shot.end()
   }
 
@@ -398,10 +403,11 @@ export async function start(stage: HTMLElement): Promise<Scene | null> {
   // The small pictures of what is further down come first, then the engine, and last the rest of the flight. On a slow net the engine's own
   // still picture stands there until the engine has come.
   const rest = async () => {
-    const small = (k: Cut) => Promise.all([image(`upstage-${k}.webp`).then((b) => { shotTex[k] = upload(b) }), image(k === 't' ? 'still-2.jpg' : 'still-wide-2.jpg').then((b) => { still = { tex: upload(b), w: b.width, h: b.height } })])
+    const chart = (k: Cut) => image(`upstage-${k === 'w' && W * devicePixelRatio > 2880 ? 'x' : k}.webp`).then((b) => { shotTex[k] = upload(b) }) // -x is the wide one for the largest screens
+    const small = (k: Cut) => Promise.all([chart(k), image(k === 't' ? 'still-2.jpg' : 'still-wide-2.jpg').then((b) => { still = { tex: upload(b), w: b.width, h: b.height } })])
     await small(L.cut).catch(console.error)
     await loadEngine().finally(engineCame)
-    await image(`upstage-${L.cut === 't' ? 'w' : 't'}.webp`).then((b) => { shotTex[L.cut === 't' ? 'w' : 't'] = upload(b) }) // for a screen that is turned
+    await chart(L.cut === 't' ? 'w' : 't') // for a screen that is turned
   }
   let asked = false
   const ask = () => { if (!asked) { asked = true; hurry(); rest().catch(console.error) } }
@@ -445,8 +451,8 @@ export async function start(stage: HTMLElement): Promise<Scene | null> {
     // in screens and screens a second; far away once the stage has left the window
     place: () => (running ? { y, speed } : { y: 99, speed: 0 }),
     loaded: () => { ask(); return parts.length > 0 && !!shotTex.t && !!shotTex.w && frames.filter(Boolean).length === film.n },
-    async at(yy, time) { // for recordings, frame by frame
-      running = false
+    async at(yy, time, pictures = 10) { // for recordings, frame by frame
+      running = false; most = pictures
       const rest = yy >= POUR[1] && yy <= TURNS[1]![0]
       rested = rest ? 999 : 0; since = 999
       for (let i = 0; i < 90; i++) { render(yy, time); if (![...bitmaps.values()].includes(null) && bitmaps.size && (!rest || there === 1)) break; await new Promise((r) => setTimeout(r, 12)) }
