@@ -3,6 +3,7 @@ import { Site } from "./ea-bygg";
 import { Talk } from "./fasttalk";
 import { belt, brush, ribbons } from "./shapes";
 import { Paper } from "./inkwell";
+import { Terms } from "./litheplan";
 import "./scenes.css";
 import { Tests } from "./thesis";
 import { App } from "./vokko";
@@ -60,32 +61,7 @@ const Engine = () => (
   // eslint-disable-next-line @next/next/no-img-element
   <img alt="" className="engine" decoding="async" height={1800} loading="lazy" sizes="(min-width: 760px) 53vw, 105vw" src="/images/own/engine-open.webp" srcSet="/images/own/engine-open-md.webp 860w, /images/own/engine-open.webp 1800w" width={1800} />
 );
-// The black course blocks of the plan, climbing away term by term. One of them is still free, and tries its place.
-const Plan = () => {
-  let y = 930;
-  return (
-    <Draw from="xMaxYMax" view="96 118 700 790" whole>
-      <g transform="translate(50 900) scale(0.8) translate(0 -900)">
-      {["TDDE01", "TDDD04", "TGTU99", "TDDE45", "TAOP88", "TSBK07"].map((c, i) => {
-        const s = 0.8 ** i;
-        y -= 252 * s + 14 * s;
-        return (
-          <g className="block" key={c}>
-            <g className={i === 2 ? "free" : undefined}>
-              <g transform={`translate(${(24 + 880 * (1 - s) * 0.86).toFixed(0)} ${y.toFixed(0)}) scale(${s.toFixed(3)}) skewX(-11)`}>
-                <path d="M54 22Q56 0 78 0H852Q874 0 872 22L876 230Q876 252 854 252H76Q54 252 54 230Z" />
-                <text x="92" y="196">{c}</text>
-              </g>
-            </g>
-          </g>
-        );
-      })}
-      </g>
-    </Draw>
-  );
-};
-
 const scenes: Record<string, ((p: { lang: Locale }) => React.ReactNode) | undefined> = {
-  kliv: Kliv, "ea-bygg-detalj": Site, albyradet: Alby, genomlyst: Reader, statsforspotify: Upstage, litheplan: Plan, vokko: App, inkwell: Paper, "ignition-lab": Engine, thesis: Tests, fasttalk: Talk, "voxel-project": () => <VoxelWorld />,
+  kliv: Kliv, "ea-bygg-detalj": Site, albyradet: Alby, genomlyst: Reader, statsforspotify: Upstage, litheplan: Terms, vokko: App, inkwell: Paper, "ignition-lab": Engine, thesis: Tests, fasttalk: Talk, "voxel-project": () => <VoxelWorld />,
 };
 export const sceneOf = (p: Project) => scenes[p.id];

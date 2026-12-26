@@ -2,11 +2,11 @@ import { Board } from "./lazy";
 import type { texts } from "../story";
 import type { BoardWords } from "./litheplan-board";
 import { oneSided, pairs } from "./litheplan-plan";
-import { Band, css, type Find, Near } from "./parts";
+import { Band, css, type Find, Near, Pic } from "./parts";
 import "./litheplan.css";
 
-// LiTHePlan: things that want the same place. The page is one timetable on one grey ground: strewn courses find their places, two of them push each other
-// aside, and a pair that nobody would notice turns red because one of its two pages says so. The red comes and goes in columns, never in a line.
+// LiTHePlan. The top is the plan from the list, where two courses want the same time (list/scenes/litheplan.tsx). After it the page is one timetable on one grey ground:
+// strewn courses find their places, and a pair that nobody would notice turns red because one of its two pages says so. The red comes and goes in columns, never in a line.
 const GREY = "#e4e5e2";
 export const last = "#bf2f18";
 
@@ -15,11 +15,9 @@ const copy = {
     spread: "The courses for the last terms were spread over several of the university’s systems.",
     one: "I wanted one place to search them and see the whole plan.",
     board: {
-      plan: "The plan, by term, period and block", term: "Term", period: "Period", of: "of 90 hp", loose: "Loose courses",
-      start: "Courses from the example plan on LiTHePlan, and three loose ones. Press them.",
+      plan: "The plan, by term, period and block", term: "Term", period: "Period", of: "of 90 credits", loose: "Loose courses",
+      start: "Courses from the example plan on LiTHePlan, and two loose ones. Press them.",
       fits: "{name} takes its time: term {term}, period {period}, block {block}.",
-      clash: "{name} and {other} want the same place: term {term}, period {period}, block {block}.",
-      move: "Move TDDD04 to term 9", moved: "{name} is given in term 9 too, and there the place is free.",
       pair: "They never clash. But only one of {a} and {b} counts in a degree, so the sum stands still.",
       out: "{gone} is out of the plan again.", not: "doesn’t count",
     } satisfies BoardWords,
@@ -41,10 +39,8 @@ const copy = {
     one: "Jag ville ha ett ställe där man kan söka bland dem och se hela planen.",
     board: {
       plan: "Planen, efter termin, period och block", term: "Termin", period: "Period", of: "av 90 hp", loose: "Lösa kurser",
-      start: "Kurser ur exempelplanen på LiTHePlan, och tre lösa. Tryck på dem.",
+      start: "Kurser ur exempelplanen på LiTHePlan, och två lösa. Tryck på dem.",
       fits: "{name} tar sin tid: termin {term}, period {period}, block {block}.",
-      clash: "{name} och {other} vill ha samma plats: termin {term}, period {period}, block {block}.",
-      move: "Flytta TDDD04 till termin 9", moved: "{name} ges i termin 9 också, och där är platsen ledig.",
       pair: "De krockar aldrig. Men bara en av {a} och {b} räknas i examen, så summan står still.",
       out: "{gone} är ute ur planen igen.", not: "räknas inte",
     } satisfies BoardWords,
@@ -73,10 +69,12 @@ export function Litheplan({ t, lang, find }: { t: ReturnType<typeof texts>; lang
       <Band className="ltp-ground" field={GREY} ink="#1e1e1e">
         <Columns className="ltp-hang" tall={[3, 1.4, 2.3, 0.8, 1.8, 1.1, 2.6]} />
         <h2 className="title ltp-spread">{s.spread}</h2>
-        <Board lang={lang} t={s.board} />
         <p className="title ltp-one">{s.one}</p>
+        <Pic className="melt if-wide ltp-film" lang={lang} m={find("start", "film")} sizes="100vw" />
+        <Pic className="if-narrow ltp-film" lang={lang} m={find("start-phone", "film")} sizes="100vw" />
 
         <h2 className="title ltp-same">{s.same}</h2>
+        <Board lang={lang} t={s.board} />
         <div className="ltp-two">
           <div className="ltp-page"><b>TDDC17</b><span>{s.first}</span><q>{s.says}</q></div>
           <div className="ltp-page ltp-quiet"><b>TNM096</b><span>{s.second}</span></div>
