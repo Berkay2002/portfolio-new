@@ -106,7 +106,7 @@ export function Upstage({ t, lang, find }: { t: ReturnType<typeof texts>; lang: 
         {find("friend", "film") ? <Near find={find} kind="film" lang={lang} name="friend" /> : <><Pic className="melt if-wide" lang={lang} m={find("friend")} sizes="100vw" /><Pic className="melt tall if-narrow" lang={lang} m={find("friend-phone")} sizes="100vw" /></>}
       </Band>
       <Band className="ups-end last" field={DARK} ink="#ffe4ea">
-        <Fin kind="big" t={{ ...t, now: <p className="now">{told.slice(2).join(" ")}</p> }} />
+        <Fin kind="big" t={{ ...t, now: undefined }} />
         <div aria-hidden="true" className="tail ups-six">
           <svg viewBox="0 0 360 360">{six.map(([x, w, c]) => <path d={`M361 ${x}H360A${360 - x} ${360 - x} 0 0 0 ${x} 360V361`} fill="none" key={c} stroke={c} strokeWidth={w} />)}</svg>
           <svg preserveAspectRatio="none" viewBox="0 0 360 10">{six.map(([x, w, c]) => <path d={`M${x} 0V10`} key={c} stroke={c} strokeWidth={w} />)}</svg>
