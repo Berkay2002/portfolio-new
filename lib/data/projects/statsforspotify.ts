@@ -32,8 +32,8 @@ export const statsforspotify: Project = {
   result: {
     date: "2026-12-25",
     text: {
-      en: "Every artist is a coloured line that climbs, falls and crosses the others, so you can see your taste change. Friends can lay their lists beside yours. Sign-in is by invitation, because Spotify limits a personal app to five users besides its owner.",
-      sv: "Varje artist är en färgad linje som klättrar, faller och korsar de andra, så att du ser din smak förändras. Vänner kan lägga sina listor bredvid dina. Inloggning sker på inbjudan, eftersom Spotify begränsar en personlig app till fem användare utöver ägaren.",
+      en: "Every artist is a coloured line that climbs, falls and crosses the others, so you can see your taste change. Friends can lay their lists beside yours.",
+      sv: "Varje artist är en färgad linje som klättrar, faller och korsar de andra, så att du ser din smak förändras. Vänner kan lägga sina listor bredvid dina.",
     },
   },
   role: {
@@ -75,9 +75,9 @@ export const statsforspotify: Project = {
   imageAlt: "Upstage’s overview with made-up artists: bands show who climbed to number one and into today’s list",
   imageAltSv: "Upstages översikt med påhittade artister: band visar vilka som klättrade till ettan och in på dagens lista",
   detailedDescription:
-    "Spotify only has your top lists as they are now. Upstage saves them at most once a day, so that you can see them change. It keeps your top artists, songs and albums for about 4 weeks, 6 months and a year, and draws the movement between then and now as solid bands that climb, fall and cross each other. Press a band to follow that artist through the saved lists. Friends who accept each other can put their lists side by side, on any day both have one, and see who had an artist first. You can also play songs on your own Spotify and control it from the app, which needs Spotify Premium. Sign-in is by invitation for now, because Spotify lets a personal app have five users besides its owner, but the code is open and you can run your own copy.",
+    "Spotify only has your top lists as they are now. Upstage saves them at most once a day, so that you can see them change. It keeps your top artists, songs and albums for about 4 weeks, 6 months and a year, and draws the movement between then and now as solid bands that climb, fall and cross each other. Press a band to follow that artist through the saved lists. Friends who accept each other can put their lists side by side, on any day both have one, and see who had an artist first. You can also play songs on your own Spotify and control it from the app, which needs Spotify Premium. The code is open, so you can also run your own copy.",
   detailedDescriptionSv:
-    "Spotify har bara dina topplistor som de är just nu. Upstage sparar dem högst en gång per dag, så att du kan se dem förändras. Appen håller dina toppartister, låtar och album för ungefär 4 veckor, 6 månader och ett år, och ritar rörelsen mellan då och nu som hela band som klättrar, faller och korsar varandra. Tryck på ett band för att följa artisten genom de sparade listorna. Vänner som har accepterat varandra kan lägga sina listor sida vid sida, på vilken dag som helst där båda har en, och se vem som hade en artist först. Du kan också spela låtar på din egen Spotify och styra den från appen, vilket kräver Spotify Premium. Inloggning sker än så länge på inbjudan, eftersom Spotify låter en personlig app ha fem användare utöver ägaren, men koden är öppen och du kan köra en egen kopia.",
+    "Spotify har bara dina topplistor som de är just nu. Upstage sparar dem högst en gång per dag, så att du kan se dem förändras. Appen håller dina toppartister, låtar och album för ungefär 4 veckor, 6 månader och ett år, och ritar rörelsen mellan då och nu som hela band som klättrar, faller och korsar varandra. Tryck på ett band för att följa artisten genom de sparade listorna. Vänner som har accepterat varandra kan lägga sina listor sida vid sida, på vilken dag som helst där båda har en, och se vem som hade en artist först. Du kan också spela låtar på din egen Spotify och styra den från appen, vilket kräver Spotify Premium. Koden är öppen, så du kan också köra en egen kopia.",
   features: [
     "Top artists, songs and albums for about 4 weeks, 6 months and a year, saved as a snapshot at most once a day",
     "The overview shows what moved, with the largest moves in colour and everything that stood still left quiet",
@@ -104,13 +104,11 @@ export const statsforspotify: Project = {
     "People don’t open the app every day, so the history has holes, and a missing day must not look as if an artist left the list",
     "Spotify can replace a refresh token when it is used. If two requests renew the key at once, or the new token isn’t saved, the person has to connect again",
     "A band that climbs many places gets steep, and a steep band drawn the simple way turns into a thin line just where the picture matters most",
-    "Spotify’s Personal tier decides what can be built: few users, shared quotas and no genres",
   ],
   challengesSv: [
     "Alla öppnar inte appen varje dag, så historiken har luckor, och en dag som saknas får inte se ut som att en artist lämnade listan",
     "Spotify kan byta ut en refresh token när den används. Om två förfrågningar förnyar nyckeln samtidigt, eller om den nya inte sparas, måste personen ansluta igen",
     "Ett band som klättrar många platser blir brant, och ett brant band ritat på det enkla sättet blir en tunn linje just där bilden betyder som mest",
-    "Spotifys Personal-nivå avgör vad som går att bygga: få användare, delade kvoter och inga genrer",
   ],
   solution:
     "The snapshots are saved in Postgres, one per person, period and day, and one that fails halfway is removed as a whole. When a pause in the lists hides who had an artist first, the app says nothing instead of guessing. Every Spotify call goes through one helper: requests that need a new key share the same renewal, and a replaced token is only written where the old one is still stored. The bands are plain SVG paths from tested geometry, where the two edges of a steep band bend a little apart so that it stays broad. The privacy level is checked in the database for every row, so a friend’s page can’t show more than it should. For development there is a stand-in for Supabase and Spotify with made-up accounts and artists, so the whole app can be tested in a browser without touching real people’s data.",
