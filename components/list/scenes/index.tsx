@@ -1,6 +1,7 @@
 import type { Locale, Project } from "@/types";
+import { Site } from "./ea-bygg";
 import { Talk } from "./fasttalk";
-import { belt, brush, ribbons, steps } from "./shapes";
+import { belt, brush, ribbons } from "./shapes";
 import { Paper } from "./inkwell";
 import "./scenes.css";
 import { Tests } from "./thesis";
@@ -28,17 +29,6 @@ const Kliv = () => (
     <Belt className="belt tied right" of={belt.right} />
     <Belt className="belt tied left" of={belt.left} />
     <Belt className="belt knot" of={belt.knot} />
-  </Draw>
-);
-// Their own pictures wait for the client's yes, so this is a drawing of what they build. Somebody walks up it.
-const Steps = () => (
-  <Draw from="xMidYMax">
-    {steps.map((s, i) => (
-      <g className="climb" key={i}>
-        <path className="side" d={s.side} /><path className="front" d={s.front} />
-        <g className="trod" style={n(i)}>{s.boards.map((b) => <path className="tread" d={b} key={b} />)}</g>
-      </g>
-    ))}
   </Draw>
 );
 // What the association works against, in its new design: struck out with a brush.
@@ -96,6 +86,6 @@ const Plan = () => {
 };
 
 const scenes: Record<string, ((p: { lang: Locale }) => React.ReactNode) | undefined> = {
-  kliv: Kliv, "ea-bygg-detalj": Steps, albyradet: Alby, genomlyst: Reader, statsforspotify: Upstage, litheplan: Plan, vokko: App, inkwell: Paper, "ignition-lab": Engine, thesis: Tests, fasttalk: Talk, "voxel-project": () => <VoxelWorld />,
+  kliv: Kliv, "ea-bygg-detalj": Site, albyradet: Alby, genomlyst: Reader, statsforspotify: Upstage, litheplan: Plan, vokko: App, inkwell: Paper, "ignition-lab": Engine, thesis: Tests, fasttalk: Talk, "voxel-project": () => <VoxelWorld />,
 };
 export const sceneOf = (p: Project) => scenes[p.id];

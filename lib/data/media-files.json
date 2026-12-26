@@ -154,105 +154,185 @@
   "height": 1299,
   "bytes": 2460263
  },
- "/images/projects/ea-bygg-detalj/quote-close-poster-860.avif": {
-  "width": 860,
-  "height": 872,
-  "bytes": 29351
+ "/images/projects/ea-bygg-detalj/ask-altan-640.avif": {
+  "width": 640,
+  "height": 577,
+  "bytes": 21402
  },
- "/images/projects/ea-bygg-detalj/quote-close-poster.avif": {
+ "/images/projects/ea-bygg-detalj/ask-altan.avif": {
   "width": 1290,
-  "height": 1308,
-  "bytes": 43534
+  "height": 1164,
+  "bytes": 43189
  },
- "/images/projects/ea-bygg-detalj/quote-close-sm.webp": {
-  "width": 800,
-  "height": 860,
-  "bytes": 29502
+ "/images/projects/ea-bygg-detalj/ask-empty-640.avif": {
+  "width": 640,
+  "height": 577,
+  "bytes": 16927
  },
- "/images/projects/ea-bygg-detalj/quote-close.webp": {
-  "width": 1200,
-  "height": 1290,
-  "bytes": 50284
- },
- "/images/projects/ea-bygg-detalj/quote-poster-1290.avif": {
+ "/images/projects/ea-bygg-detalj/ask-empty.avif": {
   "width": 1290,
-  "height": 649,
-  "bytes": 49901
+  "height": 1164,
+  "bytes": 32855
  },
- "/images/projects/ea-bygg-detalj/quote-poster-1720.avif": {
-  "width": 1720,
-  "height": 865,
-  "bytes": 72560
+ "/images/projects/ea-bygg-detalj/ask-golv-640.avif": {
+  "width": 640,
+  "height": 577,
+  "bytes": 21770
  },
- "/images/projects/ea-bygg-detalj/quote-poster-860.avif": {
+ "/images/projects/ea-bygg-detalj/ask-golv.avif": {
+  "width": 1290,
+  "height": 1164,
+  "bytes": 43095
+ },
+ "/images/projects/ea-bygg-detalj/ask-renovering-640.avif": {
+  "width": 640,
+  "height": 577,
+  "bytes": 20248
+ },
+ "/images/projects/ea-bygg-detalj/ask-renovering.avif": {
+  "width": 1290,
+  "height": 1164,
+  "bytes": 40793
+ },
+ "/images/projects/ea-bygg-detalj/deck-640.avif": {
+  "width": 640,
+  "height": 853,
+  "bytes": 58977
+ },
+ "/images/projects/ea-bygg-detalj/deck.avif": {
+  "width": 1206,
+  "height": 1608,
+  "bytes": 151153
+ },
+ "/images/projects/ea-bygg-detalj/job-altan-1290.avif": {
+  "width": 1290,
+  "height": 2100,
+  "bytes": 96292
+ },
+ "/images/projects/ea-bygg-detalj/job-altan-860.avif": {
   "width": 860,
-  "height": 433,
-  "bytes": 27656
+  "height": 1400,
+  "bytes": 60698
  },
- "/images/projects/ea-bygg-detalj/quote-poster.avif": {
-  "width": 2560,
-  "height": 1288,
-  "bytes": 103118
+ "/images/projects/ea-bygg-detalj/job-altan.avif": {
+  "width": 1935,
+  "height": 3150,
+  "bytes": 153273
  },
- "/images/projects/ea-bygg-detalj/quote-sm.webp": {
-  "width": 800,
-  "height": 406,
-  "bytes": 30320
+ "/images/projects/ea-bygg-detalj/job-golv-1290.avif": {
+  "width": 1290,
+  "height": 2100,
+  "bytes": 92674
  },
- "/images/projects/ea-bygg-detalj/quote.webp": {
-  "width": 1600,
-  "height": 812,
-  "bytes": 84216
+ "/images/projects/ea-bygg-detalj/job-golv-860.avif": {
+  "width": 860,
+  "height": 1400,
+  "bytes": 54173
  },
- "/images/projects/ea-bygg-detalj/start-phone-poster-860.avif": {
+ "/images/projects/ea-bygg-detalj/job-golv.avif": {
+  "width": 1935,
+  "height": 3150,
+  "bytes": 145667
+ },
+ "/images/projects/ea-bygg-detalj/job-renovering-1290.avif": {
+  "width": 1290,
+  "height": 2100,
+  "bytes": 55385
+ },
+ "/images/projects/ea-bygg-detalj/job-renovering-860.avif": {
+  "width": 860,
+  "height": 1400,
+  "bytes": 35886
+ },
+ "/images/projects/ea-bygg-detalj/job-renovering.avif": {
+  "width": 1935,
+  "height": 3150,
+  "bytes": 79543
+ },
+ "/images/projects/ea-bygg-detalj/mail-altan-640.avif": {
+  "width": 640,
+  "height": 575,
+  "bytes": 14848
+ },
+ "/images/projects/ea-bygg-detalj/mail-altan.avif": {
+  "width": 1290,
+  "height": 1158,
+  "bytes": 24799
+ },
+ "/images/projects/ea-bygg-detalj/mail-golv-640.avif": {
+  "width": 640,
+  "height": 575,
+  "bytes": 13302
+ },
+ "/images/projects/ea-bygg-detalj/mail-golv.avif": {
+  "width": 1290,
+  "height": 1158,
+  "bytes": 22594
+ },
+ "/images/projects/ea-bygg-detalj/mail-photo-1290.avif": {
+  "width": 1290,
+  "height": 1393,
+  "bytes": 57175
+ },
+ "/images/projects/ea-bygg-detalj/mail-photo-860.avif": {
+  "width": 860,
+  "height": 929,
+  "bytes": 34911
+ },
+ "/images/projects/ea-bygg-detalj/mail-photo-close-860.avif": {
+  "width": 860,
+  "height": 1179,
+  "bytes": 39985
+ },
+ "/images/projects/ea-bygg-detalj/mail-photo-close.avif": {
+  "width": 1290,
+  "height": 1769,
+  "bytes": 55158
+ },
+ "/images/projects/ea-bygg-detalj/mail-photo.avif": {
+  "width": 2040,
+  "height": 2203,
+  "bytes": 94579
+ },
+ "/images/projects/ea-bygg-detalj/mail-renovering-640.avif": {
+  "width": 640,
+  "height": 575,
+  "bytes": 13210
+ },
+ "/images/projects/ea-bygg-detalj/mail-renovering.avif": {
+  "width": 1290,
+  "height": 1158,
+  "bytes": 22503
+ },
+ "/images/projects/ea-bygg-detalj/visit-phone-poster-860.avif": {
   "width": 860,
   "height": 1120,
-  "bytes": 59984
+  "bytes": 62569
  },
- "/images/projects/ea-bygg-detalj/start-phone-poster.avif": {
+ "/images/projects/ea-bygg-detalj/visit-phone-poster.avif": {
   "width": 1290,
   "height": 1680,
-  "bytes": 98106
+  "bytes": 104469
  },
- "/images/projects/ea-bygg-detalj/start-phone-sm.webp": {
-  "width": 780,
-  "height": 1688,
-  "bytes": 88650
- },
- "/images/projects/ea-bygg-detalj/start-phone.webp": {
-  "width": 780,
-  "height": 1688,
-  "bytes": 101014
- },
- "/images/projects/ea-bygg-detalj/start-poster-1290.avif": {
+ "/images/projects/ea-bygg-detalj/visit-poster-1290.avif": {
   "width": 1290,
   "height": 806,
-  "bytes": 56961
+  "bytes": 59220
  },
- "/images/projects/ea-bygg-detalj/start-poster-1720.avif": {
+ "/images/projects/ea-bygg-detalj/visit-poster-1720.avif": {
   "width": 1720,
   "height": 1075,
-  "bytes": 87595
+  "bytes": 82796
  },
- "/images/projects/ea-bygg-detalj/start-poster-860.avif": {
+ "/images/projects/ea-bygg-detalj/visit-poster-860.avif": {
   "width": 860,
   "height": 538,
-  "bytes": 30058
+  "bytes": 33625
  },
- "/images/projects/ea-bygg-detalj/start-poster.avif": {
+ "/images/projects/ea-bygg-detalj/visit-poster.avif": {
   "width": 2560,
   "height": 1600,
-  "bytes": 157907
- },
- "/images/projects/ea-bygg-detalj/start-sm.webp": {
-  "width": 800,
-  "height": 500,
-  "bytes": 30976
- },
- "/images/projects/ea-bygg-detalj/start.webp": {
-  "width": 1600,
-  "height": 1000,
-  "bytes": 102000
+  "bytes": 133096
  },
  "/images/projects/fasttalk/conversation-close-poster-860.avif": {
   "width": 860,
@@ -2959,77 +3039,41 @@
   "bytes": 3816949,
   "seconds": 8.4
  },
- "/videos/ea-bygg-detalj/quote-1290.mp4": {
-  "width": 1290,
-  "height": 650,
-  "bytes": 509358,
-  "seconds": 7.4
- },
- "/videos/ea-bygg-detalj/quote-1720.mp4": {
-  "width": 1720,
-  "height": 866,
-  "bytes": 743581,
-  "seconds": 7.4
- },
- "/videos/ea-bygg-detalj/quote-860.mp4": {
-  "width": 860,
-  "height": 432,
-  "bytes": 240126,
-  "seconds": 7.4
- },
- "/videos/ea-bygg-detalj/quote-close-860.mp4": {
-  "width": 860,
-  "height": 872,
-  "bytes": 244611,
-  "seconds": 7.4
- },
- "/videos/ea-bygg-detalj/quote-close.mp4": {
-  "width": 1290,
-  "height": 1308,
-  "bytes": 504435,
-  "seconds": 7.4
- },
- "/videos/ea-bygg-detalj/quote.mp4": {
-  "width": 2560,
-  "height": 1288,
-  "bytes": 1193197,
-  "seconds": 7.4
- },
- "/videos/ea-bygg-detalj/start-1290.mp4": {
+ "/videos/ea-bygg-detalj/visit-1290.mp4": {
   "width": 1290,
   "height": 806,
-  "bytes": 4777246,
-  "seconds": 6.6
+  "bytes": 1073161,
+  "seconds": 8
  },
- "/videos/ea-bygg-detalj/start-1720.mp4": {
+ "/videos/ea-bygg-detalj/visit-1720.mp4": {
   "width": 1720,
   "height": 1076,
-  "bytes": 9543394,
-  "seconds": 6.6
+  "bytes": 1433600,
+  "seconds": 8
  },
- "/videos/ea-bygg-detalj/start-860.mp4": {
+ "/videos/ea-bygg-detalj/visit-860.mp4": {
   "width": 860,
   "height": 538,
-  "bytes": 1371499,
-  "seconds": 6.6
+  "bytes": 491176,
+  "seconds": 8
  },
- "/videos/ea-bygg-detalj/start-phone-860.mp4": {
+ "/videos/ea-bygg-detalj/visit-phone-860.mp4": {
   "width": 860,
   "height": 1120,
-  "bytes": 3522761,
-  "seconds": 6.8
+  "bytes": 663666,
+  "seconds": 8.8
  },
- "/videos/ea-bygg-detalj/start-phone.mp4": {
+ "/videos/ea-bygg-detalj/visit-phone.mp4": {
   "width": 1290,
   "height": 1680,
-  "bytes": 10539912,
-  "seconds": 6.8
+  "bytes": 1729675,
+  "seconds": 8.8
  },
- "/videos/ea-bygg-detalj/start.mp4": {
+ "/videos/ea-bygg-detalj/visit.mp4": {
   "width": 2560,
   "height": 1600,
-  "bytes": 10157419,
-  "seconds": 6.6
+  "bytes": 2275654,
+  "seconds": 8
  },
  "/videos/fasttalk/conversation-1290.mp4": {
   "width": 1290,

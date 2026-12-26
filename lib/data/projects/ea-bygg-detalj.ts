@@ -1,5 +1,5 @@
 import type { Project } from "@/types";
-import { film } from "../media";
+import { film, image } from "../media";
 
 export const eaByggDetalj: Project = {
   id: "ea-bygg-detalj",
@@ -14,8 +14,8 @@ export const eaByggDetalj: Project = {
   colorInk: "#ffffff",
   palette: ["#0b0c0e", "#ffffff", "#f0a020"],
   why: {
-    en: "A building company gets its jobs from people who ask for a quote, often on a phone and with pictures of the room. The site is made so that the enquiry gets through.",
-    sv: "Ett byggföretag får sina jobb från människor som ber om offert, ofta på mobilen och med bilder på rummet. Sajten är gjord för att förfrågan ska komma fram.",
+    en: "A building company gets its jobs from people who ask for a quote, often on a phone and with pictures. The site is made so that the enquiry gets through.",
+    sv: "Ett byggföretag får sina jobb från människor som ber om offert, ofta på mobilen och med bilder. Sajten är gjord för att förfrågan ska komma fram.",
   },
   decision: {
     problem: {
@@ -52,10 +52,10 @@ export const eaByggDetalj: Project = {
   ],
   repos: ["Berkay2002/Elia"],
   media: [
-    film("ea-bygg-detalj/start", { en: "The start page: from the first view down to the finished jobs, with a deck of wide wooden steps", sv: "Startsidan: från första vyn ner till de färdiga jobben, med en altan i breda trappsteg" }, { screen: "desktop" }),
-    film("ea-bygg-detalj/start-phone", { en: "The start page on a phone, down to the new deck", sv: "Startsidan på en mobil, ner till den nya altanen" }, { screen: "phone" }),
-    film("ea-bygg-detalj/quote", { en: "A customer asks for a quote: a deck is chosen, and the job is described in the form. The request is made up.", sv: "En kund begär offert: altan väljs och jobbet beskrivs i formuläret. Förfrågan är påhittad." }, { screen: "desktop" }),
-    film("ea-bygg-detalj/quote-close", { en: "The quote form on a phone, while the made-up request is written", sv: "Offertformuläret på en mobil, medan den påhittade förfrågan skrivs" }),
+    film("ea-bygg-detalj/visit", { en: "A visitor to the site looks at a finished deck, asks for a quote on a similar job, and writes what they want. The request is made up and is not sent.", sv: "En besökare på sajten tittar på en färdig altan, ber om offert på ett liknande jobb och skriver vad de vill ha. Förfrågan är påhittad och skickas inte." }, { screen: "desktop" }),
+    film("ea-bygg-detalj/visit-phone", { en: "The same visit on a phone: a finished deck, and the quote form with a made-up request", sv: "Samma besök på en mobil: en färdig altan, och offertformuläret med en påhittad förfrågan" }, { screen: "phone" }),
+    image("ea-bygg-detalj/mail-photo", { en: "The email the company gets: what the job is, who asks, what they wrote and the photo they attached. The request is made up.", sv: "Mejlet som företaget får: vad jobbet gäller, vem som frågar, vad de skrev och bilden de bifogade. Förfrågan är påhittad." }),
+    image("ea-bygg-detalj/mail-photo-close", { en: "The email the company gets, on a phone. The request is made up.", sv: "Mejlet som företaget får, på en mobil. Förfrågan är påhittad." }),
   ],
   title: "EA Bygg & Detalj: A Website for a Building Company",
   description:
