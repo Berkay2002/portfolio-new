@@ -78,7 +78,7 @@ export function Upstage({ t, lang, find }: { t: ReturnType<typeof texts>; lang: 
         <h2 className="vh">{heads.why[lang]}</h2>
         <p className="ups-say ups-now">{why[0]}</p>
         <div className="ups-climb">
-          <Line box="0 0 1000 440" className="if-wide" d="M1010 70H820C560 70 500 370 240 370H-10" w={104} />
+          <Line box="0 0 1000 440" className="if-wide" d="M1700 70H820C560 70 500 370 240 370H-700" w={104} />
           <Line box="0 0 430 330" className="if-narrow" d="M440 52H360C190 52 250 278 80 278H-10" w={92} />
           <span aria-hidden="true" className="ups-n ups-one">1</span><span aria-hidden="true" className="ups-n ups-nine" />
         </div>
@@ -86,13 +86,13 @@ export function Upstage({ t, lang, find }: { t: ReturnType<typeof texts>; lang: 
         <Pic className="melt if-wide" lang={lang} m={find("artist")} sizes="100vw" />
         <Pic className="melt tall if-narrow" lang={lang} m={find("artist-phone")} sizes="100vw" />
         <p className="ups-link"><a href={ADELE} rel="noopener noreferrer" target="_blank">{w.link}</a></p>
-        <Shape box="0 0 1000 360" className="if-wide ups-swell" d="M1000 0C620 0 560 330 0 330V361H1000Z" />
+        <Shape box="0 0 1000 360" className="if-wide ups-swell" d="M1700 0H1000C620 0 560 330 0 330H-700V361H1700Z" />
         <Shape box="0 0 430 260" className="if-narrow ups-swell" d="M430 0C250 0 260 236 0 236V261H430Z" />
       </Band>
       <Band className="ups-inside" field={PINK} ink={DARK}>
         <h2 className="vh">{heads.result[lang]}</h2>
         <p className="ups-say">{told[0]}</p>
-        <Cross box="0 0 1000 400" className="if-wide" down="M-400 60H180C420 60 520 330 780 330H1400" up="M-400 340H120C420 340 560 70 860 70H1400" w={86} />
+        <Cross box="0 0 1000 400" className="if-wide" down="M-900 60H180C420 60 520 330 780 330H1900" up="M-900 340H120C420 340 560 70 860 70H1900" w={86} />
         <Cross box="0 0 430 330" className="if-narrow" down="M-300 50H60C190 50 200 270 330 270H730" up="M-300 276H40C200 276 220 56 380 56H730" w={74} />
       </Band>
       <Band className="ups-hole" field={DARK} ink="#ffe4ea">
@@ -100,7 +100,7 @@ export function Upstage({ t, lang, find }: { t: ReturnType<typeof texts>; lang: 
         <Shape box="0 0 430 170" d="M0 -1H430V0C430 100 370 80 370 170H60C60 80 0 100 0 0Z" className="if-narrow" />
         {t.title}
         <p className="ups-days">{w.holes.map((s) => <span key={s}>{s} </span>)}</p>
-        <Line box="0 0 1000 560" className="if-wide" d="M500 0A380 380 0 0 0 880 380H1010" w={360} />
+        <Line box="0 0 1000 560" className="if-wide" d="M500 0A380 380 0 0 0 880 380H1700" w={360} />
         <Line box="0 0 430 330" className="if-narrow" d="M215 0A172 172 0 0 0 387 172H440" w={310} />
         <p className="ups-say ups-across">{problem.slice(1).join(" ")}</p>
         <First lang={lang} t={w}>{t.choice}</First>
@@ -112,7 +112,7 @@ export function Upstage({ t, lang, find }: { t: ReturnType<typeof texts>; lang: 
       <Band className="ups-end last" field={DARK} ink="#ffe4ea">
         <Fin kind="big" t={{ ...t, now: undefined }} />
         <div aria-hidden="true" className="tail ups-six">
-          <svg viewBox="0 0 360 360">{six.map(([x, w, c]) => <path d={`M361 ${x}H360A${360 - x} ${360 - x} 0 0 0 ${x} 360V361`} fill="none" key={c} stroke={c} strokeWidth={w} />)}</svg>
+          <svg viewBox="0 0 360 360">{six.map(([x, w, c]) => <path d={`M1100 ${x}H360A${360 - x} ${360 - x} 0 0 0 ${x} 360V361`} fill="none" key={c} stroke={c} strokeWidth={w} />)}</svg>
           <svg preserveAspectRatio="none" viewBox="0 0 360 10">{six.map(([x, w, c]) => <path d={`M${x} 0V10`} key={c} stroke={c} strokeWidth={w} />)}</svg>
         </div>
       </Band>

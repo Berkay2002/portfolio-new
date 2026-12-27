@@ -99,7 +99,7 @@ export async function start(stage: HTMLElement): Promise<Scene | null> {
 
   // ---- layout. W x H is the picture, V the part of its height that is always seen, also with the browser's bars out.
   let W = 0, H = 0, V = 0, tall = true, quality = 1, tries = 0
-  let L = { cut: 't' as Cut, s: 1, m: 18, box: [0, 0, 0, 0], film: [0, 0, 0, 0], berkay: { cap: 0, y: 0 }, orhan: { cap: 0, y: 0 }, cap: {} as Record<string, number>, say: [] as number[], pipe: [0, 0] as Vec, dir: [0, 1] as Vec }
+  let L = { cut: 't' as Cut, s: 1, m: 18, wing: 0, box: [0, 0, 0, 0], film: [0, 0, 0, 0], berkay: { cap: 0, y: 0 } as Place, orhan: { cap: 0, y: 0 } as Place, cap: {} as Record<string, number>, say: [] as number[], pipe: [0, 0] as Vec, dir: [0, 1] as Vec }
   // Two pixels to a point while things move. Where one rests in the film a phone gets all three it has.
   // A machine that cannot keep up draws fewer pixels while things move, and all of them where one rests.
   let dense = false
@@ -113,20 +113,22 @@ export async function start(stage: HTMLElement): Promise<Scene | null> {
     large = Math.min(W, V) >= 600 && Math.max(W / 1440, H / 810) * Math.min(devicePixelRatio || 1, 2) > 1.05 && !net?.saveData && !/2g|3g/.test(net?.effectiveType ?? '')
     entire = !tall || large
     size()
-    const cut: Cut = tall ? 't' : 'w', m = parseFloat(getComputedStyle(visible).paddingLeft) || 18
-    const cap = Object.fromEntries(Object.keys(letters).map((w) => [w, (W - 2 * m) / letters[w]![cut].width]))
+    const cut: Cut = tall ? 't' : 'w', m = parseFloat(getComputedStyle(texts[1] ?? visible).paddingLeft) || 18
+    const cap = Object.fromEntries(Object.keys(letters).map((w) => [w, Math.min((W - 2 * m) / letters[w]![cut].width, tall ? Infinity : V * 0.5)])) // half the screen at most: an ultrawide one is not filled from side to side
     // The same sums as in stage.css, so the drawn first screen lies exactly on the one that came with the page.
     const s = tall ? Math.min(W * 0.00104, V * 0.00054) : Math.min(V * (V <= 520 ? 0.0005 : 0.00062), W * 0.00042), eyes = V * (tall ? 0.452 : V <= 520 ? 0.36 : 0.468)
-    const box = [W / 2 - 515 * s, eyes - 690 * s, face.w * s, face.h * s]
+    const [bw, ow] = [letters.Berkay![cut].width, letters.Orhan![cut].width], ultra = V > 520 && W / V >= 3.2, one = (W - 2 * m - V * 0.48) / (bw + ow), side = V > 520 ? Math.max(m, m + (W - V * 2.2) / 2) : m, name = (w: number) => (W - 2 * side) / w
+    const box = [W / 2 - 515 * s + (ultra ? (bw - ow) / 2 * one : 0), eyes - 690 * s, face.w * s, face.h * s]
+    cap.Upstage = Math.min(cap.Upstage!, name(letters.Upstage![cut].width)) // the page's column on an ultrawide screen, so that there is room for the chart
     // the film covers the screen, centred on the tower
     const [fw, fh, cx] = entire ? [1440, 810, 0.5] as const : [960, 960, 0.5] as const, k = Math.max(W / fw, H / fh)
     const onto = (x: number) => Math.round(x * canvas.width / W) * W / canvas.width // a whole pixel, so that nothing is blurred between two
     L = {
-      cut, s, m, box, cap, pipe: [0, 0], dir: [0, 1],
+      cut, s, m, box, cap, wing: side - m, pipe: [0, 0], dir: [0, 1],
       say: texts.map((t) => t.offsetTop || V), // where the text of each stop begins
       film: [onto(clamp(W / 2 - fw * k * cx, W - fw * k, 0)), onto((H - fh * k) * (tall ? 0.5 : 0.55)), fw * k, fh * k],
-      berkay: { cap: cap.Berkay!, y: tall ? eyes - 465 * s + cap.Berkay! * 0.2 : 64 + cap.Berkay! * (V <= 520 ? 1 : 1.17) },
-      orhan: { cap: cap.Orhan!, y: tall ? eyes + 385 * s + cap.Orhan! * 1.3 : V - m * 1.05 },
+      berkay: ultra ? { cap: one, y: V / 2 + one / 2, x: m + one * bw / 2 } : { cap: name(bw), y: tall ? eyes - 465 * s + name(bw) * 0.2 : 64 + name(bw) * (V <= 520 ? 1 : 1.17) },
+      orhan: ultra ? { cap: one, y: V / 2 + one / 2, x: W - m - one * ow / 2 } : { cap: name(ow), y: tall ? eyes + 385 * s + name(ow) * 1.3 : V - m * 1.05 },
     }
   }
 
@@ -336,7 +338,7 @@ export async function start(stage: HTMLElement): Promise<Scene | null> {
   let most = 10 // rows with an artist's picture
   function drawShot(y: number) {
     rt.shot.begin(...pw()); clear(PINK)
-    const cap = L.cap.Upstage!, k = tall ? W / 390 : W / 1440, base = (tall ? V * 0.1 : Math.max(58, V * 0.11)) + cap
+    const cap = L.cap.Upstage!, k = tall ? W / 390 : (W - 2 * L.wing) / 1440, base = (tall ? V * 0.1 : Math.max(58, V * 0.11)) + cap
     over()
     word(P.letter!, 'Upstage', { cap, y: base }, ORANGE, {}) // the smoke leaves it standing there
     const list = shotTex[L.cut]
@@ -344,7 +346,7 @@ export async function start(stage: HTMLElement): Promise<Scene | null> {
     const [w, h] = tall ? [390, 844] : [1440, 900], at = base + cap * (tall ? 0.52 : V <= 520 ? 0.38 : 0.5) - (tall ? 330 : 340) * k
     // In the screenshot's own points: a little before the artists' pictures on the first row and on the others, where the first row ends, and a row's height. The last picture is that of the last row that is whole.
     const [big, small, first, row] = tall ? [292, 338, 422.2, 46.15] : [1335, 1385, 448.8, 49.35], whole = Math.min(most, Math.floor(((fade[0]! - at) / k - first) / row) + 1)
-    if (list) full(P.shot!, { shot: list, there: 1, field: PINK, top: tall ? 0.39 : 0.388, drawn: calm ? 1.2 : 1.2 * ease(seg(y, [SMOKE[0] + 0.42, SMOKE[0] + 1.12])), fade, pics: [big / w, small / w, first / h, whole < 1 ? 0 : (first + (whole - 1) * row) / h], box: [0, at, w * k, h * k] })
+    if (list) full(P.shot!, { shot: list, there: 1, field: PINK, top: tall ? 0.39 : 0.388, drawn: calm ? 1.2 : 1.2 * ease(seg(y, [SMOKE[0] + 0.42, SMOKE[0] + 1.12])), fade, pics: [big / w, small / w, first / h, whole < 1 ? 0 : (first + (whole - 1) * row) / h], box: [L.wing, at, w * k, h * k] })
     gl.disable(gl.BLEND); rt.shot.end()
   }
 

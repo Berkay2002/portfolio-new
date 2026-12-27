@@ -3,11 +3,16 @@
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
-  --m: clamp(18px, 2.7vw, 60px); /* the margin of every page */
+  --vw: 1vw; /* what vw becomes, see postcss.config.mjs */
+  --rim: clamp(18px, 2.7vw, 60px); /* from the screen's edge to the bar */
+  --over: calc((100svw - 100 * var(--vw)) / 2); /* what is left on each side of the page's column: nothing on most screens */
+  --m: calc(var(--rim) + var(--over)); /* the margin of every page */
   --bar: calc(68px + env(safe-area-inset-top, 0px));
   --ripple: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1000V45C920 45 860 95 760 95S600 30 500 30 370 90 250 90 90 40 0 40Z'/%3E%3C/svg%3E"); /* a low edge of liquid, filled above it */
   --soft: 0.42em; /* the corner of the lettering, used on buttons and pictures too */
 }
+/* An ultrawide screen: the page is a column 2.2 times as wide as the screen is high. Colours and films go on to its edges. */
+@media (min-aspect-ratio: 11/5) and (min-height: 521px) { :root { --vw: 2.2svh; } }
 *, ::before, ::after { box-sizing: border-box; margin: 0; padding: 0; }
 html {
   background: var(--field); /* Safari on the iPhone paints its own bars in this one, so shell.tsx lets it follow the ground */
@@ -84,7 +89,7 @@ h1, h2, h3 { font-weight: 700; text-wrap: balance; }
 .mail .copy { align-items: center; min-height: 48px; font-size: 0.86em; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.24em; }
 
 /* The bar: a name and a menu. It leaves when you read on and comes back when you turn. */
-.bar { position: absolute; z-index: 20; inset: 0 0 auto; min-height: var(--bar); padding: env(safe-area-inset-top, 0px) max(var(--m), env(safe-area-inset-right, 0px)) 0 max(var(--m), env(safe-area-inset-left, 0px)); display: flex; align-items: center; justify-content: space-between; gap: 1em; color: var(--ink); font-size: min(1.0625rem, (100vw - 2 * var(--m)) / var(--fit)); --fit: 11.6; font-weight: 700; } /* --fit: its words in one line, so larger text stops there */
+.bar { position: absolute; z-index: 20; inset: 0 0 auto; min-height: var(--bar); padding: env(safe-area-inset-top, 0px) max(var(--rim), env(safe-area-inset-right, 0px)) 0 max(var(--rim), env(safe-area-inset-left, 0px)); display: flex; align-items: center; justify-content: space-between; gap: 1em; color: var(--ink); font-size: min(1.0625rem, (100svw - 2 * var(--m)) / var(--fit)); --fit: 11.6; font-weight: 700; } /* --fit: its words in one line, so larger text stops there */
 .bar:has(#sound > *) { --fit: 17; }
 .bar a { text-decoration: none; }
 .bar > nav { display: none; gap: 1.7em; }
@@ -114,7 +119,7 @@ body:has(.stage[data-ink]) > .bar.live:not(.solid)::before { transition-duration
 @keyframes ground-ink { 0% { color: #fbe4da; } 11% { color: #ffffff; } 49% { color: #2a1a52; } 87% { color: #330a1e; } 100% { color: #330a1e; opacity: 0; } } /* further down it waits for the list to say its colour */
 @media (prefers-reduced-motion: reduce) { :root { --long: 0.5; } } /* without the movement between them, four pictures are half as long to scroll */
 @media (min-width: 980px) {
-  .bar, .bar:has(#sound > *) { font-size: min(1.125rem, (100vw - 2 * var(--m)) / var(--fit)); --fit: 58; gap: 1.7em; }
+  .bar, .bar:has(#sound > *) { font-size: min(1.125rem, (100svw - 2 * var(--m)) / var(--fit)); --fit: 58; gap: 1.7em; }
   .bar > nav { display: flex; }
   .bar .opener { display: none; }
   .bar nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.35em; }
@@ -132,7 +137,7 @@ body:has(.stage[data-ink]) > .bar.live:not(.solid)::before { transition-duration
 .menu::backdrop { background: none; }
 .menu.still { transition: none; }
 .menu .shut { position: absolute; top: calc(env(safe-area-inset-top, 0px) + 12px); right: var(--m); min-height: 44px; font-size: 1.0625rem; font-weight: 700; }
-.menu .rooms a { display: block; white-space: normal; overflow-wrap: anywhere; padding: 0.06em 0; font-family: var(--font-display), sans-serif; font-weight: 900; font-stretch: 64%; font-size: min((100vw - 2 * var(--m)) / var(--longest), 13.5dvh, 9rem); line-height: 0.98; text-decoration: none; }
+.menu .rooms a { display: block; white-space: normal; overflow-wrap: anywhere; padding: 0.06em 0; font-family: var(--font-display), sans-serif; font-weight: 900; font-stretch: 64%; font-size: min((100svw - 2 * var(--m)) / var(--longest), 13.5dvh, 9rem); line-height: 0.98; text-decoration: none; }
 /* A phone on its side: two columns, read downwards. */
 @media (max-height: 520px) and (min-aspect-ratio: 1) {
   .menu { gap: 8px; }

@@ -51,3 +51,12 @@ All hover styles live inside `@media (hover: hover) and (pointer: fine)`.
 
 English has the plain addresses, Swedish the same under `/sv`. Every page is made ahead for both (`app/[lang]`), and gets `lang` from its params. Facts come from `lib/data` (`{ en, sv }`), the words that belong to
 the design from `lib/site/copy.ts` or a `copy` object at the top of the page's file. Swedish is written, not translated. Links are made with `to(lang, path)`.
+
+## Ultrawide screens
+
+From 11:5 and up (`min-aspect-ratio: 11/5`, higher than 520 px) the page is a column in the middle, 2.2 times as wide as the screen is high, and only the colours and films go on to the edges.
+
+- `vw` in our css is a hundredth of that column (`postcss.config.mjs`), `svw` a hundredth of the real screen. On every other screen they are the same.
+- `--rim` is the margin inside the column, `--over` what is left on each side of it, `--m` both together: the distance from the screen's edge to the text. Inside `.lead` and `.band`, which are the column, `--m` is `--rim`.
+- Something that should run from edge to edge on a project page gets its line in `components/project/wide.css`.
+- Look at a new page at 5120 x 1226 and 3440 x 1300 before it is done.

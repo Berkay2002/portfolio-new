@@ -13,7 +13,7 @@
 
 .years li a { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.15em; margin: 0 calc(var(--m) * -1); padding: 0.5em var(--m) 0.6em; color: color-mix(in srgb, var(--ink) calc(var(--on) * 100%), var(--paper)); text-decoration: none; outline-offset: -7px; }
 .years li a::before { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--field); opacity: var(--on); }
-.years b { color: color-mix(in srgb, var(--word) calc(var(--on) * 100%), var(--paper)); font-family: var(--font-display), "Arial Black", sans-serif; font-weight: 900; font-stretch: 72%; font-size: min(max(3.1rem, 7.6vw), (100vw - 2 * var(--m)) / var(--em) * 0.99); line-height: 1; }
+.years b { color: color-mix(in srgb, var(--word) calc(var(--on) * 100%), var(--paper)); font-family: var(--font-display), "Arial Black", sans-serif; font-weight: 900; font-stretch: 72%; font-size: min(max(3.1rem, 7.6vw), (100svw - 2 * var(--m)) / var(--em) * 0.99); line-height: 1; }
 .years li span { font-size: clamp(1.0625rem, 1.35vw, 1.5rem); font-weight: 550; line-height: 1.35; text-wrap: balance; }
 /* The colour waits a moment before it comes, so rows that only pass by never light up. */
 .years li a, .years li a::before, .years b { transition: opacity 240ms ease, color 240ms ease; transition-delay: calc(var(--on) * 90ms); }
@@ -35,8 +35,8 @@
 .years [hidden] { display: none; }
 .years .none { max-width: 24em; font-size: 1.25em; font-weight: 600; }
 @media (min-width: 1000px) {
-  .years li a { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: var(--m); align-items: center; padding-block: 0.78em; }
-  .years b { font-size: min(5.2vw, 7rem, (54vw - 2 * var(--m)) / var(--em)); }
+  .years li a { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: var(--rim); align-items: center; padding-block: 0.78em; }
+  .years b { font-size: min(5.2vw, 7rem, (54vw - 2 * var(--rim)) / var(--em)); }
 }
 /* With few hits the green still reaches the bottom of the screen, and the links stand on it. */
 .pour:has(> .years) { display: flex; flex-direction: column; min-height: 100svh; }

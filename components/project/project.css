@@ -1,6 +1,11 @@
 /* The project pages. Colours and type come from app/site.css; design/README.md has the rules. */
 
 html { /* one step more weight: layout.tsx says why */
+/* ---- An ultrawide screen: every section is the column itself, so all in it stands as on a laptop, and its colour goes on to the edges ---- */
+@media (min-aspect-ratio: 11/5) and (min-height: 521px) {
+  :is(.lead, .band) { --m: var(--rim); width: 100vw; margin-inline: auto; overflow-x: visible !important; }
+  .band { box-shadow: 100vw 0 var(--side, var(--field)), -100vw 0 var(--side, var(--field)); } /* --side: where the ground is not --field */
+}
 /* ---- The first screen: the word and the picture stand in each other ---- */
 @media (min-width: 760px) { .lead { --lap: var(--lap-wide) !important; } }
 .lead { position: relative; padding-top: var(--bar); overflow: clip; }

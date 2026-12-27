@@ -34,7 +34,7 @@ function Loop({ s, lang }: { s: Said; lang: Locale }) {
   return (
     <>
       <svg aria-label={s.reactSays} className="way if-wide" role="img" viewBox="0 0 1600 771">
-        <path className="line" d="M-20 720H1620" strokeWidth="104" /><circle className="line" cx="800" cy="410" r="310" strokeWidth="104" />
+        <path className="line" d="M-1000 720H2600" strokeWidth="104" /><circle className="line" cx="800" cy="410" r="310" strokeWidth="104" />
         <Dot on={`M800 720${laps(310, "up")}`} r={34} />
         <text className="dark" fontSize="52" x="64" y="738">{s.query}</text>
         <text className="dark" fontSize="52" textAnchor="end" x="1536" y="738">{s.answer.join(" ")}</text>
@@ -56,7 +56,7 @@ function Loop({ s, lang }: { s: Said; lang: Locale }) {
 }
 
 function Plan({ s, lang }: { s: Said; lang: Locale }) {
-  const wide = [130, 400, 670].map((y) => `M-60 400H360C520 400 500 ${y} 660 ${y}H930C1080 ${y} 1060 400 1220 400H1660`);
+  const wide = [130, 400, 670].map((y) => `M-1000 400H360C520 400 500 ${y} 660 ${y}H930C1080 ${y} 1060 400 1220 400H2600`);
   const tall = [66, 195, 324].map((x) => `M195 54V170C195 290 ${x} 260 ${x} 370V520C${x} 640 195 600 195 710V846`);
   return (
     <>

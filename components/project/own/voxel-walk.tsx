@@ -112,7 +112,7 @@ export function Walk({ title, problem, choice, one, more, from, slow }: Props) {
       if (Math.abs(to - walked) > 0.004) { walked += (to - walked) * 0.1; dirty = true; }
       if (now > next) {
         const list = missing();
-        if (list.length) { list.slice(0, 4).forEach((p, i) => put(p, now + i * 45)); next = now + Math.max(70, 260 - list.length * 5); }
+        if (list.length) { list.slice(0, 4 * Math.max(1, el.clientWidth / 2560)).forEach((p, i) => put(p, now + i * 45)); next = now + Math.max(70, 260 - list.length * 5); }
       }
       if (dirty) draw(now);
     };

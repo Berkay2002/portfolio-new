@@ -1,0 +1,41 @@
+/* An ultrawide screen, the hand-made pages: what is drawn from edge to edge on a laptop goes on past the column (project.css) to the edges of this screen too.
+   :root is there for weight, since each page's own styles come after these. */
+@media (min-aspect-ratio: 11/5) and (min-height: 521px) {
+  :root :is(.iglb-edge, .sly-sky canvas, .vista .view, .albp-down) { width: 100svw; max-width: none; margin-inline: calc(-1 * var(--over)); }
+  :root :is(.inkp-level.inkp-level.inkp-level, .albp-over) { left: calc(-1 * var(--over)); right: auto; width: 100svw; max-width: none; }
+  :root .albp-coat::before { inset-inline: calc(-1 * var(--over)); }
+
+  /* These are the whole screen, and the words in them keep the column. */
+  :root :is(.frm > .frm-road, .vxlc .band, .alrt .alrt-week) { --m: calc(var(--rim) + var(--over)); width: auto; margin-inline: 0; box-shadow: none; }
+  :root .alrt-told { --m: var(--rim); right: var(--over); }
+  :root .alz-days span:first-child { padding-left: var(--rim); }
+  :root .vxlc .vxlc-steps { height: calc(4 * 100svw / 96); }
+  :root .vxlc-again { display: block; position: absolute; inset: 0; translate: -100% 0; scale: -1 1; }
+  :root .vxlc-again.to-right { translate: 100% 0; }
+
+  :root .own.klv :is(.klv-steps, .klv-end) { clip-path: polygon(calc(-1 * var(--over)) 0, 0 0, 100% 9vw, calc(100% + var(--over)) 9vw, calc(100% + var(--over)) 100%, calc(-1 * var(--over)) 100%); }
+  :root .own.klv .klv-hang { clip-path: polygon(calc(-1 * var(--over)) 9vw, 0 9vw, 100% 0, calc(100% + var(--over)) 0, calc(100% + var(--over)) 100%, calc(-1 * var(--over)) 100%); }
+
+  :root .own.vkk .band { --side: #000; }
+  :root .own.vkk :is(.vkk-from, .vkk-many > .vkk-in, .vkk-end > .vkk-in) { width: 100svw; margin-inline: calc(-1 * var(--over)); }
+  :root .vkk-many > .vkk-in { padding-inline: calc(var(--m) + var(--over)); }
+  :root .vkk-end > .vkk-in { padding-inline: var(--over); }
+
+  :root .ftlk-one.band { width: 100svw; padding-inline: var(--over); border-radius: 50% 50% 0 0 / 13vw 13vw 0 0; box-shadow: none; }
+  :root .ftlk-wait::before, :root .ftlk-veil { left: calc(-1 * var(--over)); width: calc(var(--col) + var(--over) + 1px); }
+
+  :root :is(.ups-six svg, .way) { overflow: visible; }
+  :root .ups-six { overflow-x: visible; }
+  :root .ups-said > div:last-child:not(.none) { box-shadow: 100vw 0 #eea137; }
+
+  /* Each pull of the brush is broader, and as long as before. */
+  :root .albp-down { --each: calc(100svw / var(--n)); }
+  :root .albp-down :is(i, img) { left: calc(var(--each) * (var(--i) - 0.24)); width: calc(var(--each) * 1.48); }
+  :root .albp-down img { scale: 1 calc(var(--tall) * var(--long) * var(--n) / 148 * 380 / 1150 / tan(atan2(100svw, 100vw))); }
+  :root .albp-over img:nth-child(1) { --w: 66svw; } :root .albp-over img:nth-child(2) { --w: 84svw; } :root .albp-over img:nth-child(3) { --w: 122svw; } :root .albp-over img:nth-child(4) { --w: 150svw; } :root .albp-over img:nth-child(5) { --w: 160svw; }
+
+  :root .anif-say::after { right: calc(-1 * var(--over)); clip-path: polygon(0 calc(100% - 3px), 100vw 0, 100% 0, 100% 100%, 0 100%); }
+  :root .kom-cellar::before { content: ""; position: absolute; inset: calc(-1 * clamp(16px, 2vw, 40px)) calc(-1 * var(--over)) 100%; background: #0f5ea8; }
+  :root .opens[data-project="thesis"] .view { margin-right: calc(-1 * var(--over)); }
+  :root .opens[data-project="alertz"] .view { clip-path: inset(-16vw calc(-1 * var(--over)) 0); }
+}
