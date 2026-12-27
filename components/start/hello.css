@@ -5,8 +5,8 @@
 .about p + p { margin-top: 0.7em; }
 .about .link { margin: 0.5em 1.4em 0 0; font-size: 0.72em; }
 .fuji { --w: 172vw; --cut: 0px; position: relative; height: calc(var(--w) * 0.66); margin-top: auto; overflow-x: clip; }
-.fuji img { position: absolute; left: 50%; bottom: 0; width: var(--w); max-width: none; height: auto; margin-left: calc(var(--w) * -0.489); filter: saturate(1.6); }
-.fuji .far { filter: saturate(2); bottom: calc(var(--w) * -0.03 - var(--cut)); mask-image: linear-gradient(transparent 25%, #000 48%); }
+.fuji img { position: absolute; left: 50%; bottom: 0; width: var(--w); max-width: none; height: auto; margin-left: calc(var(--w) * -0.489); filter: saturate(1.4); }
+.fuji .far { filter: saturate(1.7); bottom: calc(var(--w) * -0.03 - var(--cut)); mask-image: linear-gradient(transparent 25%, #000 48%); }
 .fuji .near { bottom: calc(var(--w) * -0.03 - var(--cut)); }
 .fuji .word { position: absolute; inset: auto var(--m) calc(var(--w) * 0.376 - var(--cut)); }
 .reach { position: relative; z-index: 4; padding: 0 var(--m) max(24px, env(safe-area-inset-bottom)); background: var(--field); color: var(--ink); }
