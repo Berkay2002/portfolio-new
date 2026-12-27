@@ -7,7 +7,16 @@ import { useEffect, useRef, useState } from "react";
 export type Live = { start(): void; size(): void; draw(): void; step(d: number): void; point(u: number, v: number): void; release(): void };
 export const picture = async (src: string) => { const i = new Image(); i.src = src; await i.decode(); return i; };
 
-export function useScene(make: (canvas: HTMLCanvasElement) => Promise<Live | null>) {
+// In the list the scenes near the top fetch what they need as soon as the page is there, but starting them takes time from it. So one that doesn't show waits until the visitor begins to move.
+export const visitor = (cover: HTMLElement | null) => new Promise<void>((ok) => {
+  if (!cover || scrollY > 0 || cover.hasAttribute("data-on")) return ok();
+  const at = new AbortController(), shown = new MutationObserver(() => go()), go = () => { at.abort(); shown.disconnect(); ok(); };
+  shown.observe(cover, { attributeFilter: ["data-on"] });
+  for (const sign of ["scroll", "pointerdown", "pointermove", "keydown"]) addEventListener(sign, go, { passive: true, signal: at.signal });
+});
+
+// `fetched` gets the files and answers with what starts the scene.
+export function useScene(fetched: (canvas: HTMLCanvasElement) => Promise<() => Live | null>) {
   const canvas = useRef<HTMLCanvasElement>(null), [stopped, setStopped] = useState(false), hold = useRef(false);
   useEffect(() => {
     const el = canvas.current!, box = el.parentElement!.parentElement!;
@@ -34,8 +43,9 @@ export function useScene(make: (canvas: HTMLCanvasElement) => Promise<Live | nul
     };
     const load = async () => {
       if (document.readyState !== "complete") await new Promise((r) => addEventListener("load", r, { once: true })); // the picture comes first
-      const ready = await make(el);
-      if (!gone) { made = ready; run(); }
+      const start = await fetched(el);
+      await visitor(cover);
+      if (!gone) { made = start(); run(); }
     };
     const ahead = new IntersectionObserver(([x]) => { if (x!.isIntersecting) { ahead.disconnect(); load().catch(() => {}); } }, { rootMargin: cover ? "90% 0px" : "30% 0px" }); // without them the picture stays
     ahead.observe(name ?? el);
@@ -57,7 +67,7 @@ export function useScene(make: (canvas: HTMLCanvasElement) => Promise<Live | nul
     for (const end of ["pointerup", "pointercancel"] as const) addEventListener(end, drop, o);
     document.addEventListener("visibilitychange", run, o);
     return () => { gone = true; at.abort(); cancelAnimationFrame(frame); [ahead, here, told, room].forEach((x) => x.disconnect()); };
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- `make` is only asked once
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `fetched` is only asked once
   }, []);
   return { canvas, stopped, toggle: () => { hold.current = !stopped; setStopped(!stopped); } };
 }

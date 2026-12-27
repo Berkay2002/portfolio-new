@@ -82,7 +82,7 @@ export type Project = {
   linkLabelSv?: string; // Swedish custom label for the link button
   frontendLink?: string; // Optional link to dedicated frontend UI
   institution?: string;
-  image?: string; // Read by nothing; KLIV IF, Genomlyst and The Meridian still have it, here and in `gallery`
+  image?: string; // Read by nothing; only The Meridian still has it
   imageAlt?: string; // The older cover in words, for Ask (lib/ask/docs.ts)
   imageAltSv?: string;
   detailedDescription?: string; // Longer description for project detail page
@@ -106,7 +106,6 @@ export type Project = {
     link?: string;
   }[];
   gallery?: {
-    image?: string;
     alt: string;
     caption?: string;
     captionSv?: string;

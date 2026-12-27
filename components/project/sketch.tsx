@@ -1,6 +1,3 @@
-import { Talk } from "@/components/list/scenes/fasttalk";
-import { Terms } from "@/components/list/scenes/litheplan";
-import { Tests } from "@/components/list/scenes/thesis";
 import type { Locale } from "@/types";
 import { css } from "./own/parts";
 
@@ -125,13 +122,8 @@ const bell = (c: Colours, k: number, h: number, at: string, fit?: string) => boa
   </>
 ), `0 0 1600 ${h}`, fit);
 
-// The thesis: the card index, wide (components/list/scenes/thesis.tsx).
-const Index: Draw = (_, lang) => <Tests lang={lang} page />;
-const Line: Draw = (_, lang) => <Talk lang={lang} page />;
-const Plan: Draw = (_, lang) => <Terms lang={lang} page />;
-
 // These have theirs on the first screen (lead.tsx).
-export const opens: Record<string, Draw | undefined> = { "municipality-chatbot": Hall, animatch: Alike, oversee: Board, alertz: Bell, thesis: Index, fasttalk: Line, litheplan: Plan };
+export const opens: Record<string, Draw | undefined> = { "municipality-chatbot": Hall, animatch: Alike, oversee: Board, alertz: Bell };
 // What the reader should know about such a drawing.
 export const notes: Record<string, Record<Locale, string> | undefined> = {
   albyradet: { en: "The games are from Botkyrka Chill, free activities that Albyrådet's young people plan and lead. The page is the new design, not live yet.", sv: "Spelen är från Botkyrka Chill, kostnadsfria aktiviteter som Albyrådets unga planerar och leder. Sidan är den nya designen, inte publicerad än." },

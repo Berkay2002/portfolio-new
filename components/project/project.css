@@ -1,6 +1,6 @@
 /* The project pages. Colours and type come from app/site.css; design/README.md has the rules. */
 
-
+html { /* one step more weight: layout.tsx says why */
 /* ---- The first screen: the word and the picture stand in each other ---- */
 @media (min-width: 760px) { .lead { --lap: var(--lap-wide) !important; } }
 .lead { position: relative; padding-top: var(--bar); overflow: clip; }
@@ -21,7 +21,6 @@
 @media (prefers-reduced-motion: no-preference) {
   .lead:not(.bare) .word { animation: up 900ms var(--ease-out) both; }
 }
-@keyframes up { from { transform: translateY(var(--rise, 46%)); } }
 /* Where the sentence comes right after the name, the name only rises through the room between them. */
 :is([data-project="animatch"], [data-project="municipality-chatbot"], [data-project="litheplan"]) { --rise: 12px; }
 @media (max-width: 599px) { :is([data-project="finly"], [data-project="stackkit"], [data-project="ea-bygg-detalj"]) { --rise: 12px; } }
@@ -42,8 +41,6 @@
   .fit.thing :is(.cut, .view > img) { position: absolute; top: 0; left: 50%; translate: -50%; width: auto; max-width: none; height: 100%; }
   .fit.thing .cut { aspect-ratio: 1; }
   .fit.thing .spoken { margin-top: 0; }
-  .fit.disc .view { margin: calc(-1 * var(--lap)) 0 0; }
-  .fit.disc .film { aspect-ratio: 1; max-width: 88%; margin-inline: auto; }
   /* "Play" has the picture's own ground to itself. The film ends where it wants to, or sooner on a low screen. */
   [data-project="statsforspotify"].fit .view { --free: (100cqh - 48px); --film: min(var(--free), 96.28vw); container-type: size; background: #3a0a18; }
   /* A low screen shows fewer of the chart's rows (10.73vw each), but whole ones: an artist's picture is never cut. */
@@ -146,22 +143,16 @@
 @media (min-width: 600px) and (max-width: 899px) {
   .thing .view { --w: min(116%, 64svh); } /* and the button on the first screen */
 }
-.disc .view { width: 88%; margin: calc(-1 * var(--lap)) auto 0; }
-.disc .film { overflow: clip; border-radius: 50%; }
-.disc .film button { right: 50%; translate: 50% 0; bottom: 7%; }
-.disc .spoken { margin-top: 0; }
 @media (min-width: 900px) {
   .thing { --wide: min(70vw, 108svh); display: grid; grid-template-columns: minmax(0, 1fr) var(--wide); min-height: 100svh; align-content: start; }
   .thing .stand { grid-column: 1 / -1; }
   .thing .view { grid-column: 2; grid-row: 2; width: 100%; margin: -4vw 0 0; }
   .thing .spoken { grid-column: 1; grid-row: 2; margin: 0; padding-bottom: var(--foot); padding-right: 2vw; }
-  .disc { --wide: min(56vw, 84svh); }
-  .disc .view { margin: calc(-1 * var(--lap)) 0 0; padding-right: var(--m); }
 }
 
 /* A film's button can be read on any picture: a dark strip behind the word, inside a full-size target. */
 .film button:focus-visible { outline-offset: -5px; } /* whole at the edge of the page too */
-:is(.shot, .screen, .vista, .disc) .film button { padding: 0 0.7em; background: linear-gradient(#111 0 0) 50% / 100% 30px no-repeat; text-shadow: none; }
+:is(.shot, .screen, .vista) .film button { padding: 0 0.7em; background: linear-gradient(#111 0 0) 50% / 100% 30px no-repeat; text-shadow: none; }
 /* A film of a screen has something in every corner, so there the button has a strip of its own under the film. */
 :is(.shot, .screen) .film { box-sizing: border-box; padding-bottom: 44px; }
 :is(.shot, .screen) .film video { bottom: 44px; height: calc(100% - 44px); }
@@ -250,10 +241,6 @@
   .opens .sketch .rings { animation: rings-once 1300ms 700ms ease-in-out backwards; }
   .opens .sketch .dragged { animation: dragged 1000ms 500ms var(--ease-in-out, cubic-bezier(0.77, 0, 0.175, 1)) backwards; }
 }
-@keyframes closes-once { from { transform: rotate(-39deg); } }
-@keyframes steeper { from { transform: rotate(-76deg); } }
-@keyframes rings-once { 20%, 60% { transform: rotate(11deg); } 40% { transform: rotate(-11deg); } 80% { transform: rotate(-5deg); } }
-@keyframes dragged { from { transform: translate(-228px, 200px); } }
 
 /* ---- After it: the pale part ---- */
 /* The pale colour rises only a little, so the text on it never stands on the strong one. */
@@ -275,7 +262,6 @@
 .when .now.wordy { font-size: clamp(1.5rem, 1rem + 1.9vw, 3.1rem); line-height: 1.2; max-width: 24em; }
 .own .facts .title { font-size: clamp(1.375rem, 1.2rem + 0.6vw, 2.1rem); }
 .facts > div { margin-top: 0.6em; }
-
 
 /* ---- Pictures ---- */
 .shot { position: relative; min-width: 0; }
@@ -366,7 +352,6 @@
   .lead.screen .view.tall { display: none; }
   .lead.screen .view.wide, .lead.no-wide .view.tall { display: block; }
   .lead.vista .view img { height: auto; max-height: 88svh; }
-  .lead.disc .view { width: 78%; justify-self: center; }
   .lead.thing .view { margin-top: 0; }
   .lead .sum { font-size: 1.0625rem; line-height: 1.32; }
   .lead .ways { margin-top: 0.6em; gap: 0.2em 1.2em; }
@@ -378,3 +363,10 @@
   .lead.bare { grid-template-columns: 58% minmax(0, 1fr); align-items: start; padding-bottom: 24px; }
   .lead.bare .spoken { grid-column: 2; grid-row: 1; align-self: start; padding-top: 12px; }
 }
+}
+
+@keyframes up { from { transform: translateY(var(--rise, 46%)); } }
+@keyframes closes-once { from { transform: rotate(-39deg); } }
+@keyframes steeper { from { transform: rotate(-76deg); } }
+@keyframes rings-once { 20%, 60% { transform: rotate(11deg); } 40% { transform: rotate(-11deg); } 80% { transform: rotate(-5deg); } }
+@keyframes dragged { from { transform: translate(-228px, 200px); } }

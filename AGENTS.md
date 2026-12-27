@@ -40,6 +40,7 @@ picture, few words. Budget: one large moment per page, one main button, nothing 
 - Projects: one module per project in `lib/data/projects/<id>.ts` (type `Project` in `types/index.ts`). To add one,
   import it in `lib/data/portfolio-data.ts`, add it to `projects` and give it a `year` and `tags` in `projectMeta`.
   Project ids must be unique and URL-safe; they drive `/projects/[id]` and the sitemap.
+  A page composed by hand has a file in `app/[lang]/projects/(one)/<id>/`, so it carries only its own CSS; without one a project gets the plain page.
 - Left out by the owner, and never to be added again: Atom, Free TV, Agent tooling (wikillm and the other small tools),
   Spotifast, Perfect Six, Clairvoyant, Snapgredient, Primitive UI and Retrofy. Their old addresses lead to `/projects`.
 - Papers: `lib/data/papers.ts` lists them (thesis first); each paper's content is its own module in `lib/data/`.

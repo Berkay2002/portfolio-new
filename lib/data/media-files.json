@@ -89,16 +89,6 @@
   "height": 1536,
   "bytes": 208307
  },
- "/images/projects/albyradet/start-sm.webp": {
-  "width": 800,
-  "height": 500,
-  "bytes": 56782
- },
- "/images/projects/albyradet/start.webp": {
-  "width": 1600,
-  "height": 1000,
-  "bytes": 163832
- },
  "/images/projects/albyradet/words-phone-poster-860.avif": {
   "width": 860,
   "height": 860,
@@ -489,11 +479,6 @@
   "height": 1533,
   "bytes": 83535
  },
- "/images/projects/genomlyst/compare.webp": {
-  "width": 1440,
-  "height": 786,
-  "bytes": 56164
- },
  "/images/projects/genomlyst/monthly-cost-close-poster-860.avif": {
   "width": 860,
   "height": 1240,
@@ -503,16 +488,6 @@
   "width": 1290,
   "height": 1860,
   "bytes": 45759
- },
- "/images/projects/genomlyst/monthly-cost-close-sm.webp": {
-  "width": 800,
-  "height": 1005,
-  "bytes": 43206
- },
- "/images/projects/genomlyst/monthly-cost-close.webp": {
-  "width": 1200,
-  "height": 1508,
-  "bytes": 74014
  },
  "/images/projects/genomlyst/monthly-cost-poster-1290.avif": {
   "width": 1290,
@@ -534,16 +509,6 @@
   "height": 1480,
   "bytes": 117760
  },
- "/images/projects/genomlyst/monthly-cost-sm.webp": {
-  "width": 800,
-  "height": 500,
-  "bytes": 26772
- },
- "/images/projects/genomlyst/monthly-cost.webp": {
-  "width": 1440,
-  "height": 900,
-  "bytes": 65070
- },
  "/images/projects/genomlyst/report-phone-poster-860.avif": {
   "width": 860,
   "height": 1716,
@@ -553,16 +518,6 @@
   "width": 1290,
   "height": 2574,
   "bytes": 75746
- },
- "/images/projects/genomlyst/report-phone-sm.webp": {
-  "width": 800,
-  "height": 2923,
-  "bytes": 97706
- },
- "/images/projects/genomlyst/report-phone.webp": {
-  "width": 1170,
-  "height": 4275,
-  "bytes": 167856
  },
  "/images/projects/genomlyst/report-poster-1290.avif": {
   "width": 1290,
@@ -583,16 +538,6 @@
   "width": 2560,
   "height": 1428,
   "bytes": 93349
- },
- "/images/projects/genomlyst/report-sm.webp": {
-  "width": 800,
-  "height": 500,
-  "bytes": 24210
- },
- "/images/projects/genomlyst/report.webp": {
-  "width": 1440,
-  "height": 900,
-  "bytes": 59940
  },
  "/images/projects/ignition-lab/crank-poster-1290.avif": {
   "width": 1290,
@@ -734,11 +679,6 @@
   "height": 10472,
   "bytes": 199586
  },
- "/images/projects/kliv.webp": {
-  "width": 2000,
-  "height": 1250,
-  "bytes": 42110
- },
  "/images/projects/kliv/first-time-1290.avif": {
   "width": 1290,
   "height": 645,
@@ -824,16 +764,6 @@
   "height": 2796,
   "bytes": 45331
  },
- "/images/projects/kliv/week-phone-sm.webp": {
-  "width": 780,
-  "height": 1688,
-  "bytes": 52130
- },
- "/images/projects/kliv/week-phone.webp": {
-  "width": 780,
-  "height": 1688,
-  "bytes": 57468
- },
  "/images/projects/kliv/week-poster-1290.avif": {
   "width": 1290,
   "height": 794,
@@ -853,16 +783,6 @@
   "width": 2560,
   "height": 1576,
   "bytes": 34755
- },
- "/images/projects/kliv/week-sm.webp": {
-  "width": 800,
-  "height": 500,
-  "bytes": 23632
- },
- "/images/projects/kliv/week.webp": {
-  "width": 1650,
-  "height": 1032,
-  "bytes": 56682
  },
  "/images/projects/litheplan/planner-1290.avif": {
   "width": 1290,

@@ -1,11 +1,11 @@
 /* How the project pages end (own/ends.tsx). The next project's colour doesn't rise over an empty field but over the page's own last shape:
    the foot lies over the end of the page by --sink, and is see-through that far down. */
 :root { --sink: calc(clamp(56px, 13vw, 230px) * 0.96 + clamp(24px, 3.4vw, 56px)); }
+
+html { /* one step more weight: layout.tsx says why */
 .next { z-index: 2; margin-top: calc(-1 * var(--sink)); background: linear-gradient(var(--before) 0 0) 0 var(--sink) / 100% 100% no-repeat; pointer-events: none; }
 .next > :not(.liquid) { pointer-events: auto; }
 @supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) { .next.next { animation: none; } .next > .liquid { animation-name: rise-next; animation-range: entry 0% entry 60%; } .next > .liquid svg { animation-name: settle-next; } } }
-@keyframes rise-next { from { transform: translateY(clamp(24px, 3.4vw, 56px)); } }
-@keyframes settle-next { from { transform: scaleY(1.18) translateX(-6%) scaleX(1.12); } to { transform: scaleY(0.8); } } /* it rises less than the others, so its swells must start lower or their tops are cut */
 
 .band.last { padding-bottom: 0; }
 .band.last > .fin:last-child { padding-bottom: calc(var(--sink) + 12px); }
@@ -69,6 +69,10 @@
     .rolls { animation-name: rolls-in; animation-range: entry 0% cover 45% !important; }
   }
 }
+}
+
+@keyframes rise-next { from { transform: translateY(clamp(24px, 3.4vw, 56px)); } }
+@keyframes settle-next { from { transform: scaleY(1.18) translateX(-6%) scaleX(1.12); } to { transform: scaleY(0.8); } } /* it rises less than the others, so its swells must start lower or their tops are cut */
 @keyframes from-below { from { transform: translateY(26%); } }
 @keyframes grows { from { stroke-dasharray: 2 200; } }
 @keyframes returns { from { transform: translateY(-90px); } } /* the clouds and the ground they stand on, as one */

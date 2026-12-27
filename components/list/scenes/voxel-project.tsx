@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { visitor } from "./use-scene";
 import "./voxel-project.css";
 
 // VoxelCraft: a piece of its world, cut out of the ground and floating in the sky, while a day goes round it. The picture is the same piece at the same moment
@@ -39,6 +40,7 @@ export function VoxelWorld({ eager, sizes = "(orientation: portrait) 47svh, min(
       if (near) return;
       near = true;
       const { world, START } = await import("./voxel-world");
+      await visitor(cover ?? null);
       if (gone) return;
       const w = await world(el, box); start = START;
       if (gone) { w?.stop(); return; }
