@@ -2,13 +2,13 @@
 
 import { useEffect, useRef, useState } from "react";
 
-// The smallest file with a pixel for every pixel of the screen the film covers, cropped or not. It may be a tenth short: that can't be seen.
+// The smallest file with a pixel for every pixel of the screen the film covers, cropped or not.
 // Someone who saves data, or has a slow line, gets the lightest.
 type Source = { src: string; width: number };
 export function pick(v: HTMLVideoElement, sources: Source[], ratio: number) {
   const line = (navigator as { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
   if (line?.saveData || /2g|3g/.test(line?.effectiveType ?? "")) return sources[0]!.src;
-  const width = Math.max(v.offsetWidth, v.offsetHeight * ratio) * devicePixelRatio * 0.9;
+  const width = Math.max(v.offsetWidth, v.offsetHeight * ratio) * devicePixelRatio;
   return (sources.find((s) => s.width >= width) ?? sources.at(-1)!).src;
 }
 

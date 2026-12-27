@@ -2,11 +2,16 @@
 // (start/scene/scene.ts). A file holds `piece` pictures (design/tools/meridian_page.py, film4k.py); the files are fetched around the place one is at,
 // and unpacked a group of `key` pictures at a time by the browser's own video decoder. Two groups are kept: a picture of 2560 takes 15 to 22 MB.
 export type Cut = { dir: string; codec: string; w: number; h: number; desc?: string };
+// In Safari a bitmap made of a film's picture takes 13 to 30 ms to hand to the graphics chip, and the decoder's own frame 1 ms, when it is HEVC. The others
+// have few frames to lend out, and there a bitmap costs nothing.
+const apple = () => navigator.vendor.startsWith("Apple");
+export type Picture = ImageBitmap | VideoFrame;
 type Packet = { at: number; key: boolean; data: Uint8Array<ArrayBuffer> };
 
+export const best = (cuts: Cut[]) => (apple() ? [...cuts].sort((a, b) => Number(b.codec.startsWith("hvc1")) - Number(a.codec.startsWith("hvc1"))) : cuts);
 export async function readable(cuts: Cut[]) {
   if (!("VideoDecoder" in globalThis)) return undefined;
-  for (const c of cuts) {
+  for (const c of best(cuts)) {
     try {
       if ((await VideoDecoder.isConfigSupported(config(c))).supported) return c;
     } catch {}
@@ -19,7 +24,7 @@ const config = (c: Cut): VideoDecoderConfig => ({ codec: c.codec, codedWidth: c.
 export function openFilm(cut: Cut, total: number, changed: () => void, only: (k: number) => boolean = () => true, { piece: PIECE, key: KEY } = { piece: 48, key: 24 }) {
   const packets = new Map<number, Packet[]>(); // by piece
   const asked = new Set<number>();
-  const pictures = new Map<number, ImageBitmap>(); // by place in the ring
+  const pictures = new Map<number, Picture>(); // by place in the ring
   const count = Math.ceil(total / KEY);
   let wanted: number[] = [], busy = false, dead = false, loading = 0, decoder: VideoDecoder | undefined, now = 0, misses = 0;
   const done = new Set<number>(); // groups that are whole in `pictures`
@@ -34,6 +39,7 @@ export function openFilm(cut: Cut, total: number, changed: () => void, only: (k:
       output: (frame) => {
         const k = Math.round(frame.timestamp / 1000), g = Math.floor(k / KEY);
         if (dead || !wanted.includes(g) || pictures.has(k)) return frame.close();
+        if (apple()) { pictures.set(k, frame); if (Math.abs(k - now) < KEY) changed(); return; }
         createImageBitmap(frame).then((p) => {
           frame.close();
           if (dead || !wanted.includes(g) || pictures.has(k)) return p.close();
@@ -110,8 +116,8 @@ export function openFilm(cut: Cut, total: number, changed: () => void, only: (k:
       next();
     },
     // The nearest picture there is, not further away than `reach`.
-    near(k: number, reach = 6): [number, ImageBitmap] | undefined {
-      let best: [number, ImageBitmap] | undefined;
+    near(k: number, reach = 6): [number, Picture] | undefined {
+      let best: [number, Picture] | undefined;
       for (const [at, p] of pictures) if (Math.abs(at - k) <= reach && (!best || Math.abs(at - k) < Math.abs(best[0] - k))) best = [at, p];
       return best;
     },

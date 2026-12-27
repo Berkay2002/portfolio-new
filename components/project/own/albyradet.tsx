@@ -30,7 +30,7 @@ const copy = {
 // The same files are masks, which are asked for this way: without crossOrigin each would be fetched twice.
 const Paint = ({ name, w, h, style }: { name: string; w: number; h: number; style?: React.CSSProperties }) => (
   // eslint-disable-next-line @next/next/no-img-element
-  <img alt="" crossOrigin="anonymous" decoding="async" height={h} loading="lazy" src={`/images/own/paint/${name}.webp`} style={style} width={w} />
+  <img alt="" crossOrigin="anonymous" decoding="async" height={h} loading="lazy" src={`/images/own/paint/${name}.avif`} style={style} width={w} />
 );
 // A stroke that is drawn where it lies: the ragged front moves over it, and the stroke itself stands still.
 const Stroke = ({ name, w = 1100, h = 230 }: { name: string; w?: number; h?: number }) => <span aria-hidden="true" className="albp-go"><span><Paint h={h} name={name} style={css({ "--shape": w / h })} w={w} /></span></span>;
@@ -46,7 +46,7 @@ export function Albyradet({ t, lang, find }: { t: ReturnType<typeof texts>; lang
       <Band className="albp-wall" field={WHITE} ink="#111111">
         <div aria-hidden="true" className="albp-down">
           {/* The same pulls twice: the bare colour, and over it the marks of the brush, which grow out of the flat field above. */}
-          <div>{down.map((d, i) => <i key={i} style={css({ ...pull(d, i), "--shape": `url(/images/own/paint/down-${i}.webp)` })} />)}</div>
+          <div>{down.map((d, i) => <i key={i} style={css({ ...pull(d, i), "--shape": `url(/images/own/paint/down-${i}.avif)` })} />)}</div>
           <div>{down.map((d, i) => <Paint h={1150} key={i} name={`down-${i}`} style={css(pull(d, i))} w={380} />)}</div>
         </div>
         <p className="title albp-run">{s.run.map((line, i) => <span key={line}>{i ? <span className="albp-mark"><Stroke name={`mark-${i - 1}`} />{line}</span> : line} </span>)}</p>
@@ -56,7 +56,7 @@ export function Albyradet({ t, lang, find }: { t: ReturnType<typeof texts>; lang
         <Pic className="albp-sheet if-wide" lang={lang} m={find("words", "film")} sizes="100vw" />
         <Pic className="albp-sheet if-narrow" lang={lang} m={find("words-phone", "film")} sizes="100vw" />
         <p className="title albp-say albp-apply">{s.apply}</p>
-        <Pic className="albp-sheet albp-group" lang={lang} m={member} sizes="(max-width: 759px) 130vw, 100vw" />
+        <Pic className="albp-sheet albp-group" lang={lang} m={member} sizes="(max-width: 759px) 138vw, 100vw" />
         <Pic className="albp-sheet if-wide" lang={lang} m={join} sizes="100vw" />
         <Pic className="albp-sheet albp-join if-narrow" lang={lang} m={join && find("join-phone")} sizes="100vw" />
         <div className="albp-why">{t.problem}</div>
@@ -68,7 +68,7 @@ export function Albyradet({ t, lang, find }: { t: ReturnType<typeof texts>; lang
       <Band className="albp-coat last" field={last} ink="#111111">
         <div aria-hidden="true" className="albp-over">{[0, 1, 2, 3, 4].map((i) => <Paint h={330} key={i} name={`over-${i}`} w={1700} />)}</div>
         <section className="when">{t.now}</section>
-        <Pic className="albp-phone if-wide" lang={lang} m={find("goals-phone")} sizes="28vw" />
+        <Pic className="albp-phone if-wide" lang={lang} m={find("goals-phone")} sizes="34vw" />
         <div className="albp-mine">
           <h2 className="title">{s.mine[0]} <span className="albp-mark"><Stroke h={330} name="black-3" w={1700} />{s.mine[1]}</span></h2>
           {cloneElement(t.part, { role: undefined })}

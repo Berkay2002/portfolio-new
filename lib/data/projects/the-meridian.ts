@@ -96,7 +96,7 @@ export const theMeridian: Project = {
   linkLabel: "Watch in 4K on YouTube ↗",
   linkLabelSv: "Se filmen i 4K på YouTube ↗",
   githubLink: "https://github.com/Berkay2002/the-meridian",
-  image: "/images/projects/the-meridian/crown-poster.webp",
+  image: "/images/projects/the-meridian/crown-poster.avif",
   imageAlt: "A frame from the film: a tower above the clouds at sunset, with a passenger liner passing",
   imageAltSv: "En bild ur filmen: ett torn ovanför molnen i solnedgången, med ett passagerarskepp på väg förbi",
   detailedDescription:

@@ -1,23 +1,20 @@
 import made from "./kliv-bars.json";
 
-// How KLIV IF's seven bars swing. The pictures of them, and the numbers in kliv-bars.json, come from design/tools/kliv_bars.py and kliv_pack.py.
+// How KLIV IF's seven bars swing. Runs in a worker (kliv-worker.ts). The pictures of them, and the numbers in kliv-bars.json, come from design/tools/kliv_bars.py and kliv_pack.py.
 // Metres; x along the row, y away, z up. A bar's place is how far its middle has swung out along the row.
 type P2 = readonly [number, number];
 type Bar = { at: number; v: number; bend: number; vb: number }; // bend: how much the bar itself turns under its ring
 type Knot = { x: number; z: number; px: number; pz: number };
-const { view: SEE, x: X, top: TOP, pivot: PIVOT, low: LOW, front: FRONT, knot: KNOT, long: LONG, hang: HANG } = made, parts = made.parts as Record<string, number[]>;
+const { view: SEE, x: X, top: TOP, pivot: PIVOT, low: LOW, front: FRONT, knot: KNOT, long: LONG, hang: HANG } = made, parts: Record<string, number[]> = { ...made.parts };
 const N = X.length, WIDE = 0.36, DEEP = 0.27, GAP = X[1]! - X[0]! - WIDE - 0.012, MID = 1.35, ARM = PIVOT - MID, RING = TOP + 0.42;
 const PULL = (2 * Math.PI / 2.9) ** 2, SLOW = 0.16, GIVE = 0.55, FAR = 0.34; // one swing takes 2.9 s; how much is left after a knock; how far out one may come
 const LINKS = 7, TIED = 3, DANGLE = [[0, 0.42], [6, 0.36]] as const; // under which bars something hangs, and how far down its weight is
 
-export function swing(canvas: HTMLCanvasElement, sheet: CanvasImageSource & { width: number; height: number }) {
+export function swing(canvas: OffscreenCanvas, sheet: ImageBitmap) {
   const g = canvas.getContext("2d");
   if (!g) return null;
-  let W = 0, H = 0;
-  const size = () => {
-    const dpr = Math.min(devicePixelRatio || 1, 2.5), w = Math.round(canvas.clientWidth * dpr), h = Math.round(canvas.clientHeight * dpr);
-    if (w && h && (w !== W || h !== H)) { W = canvas.width = w; H = canvas.height = h; }
-  };
+  let W = 0, H = 0, cut = 0; // the whole picture, and how much of its top the canvas leaves out: it stands on the picture's lower edge
+  const size = (w: number, h: number) => { if (w !== canvas.width) canvas.width = w; if (h !== canvas.height) canvas.height = h; W = w; H = Math.round(w * 1.8); cut = H - h; };
   const see = (x: number, y: number, z: number): P2 => {
     const [a, b, c] = SEE.map((r) => r[0]! * x + r[1]! * y + r[2]! * z + r[3]!) as [number, number, number];
     return [(a / c + 1) * W / 2, (1 - b / c) * H / 2];
@@ -96,28 +93,29 @@ export function swing(canvas: HTMLCanvasElement, sheet: CanvasImageSource & { wi
   const lay = (from: readonly [P2, P2, P2], to: readonly [P2, P2, P2]) => {
     const [[ax, ay], [bx, by], [cx, cy]] = from, [[px, py], [qx, qy], [rx, ry]] = to, x1 = bx - ax, y1 = by - ay, x2 = cx - ax, y2 = cy - ay, k = x1 * y2 - x2 * y1;
     const a = ((qx - px) * y2 - (rx - px) * y1) / k, c = ((rx - px) * x1 - (qx - px) * x2) / k, b = ((qy - py) * y2 - (ry - py) * y1) / k, e = ((ry - py) * x1 - (qy - py) * x2) / k;
-    g.setTransform(a, b, c, e, px - a * ax - c * ay, py - b * ax - e * ay);
+    g.setTransform(a, b, c, e, px - a * ax - c * ay, py - b * ax - e * ay - cut);
   };
-  const put = (name: string, from = 0, to = 1, of: typeof sheet = sheet) => {
+  const put = (name: string, from = 0, to = 1, of: ImageBitmap | OffscreenCanvas = sheet) => {
     const [sx, sy, sw, sh, x0, y0, x1, y1] = parts[name] as [number, number, number, number, number, number, number, number], h = (y1 - y0) * H;
     g.drawImage(of, sx * of.width, (sy + sh * from) * of.height, sw * of.width, sh * (to - from) * of.height, x0 * W, y0 * H + h * from, (x1 - x0) * W, h * (to - from));
   };
   // The dark that a bar's neighbour leaves on its left side: the bar's own outline, black, and gone where its front begins.
-  const dark = document.createElement("canvas"), soft = dark.getContext("2d")!; dark.width = sheet.width * 0.4; dark.height = sheet.height * 0.4;
+  const dark = new OffscreenCanvas(sheet.width * 0.4, sheet.height * 0.4), soft = dark.getContext("2d")!;
   soft.drawImage(sheet, 0, 0, dark.width, dark.height); soft.globalCompositeOperation = "source-in";
   for (let i = 1; i < N; i++) {
-    const [sx, sy, sw, sh, x0, , x1] = parts[`bar${i}`] as [number, number, number, number, number, number, number], [a, , c] = SEE.map((r) => r[0]! * (X[i]! - WIDE / 2 + 0.05) - r[1]! * DEEP / 2 + r[2]! * MID + r[3]!) as [number, number, number];
-    const from = sx * dark.width, side = soft.createLinearGradient(from, 0, from + (((a / c + 1) / 2 - x0) / (x1 - x0)) * sw * dark.width, 0);
+    const [sx, sy, sw, sh, x0, y0, x1, y1] = parts[`bar${i}`] as [number, number, number, number, number, number, number, number], [a, , c] = SEE.map((r) => r[0]! * (X[i]! - WIDE / 2 + 0.05) - r[1]! * DEEP / 2 + r[2]! * MID + r[3]!) as [number, number, number];
+    const part = ((a / c + 1) / 2 - x0) / (x1 - x0), from = sx * dark.width, side = soft.createLinearGradient(from, 0, from + part * sw * dark.width, 0);
+    parts[`side${i}`] = [sx, sy, sw * part, sh, x0, y0, x0 + (x1 - x0) * part, y1];
     for (const [at, k] of [[0, 0.85], [0.5, 0.75], [1, 0]] as const) side.addColorStop(at, `rgb(6 3 3 / ${k})`);
     soft.save(); soft.beginPath(); soft.rect(from, sy * dark.height, sw * dark.width, sh * dark.height); soft.clip(); soft.fillStyle = side; soft.fill(); soft.restore();
   }
-  const flat = () => g.setTransform(1, 0, 0, 1, 0, 0);
+  const flat = () => g.setTransform(1, 0, 0, 1, 0, -cut);
   const draw = () => {
     if (!W) return;
     flat(); g.clearRect(0, 0, W, H); put("floor");
-    for (const [i, b] of bars.entries()) { const [x, y] = see(X[i]!, 0.4, 0), [p, q] = see(X[i]! + b.at * 1.1, 0.4, 0); g.setTransform(1, 0, 0, 1, p - x, q - y); put(`shadow${i}`); }
+    for (const [i, b] of bars.entries()) { const [x, y] = see(X[i]!, 0.4, 0), [p, q] = see(X[i]! + b.at * 1.1, 0.4, 0); g.setTransform(1, 0, 0, 1, p - x, q - y - cut); put(`shadow${i}`); }
     flat(); g.globalCompositeOperation = "destination-out"; // no shadow is cut off by the picture's edge
-    for (const [from, to] of [[0, 0.055], [1, 0.925]] as const) { const out = g.createLinearGradient(from * W, 0, to * W, 0); out.addColorStop(0, "#000"); out.addColorStop(1, "rgb(0 0 0 / 0)"); g.fillStyle = out; g.fillRect(Math.min(from, to) * W, 0, Math.abs(to - from) * W, H); }
+    for (const [from, to] of [[0, 0.055], [1, 0.925]] as const) { const out = g.createLinearGradient(from * W, 0, to * W, 0); out.addColorStop(0, "#000"); out.addColorStop(1, "rgb(0 0 0 / 0)"); g.fillStyle = out; g.fillRect(Math.min(from, to) * W, 0.74 * H, Math.abs(to - from) * W, 0.23 * H); }
     g.globalCompositeOperation = "source-over";
     for (let i = N - 1; i >= 0; i--) { // the camera stands to the left, so the left ones are in front
       const x = X[i]!, x3 = X[TIED]!, low = LOW[i]!, spot = (i: number, x: number, z: number, chain = false) => { const p = now(i, x, z, chain); return see(p[0], chain ? 0 : -DEEP / 2, p[1]); };
@@ -128,7 +126,7 @@ export function swing(canvas: HTMLCanvasElement, sheet: CanvasImageSource & { wi
         lay([see(hx, 0, hz), see(hx, 0, hz - 0.5), see(hx + 0.5, 0, hz)], [see(px, 0, pz), see(px + s, 0, pz - c), see(px + c, 0, pz + s)]); put(`hang${k}`);
       }
       lay([see(x, -DEEP / 2, TOP), see(x, -DEEP / 2, low), see(x + 0.2, -DEEP / 2, low)], [spot(i, x, TOP), spot(i, x, low), spot(i, x + 0.2, low)]); put(`bar${i}`);
-      if (i) { g.globalAlpha = Math.max(0, 1 - Math.max(0, bars[i]!.at - bars[i - 1]!.at + GAP) / 0.32) ** 1.5; put(`bar${i}`, 0, 1, dark); g.globalAlpha = 1; } // the nearer the one beside it hangs, the darker the side between them
+      if (i) { g.globalAlpha = Math.max(0, 1 - Math.max(0, bars[i]!.at - bars[i - 1]!.at + GAP) / 0.32) ** 1.5; put(`side${i}`, 0, 1, dark); g.globalAlpha = 1; } // the nearer the one beside it hangs, the darker the side between them
     }
     for (const [e, end] of ends.entries()) {
       const [kx, ky, kz] = KNOT[e] as [number, number, number], long = LONG[e]!, y = ky - 0.014;
@@ -146,7 +144,7 @@ export function swing(canvas: HTMLCanvasElement, sheet: CanvasImageSource & { wi
   return {
     start, size, draw, step,
     point(u: number, v: number) {
-      const [x, z] = hall(u, v), t = clock, last = hand;
+      const [x, z] = hall(u, (v * canvas.height + cut) / H), t = clock, last = hand;
       const fast = last && t > last.t ? (x - last.x) / (t - last.t) : last?.v ?? 0;
       hand = { x, z, t, v: Math.max(-1.7, Math.min(1.7, last ? last.v + (fast - last.v) * 0.6 : 0)) };
       if (hand.v) { idle = 0; next = 4.5; }

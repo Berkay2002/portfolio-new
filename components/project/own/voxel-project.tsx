@@ -50,8 +50,8 @@ export function Voxel({ t, lang, find }: { t: ReturnType<typeof texts>; lang: "e
           <ul>{ores.map(([x, y, side], i) => <li className={side} key={x} style={css({ "--x": x, "--y": y })}>{c.ores[i]}</li>)}</ul>
         </div>
         <Steps fill="#55585c" seed={5} />
-        <div className="vxlc-out" style={css({ "--dug": dug(60, 34, 21), "--dug-tall": dug(32, 32, 9) })}><Pic lang={lang} m={find("caves", "film")} say sizes="(max-width: 759px) 100vw, 64vw" /></div>
-        <div className="vxlc-dusk"><Pic lang={lang} m={find("night", "film")} sizes="100vw" /><Steps fill={NIGHT} seed={17} /><Steps fill={NIGHT} seed={13} up /></div>
+        <div className="vxlc-out" style={css({ "--dug": dug(60, 34, 21), "--dug-tall": dug(32, 32, 9) })}><Pic lang={lang} m={find("caves", "film")} say sizes="(max-width: 759px) 160vw, 64vw" /></div>
+        <div className="vxlc-dusk"><Pic lang={lang} m={find("night", "film")} sizes="(max-width: 759px) 150vw, 100vw" /><Steps fill={NIGHT} seed={17} /><Steps fill={NIGHT} seed={13} up /></div>
         <div className="vxlc-end">{t.now}{t.part}{t.more}</div>
       </Band>
     </div>
