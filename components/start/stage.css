@@ -1,7 +1,7 @@
 /* The first screens. The sums for the name and the portrait are the same as layout() in scene/scene.ts, in CSS lengths, so that
    the drawn picture lies exactly on this one when it takes over. */
-.stage { position: relative; background: #0c4a3b; }
-.hello { --berkay-t: 4.324; --berkay-w: 6.199; --orhan-t: 3.887; --orhan-w: 5.765; position: relative; height: 100svh; overflow: clip; background: #0c4a3b; --s: min(0.042vw, 0.062svh); --eyes: 46.8svh; }
+.stage { --berkay-t: 4.324; --berkay-w: 6.199; --orhan-t: 3.887; --orhan-w: 5.765; --s: min(0.042vw, 0.062svh); --eyes: 46.8svh; position: relative; background: #0c4a3b; }
+.hello { position: relative; height: 100svh; overflow: clip; background: #0c4a3b; }
 .hello svg { position: absolute; left: var(--m); width: calc(100svw - 2 * var(--m)); fill: #f6c3b2; }
 .hello svg.t { display: none; }
 .hello .face { position: absolute; max-width: none; left: calc(50% - 515 * var(--s)); top: calc(var(--eyes) - 690 * var(--s)); width: calc(1024 * var(--s)); height: calc(1700 * var(--s)); }
@@ -9,7 +9,7 @@
 .hello .first.w { --cap: calc((100svw - 2 * var(--m)) / var(--berkay-w)); top: calc(64px + var(--cap) * (1.17 - 1.2)); }
 .hello .last.w { --cap: calc((100svw - 2 * var(--m)) / var(--orhan-w)); top: calc(100svh - 1.05 * var(--rim) - 1.2 * var(--cap)); }
 @media (max-aspect-ratio: 4/5) {
-  .hello { --s: min(0.104vw, 0.054svh); --eyes: 45.2svh; }
+  .stage { --s: min(0.104vw, 0.054svh); --eyes: 45.2svh; }
   .hello svg.t { display: block; }
   .hello svg.w { display: none; }
   .hello .first.t { --cap: calc((100svw - 2 * var(--m)) / var(--berkay-t)); top: calc(var(--eyes) - 465 * var(--s) + var(--cap) * (0.2 - 1.2)); }
@@ -33,6 +33,10 @@
 .say { padding: 0 var(--m); color: var(--ink); }
 .stage .stop { --m: var(--rim); } /* the scene goes on to the edges of the screen */
 .say p, p.say { max-width: 25em; font-weight: 600; line-height: 1.35; }
+/* The sentence that begins at his face: two lines there, and its next words are the first and largest of every picture. */
+.stage .who { max-width: none; font-size: min(1.9rem, (100svw - 2 * var(--m)) / 19.5); font-weight: 650; line-height: 1.25; letter-spacing: -0.01em; }
+.who span { display: block; white-space: nowrap; }
+.stop b { display: block; margin-bottom: 0.15em; font-size: clamp(1.5rem, 1.15rem + 1.2vw, 2.5rem); font-weight: 750; line-height: 1.15; letter-spacing: -0.015em; }
 .say .link { padding: 0.4em 0; }
 .say .link.main { font-size: 1.25em; }
 /* The sound as four small bars. They move with what is heard (sound.tsx). */
@@ -97,11 +101,15 @@
 .stage.live .say { position: absolute; left: 0; right: 0; bottom: max(24px, env(safe-area-inset-bottom)); }
 .stage.live .the-meridian { color: #fff; }
 .stage .who { left: 0; bottom: 24px; }
-@media (max-aspect-ratio: 4/5) { .stage:not(.live) .who { top: calc(100svh - 58px); bottom: auto; } }
+@media (max-aspect-ratio: 4/5) { .stage:not(.live) .who { top: calc(100svh - 24px - 2.5em); bottom: auto; } }
 @media (min-aspect-ratio: 4/5) {
-  .stage .who, .stage.live .who { top: 46svh; bottom: auto; right: auto; max-width: calc(13em + 2 * var(--m) - var(--rim)); }
+  /* Beside his face, in the middle of what the two words of the name leave free: from the foot of the B to the top of the O. */
+  .stage .who, .stage.live .who {
+    --from: calc(64px + 1.17 * (100svw - 2 * var(--m)) / var(--berkay-w)); --free: calc(100svh - 1.05 * var(--rim) - 1.03 * (100svw - 2 * var(--m)) / var(--orhan-w) - var(--from));
+    top: calc(var(--from) + var(--free) / 2); bottom: auto; right: auto; translate: 0 -50%; font-size: clamp(15px, min(var(--free) * 0.3, (50svw - 300 * var(--s) - var(--m)) / 19.5), 2.2rem);
+  }
 }
-@media (min-aspect-ratio: 16/5) and (min-height: 521px) { .stage .who, .stage.live .who { --m: var(--rim); top: auto; bottom: 24px; max-width: none; } }
+@media (min-aspect-ratio: 16/5) and (min-height: 521px) { .stage .who, .stage.live .who { --m: var(--rim); top: auto; bottom: 24px; translate: none; font-size: 2.5rem; } }
 @media (min-width: 760px), (orientation: landscape) and (max-height: 520px) {
   .stage .stop { display: flex; flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 3em; }
   .stage.live .stop, .stage:not(.live) .stop { flex-direction: row; align-items: flex-end; justify-content: space-between; }
@@ -110,9 +118,9 @@
 }
 /* A phone on its side. The eyes are higher, so that Orhan lies below the mouth. */
 @media (min-aspect-ratio: 4/5) and (max-height: 520px) {
-  .hello { --s: min(0.042vw, 0.05svh); --eyes: 36svh; }
+  .stage { --s: min(0.042vw, 0.05svh); --eyes: 36svh; }
   .hello .first.w { top: calc(64px - var(--cap) * 0.2); } /* the tail of the y stays clear of the n */
-  .stage .who, .stage.live .who { top: 0; left: 9em; max-width: calc(50vw - 9em - 52px); height: 68px; display: flex; align-items: center; font-size: min(0.9375rem, 3.9svh); line-height: 1.2; }
+  .stage .who, .stage.live .who { top: 0; left: 9em; translate: none; max-width: calc(50vw - 9em - 52px); height: 68px; display: flex; flex-direction: column; justify-content: center; font-size: min(0.9375rem, 3.9svh); line-height: 1.2; }
   .stage .link { font-size: min(1rem, 5.6svh); } /* very large text stops where it would cover the picture; the list below has it all */
   .stage .link.main { font-size: min(1.25em, 7svh); }
   .stage .stop p { max-width: 13em; font-size: 0.9375rem; line-height: 1.3; }

@@ -14,10 +14,28 @@ const copy = {
   mute: { en: "Mute", sv: "Tysta" },
   music: { en: "Play the music", sv: "Spela musiken" },
   engine: { en: "Start the engine", sv: "Starta motorn" },
-  who: { en: "Software developer at Ericsson, Linköping", sv: "Mjukvaru\u00adutvecklare på Ericsson, Linköping" },
+  // One sentence that begins at his face and is finished by the pictures: "In my spare time I’ve made" ... "a film".
+  who: {
+    en: ["I’m a software developer at Ericsson.", "In my spare time I’ve made…"],
+    sv: ["Jag är mjukvaruutvecklare på Ericsson.", "På fritiden har jag gjort…"],
+  },
   more: { en: (n: string) => `More about ${n}`, sv: (n: string) => `Mer om ${n}` },
 };
-export const stops = ["the-meridian", "ignition-lab", "statsforspotify"];
+const made: Record<string, Record<Locale, [string, string]>> = {
+  "the-meridian": {
+    en: ["a short film", "in one flight without a cut, over a city that covers a whole planet. Both the picture and the music are written as code."],
+    sv: ["en kortfilm", "i en enda flygning utan klipp, över en stad som täcker en hel planet. Både bilden och musiken är skrivna som kod."],
+  },
+  "ignition-lab": {
+    en: ["a V8 engine", "built from equations. Turn it, cut it open and hear it, in the browser."],
+    sv: ["en V8-motor", "byggd av ekvationer. Vrid på den, skär upp den och lyssna på den, i webbläsaren."],
+  },
+  statsforspotify: {
+    en: ["and an app", "that saves your Spotify top lists every day and shows who climbed, who fell and who came back."],
+    sv: ["och en app", "som sparar dina topplistor från Spotify varje dag och visar vem som klättrade, vem som föll och vem som kom tillbaka."],
+  },
+};
+export const stops = Object.keys(made);
 
 const wake = `(${able})(document.currentScript.parentNode)`;
 
@@ -45,7 +63,7 @@ export function Opening({ lang }: { lang: Locale }) {
         </section>
         <canvas aria-hidden="true" />
         <div className="visible" data-visible="">
-          <p className="say who" data-stop="" style={paint(homeLook)}>{copy.who[lang]}</p>
+          <p className="say who" data-stop="" style={paint(homeLook)}>{copy.who[lang].map((t) => <span key={t}>{t} </span>)}</p>
           {stops.map((id) => {
             const p = projects.find((q) => q.id === id)!;
             const l = look(id);
@@ -53,7 +71,7 @@ export function Opening({ lang }: { lang: Locale }) {
             return (
               <section className={`say stop ${id}`} data-field={l.field} data-ink={l.ink} data-stop="" key={id} style={paint(l)}>
                 <h2 className="vh">{nameOf(p, lang)}</h2>
-                <p>{p.summary[lang]}</p>
+                <p><b>{made[id]![lang][0]}</b> {made[id]![lang][1]}</p>
                 <div>
                   {go ? <a className="link main" href={go.href} rel="noopener noreferrer" target="_blank">{go.label[lang]}</a> : null}
                   <Link className="link" href={to(lang, `/projects/${id}`)} prefetch={false}>{copy.more[lang](nameOf(p, lang))}</Link>

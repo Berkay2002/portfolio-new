@@ -35,6 +35,7 @@
 .groups { padding: 53svh var(--m) 106svh; }
 .groups section + section { margin-top: clamp(30px, 7svh, 76px); }
 .groups h2 { font-size: 1.0625rem; margin-bottom: 0.25em; }
+.groups h2.also { font-size: clamp(1.5rem, 1.15rem + 1.2vw, 2.5rem); font-weight: 750; line-height: 1.15; letter-spacing: -0.015em; margin-bottom: 0.6em; }
 .groups ul { container-type: inline-size; }
 /* The words change colour when the next ground has got as far as to them, not before. */
 .names h2 { transition: color 60ms linear 60ms; }
