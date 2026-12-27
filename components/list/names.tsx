@@ -15,6 +15,8 @@ import { Pouring } from "./pouring";
 import { sceneOf } from "./scenes";
 import { whole } from "./whole";
 
+const also = { en: "I also build websites for clients", sv: "Jag bygger också webbplatser åt kunder" }; // the start page's sentence goes on here (opening.tsx)
+
 function cover(p: Project): Media | undefined {
   const all = pictures(p);
   return [all.wide, ...all.rest, all.tall].find((m) => m && allowed(m));
@@ -61,7 +63,7 @@ export function Names({ lang, projects, before, after, more }: { lang: Locale; p
           if (!here.length) return null;
           return (
             <section key={g.id}>
-              <h2>{g.title[lang]}</h2>
+              {after && g.id === "client" ? <h2 className="also">{also[lang]}</h2> : <h2>{g.title[lang]}</h2>}
               <ul>
                 {here.map((p) => {
                   return (
