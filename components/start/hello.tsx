@@ -14,6 +14,8 @@ import type { Locale } from "@/types";
 import "./hello.css";
 
 const SKY = "#87a8d3"; // over Mount Fuji in his photo, whose colours hello.css makes a little stronger
+const fuji = (part: "far" | "near") => [900, 1400, 2240, 2800, 4032].map((w) => `/scene/fuji-${part}-${w}.avif ${w}w`).join(", "); // design/tools/fuji.py
+const wide = "(max-width: 759px) 172vw, (orientation: portrait) 150vw, 104vw"; // --w in hello.css
 const words = {
   who: {
     en: ["I’ve been a software developer at Ericsson in Linköping since October 2026. Before that I wrote my master’s thesis there and stayed on as an intern.", "I have a master’s in machine learning and a bachelor’s in media technology from Linköping University."],
@@ -45,10 +47,10 @@ export function Hello({ lang, before }: { lang: Locale; before: string }) {
         </div>
         <div className="fuji round-word">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img alt={words.fuji[lang]} className="far" height={1350} loading="lazy" sizes="(max-width: 759px) 170vw, 100vw" src="/images/photography/japan-1766.webp" srcSet="/images/photography/japan-1766-sm.webp 900w, /images/photography/japan-1766.webp 1800w" width={1800} />
+          <img alt={words.fuji[lang]} className="far" height={3024} loading="lazy" sizes={wide} src="/scene/fuji-far-1400.avif" srcSet={fuji("far")} width={4032} />
           <Word as="h2" lines={[words.hi[lang]]} tall={3} wide={9.2} />
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img alt="" className="near" height={691} loading="lazy" sizes="(max-width: 759px) 170vw, 100vw" src="/scene/fuji.webp" srcSet="/scene/fuji-sm.webp 1200w, /scene/fuji.webp 1800w" width={1800} />
+          <img alt="" className="near" height={1545} loading="lazy" sizes={wide} src="/scene/fuji-near-1400.avif" srcSet={fuji("near")} width={4032} />
         </div>
       </Pour>
       <footer className="reach" id="contact" data-field={homeLook.field} data-ink={homeLook.ink} style={paint(homeLook)}>
