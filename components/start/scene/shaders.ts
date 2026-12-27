@@ -25,7 +25,7 @@ in vec2 px; out vec4 o; uniform vec3 ink; uniform float alpha,sa; void main(){ o
 // `crisp`: on a large screen, how many pixels it has to a point. There the picture is laid on the screen with nothing lost: where it has more pixels
 // than the screen each of the screen's is the middle of four places, and where it has as many they are read with a curve and not a straight line.
 const FILM = `
-uniform sampler2D fa,fb,sharp,drift; uniform float ft,there,crisp; uniform vec3 slide; uniform vec4 fbox,sbox;
+uniform sampler2D fa,fb,sharp,drift; uniform float ft,there,crisp; uniform vec3 slide; uniform vec4 fbox,sbox,crop; // crop: how wide and where in the square each of the two frames lies: a phone's film is narrower
 vec3 look(sampler2D s,vec2 uv,vec2 one){ vec2 n=vec2(textureSize(s,0)); if(crisp==0.) return texture(s,uv).rgb;
   if(one.x*n.x>1.2){ vec2 d=one*.27; return (texture(s,uv+vec2(d.x,d.y)).rgb+texture(s,uv+vec2(-d.x,d.y)).rgb+texture(s,uv+vec2(d.x,-d.y)).rgb+texture(s,uv-vec2(d.x,d.y)).rgb)*.25; }
   vec2 p=uv*n, c=floor(p-.5)+.5, f=p-c, a=f*(-.5+f*(1.-.5*f)), b=1.+f*f*(-2.5+1.5*f), e=f*(.5+f*(2.-1.5*f)), g=f*f*(-.5+.5*f), m=b+e; vec2 q=(c+e/m)/n, u=(c-1.)/n, v=(c+2.)/n;
@@ -33,6 +33,7 @@ vec3 look(sampler2D s,vec2 uv,vec2 one){ vec2 n=vec2(textureSize(s,0)); if(crisp
   return clamp(r.rgb/r.a,0.,1.); }
 vec3 pic(sampler2D s,vec2 uv,vec2 one){ return look(s,vec2(uv.x,clamp(uv.y,.002,.998)*2./3.),one*vec2(1.,2./3.)); }
 float mat(sampler2D s,vec2 uv){ return texture(s,vec2(clamp(uv.x,.002,.997)*.5,2./3.+clamp(uv.y,.003,.997)/3.)).r; }
+vec2 cut(vec2 u,vec2 c){ return vec2(u.x*c.x+c.y,u.y); }
 vec2 fuv(vec2 px){ vec2 u=(px-fbox.xy)/fbox.zw; u.x=abs(mod(u.x+1.,2.)-1.); return u; }
 // Between two frames everything has gone a part of its way, a ship further than the tower. The sheet drift says how far it goes in this gap (film4k.py),
 // and both frames, and the sharp one, are looked up where the thing is in them. slide: the gap's first map on the sheet, the longest way, the sharp frame's place.
@@ -41,8 +42,8 @@ void place(vec2 px){ vec2 u=fuv(px), v=vec2(0); if(slide.y>0.){ vec2 n=vec2(text
     v=(vec2(texture(drift,(m+c)/n).r,texture(drift,(m+c+vec2(t.x,0))/n).r)*255.-128.)/127.*slide.y*vec2(1,fbox.z/fbox.w); }
   ua=u-ft*v; ub=u+(1.-ft)*v; us=(px-sbox.xy+slide.z*v*fbox.zw)/sbox.zw; share=ub.x<0.||ub.x>1.?0.:ua.x<0.||ua.x>1.?1.:ft; } // what comes in at the side is only in one of them
 vec3 airAt(){ vec2 k=vec2(1.)/max(crisp,1.); if(there>=1.) return pic(sharp,us,k/sbox.zw);
-  vec3 c=pic(fa,ua,k/fbox.zw); if(ft>0.) c=mix(c,pic(fb,ub,k/fbox.zw),share); return there>0.?mix(c,pic(sharp,us,k/sbox.zw),there):c; }
-float inFront(){ float m=mix(mat(fa,ua),mat(fb,ub),share); return there>0.?mix(m,mat(sharp,us),there):m; }
+  vec3 c=pic(fa,cut(ua,crop.xy),k/fbox.zw); if(ft>0.) c=mix(c,pic(fb,cut(ub,crop.zw),k/fbox.zw),share); return there>0.?mix(c,pic(sharp,us,k/sbox.zw),there):c; }
+float inFront(){ float m=mix(mat(fa,cut(ua,crop.xy)),mat(fb,cut(ub,crop.zw)),share); return there>0.?mix(m,mat(sharp,us),there):m; }
 // Less than one step of the screen's own colours, so that a sky has none.
 vec3 grain(vec3 c){ uvec2 v=uvec2(gl_FragCoord.xy)*1664525u+1013904223u; v.x+=v.y*1664525u; v.y+=v.x*1664525u; v^=v>>16u; v.x+=v.y*1664525u; v.y+=v.x*1664525u; return c+(float(v.x>>24u)+float(v.y>>24u)-255.)/255./255.; }`
 export const FILM_FS = `in vec2 px; out vec4 o; uniform vec3 floorInk; uniform vec2 rise,size; uniform float lift; ${FILM} // lift: on a phone on its side the ground stands higher on the left, under the links

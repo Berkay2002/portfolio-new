@@ -81,7 +81,7 @@ const Ear = ({ lang }: { lang: Locale }) => (
       <ul>
         {places.map((p, i) => (
           <li data-place={p.id} key={p.id}>
-            <button aria-label={`${words.hear[lang]} ${i + 1}`} className="mfl-shape" style={css({ "--heard": `url(${PICTURES}heard-${p.id}.webp)` })} type="button"><i /><i /></button>
+            <button aria-label={`${words.hear[lang]} ${i + 1}`} className="mfl-shape" style={css({ "--heard": `url(${PICTURES}heard-${p.id}.avif)` })} type="button"><i /><i /></button>
             <span className="mfl-place" role="status">{p.name[lang]}</span>
             <button aria-label={`${words.this[lang]}: ${i + 1}`} className="mfl-tap mfl-this" type="button">{words.this[lang]}</button>
           </li>

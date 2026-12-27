@@ -1,4 +1,4 @@
-import type { Film } from "@/components/site/flight";
+import type { Film, Picture } from "@/components/site/flight";
 
 type Box = { x: number; y: number; w: number; h: number };
 const VERTEX = "attribute vec2 p;varying vec2 u;uniform vec4 b;void main(){u=p;vec2 q=b.xy+p*b.zw;gl_Position=vec4(q.x*2.-1.,1.-q.y*2.,0.,1.);}";
@@ -29,12 +29,12 @@ export function front(c: HTMLCanvasElement) {
   }
   ["f", "m", "g", "n"].forEach((n, i) => gl.uniform1i(gl.getUniformLocation(program, n), i));
   const where = gl.getUniformLocation(program, "b"), share = gl.getUniformLocation(program, "t");
-  const has: (ImageBitmap | undefined)[] = [];
-  const hang = (unit: number, p: ImageBitmap) => {
+  const has: (Picture | undefined)[] = [];
+  const hang = (unit: number, p: Picture) => {
     if (has[unit] === p) return;
     has[unit] = p;
     gl.activeTexture(gl.TEXTURE0 + unit);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, p);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, p);
   };
   let empty = true;
   return {
@@ -45,7 +45,7 @@ export function front(c: HTMLCanvasElement) {
       empty = true;
     },
     // `next`: the picture after this one, and how much of it is seen already.
-    draw(picture: ImageBitmap, mattes: Pick<Film, "get">, k: number, box: Box, W: number, H: number, next?: { p: ImageBitmap; t: number }) {
+    draw(picture: Picture, mattes: Pick<Film, "get">, k: number, box: Box, W: number, H: number, next?: { p: Picture; t: number }) {
       const m = mattes.get(k), n = next && mattes.get(k + 1);
       if (!m || (next && !n)) return false;
       gl.viewport(0, 0, c.width, c.height);

@@ -62,7 +62,7 @@ export function Vokko({ t, lang, find }: { t: ReturnType<typeof texts>; lang: "e
           {parts.map((name, i) => (
             <div className={`vkk-tile vkk-${name}`} key={name}>
               <p>{w.parts[i]}</p>
-              <Pic className={name === "people" ? "narrow" : ""} lang={lang} m={find(name)} sizes="(min-width: 900px) 37vw, 95vw" />
+              <Pic className={name === "people" ? "narrow" : ""} lang={lang} m={find(name)} sizes={`(min-width: 900px) ${name === "servers" ? 47 : 37}vw, 95vw`} />
               {name === "people" ? <Pic className="wide" lang={lang} m={find("people-wide")} sizes="60vw" /> : null}
             </div>
           ))}

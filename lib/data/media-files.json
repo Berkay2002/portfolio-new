@@ -1019,15 +1019,25 @@
   "height": 1508,
   "bytes": 138437
  },
- "/images/projects/the-meridian/crown-poster-sm.webp": {
-  "width": 800,
-  "height": 450,
-  "bytes": 23016
+ "/images/projects/the-meridian/crown-poster-1720.avif": {
+  "width": 1720,
+  "height": 968,
+  "bytes": 48348
  },
- "/images/projects/the-meridian/crown-poster.webp": {
-  "width": 1600,
-  "height": 900,
-  "bytes": 66014
+ "/images/projects/the-meridian/crown-poster-2560.avif": {
+  "width": 2560,
+  "height": 1440,
+  "bytes": 83888
+ },
+ "/images/projects/the-meridian/crown-poster-860.avif": {
+  "width": 860,
+  "height": 484,
+  "bytes": 17029
+ },
+ "/images/projects/the-meridian/crown-poster.avif": {
+  "width": 3840,
+  "height": 2160,
+  "bytes": 145470
  },
  "/images/projects/the-meridian/flight/0000-t-sm.webp": {
   "width": 640,
@@ -2364,20 +2374,20 @@
   "height": 900,
   "bytes": 113506
  },
- "/images/projects/the-meridian/flight/heard-air.webp": {
-  "width": 1080,
-  "height": 300,
-  "bytes": 41444
+ "/images/projects/the-meridian/flight/heard-air.avif": {
+  "width": 3240,
+  "height": 900,
+  "bytes": 42151
  },
- "/images/projects/the-meridian/flight/heard-canyon.webp": {
-  "width": 1080,
-  "height": 300,
-  "bytes": 28234
+ "/images/projects/the-meridian/flight/heard-canyon.avif": {
+  "width": 3240,
+  "height": 900,
+  "bytes": 36431
  },
- "/images/projects/the-meridian/flight/heard-lower.webp": {
-  "width": 1080,
-  "height": 300,
-  "bytes": 36038
+ "/images/projects/the-meridian/flight/heard-lower.avif": {
+  "width": 3240,
+  "height": 900,
+  "bytes": 35254
  },
  "/images/projects/thesis/two-designs-sm.webp": {
   "width": 800,

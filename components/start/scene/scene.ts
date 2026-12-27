@@ -1,4 +1,4 @@
-import { type Cut as Coded, type Film as Flight, openFilm, readable } from '@/components/site/flight'
+import { best, type Cut as Coded, type Film as Flight, openFilm, type Picture, readable } from '@/components/site/flight'
 import { type Engine, painter, piston, R0, read, ROD, SHADERS } from './engine'
 import { context, move, mul, program, ready, target, texture, turn, bind, type Program, type Values } from './gl'
 import { FACE_FS, type Frame, GLASS_FS, type Layer, sheets } from './glasses'
@@ -12,8 +12,8 @@ type Letter = { x: number; w: number; v: number[]; i: number[]; vao: WebGLVertex
 type Cut = 't' | 'w'
 type Letters = Record<string, Record<Cut, { width: number; letters: Letter[] }>>
 type Face = { w: number; h: number; lens: Vec[][] }
-type FilmTrack = { n: number; track: Vec3[]; from: number; group: number; rest: Vec; cuts: Record<string, Omit<Coded, 'dir'>>; drift: { from: number; most: number[] } } // the last five: what a large screen gets (design/tools/film4k.py)
-type FilmNow = { fa: WebGLTexture; fb: WebGLTexture; ft: number; slide: Vec3; fbox: number[]; sun: Vec; horizon: number }
+type FilmTrack = { n: number; track: Vec3[]; from: number; tall: number; group: number; rest: Vec; cuts: Record<string, Omit<Coded, 'dir'>>; drift: { from: number; most: number[] } } // the last six: the film a large screen and a phone get (design/tools/film4k.py)
+type FilmNow = { fa: WebGLTexture; fb: WebGLTexture; ft: number; slide: Vec3; crop: number[]; fbox: number[]; sun: Vec; horizon: number }
 type Sharp = { i: number; tex: WebGLTexture; set: string }
 type Slot = { tex: WebGLTexture; i: number; large: boolean }
 type Place = { x?: number; y: number; cap: number }
@@ -74,7 +74,7 @@ export async function start(stage: HTMLElement): Promise<Scene | null> {
 
   const none = gl.createVertexArray()
   const full = (p: Program, values: Values) => { bind(gl, p, { size: [W, H], ...values }); gl.bindVertexArray(none); gl.drawArrays(gl.TRIANGLES, 0, 3) }
-  const upload = (img: ImageBitmap, t = texture(gl)) => { gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, img); return t }
+  const upload = (img: Picture, t = texture(gl)) => { gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, img); return t }
   const buffer = (kind: number, data: AllowSharedBufferSource) => { gl.bindBuffer(kind, gl.createBuffer()); gl.bufferData(kind, data, gl.STATIC_DRAW) }
 
   // ---- geometry
@@ -131,26 +131,40 @@ export async function start(stage: HTMLElement): Promise<Scene | null> {
   }
 
   // ---- film frames
-  // Phones, slow nets and the first moments have the light set: small pictures, one for each frame. A large screen has the film cut from the 4K master,
-  // unpacked by the browser's own decoder.
+  // Slow nets and the first moments have the light set: small pictures, one for each frame. A large screen has the film cut from the 4K master, unpacked by
+  // the browser's own decoder, and so has a phone whose own chip can do it, in its upright crop. That and every fourth small picture weigh no more than all of them.
   const frames: Blob[] = [], bitmaps = new Map<number, ImageBitmap | null>(), slots: Slot[] = [0, 1, 2].map(() => ({ tex: texture(gl), i: -1, large: false }))
   let drift: WebGLTexture | null = null // how everything moves between two frames, in the same cut as they have. Without it they are only faded into each other.
-  let set = '', hurry = () => {}, engineCame = () => {}, flight: Flight | undefined, opening = false, able4k = true, plays4k = false, began = false
+  let set = '', hurry = () => {}, engineCame = () => {}, flight: Flight | undefined, opening = false, able4k = true, plays4k = false, began = false, tired = false
   const moved = new Promise<void>((r) => (hurry = () => { began = true; r() })), engine = new Promise<void>((r) => (engineCame = r))
   const wide4k = () => L.film[2]! * canvas.width / W // how many of the screen's pixels the film is wide
+  const first = () => (large ? film.from : film.tall)
+  // On a phone the film is only the part of the square that an upright screen shows. `view` as in drawFilm.
+  const CROP = [372 / 2160, 1408 / 2160] as const, within = ([x, , w]: number[], view = 1) => { const at = (px: number) => (W / 2 + (px - W / 2) * view - x!) / w!; return at(0) > CROP[0] && at(W) < CROP[0] + CROP[1] }
   async function openFlight() {
-    if (flight || opening || !large) return
+    const phone = !entire && within(L.film) && !tired && !net?.saveData && !/2g|3g/.test(net?.effectiveType ?? '') && pace < 500 && ((navigator as { deviceMemory?: number }).deviceMemory ?? 4) >= 4
+    if (flight || opening || !(large || phone)) return
     opening = true
-    const of = (k: string) => ({ ...film.cuts[k]!, dir: `/scene/film/${k}/` }), most = film.cuts['av1-4k']!
+    const of = (k: string) => ({ ...film.cuts[k]!, dir: `/scene/film/${k}/` }), most = film.cuts['av1-4k']!, here = set
+    if (phone && !large) {
+      for (const c of best(['av1-t', 'hevc-t'].map(of))) {
+        const d = await navigator.mediaCapabilities?.decodingInfo({ type: 'file', video: { contentType: `video/mp4; codecs="${c.codec}"`, width: c.w, height: c.h, bitrate: 8e6, framerate: 30 } }).catch(() => undefined)
+        if (!(d?.smooth && d.powerEfficient && await readable([c])) || set !== here || dead) continue
+        flight = openFilm(c, film.n, () => {}, (k) => k >= film.tall, { piece: film.group, key: film.group })
+        break
+      }
+      return
+    }
     // The 4K film only for a screen that shows more than 2560, and a machine whose own chip unpacks it.
     const easy = able4k && wide4k() > 2560 * 1.05 && ((navigator as { deviceMemory?: number }).deviceMemory ?? 8) >= 8 && await navigator.mediaCapabilities?.decodingInfo({ type: 'file', video: { contentType: `video/mp4; codecs="${most.codec}"`, width: most.w, height: most.h, bitrate: 4e7, framerate: 30 } }).then((d) => d.smooth && d.powerEfficient, () => false)
     const cut = await readable([...(easy ? ['av1-4k'] : []), 'av1', 'hevc'].map(of))
     plays4k = !!cut?.dir.endsWith('-4k/')
-    if (cut && !dead) flight = openFilm(cut, film.n, () => {}, (k) => k >= film.from, { piece: film.group, key: film.group })
+    if (cut && !dead && set === here) flight = openFilm(cut, film.n, () => {}, (k) => k >= film.from, { piece: film.group, key: film.group })
   }
   async function loadFilm() {
     const want = entire ? 'w' : 't'
     if (set === want) { if (began) await openFlight(); return } // a window made larger
+    flight?.stop(); flight = undefined; opening = false
     set = want; drift = null; frames.length = 0; slots.forEach((s) => { s.i = -1; s.large = false })
     for (const b of bitmaps.values()) b?.close()
     bitmaps.clear()
@@ -172,27 +186,29 @@ export async function start(stage: HTMLElement): Promise<Scene | null> {
     if (entire) slides()
     await Promise.all(order.splice(0, 9).map(get))
     // With the film one does not need the small pictures between these. On a slower net they come first, and then the film, however slow the start was.
-    const need = () => order.length && set === want && !(flight && !flight.broken())
-    const next = async () => { while (need()) await get(order.shift()!).catch(() => {}) }
-    more = () => { if (need()) next().catch(console.error) }
+    const need = () => (set !== want || !order.length ? -1 : !flight || flight.broken() ? 0 : large ? -1 : order.findIndex((i) => i < film.tall + 4 || i % 4 === 0)) // the next small picture's place in the row
+    const next = async () => { for (let k; (k = need()) >= 0;) await get(order.splice(k, 1)[0]!).catch(() => {}) }
+    more = () => { if (need() >= 0) next().catch(console.error) }
+    lacks = () => need() >= 0
+    if (!entire) await openFlight()
     await Promise.all([next(), next(), engine.then(() => Promise.all([next(), next(), next(), next()]))]) // the engine first
     if (!entire && !net?.saveData) await slides() // a phone has all its pictures first
     await openFlight()
   }
-  let more = () => {}
+  let more = () => {}, lacks = () => true
   function wantFrame(i: number) {
     if (bitmaps.has(i) || !frames[i]) return
     bitmaps.set(i, null)
     createImageBitmap(frames[i], { colorSpaceConversion: 'none' }).then((b) => bitmaps.set(i, b), () => bitmaps.delete(i))
   }
   // The nearest picture there is, the sharp film's before a small one that is not much nearer.
-  function frameTex(i: number, keep?: Slot): Slot {
-    const off = (k: number) => Math.abs(k - i), hit = slots.find((s) => s.i === i && s.large)
+  function frameTex(i: number, sees: boolean, keep?: Slot): Slot { // sees: the film shows all that is asked for
+    const off = (k: number) => Math.abs(k - i), hit = sees && slots.find((s) => s.i === i && s.large)
     if (hit) return hit
-    const big = large ? flight?.near(i, film.n) : undefined
+    const big = sees ? flight?.near(i, film.n) : undefined
     let k = -1
     for (const [j, b] of bitmaps) if (b && (k < 0 || off(j) < off(k))) k = j
-    const use = big && (k < 0 || off(big[0]) <= off(k) + (i < film.from ? 0 : film.group))
+    const use = big && (k < 0 || off(big[0]) <= off(k) + (i < first() ? 0 : large ? film.group : 1))
     if (use) k = big[0]
     if (k < 0) return slots[0]!
     const same = slots.find((s) => s.i === k && s.large === !!use)
@@ -205,8 +221,8 @@ export async function start(stage: HTMLElement): Promise<Scene | null> {
   // a moment after that) and not before, and only where the screen can show it. `aim`: the frame one is on the way to.
   let sharp: Sharp | null = null, asking = '', there = 0, pace = 0, stood = 0
   function sharpen(f: number, aim: number, stays: boolean, resting: boolean, dt: number) {
-    const [x, , w, h] = L.film as [number, number, number, number], close = !entire && x + w * 372 / 2160 < 1 && x + w * 1780 / 2160 > W - 1
-    const want = large ? 'w4' : close ? 't2' : 'w2', i = large ? clamp(Math.round(aim), ...film.rest) : clamp(2 * Math.round(aim / 2), 44, 106), key = `${want}/${i}`
+    const h = L.film[3]!, upright = !entire && within(L.film)
+    const want = large ? 'w4' : upright ? 't2' : 'w2', i = large ? clamp(Math.round(aim), ...film.rest) : clamp(2 * Math.round(aim / 2), 44, 106), key = `${want}/${i}`
     const may = large || (h * (canvas.width / W) > (tall ? 960 : 810) * 1.05 && !net?.saveData && !/2g|3g/.test(net?.effectiveType ?? '') && pace < 500)
     if (stays && may && !(sharp?.i === i && sharp.set === want) && asking !== key && there === 0) {
       asking = key
@@ -221,20 +237,21 @@ export async function start(stage: HTMLElement): Promise<Scene | null> {
   }
   const sharpBox = ([x, y, w, h]: number[]) => (sharp?.set === 't2' ? [x! + w! * 372 / 2160, y!, w! * 1408 / 2160, h!] : !entire ? [x! - w! * 840 / 2160, y!, w! * 3840 / 2160, h!] : [x!, y!, w!, h!])
   let before = 0, heading = 1
-  function filmState(f: number, fbox: number[]): FilmNow {
+  function filmState(f: number, fbox: number[], view: number): FilmNow {
     const a = Math.floor(f), b = Math.min(a + 1, film.n - 1)
     let close = 0
     if (a !== before) heading = Math.sign(a - before)
-    if (flight && large) flight.want(Math.max(a, film.from), heading, began ? Math.ceil(film.n / film.group) : 2)
+    if (flight) flight.want(Math.max(a, first()), heading, began && (large || !lacks()) ? Math.ceil(film.n / film.group) : 2)
     before = a
     if (flight?.broken()) more()
     for (let k = -3; k < 9; k++) if (frames[a + k]) { wantFrame(a + k); close++ }
     if (close < 3) for (let k = 0; k < film.n; k++) if (frames[k] && Math.abs(k - a) <= 16) wantFrame(k) // early on only every sixteenth is here
     for (const [k, bmp] of bitmaps) if (bmp && Math.abs(k - a) > 18) { bmp.close(); bitmaps.delete(k) }
-    const A = frameTex(a), B = frameTex(b, A), at = film.track[a]!, to = film.track[b]!, t = A.i === a && B.i === b ? f - a : 0 // two frames far apart are never laid over each other
+    const sees = large || (!entire && within(fbox, view)), A = frameTex(a, sees), B = frameTex(b, sees, A), at = film.track[a]!, to = film.track[b]!, t = A.i === a && B.i === b ? f - a : 0 // two frames far apart are never laid over each other
     const [sx, sy, hz] = at.map((v, i) => mix(v, to[i]!, t)) as Vec3, x = entire ? sx : (sx * 1920 - 420) / 1080, [bx, by, bw, bh] = fbox as [number, number, number, number]
     const most = drift && A.i === a ? (film.drift.most[a - film.drift.from] ?? 0) * (entire ? 1 : 3840 / 2160) : 0
-    return { fa: A.tex, fb: B.tex, ft: t, slide: [2 * (a - film.drift.from), most, sharp ? clamp(sharp.i - a - t, -1, 1) : 0], fbox, sun: [bx + x * bw, by + sy * bh], horizon: by + hz * bh }
+    const part = ({ large: film }: Slot) => (film && !large ? [1 / CROP[1], -CROP[0] / CROP[1]] : [1, 0])
+    return { fa: A.tex, fb: B.tex, ft: t, crop: [...part(A), ...part(B)], slide: [2 * (a - film.drift.from), most, sharp ? clamp(sharp.i - a - t, -1, 1) : 0], fbox, sun: [bx + x * bw, by + sy * bh], horizon: by + hz * bh }
   }
 
   // ---- drawing
@@ -253,7 +270,7 @@ export async function start(stage: HTMLElement): Promise<Scene | null> {
   // `view` is how much more of the world than the screen's own is drawn: a small glass far away shows a wide sky.
   function drawFilm(F: FilmNow, y: number, view: number) {
     const x_ = (x: number) => W / 2 + (x - W / 2) / view, y_ = (y: number) => H / 2 + (y - H / 2) / view, box = ([x, y, w, h]: number[]) => [x_(x!), y_(y!), w! / view, h! / view]
-    const U: Values = { fa: F.fa, fb: F.fb, ft: F.ft, drift: drift ?? F.fa, slide: F.slide, fbox: box(F.fbox), crisp: large ? canvas.width / W : 0, sharp: sharp?.tex ?? F.fa, there: sharp ? ease(there) : 0, sbox: box(sharpBox(F.fbox)) }
+    const U: Values = { fa: F.fa, fb: F.fb, ft: F.ft, drift: drift ?? F.fa, slide: F.slide, crop: F.crop, fbox: box(F.fbox), crisp: large ? canvas.width / W : 0, sharp: sharp?.tex ?? F.fa, there: sharp ? ease(there) : 0, sbox: box(sharpBox(F.fbox)) }
     rt.film.begin(...pw()); gl.disable(gl.BLEND)
     full(P.film!, { ...U, floorInk: VIOLET, lift: !tall && V <= 520 ? 100 / view : 0, rise: (tall ? [Math.min(V * 0.6, L.say[1]! - 120), Math.min(V * 0.9, L.say[1]! + 70)] : [Math.min(V * 0.7, L.say[1]! - 60), Math.min(V * 0.97, L.say[1]! + 60)]).map(y_) }); over()
     // The word rises out of the clouds behind the tower, like the light does, and stays high in the sky, where only the spires pass in
@@ -340,7 +357,7 @@ export async function start(stage: HTMLElement): Promise<Scene | null> {
       const f = flown(y) + (calm ? 4 : 5 * Math.sin(time * 0.3)) * (1 - ease(clamp(y / 0.8))), rests = (y: number) => y >= POUR[1] && y <= TURNS[1]![0]
       const at = sharpen(f, flown(goal), stood > 80 && rests(goal), rested > (large ? 40 : 140) && rests(y), since), breath = !large ? 1 : Math.max(1 - ease(seg(y, [0.7, 1.2])), wide4k() < 3700 ? ease(there) : 0) // on a large screen only where the picture has pixels to spare for it
       const k = calm ? 1 : 1 + 0.006 * (1 - Math.cos(time * 0.3)) * breath, [x, top, w, h] = L.film as [number, number, number, number]
-      F = filmState(clamp(at, 0, film.n - 1.001), [W / 2 + (x - W / 2) * k, H / 2 + (top - H / 2) * k, w * k, h * k])
+      F = filmState(clamp(at, 0, film.n - 1.001), [W / 2 + (x - W / 2) * k, H / 2 + (top - H / 2) * k, w * k, h * k], t0 < 1 ? wide(t0) : 1)
       drawFilm(F, y, t0 < 1 ? wide(t0) : 1)
     }
     else flight?.sleep() // for one who turns back the sun covers the screen until it is awake again
@@ -441,6 +458,7 @@ export async function start(stage: HTMLElement): Promise<Scene | null> {
     if (slow > 24 && quality > 0.7 && now - born > 4000 && !dense) {
       slow = 0; kept = now
       if (plays4k && y < SUN[1]) { able4k = plays4k = opening = false; flight?.stop(); flight = undefined; openFlight().catch(console.error) } // the film at 2560 while it moves; where one rests the 4K still comes as before
+      else if (flight && !large) { tired = true; flight.stop(); flight = undefined; more() } // a phone that can't keep up goes back to the small pictures
       else { quality -= 0.15; tries++; layout() }
     }
     else if (quality < 1 && slow < 18 && now - kept > 5000 && tries < 3) { quality = 1; kept = now; layout() }
@@ -470,12 +488,12 @@ export async function start(stage: HTMLElement): Promise<Scene | null> {
     run: () => run(true),
     // in screens and screens a second; far away once the stage has left the window
     place: () => (running ? { y, speed } : { y: 99, speed: 0 }),
-    loaded: () => { ask(); return !!motor && !!shotTex.t && !!shotTex.w && !!drift && (frames.filter(Boolean).length === film.n || (flight?.loaded() ?? 0) >= (film.n - film.from) / film.group) },
+    loaded: () => { ask(); return !!motor && !!shotTex.t && !!shotTex.w && !!drift && (frames.filter(Boolean).length === film.n || (!lacks() && (flight?.loaded() ?? 0) >= (film.n - first()) / film.group)) },
     async at(yy, time, pictures = 10) { // for recordings, frame by frame
       running = false; most = pictures
       const rest = yy >= POUR[1] && yy <= TURNS[1]![0]
       rested = stood = rest ? 999 : 0; since = 999; goal = yy
-      for (let i = 0; i < 90; i++) { render(yy, time); if (![...bitmaps.values()].includes(null) && bitmaps.size && (!rest || there === 1) && (!flight || yy >= SUN[1] || flight.has(Math.max(before, film.from)))) break; await new Promise((r) => setTimeout(r, 12)) }
+      for (let i = 0; i < 90; i++) { render(yy, time); if (![...bitmaps.values()].includes(null) && bitmaps.size && (!rest || there === 1) && (!flight || yy >= SUN[1] || flight.has(Math.max(before, first())))) break; await new Promise((r) => setTimeout(r, 12)) }
       render(yy, time); gl.finish()
     },
   }

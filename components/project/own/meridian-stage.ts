@@ -1,5 +1,5 @@
 import type { Locale } from "@/types";
-import { type Cut, type Film, openFilm, readable } from "@/components/site/flight";
+import { type Cut, type Film, openFilm, type Picture, readable } from "@/components/site/flight";
 import data from "./meridian-flight.json";
 import { front } from "./meridian-front";
 import { DIAL, EYE, FIRST, lines, LONG, placeOf, RING, ringAt, screenAt, secondOf } from "./meridian-map";
@@ -160,7 +160,7 @@ export async function start(el: HTMLElement, lang: Locale) {
     return i.complete && i.naturalWidth ? i : undefined;
   }
   const pictures = (k: number) => (edges?.get(k) && tower?.get(k)) ?? film?.get(k), cutouts = { get: (k: number) => (tower?.get(k) && edges?.get(k)) ?? mattes?.get(k) };
-  let hung: ImageBitmap | undefined; // the picture that hangs on the canvas
+  let hung: Picture | undefined; // the picture that hangs on the canvas
   const fading = (k: number) => said.some((s) => (k > s.from && k < s.from + 14) || (k > s.to - 14 && k < s.to)); // no rest where a line is half there
   const rests = [...data.rests.filter((k) => !fading(k)), RING].map((k) => ({ k, u: screenAt(k) }));
   function paint(k: number, u: number) {
