@@ -33,23 +33,27 @@ void main(){
   c = vec4(mix(col, vec3(.9, .97, 1.), ring), max(a, ring));
 }`;
 
-export function light(canvas: HTMLCanvasElement, box: HTMLElement, pictures: { out: HTMLImageElement; inside: HTMLImageElement; map: HTMLImageElement }) {
+export async function light(canvas: HTMLCanvasElement, box: HTMLElement, pictures: { out: HTMLImageElement; inside: HTMLImageElement; map: HTMLImageElement }) {
   const g = canvas.getContext("webgl2", { alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: "low-power" });
   if (!g) return null;
   const prog = g.createProgram();
   for (const [kind, text] of [[g.VERTEX_SHADER, VERT], [g.FRAGMENT_SHADER, FRAG]] as const) { const s = g.createShader(kind)!; g.shaderSource(s, text); g.compileShader(s); g.attachShader(prog, s); }
   g.linkProgram(prog);
-  if (!g.getProgramParameter(prog, g.LINK_STATUS)) return null;
-  g.useProgram(prog);
-  const at = (n: string) => g.getUniformLocation(prog, n), uL = at("L"), uLit = at("lit"), uJolt = at("jolt"), uPx = at("px"), uHot = at("hot");
-  [pictures.out, pictures.inside, pictures.map].forEach((img, i) => {
+  // One picture at a time, so the page can answer in between; the browser gets the program ready meanwhile.
+  const rest = () => new Promise((ok) => setTimeout(ok, 20));
+  for (const [i, img] of [pictures.out, pictures.inside, pictures.map].entries()) {
+    await rest();
     g.activeTexture(g.TEXTURE0 + i); g.bindTexture(g.TEXTURE_2D, g.createTexture());
     g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL, !i);
     g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, img); g.generateMipmap(g.TEXTURE_2D);
     g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, i === 2 ? g.LINEAR : g.LINEAR_MIPMAP_LINEAR);
     for (const w of [g.TEXTURE_WRAP_S, g.TEXTURE_WRAP_T]) g.texParameteri(g.TEXTURE_2D, w, g.CLAMP_TO_EDGE);
-    g.uniform1i(at("OIM"[i]!), i);
-  });
+  }
+  await rest();
+  if (!g.getProgramParameter(prog, g.LINK_STATUS)) return null;
+  g.useProgram(prog);
+  const at = (n: string) => g.getUniformLocation(prog, n), uL = at("L"), uLit = at("lit"), uJolt = at("jolt"), uPx = at("px"), uHot = at("hot");
+  for (const i of [0, 1, 2]) g.uniform1i(at("OIM"[i]!), i);
   const tabs = new Map([...box.querySelectorAll<HTMLElement>("[data-find]")].map((t) => [t.dataset.find!, t]));
 
   type Find = (typeof FINDS)[number] | typeof HOMES;

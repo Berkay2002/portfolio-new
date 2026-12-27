@@ -19,10 +19,10 @@ export function Bars({ lang, eager, sizes = "(orientation: portrait) min(92vw, 5
       return [Math.round(el.clientWidth * dpr), Math.round(el.clientHeight * dpr)] as [number, number];
     };
     let steps = 0;
-    w.onmessage = () => done({
+    w.onmessage = () => done(() => ({
       start: () => ask("start"), size: () => ask({ size: size() }), step: () => { steps++; }, draw: () => { if (steps) ask({ steps }); steps = 0; },
       point: (u, v) => ask({ point: [u, v] }), release: () => ask("release"),
-    });
+    }));
     const first = size(), sheet = el.transferControlToOffscreen();
     ask({ canvas: sheet, sheet: `/images/list/kliv-${lang}-parts-${first[0] > 1300 ? 2000 : first[0] > 800 ? 1200 : 760}.avif`, size: first }, [sheet]);
   }));

@@ -73,3 +73,4 @@
   .own .stk-command { margin-top: min(14svh, 120px); }
   .stk-end > .when { margin-bottom: min(16svh, 140px); }
 }
+.stk-block[aria-pressed="true"] i { box-shadow: 0 0 0 1.5px #14204a; }

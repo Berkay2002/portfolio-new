@@ -72,3 +72,4 @@
   .own.mtk .mtk-sew { padding-top: 110px; }
   .own.mtk .mtk-from { padding-bottom: 84px; }
 }
+.mtk-patches [aria-pressed="true"] i { box-shadow: 0 0 0 1.5px #14204a; }

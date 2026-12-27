@@ -2,8 +2,7 @@
 
 import { type ComponentType, lazy } from "react";
 
-// The parts one can use, each in a file of its own, so that a page loads its own and not those of all the others: all projects are one route, and what a page
-// here imports directly ends up in one file that every project page loads. A new part gets a line here. (A server page can't show a lazy part itself, so it gets a function round it.)
+// The parts one can use, each in a file of its own, fetched after the page itself. A new part gets a line here. (A server page can't show a lazy part itself, so it gets a function round it.)
 function part<P extends object>(load: () => Promise<ComponentType<P>>) {
   const Part = lazy(() => load().then((c) => ({ default: c }))) as unknown as ComponentType<P>;
   return function Loaded(p: P) { return <Part {...p} />; };

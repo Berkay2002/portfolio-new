@@ -1,5 +1,6 @@
 /* The pages that are composed by hand after the first screen (own/). Each one is built from a shape of the project itself. */
 
+html { /* one step more weight: layout.tsx says why */
 .own { overflow-x: clip; } /* what spills over the edge of the screen never makes a phone's page wider */
 .band { position: relative; overflow: clip; background: var(--field); color: var(--ink); padding: clamp(72px, 9vw, 180px) 0; }
 .band + .band { margin-top: -1px; } /* no hairline of the page between two colours */
@@ -71,6 +72,8 @@
     .thes .dot { animation: along linear both; animation-timeline: --way; animation-range: cover 12% cover 88%; }
   }
 }
+}
+
 @keyframes take { from { transform: none; } to { transform: translateY(-120px); } }
 @keyframes hour { from { transform: rotate(150deg); } to { transform: rotate(270deg); } }
 @keyframes minute { from { transform: rotate(0deg); } to { transform: rotate(1440deg); } }

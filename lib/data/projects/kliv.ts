@@ -62,7 +62,6 @@ export const kliv: Project = {
     "Webbplats för Kliv, en idrottsförening för barn och unga i Norra Botkyrka med judo på måndagar och aktiviteter på skolloven. Föreningen sköter sina aktiviteter i Google Kalender eller på en enkel adminsida, och en administratör väljer vilka som ska mejlas till prenumeranterna.",
   technologies: ["Next.js", "TypeScript", "PostgreSQL", "Google Calendar API", "Clerk"],
   link: "https://www.klivif.se",
-  image: "/images/projects/kliv.webp",
   imageAlt: "Kliv’s start page: judo for children, with the week drawn as seven bars and Monday in red",
   imageAltSv: "Klivs startsida: judo för barn, med veckan ritad som sju staplar och måndagen i rött",
   detailedDescription:

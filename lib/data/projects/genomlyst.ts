@@ -76,7 +76,6 @@ export const genomlyst: Project = {
   link: "https://genomlyst.berkay.se",
   linkLabel: "Open Genomlyst",
   linkLabelSv: "Öppna Genomlyst",
-  image: "/images/projects/genomlyst/report-poster.avif",
   imageAlt:
     "Genomlyst report for an example housing association: grade D with a breakdown, and each figure placed as weak, okay or good with its page reference",
   imageAltSv: "Genomlyst-rapport för en exempelförening: betyg D med uppdelning, och varje nyckeltal på Svag, Okej eller Bra med sin sidhänvisning",
@@ -126,7 +125,6 @@ export const genomlyst: Project = {
     "Live på genomlyst.berkay.se sedan den 24 oktober 2026: ladda upp en rapport och få betyget med uppdelning, nyckeltal med sidhänvisningar, en jämförelse och en beräkning av månadskostnaden. Tre rapporter i månaden är gratis, och tre exempelrapporter med ändrade namn visar hur det fungerar.",
   gallery: [
     {
-      image: "/images/projects/genomlyst/report-poster.avif",
       alt: "Genomlyst report with grade D and every figure across three zones",
       caption:
         "A report: the grade with its points per group, and every figure in its zone with the page it came from",
@@ -134,7 +132,6 @@ export const genomlyst: Project = {
         "En rapport: betyget med poäng per grupp och varje nyckeltal i sin zon med sidan det kommer från",
     },
     {
-      image: "/images/projects/genomlyst/compare.webp",
       alt: "Genomlyst comparison of three example associations",
       caption:
         "Compare: three associations side by side, with a summary worked out from the figures",
@@ -142,7 +139,6 @@ export const genomlyst: Project = {
         "Jämför: tre föreningar sida vid sida, med en sammanfattning räknad ur siffrorna",
     },
     {
-      image: "/images/projects/genomlyst/monthly-cost-poster.avif",
       alt: "Genomlyst monthly cost projection for a 70 sqm apartment",
       caption:
         "Monthly cost: the buyer’s own loan and rate, today and after a one-point rate rise",

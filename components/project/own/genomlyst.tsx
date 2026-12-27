@@ -174,12 +174,12 @@ export function Genomlyst({ t, lang, find }: { t: ReturnType<typeof texts>; lang
           <div className="gnl-same"><h2 className="title">{s.code}</h2><Again t={s} /></div>
           <div className="gnl-now">
             <p className="title">{s.now}</p>
-            <Pic className="melt if-wide" lang={lang} m={find("report", "film") ?? find("report")} say />
-            <Pic className="melt if-narrow" lang={lang} m={find("report-phone", "film") ?? find("report-phone")} say />
+            <Pic className="melt if-wide" lang={lang} m={find("report", "film")} say />
+            <Pic className="melt if-narrow" lang={lang} m={find("report-phone", "film")} say />
           </div>
         </div>
         <div className="gnl-end">
-          {find("monthly-cost", "film") ? <Near className="gnl-cost" find={find} kind="film" lang={lang} name="monthly-cost" /> : <Near className="cost" find={find} lang={lang} name="monthly-cost" />}
+          <Near className="gnl-cost" find={find} kind="film" lang={lang} name="monthly-cost" />
           <p className="title">{s.free}</p>
           {t.part}{t.more}
         </div>

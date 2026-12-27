@@ -22,16 +22,15 @@ export function pictures(p: Project) {
 }
 
 // How the first screen is composed (lead.tsx), and what is left for the rest of the page.
-export function stage(p: Project) {
+export function stage(p: Project, art: boolean) {
   const found = pictures(p);
   const near = p.id === "stackkit" ? found.close : undefined; // whole parts of the page, where the wide picture cuts one
   // Where there is no phone screen, a phone sees the close version of the wide picture first.
   const same = !near && !found.tall && found.close && found.wide && stem(found.close.src) === `${stem(found.wide.src)}-close` ? found.close : undefined;
-  const drawn = p.id in opens;
+  const drawn = art || p.id in opens;
   if (same && !drawn) return { lead: "screen" as const, wide: found.wide, tall: same, rest: found.rest };
   const { wide, tall, rest } = near ? { ...found, wide: near } : found;
   const all = [wide, tall, ...rest].filter((m) => m !== undefined);
-  if (p.id === "the-meridian" && wide) return { lead: "film" as const, wide, rest };
   // The engine on the first screen is made from the same model as the two renders.
   if (p.id === "ignition-lab") return { lead: "engine" as const, wide, rest: all.filter((m) => m.screen) };
   if (p.id === "genomlyst") return { lead: "house" as const, rest: all }; // the same house as in the list
@@ -40,8 +39,7 @@ export function stage(p: Project) {
   if (p.id === "kliv") return { lead: "bars" as const, rest: all }; // the same bars as in the list
   if (drawn) return { lead: "bare" as const, rest: all }; // the drawing comes first
   if (!wide && !tall) return { lead: "bare" as const, rest };
-  const r = wide && !wide.screen && !near ? wide.width / wide.height : 0;
-  if (wide && r) return { lead: r < 1.1 ? ("disc" as const) : ("scene" as const), wide, rest: tall ? [tall, ...rest] : rest };
+  if (wide && !wide.screen && !near) return { lead: "scene" as const, wide, rest: tall ? [tall, ...rest] : rest };
   return { lead: "screen" as const, wide, tall, rest };
 }
 export type Stage = ReturnType<typeof stage>;

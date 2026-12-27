@@ -58,7 +58,6 @@
 @keyframes gnl-hit { from { opacity: 0; transform: scale(1.35); } }
 
 .gnl-end { padding: 14vw var(--m) 0; } .gnl-end > * + * { margin-top: 9vw; }
-.gnl .cost { --z: 111.5%; --x: -5.75%; --y: -8.9%; --ar: 1.79; } /* the paper with the sum, without the page around it */
 .gnl-end .facts .title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .gnl-end .facts > div { margin: 0; } .gnl-end .facts p:first-child { font-size: 1.5rem; font-weight: 650; line-height: 1.22; }
 .gnl-end .more { padding: 0; }
 

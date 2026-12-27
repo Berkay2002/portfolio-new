@@ -1,7 +1,3 @@
-import { Square } from "@/components/list/scenes/albyradet";
-import { House } from "@/components/list/scenes/genomlyst";
-import { Bars } from "@/components/list/scenes/kliv";
-import { VoxelWorld } from "@/components/list/scenes/voxel-project";
 import { Word } from "@/components/site/word";
 import { look, nameOf, wordOf } from "@/lib/site/fields";
 import { fit } from "@/lib/site/type";
@@ -9,7 +5,6 @@ import type { Locale, Project } from "@/types";
 import type { Stage } from "./content";
 import { words } from "./copy";
 import { Cut } from "./own/lazy";
-import { Meridian } from "./own/meridian";
 import { Shot } from "./picture";
 import { notes, opens } from "./sketch";
 
@@ -22,14 +17,14 @@ const engine = {
 
 // Phones: the whole first screen, down to under the button, is never taller than what is seen when the visit begins. The picture takes
 // what the word and the text leave (.fit in project.css). This is the height it stops at, in hundredths of the width.
-const most: Record<string, number> = { albyradet: 208, atom: 194, "fractured-crown": 225, genomlyst: 185, "ignition-lab": 201, inkwell: 194, kliv: 212, medieteknik: 194, "perfect-six": 214, "primitive-ui": 190, "solar-system": 196, spotifast: 199, statsforspotify: 210, vokko: 176, "voxel-project": 193 };
+const most: Record<string, number> = { albyradet: 208, "fractured-crown": 225, genomlyst: 185, "ignition-lab": 201, inkwell: 194, kliv: 212, medieteknik: 194, "solar-system": 196, statsforspotify: 210, vokko: 176, "voxel-project": 193 };
 
 // A short name would fill a wide screen by itself. These are lower there, so the drawing after them (story.tsx) is on the first screen too.
-const lower = new Set(["free-tv-addon", "researcher"]);
+const lower = new Set(["researcher"]);
 
 // The first screen: the word and the picture stand in each other, in the way that suits the picture (stage() in content.ts).
-// The sentence and the links come in as children.
-export function Lead({ project, lang, stage, children }: { project: Project; lang: Locale; stage: Stage; children: React.ReactNode }) {
+// The sentence and the links come in as children, and `art` is the scene from the list for those that have it here too (handed over by the page).
+export function Lead({ project, lang, stage, art, children }: { project: Project; lang: Locale; stage: Stage; art?: React.ReactNode; children: React.ReactNode }) {
   const lines = wordOf(project, lang);
   const two = lines.length > 1;
   const ratio = (tall: number, wide: number) => (two ? ([3.4, 9.5] as const) : ([tall, wide] as const));
@@ -49,9 +44,6 @@ export function Lead({ project, lang, stage, children }: { project: Project; lan
   const room = (style?: React.CSSProperties) => ({ ...style, "--most": `${most[project.id]}vw` }) as React.CSSProperties;
 
   switch (stage.lead) {
-    // The Meridian: the first screen is the beginning of the whole page's flight.
-    case "film":
-      return <Meridian lang={lang}>{children}</Meridian>;
     case "engine":
       return (
         <section {...here} className={`${root} thing`} style={room()}>
@@ -65,7 +57,7 @@ export function Lead({ project, lang, stage, children }: { project: Project; lan
       return (
         <section {...here} className={`${root} thing house`} style={room()}>
           {word(2, 5.4)}
-          <div className="view"><House alt={words.house[lang]} eager lang={lang} pause={[words.pause[lang], words.play[lang]]} sizes="(max-width: 599px) 92vw, min(56vw, 86svh)" /></div>
+          <div className="view">{art}</div>
           {say}
         </section>
       );
@@ -83,7 +75,7 @@ export function Lead({ project, lang, stage, children }: { project: Project; lan
       return (
         <section {...here} className={`${root} thing world`} style={room()}>
           {word(2, 5.4)}
-          <div className="view"><VoxelWorld alt={words.world[lang]} eager pause={[words.pause[lang], words.play[lang]]} sizes="(max-width: 599px) 84vw, 80svh" /></div>
+          <div className="view">{art}</div>
           {say}
         </section>
       );
@@ -92,7 +84,7 @@ export function Lead({ project, lang, stage, children }: { project: Project; lan
       return (
         <section {...here} className={`${root} thing court`} style={room()}>
           {word(2, 5.4)}
-          <div className="view"><Square alt={words.square[lang]} eager pause={[words.pause[lang], words.play[lang]]} sizes="(max-width: 599px) 92vw, min(56vw, 86svh)" /></div>
+          <div className="view">{art}</div>
           {say}
         </section>
       );
@@ -101,16 +93,7 @@ export function Lead({ project, lang, stage, children }: { project: Project; lan
       return (
         <section {...here} className={`${root} thing hung`} style={room()}>
           {word(2, 5.8)}
-          <div className="view"><Bars alt={words.bars[lang]} eager lang={lang} pause={[words.pause[lang], words.play[lang]]} sizes="(max-width: 599px) 78vw, (min-width: 900px) min(58vw, 131svh - 24vw - 90px), 60vw" /></div>
-          {say}
-        </section>
-      );
-    // A square film is a round window under the word.
-    case "disc":
-      return (
-        <section {...here} className={`${root} thing disc`} style={room(lap(1.8, 5.4))}>
-          {word(1.8, 5.4)}
-          <div className="view"><Shot eager lang={lang} m={stage.wide} sizes="(min-width: 900px) 56vw, 100vw" /></div>
+          <div className="view">{art}</div>
           {say}
         </section>
       );
@@ -126,7 +109,7 @@ export function Lead({ project, lang, stage, children }: { project: Project; lan
       );
     // No picture: a drawing of what it is, placed differently on each page (project.css), or the word alone.
     default: {
-      const colours = look(project.id), drawn = opens[project.id]?.(colours, lang);
+      const colours = look(project.id), drawn = art ?? opens[project.id]?.(colours, lang);
       if (drawn) return (
         <section {...here} className="lead opens">
           {word(1.7, 5.4)}

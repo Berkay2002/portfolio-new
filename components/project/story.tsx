@@ -36,7 +36,7 @@ export function texts({ project, lang, live, year }: Said) {
 }
 export const viewer = (lang: Locale) => <Viewer after={words.after[lang]} before={words.before[lang]} close={words.close[lang]} />;
 
-// A project without a page of its own (own/index.tsx) still has a whole one: its words and its pictures, one after the other, in its own colour.
+// A project without a page of its own (app/[lang]/projects/(one)) still has a whole one: its words and its pictures, one after the other, in its own colour.
 export function Plain({ colours, stage, ...said }: Said & { colours: Look; stage: Stage }) {
   const t = texts(said);
   return (

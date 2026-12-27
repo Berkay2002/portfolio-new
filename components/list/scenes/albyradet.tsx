@@ -10,7 +10,7 @@ const set = (w: number) => `/images/list/alby-square-${w}.avif ${w}w`;
 export function Square({ eager, sizes = "(orientation: portrait) 47svh, min(48vw, 83svh)", alt = "", pause }: { eager?: boolean; sizes?: string; alt?: string; pause?: [string, string] } = {}) {
   const { canvas, stopped, toggle } = useScene(async (el) => {
     const [{ ball }, rim, round] = await Promise.all([import("./albyradet-ball"), picture("/images/list/alby-rim.webp"), picture("/images/list/alby-ball.avif")]);
-    return ball(el, { rim, ball: round });
+    return () => ball(el, { rim, ball: round });
   });
   return (
     <div className="alsq">

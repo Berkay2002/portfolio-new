@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { example, grade, type Key, level, show } from "@/components/project/own/genomlyst-rules";
 import type { Locale } from "@/types";
 import { FINDS, HOMES } from "./genomlyst-finds";
+import { visitor } from "./use-scene";
 import "./genomlyst.css";
 
 // Genomlyst, "X-rayed": a sheet of the annual report cut and folded into a house, and a light that sees through it. Two pictures from the same camera
@@ -23,7 +24,7 @@ export function House({ lang, eager, sizes = "(orientation: portrait) 47svh, min
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     // In the list the scene is always in its place, hidden: its name says when it is near, and data-on when it is the one that shows.
     const cover = el.closest<HTMLElement>("[data-cover]"), list = cover?.closest<HTMLElement>(".names"), name = cover && list!.querySelectorAll("[data-name]")[[...cover.parentElement!.children].indexOf(cover)];
-    let made: ReturnType<typeof import("./genomlyst-light").light> = null, gone = false, seen = !!cover, frame = 0, last = 0;
+    let made: Awaited<ReturnType<typeof import("./genomlyst-light").light>> = null, gone = false, seen = !!cover, frame = 0, last = 0;
     let from: { x: number } | null = null, dragged = false;
     const tick = (now: number) => {
       frame = requestAnimationFrame(tick);
@@ -43,7 +44,12 @@ export function House({ lang, eager, sizes = "(orientation: portrait) 47svh, min
       const map = new Image(); map.src = `/images/list/genomlyst-map-${el.clientWidth * devicePixelRatio > 900 ? 1000 : 512}.avif`;
       for (const i of [out!, inside!]) i.loading = "eager";
       const [{ light }] = await Promise.all([import("./genomlyst-light"), map.decode(), out!.decode(), inside!.decode()]);
-      if (!gone) { made = light(el, box, { out: out!, inside: inside!, map }); if (made) run(); else box.dataset.done = ""; }
+      await visitor(cover ?? null);
+      if (gone) return;
+      const lit = await light(el, box, { out: out!, inside: inside!, map });
+      if (gone) { lit?.stop(); return; }
+      made = lit;
+      if (made) run(); else box.dataset.done = "";
     };
     const ahead = new IntersectionObserver(([x]) => { if (x!.isIntersecting) { ahead.disconnect(); load().catch(() => { box.dataset.done = ""; }); } }, { rootMargin: cover ? "90% 0px" : "30% 0px" });
     ahead.observe(name ?? el);
