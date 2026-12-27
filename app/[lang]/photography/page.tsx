@@ -40,7 +40,7 @@ function Rows({ rows, first }: { rows: Shot[][]; first: number }) {
               return (
                 <a className={p.twin ? "twin" : undefined} data-photo={n++} href={p.src} key={p.id} style={{ "--r": (p.w / p.h).toFixed(4) } as React.CSSProperties}>
                   {/* eslint-disable-next-line @next/next/no-img-element -- made in two sizes ahead */}
-                  <img alt={p.alt} decoding="async" fetchPriority={eager ? "high" : undefined} height={p.h} loading={eager ? "eager" : "lazy"} sizes={`(max-width: 759px) ${p.twin ? 31 : 62}vw, ${Math.round((94 * p.w) / p.h / sum)}vw`} src={p.small} srcSet={`${p.small} ${p.sw}w, ${p.src} ${p.w}w`} width={p.w} />
+                  <img alt={p.alt} decoding="async" fetchPriority={eager ? "high" : undefined} height={p.h} loading={eager ? "eager" : "lazy"} sizes={`(max-width: 759px) ${p.twin ? 31 : 62}vw, ${Math.round((94 * p.w) / p.h / sum)}vw`} src={p.small} srcSet={p.set} width={p.w} />
                 </a>
               );
             })}
