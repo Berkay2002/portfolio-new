@@ -1,9 +1,10 @@
 // Berkay's photos from Japan and Portugal, in the order he took them. Each id has a 1800 px
-// public/images/photography/<id>.webp and a 720 px <id>-sm.webp, metadata stripped. `near` marks one that shows almost
+// public/images/photography/<id>.webp and a 720 px <id>-sm.webp, metadata stripped. One made from the camera's own file
+// also has an <id>-xl.webp, `xl` wide, for large screens. `near` marks one that shows almost
 // the same as another in the list; `distinctPhotos` leaves those out.
-export type Photo = { id: string; place: "japan" | "portugal"; w: number; h: number; alt: string; altSv: string; near?: true };
+export type Photo = { id: string; place: "japan" | "portugal"; w: number; h: number; alt: string; altSv: string; near?: true; xl?: number };
 
-export const photoUrl = (p: Photo, small = false) => `/images/photography/${p.id}${small ? "-sm" : ""}.webp`;
+export const photoUrl = (p: Photo, size: "" | "-sm" | "-xl" = "") => `/images/photography/${p.id}${size}.webp`;
 
 export const photos: Photo[] = [
   { id: "japan-1044", place: "japan", w: 1458, h: 1800, alt: "Orange shrine gate lit at dusk", altSv: "Orange tempelport upplyst i skymningen" },
@@ -41,7 +42,7 @@ export const photos: Photo[] = [
   { id: "japan-1641", place: "japan", w: 1350, h: 1800, alt: "Taito Station game centre sign", altSv: "Skylten till spelhallen Taito Station" },
   { id: "japan-1645", place: "japan", w: 1350, h: 1800, alt: "Neon signs up a narrow street", altSv: "Neonskyltar längs en smal gata" },
   { id: "japan-1747", place: "japan", w: 1800, h: 1350, alt: "Cable car station with gondolas", altSv: "Linbanestation med gondoler" },
-  { id: "japan-1766", place: "japan", w: 1800, h: 1350, alt: "Mount Fuji under a pale sky", altSv: "Fuji under en blek himmel" },
+  { id: "japan-1766", place: "japan", w: 1800, h: 1350, alt: "Mount Fuji under a pale sky", altSv: "Fuji under en blek himmel", xl: 4032 },
   { id: "japan-1838", place: "japan", w: 1800, h: 1350, alt: "Buildings covered in billboards", altSv: "Hus täckta av reklamskyltar" },
   { id: "japan-1853", place: "japan", w: 1800, h: 1350, alt: "Street of signs under a cloudy sky", altSv: "Gata full av skyltar under en mulen himmel" },
   { id: "japan-1894", place: "japan", w: 1800, h: 1350, alt: "Billboards around a busy junction", altSv: "Reklamskyltar runt en livlig korsning", near: true },

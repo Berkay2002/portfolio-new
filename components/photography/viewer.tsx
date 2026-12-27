@@ -18,6 +18,7 @@ export function Viewer({ shots, t, children }: { shots: Shot[]; t: Copy; childre
   const shown = at === null ? undefined : shots[at];
 
   const aim = useRef(0); // where the row is going, so that quick presses add up
+  const rest = useRef(0);
 
   // From one photo to the next: less than the screen on a phone, where the edges of the neighbours show.
   const pitch = ({ children: [a, b] }: HTMLElement) => (b as HTMLElement).offsetLeft - (a as HTMLElement).offsetLeft;
@@ -27,9 +28,10 @@ export function Viewer({ shots, t, children }: { shots: Shot[]; t: Copy; childre
     track.current?.scrollTo({ left: aim.current * pitch(track.current), behavior: smooth && !calm() ? "smooth" : "instant" });
   }
   function scrolled(row: HTMLElement) {
-    const pos = row.scrollLeft / pitch(row);
-    setAt(Math.round(pos));
-    if (Math.abs(pos - Math.round(pos)) < 0.005) aim.current = Math.round(pos);
+    const now = Math.round(row.scrollLeft / pitch(row));
+    setAt(now);
+    clearTimeout(rest.current);
+    rest.current = window.setTimeout(() => (aim.current = now), 120); // when it lies still: the first step of a slide is also close to a photo, the old one
   }
   const thumb = (i: number) => document.querySelector<HTMLImageElement>(`a[data-photo="${i}"] img`);
   const slide = (i: number) => track.current?.children[i]?.querySelector("img");
@@ -117,7 +119,7 @@ export function Viewer({ shots, t, children }: { shots: Shot[]; t: Copy; childre
                 <li aria-hidden={i !== at} key={s.id}>
                   {/* The small file is already here, so it stands in until the large one has come. */}
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img alt={s.alt} height={s.h} src={Math.abs(i - at) < 2 ? s.src : undefined} style={Math.abs(i - at) < 3 ? { "--r": s.w / s.h, backgroundImage: `url(${s.small})` } as React.CSSProperties : ({ "--r": s.w / s.h } as React.CSSProperties)} width={s.w} />
+                  <img alt={s.alt} height={s.h} sizes={`min(100vw, calc((100dvh - 76px) * ${(s.w / s.h).toFixed(3)}))`} srcSet={Math.abs(i - at) < 2 ? s.set : undefined} src={Math.abs(i - at) < 2 ? s.src : undefined} style={Math.abs(i - at) < 3 ? { "--r": s.w / s.h, backgroundImage: `url(${s.small})` } as React.CSSProperties : ({ "--r": s.w / s.h } as React.CSSProperties)} width={s.w} />
                 </li>
               ))}
             </ul>

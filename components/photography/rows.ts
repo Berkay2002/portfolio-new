@@ -14,7 +14,7 @@ const order: Record<Photo["place"], string> = {
 const twins =
   "japan-1641 japan-1608 japan-1218 japan-1611 japan-1588 japan-1096 japan-1645 japan-1135 japan-1614 japan-1088 portugal-8416 portugal-8335 portugal-8654 portugal-8241 portugal-8321 portugal-8651".split(" ");
 
-export type Shot = { twin: boolean; id: string; src: string; small: string; w: number; h: number; sw: number; alt: string };
+export type Shot = { twin: boolean; id: string; src: string; small: string; set: string; w: number; h: number; alt: string };
 
 export function rowsOf(place: Photo["place"], lang: Locale): Shot[][] {
   const rows = order[place].split("|").map((row) =>
@@ -23,7 +23,8 @@ export function rowsOf(place: Photo["place"], lang: Locale): Shot[][] {
       .split(/\s+/)
       .map((n) => {
         const p = photos.find((x) => x.id === `${place}-${n}`)!;
-        return { twin: twins.includes(p.id), id: p.id, src: photoUrl(p), small: photoUrl(p, true), w: p.w, h: p.h, sw: Math.round(p.w * (720 / Math.max(p.w, p.h))), alt: lang === "sv" ? p.altSv : p.alt };
+        const set = `${photoUrl(p, "-sm")} ${Math.round(p.w * (720 / Math.max(p.w, p.h)))}w, ${photoUrl(p)} ${p.w}w${p.xl ? `, ${photoUrl(p, "-xl")} ${p.xl}w` : ""}`;
+        return { twin: twins.includes(p.id), id: p.id, src: photoUrl(p), small: photoUrl(p, "-sm"), set, w: p.w, h: p.h, alt: lang === "sv" ? p.altSv : p.alt };
       })
   );
   // A photo that is added to the list but not to a row would otherwise be missing without a sound.
