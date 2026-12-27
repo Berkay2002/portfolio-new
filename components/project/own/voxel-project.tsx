@@ -46,7 +46,8 @@ export function Voxel({ t, lang, find }: { t: ReturnType<typeof texts>; lang: "e
       </Band>
       <Band className="vxlc-ground" field={NIGHT} ink="#ffffff">
         <div className="vxlc-cut">
-          <div aria-hidden="true">{pieces.map(([x, y, h, late]) => <i key={`${x} ${y}`} style={css({ "--x": x, "--y": y, "--h": h, "--late": late })} />)}</div>
+          {/* On an ultrawide screen the ground goes on to both sides as in a mirror, so no edge shows. */}
+          {["", "vxlc-again", "vxlc-again to-right"].map((side) => <div aria-hidden="true" className={side} key={side}>{pieces.map(([x, y, h, late]) => <i key={`${x} ${y}`} style={css({ "--x": x, "--y": y, "--h": h, "--late": late })} />)}</div>)}
           <ul>{ores.map(([x, y, side], i) => <li className={side} key={x} style={css({ "--x": x, "--y": y })}>{c.ores[i]}</li>)}</ul>
         </div>
         <Steps fill="#55585c" seed={5} />

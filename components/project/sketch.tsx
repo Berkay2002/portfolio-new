@@ -112,8 +112,8 @@ const hours = [120, 90, 170, 140, 230, 200, 290, 330, 300, 400, 440, 520, 560, 5
 const Bell: Draw = (c) => <><div className="if-wide">{bell(c, 0.74, 560, "translate(900 88) scale(0.72)", "xMidYMax slice")}</div><div className="if-narrow">{bell(c, 1, 590, "translate(840 0) scale(0.82)")}</div></>;
 const bell = (c: Colours, k: number, h: number, at: string, fit?: string) => board("bell", (
   <>
-    <path d={`M0 ${h}${hours.map((y, i) => `V${Math.round(y * k)}H${(i + 1) * 100}`).join("")}V${h}Z`} fill={c.word} />
-    <rect fill={c.pale} height="14" width="1600" y={Math.round(486 * k)} />
+    <path d={`M-1600 ${h}${hours.map((y, i) => `V${Math.round(y * k)}H${(i + 1) * 100}`).join("")}H3400V${h}Z`} fill={c.word} />
+    <rect fill={c.pale} height="14" width="5000" x="-1600" y={Math.round(486 * k)} />
     {/* The rope goes up behind the name and out of the page. */}
     <g transform={at}><rect fill={c.ink} height="2710" width="22" x="-11" y="-2600" /><g className="rings">
       <circle className="clapper" cy="394" fill={c.ink} r="44" />

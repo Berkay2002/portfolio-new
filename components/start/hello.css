@@ -36,6 +36,12 @@
   .fuji .word { text-align: center; }
   .fuji .word > span { font-size: min(var(--ws) * 1cqw, (100svh - 226px - 38vw + var(--cut)) / 0.97); }
 }
+/* On an ultrawide screen the photo goes on to both edges. It is cut lower by as much as its summit rises, so that the greeting and the summit stay where they are. */
+@media (min-aspect-ratio: 11/5) and (min-height: 521px) {
+  .fuji { --w: 104svw; --low: clamp(3vw, 70vw - 100svh, 14vw); --cut: calc(var(--low) + (104svw - 104vw) * 0.3525); height: calc(58vw - var(--low)); overflow-y: clip; }
+  .fuji .word { bottom: calc(39.1vw - var(--low)); }
+  .fuji .far { --top: calc(58vw - var(--low) + var(--cut) + 3.12svw); mask-image: linear-gradient(to top, #000 calc(var(--top) - 22vw), transparent var(--top)); }
+}
 @media (hover: hover) and (pointer: fine) { .reach-mail:hover { color: var(--ink); } }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {

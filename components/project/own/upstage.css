@@ -93,7 +93,7 @@
   }
 }
 /* The end of the line is cut across it, as it goes. */
-@keyframes ups-back { from { clip-path: polygon(72% 0, 100% 0, 100% 100%, 132% 100%); } to { clip-path: polygon(-62% 0, 100% 0, 100% 100%, -2% 100%); } }
+@keyframes ups-back { from { clip-path: polygon(72% 0, calc(100% + var(--over)) 0, calc(100% + var(--over)) 100%, 132% 100%); } to { clip-path: polygon(calc(-62% - var(--over)) 0, calc(100% + var(--over)) 0, calc(100% + var(--over)) 100%, calc(-2% - var(--over)) 100%); } }
 @keyframes ups-seen { from { opacity: 0; } }
 @keyframes ups-drift { from { transform: translateX(-120px); } to { transform: translateX(120px); } }
 @keyframes ups-drift-back { from { transform: translateX(120px); } to { transform: translateX(-120px); } }

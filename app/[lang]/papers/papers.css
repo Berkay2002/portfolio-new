@@ -56,3 +56,5 @@
   .pp-found { margin-top: -0.1em; }
   .pp-links { grid-column: 2; margin-top: 0.9em; }
 }
+/* On an ultrawide screen the chart has all of it, with its words at the screen's edges. */
+@media (min-aspect-ratio: 11/5) and (min-height: 521px) { .slope-plot, .slope-ends { --m: var(--rim); } }

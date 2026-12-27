@@ -22,6 +22,8 @@
 @media (orientation: portrait) { .scene > .whole { top: 50px; height: calc(100% - 50px - clamp(30px, 7vw, 56px)); } }
 @media (orientation: portrait) { .scene .runs.side { display: none; } }
 @media (orientation: landscape) { .scene .back { display: none; } .scene { inset: 0 0 0 50%; } .scene.thesis { inset: 0 0 0 44%; } }
+/* On an ultrawide screen it stays beside the names, in the page's column. The two landscapes go on to the edge of the screen. */
+@media (min-aspect-ratio: 11/5) and (min-height: 521px) { .scene:not(.thesis, .voxel-project) { right: calc(var(--m) - var(--rim)); } }
 
 
 /* On an upright screen the engine, and on a tablet the reader too, end above the wave. */
