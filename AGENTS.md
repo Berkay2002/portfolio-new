@@ -49,8 +49,8 @@ picture, few words. Budget: one large moment per page, one main button, nothing 
 - Ask the site: `lib/ask/docs.ts` builds the search index from `lib/data` (projects, paper abstracts, experience,
   contact) and `lib/ask/search.ts` scores it, in the browser and in the route. Never index the thesis benchmark data
   or anything else under the Ericsson NDA. `bun lib/ask/check.ts` checks both.
-- Photos: `lib/data/photos.ts`, files in `public/images/photography/<place>-<n>.webp` (1800 px) and `-sm.webp`
-  (720 px), metadata stripped.
+- Photos: `lib/data/photos.ts`, files in `public/images/photography/<place>-<n>.webp` (1800 px), `-sm.webp`
+  (720 px) and `-xl.webp` (2880 px), made by `design/tools/photos.py` with only the colour profile kept.
 - Images are served unoptimized (`next.config.mjs`), so use plain `<img>` with the
   `@next/next/no-img-element` disable comment, as the existing pages do.
 
