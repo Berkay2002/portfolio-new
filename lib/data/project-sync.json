@@ -3,13 +3,17 @@
     "Berkay2002/albyradet": "c7f4c40423698db8440e402f20b6b6dcde223f08"
   },
   "animatch": {
-    "Berkay2002/anime-recommendation": "38a057bb098de3d014de8952bc7ef5145099a57f"
+    "Berkay2002/anime-recommendation": "b3476b69404706c7cf4c136ba2bf3e0e51f7854c"
+  },
+  "ea-bygg-detalj": {
+    "Berkay2002/Elia": "ddab2354e1c3e3f47bc8119fc38a1f8c88b62206"
   },
   "fasttalk": {
     "Berkay2002/fasttalk-frontend": "1816178a0eaafa4d470cf98200a19f694b6dc730",
     "Berkay2002/fasttalk-llm-microservice": "9bb24b14a4eb94f4c78d14bdf61a9bf17531199c",
     "Berkay2002/fasttalk-stt-microservice": "66927396714baf280bf0a213058a21b68f3d5aa2",
-    "Berkay2002/fasttalk-tts-microservice": "6f4ef99002add40e994ce0c486cc6a91641f7e8f"
+    "Berkay2002/fasttalk-tts-microservice": "6f4ef99002add40e994ce0c486cc6a91641f7e8f",
+    "Berkay2002/fasttalk-v2": "ab77d3762c3070377fa87d34e9090bf5946c4f1f"
   },
   "finly": {
     "Berkay2002/Finly": "3ebfa3681656424e820e93fcce17dfee60532ff8"
@@ -18,13 +22,13 @@
     "Berkay2002/formula-racing": "99551f6473542a9ebb639a57efba4d3f081cc9c6"
   },
   "fractured-crown": {
-    "Berkay2002/fractured-crown": "bdcd4041aa141ae3311e1c35422d7c91a02106db"
+    "Berkay2002/fractured-crown": "3f2c78d2adec4573cfe7a38991ea6af0785e4879"
   },
   "ignition-lab": {
     "Berkay2002/ignition-lab": "19880f4a2c1386ff535fc92791939785aaa1613a"
   },
   "inkwell": {
-    "Berkay2002/inkwell": "2f0ef1c7573e0f18529e314dd49d7805593aac03"
+    "Berkay2002/inkwell": "632f5c4fcf14bc48adfb3e89472696d418ac17b5"
   },
   "kliv": {
     "Berkay2002/kliv": "6f6b9d4467bdad26e74d4cf0eb45b5739c92fac4"
@@ -45,7 +49,10 @@
     "Berkay2002/stackkit": "cdd6ea3686f5be9d6712a04a52b9995f5b8772eb"
   },
   "statsforspotify": {
-    "Berkay2002/statsforspotify": "95f959388d6002daea8eb791cb209e052e889010"
+    "Berkay2002/statsforspotify": "cf086e619e4214c8d657f33021bd5cb83da10139"
+  },
+  "the-meridian": {
+    "Berkay2002/the-meridian": "8ef4c96e21f7bb64572233799eddc33afc4b0a2e"
   },
   "vokko": {
     "Berkay2002/vokko": "b597825185a29743a249f0c3e31572362bd3c62f"

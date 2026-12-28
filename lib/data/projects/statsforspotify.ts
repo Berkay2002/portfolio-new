@@ -72,14 +72,15 @@ export const statsforspotify: Project = {
   imageAlt: "Upstage’s overview with an example list: bands show who climbed to number one and into today’s list",
   imageAltSv: "Upstages översikt med en exempellista: band visar vilka som klättrade till ettan och in på dagens lista",
   detailedDescription:
-    "Spotify only has your top lists as they are now. Upstage saves them at most once a day, so that you can see them change. It keeps your top artists, songs and albums for about 4 weeks, 6 months and a year, and draws the movement between then and now as solid bands that climb, fall and cross each other. Press a band to follow that artist through the saved lists. Friends who accept each other can put their lists side by side, on any day both have one, and see who had an artist first. You can also play songs on your own Spotify and control it from the app, which needs Spotify Premium. The code is open, so you can also run your own copy.",
+    "Spotify only has your top lists as they are now. Upstage saves them at most once a day, so that you can see them change. It keeps your top artists, songs and albums for about 4 weeks, 6 months and a year, and draws the movement between then and now as solid bands that climb, fall and cross each other. Press a band to follow that artist through the saved lists. You can also add earlier years from the listening history that Spotify gives you on request. Friends who accept each other can put their lists side by side, on any day both have one, and see who had an artist first. You can also play songs on your own Spotify and control it from the app, which needs Spotify Premium. The code is open, so you can also run your own copy.",
   detailedDescriptionSv:
-    "Spotify har bara dina topplistor som de är just nu. Upstage sparar dem högst en gång per dag, så att du kan se dem förändras. Appen håller dina toppartister, låtar och album för ungefär 4 veckor, 6 månader och ett år, och ritar rörelsen mellan då och nu som hela band som klättrar, faller och korsar varandra. Tryck på ett band för att följa artisten genom de sparade listorna. Vänner som har accepterat varandra kan lägga sina listor sida vid sida, på vilken dag som helst där båda har en, och se vem som hade en artist först. Du kan också spela låtar på din egen Spotify och styra den från appen, vilket kräver Spotify Premium. Koden är öppen, så du kan också köra en egen kopia.",
+    "Spotify har bara dina topplistor som de är just nu. Upstage sparar dem högst en gång per dag, så att du kan se dem förändras. Appen håller dina toppartister, låtar och album för ungefär 4 veckor, 6 månader och ett år, och ritar rörelsen mellan då och nu som hela band som klättrar, faller och korsar varandra. Tryck på ett band för att följa artisten genom de sparade listorna. Du kan också lägga till tidigare år från den lyssningshistorik som Spotify lämnar ut om du ber om den. Vänner som har accepterat varandra kan lägga sina listor sida vid sida, på vilken dag som helst där båda har en, och se vem som hade en artist först. Du kan också spela låtar på din egen Spotify och styra den från appen, vilket kräver Spotify Premium. Koden är öppen, så du kan också köra en egen kopia.",
   features: [
     "Top artists, songs and albums for about 4 weeks, 6 months and a year, saved as a snapshot at most once a day",
     "The overview shows what moved, with the largest moves in colour and everything that stood still left quiet",
     "One artist, song or album through time, over the saved lists, also when it left the list and came back",
-    "Your number ones: who was at the top, and for how long",
+    "Lists from before you came: choose the file with your listening history from Spotify, and your browser counts what the top lists would have been. The file stays on your device, and only the lists are saved",
+    "Your number ones: who was at the top, for how long, and who was there each December",
     "Friends by request, with both your lists on any saved day, who had something first, and all of you beside each other",
     "Three privacy levels for your lists (everyone, friends only or nobody), enforced by row level security in the database",
     "A player bar that shows and controls the Spotify you already have open on a phone, computer or speaker, and buttons to follow artists",
@@ -90,7 +91,8 @@ export const statsforspotify: Project = {
     "Toppartister, låtar och album för ungefär 4 veckor, 6 månader och ett år, sparade som en ögonblicksbild högst en gång per dag",
     "Översikten visar det som har rört sig, med de största förändringarna i färg och allt som stått still nedtonat",
     "En artist, låt eller ett album genom tiden, över de sparade listorna, även när den lämnade listan och kom tillbaka",
-    "Dina ettor: vilka som låg överst, och hur länge",
+    "Listor från tiden innan du kom: välj filen med din lyssningshistorik från Spotify, så räknar webbläsaren ut hur topplistorna skulle ha sett ut. Filen stannar på din enhet, och bara listorna sparas",
+    "Dina ettor: vilka som låg överst, hur länge, och vem som låg där varje december",
     "Vänner genom förfrågan, med bådas listor på vilken sparad dag som helst, vem som hade något först och alla bredvid varandra",
     "Tre sekretessnivåer för dina listor (alla, bara vänner eller ingen), som upprätthålls med Row Level Security i databasen",
     "En spelarrad som visar och styr den Spotify du redan har öppen på mobil, dator eller högtalare, och knappar för att följa artister",
